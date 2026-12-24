@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thallo: draw something and watch it bloom · awryLabs</title>
-  <meta name="description" content="Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking." />
+  <title>Thallo: draw a line, watch it bloom · awryLabs</title>
+  <meta name="description" content="Draw a line and watch it bloom. A squiggle becomes a flower, a heart becomes a garden, and then it starts to move. Free, for anyone, no drawing skill required." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/thallo.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/awry.css?v=9">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Thallo: draw something and watch it bloom · awryLabs">
-  <meta property="og:description" content="Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking.">
+  <meta property="og:title" content="Thallo: draw a line, watch it bloom · awryLabs">
+  <meta property="og:description" content="Draw a line and watch it bloom. A squiggle becomes a flower, a heart becomes a garden, and then it starts to move. Free, for anyone, no drawing skill required.">
   <meta property="og:url" content="https://awrylabs.com/thallo.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/thallo.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
         "installUrl": "https://thallo.awrylabs.com/",
-        "description": "Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking.",
+        "description": "Draw a line and watch it bloom. A squiggle becomes a flower, a heart becomes a garden, and then it starts to move. Free, for anyone, no drawing skill required.",
         "author": { "@id": "https://awrylabs.com/#robert" },
         "publisher": { "@id": "https://awrylabs.com/#organization" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -46,9 +46,27 @@
   }
   </script>
   <style>
-    .th-fig { width: 100%; height: auto; display: block; border-radius: 8px; }
-    .th-head { display: flex; align-items: center; gap: 0.9rem; }
-    .th-head img { width: 64px; height: 64px; border-radius: 14px; }
+    .th { display: flex; flex-direction: column; gap: 4.5rem; }
+    .th section { max-width: 660px; margin: 0 auto; width: 100%; text-align: center; }
+    .th .wide { max-width: none; }
+    .th img { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .th-hero img { border-radius: 24px; }
+    .th h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 2.4rem 0 1rem; }
+    .th h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.9rem; }
+    .th p { font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; line-height: 1.7; max-width: 34em; margin: 0 auto; }
+    .th p + p { margin-top: 1rem; }
+    .th-go { display: inline-block; margin-top: 1.8rem; padding: 0.95rem 2rem; border-radius: 999px; background: #9417F0; color: #fff; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
+    .th-go:hover { transform: scale(1.04); }
+    .th-more { display: block; margin-top: 1.1rem; font-size: 0.95rem; color: var(--page-text-mute); }
+    .th-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 2rem; }
+    .th-lines { margin-top: 2rem; }
+    .th .small { font-family: inherit; font-size: 0.95rem; line-height: 1.65; color: var(--page-text-mute); }
+    @media (max-width: 720px) {
+      .th { gap: 3.4rem; }
+      .th-hero img { aspect-ratio: 4 / 3; object-fit: cover; }
+      .th-art { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .th p { font-size: 1.12rem; }
+    }
   </style>
 </head>
 <body>
@@ -60,117 +78,83 @@
   </nav>
 
   <main class="main">
+    <div class="th">
 
-    <!-- ====================================================
-         HERO
-         ==================================================== -->
-    <article class="card card--large palette-slate">
-      <div class="status status--corner" role="status">Live · Draw now</div>
-      <div class="th-head">
-        <img src="assets/thallo/icon.svg" alt="" width="64" height="64">
-        <h1 class="card__title">Thallo</h1>
-      </div>
-      <p class="card__desc">
-        A free drawing toy. Draw a line, lift your finger, and wait two seconds.
-        The line repeats itself, one round at a time, until it fills the screen.
-        Then it moves. You don't need to be able to draw. A wobble works fine,
-        and is often better.
-      </p>
-      <div class="badges">
-        <span class="badge">Phone, tablet, computer</span>
-        <span class="badge">Works offline</span>
-        <span class="badge">No words on screen</span>
-        <span class="badge">No tracking</span>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-        <a class="repo-link" href="https://thallo.awrylabs.com/" target="_blank" rel="noopener" style="background: #A82BFF; color: #fff;">
-          Draw at thallo.awrylabs.com
-        </a>
-      </div>
-      <footer class="card__footer">thallo.awrylabs.com &middot; Free</footer>
-    </article>
+      <section class="wide th-hero">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/thallo/bloom-still.webp">
+          <img src="assets/thallo/bloom.webp" width="1040" height="440"
+               alt="A flower in every color of the rainbow, its petals opening outward without end.">
+        </picture>
+        <h1>Draw a line.<br>Watch it bloom.</h1>
+        <p>
+          Any line will do. A squiggle, a heart, a wobble you didn't mean. Lift your finger and it
+          opens: one petal, then eight, then more than you can count, out past the edges of the
+          screen. Then the whole thing starts to move.
+        </p>
+        <a class="th-go" href="https://thallo.awrylabs.com/" target="_blank" rel="noopener">Draw something</a>
+        <a class="th-more" href="/stories/the-art-i-couldnt-draw/">Or read the story behind Thallo</a>
+      </section>
 
-    <!-- ====================================================
-         HOW IT GROWS
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">One line, a few seconds later</h2>
-      <img class="th-fig" src="assets/thallo/steps.webp" width="1872" height="450"
-           alt="Four stages, left to right: a single curved line, eight copies of it turned around a center, larger and smaller rounds appearing, and the finished pattern filling the frame.">
-      <p class="card__desc">
-        The first copy is always your own line, exactly where you drew it.
-        Everything after that is one rule, applied over and over.
-      </p>
-    </article>
+      <section>
+        <h2>You don't have to be good at this</h2>
+        <p>
+          I'm certainly not. Here are three lines nobody would hang on a wall, and what was waiting
+          inside each of them.
+        </p>
+        <img class="th-lines" src="assets/thallo/three-lines.webp" width="1368" height="904" loading="lazy"
+             alt="Three simple red lines on top: a nearly straight stroke, a wiggle, and a small spiral. Below each, what it grows into: a starburst, a twisting pinwheel, and a field of overlapping curls.">
+      </section>
 
-    <!-- ====================================================
-         NINE STYLES
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">Nine rules to choose from</h2>
-      <img class="th-fig" src="assets/thallo/styles.webp" width="1398" height="1398" loading="lazy" style="max-width: 720px; margin: 0 auto;"
-           alt="All nine styles in rainbow colors: a rotating bloom, a kaleidoscope, shrinking copies, a snowflake-like edge, a disk that crowds toward its rim, a sunflower, two whirlpools, a folded paper dragon, and branches.">
-      <p class="card__desc">
-        Some are the ones you'd guess: turn it, mirror it, shrink it. Others borrow
-        from stranger places. The sunflower turns each copy by the golden angle,
-        about 137.5 degrees, the way real seed heads pack. The dragon is a strip of paper
-        folded in half again and again. The disk is a flat map of hyperbolic space, so
-        every tile in it is the same size, however small it looks near the rim.
-      </p>
-      <p class="card__desc">
-        One button shows all nine at once with your drawing in each. Tap the one you like.
-      </p>
-    </article>
-
-    <!-- ====================================================
-         KEEPING IT
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">Keep what you make</h2>
-      <div class="grid" style="--cols: 3;">
-        <div class="obj">
-          <div class="obj__num">Photo</div>
-          <div class="obj__title">A large JPEG</div>
-          <div class="obj__desc">About 2,800 pixels on the long side. Big enough for a wallpaper or a print.</div>
+      <section class="wide">
+        <h2>One small drawing, so many lives</h2>
+        <p>
+          A heart can open like a rose or scatter like petals. A curl can turn into a sea.
+          Turn it, mirror it, let it branch, pour a different color through it. Or hit shuffle, and
+          let it surprise you.
+        </p>
+        <div class="th-art">
+          <img src="assets/thallo/rose.webp" width="640" height="640" loading="lazy" alt="Hearts in soft rainbow colors, layered from the center like a rose.">
+          <img src="assets/thallo/waves.webp" width="640" height="640" loading="lazy" alt="Hundreds of pale curls on deep blue, like a round sea seen from above.">
+          <img src="assets/thallo/hearts.webp" width="640" height="640" loading="lazy" alt="Rings of blush-colored hearts drifting outward on dark red.">
+          <img src="assets/thallo/curls.webp" width="640" height="640" loading="lazy" alt="Curling branches in muted rainbow colors, each ending in a smaller curl.">
+          <img src="assets/thallo/violets.webp" width="640" height="640" loading="lazy" alt="Overlapping petals in every shade of violet.">
+          <img src="assets/thallo/whirlpools.webp" width="640" height="640" loading="lazy" alt="Smooth sea-green pebbles flowing between two whirlpools.">
         </div>
-        <div class="obj">
-          <div class="obj__num">GIF</div>
-          <div class="obj__title">A loop</div>
-          <div class="obj__desc">One full cycle of the motion, cut so the end meets the beginning.</div>
-        </div>
-        <div class="obj">
-          <div class="obj__num">SVG</div>
-          <div class="obj__title">The shapes themselves</div>
-          <div class="obj__desc">For plotters, vinyl cutters, and anyone who wants to keep editing.</div>
-        </div>
-      </div>
-    </article>
+      </section>
 
-    <!-- ====================================================
-         PRIVACY
-         ==================================================== -->
-    <article class="card card--section" data-theme="launching">
-      <h2 class="card__title">Your drawings stay with you</h2>
-      <p class="card__desc">
-        Thallo has no accounts, no analytics, and no cookies. Your drawings are kept in your
-        own browser and are never sent anywhere. The page comes from GitHub Pages, which, like
-        any web host, sees that a page was asked for. After the first visit it opens with no
-        connection at all. On an iPhone, use Share, then Add to Home Screen, and open it once
-        while you're online.
-      </p>
-    </article>
+      <section>
+        <h2>You've seen this before</h2>
+        <p>
+          In the face of a sunflower. In a fern, or frost on a window. Nature is forever taking one
+          small idea and repeating it until it's beautiful, and it almost never makes the same thing
+          twice. Neither will you.
+        </p>
+        <p>
+          Thallo is named for the Greek goddess of spring buds. Her name, <em>Θαλλώ</em>, comes from
+          the word for blooming.
+        </p>
+      </section>
 
-    <!-- ====================================================
-         NAME
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">Why "Thallo"</h2>
-      <p class="card__desc">
-        <strong>Θαλλώ</strong>, Thallo, was the Greek goddess of spring buds. Her name comes from
-        the word for blooming, which is the whole app in one verb.
-      </p>
-    </article>
+      <section>
+        <h2>Keep the ones you love</h2>
+        <p>
+          Save a picture for your wall, a little moving one to send to somebody, or clean lines for
+          a plotter to draw in ink. Nobody else will ever make quite the same one.
+        </p>
+        <a class="th-go" href="https://thallo.awrylabs.com/" target="_blank" rel="noopener">Draw something</a>
+      </section>
 
+      <section>
+        <p class="small">
+          Thallo is free. No ads, no account, no cookies, no tracking. Your drawings stay on your own
+          device and are never sent anywhere. The page itself comes from GitHub Pages, which, like any
+          web host, sees that a page was asked for. After the first visit it works with no connection.
+          On an iPhone, use Share, then Add to Home Screen, and open it once while you're online.
+        </p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="footer">

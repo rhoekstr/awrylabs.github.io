@@ -5,9 +5,19 @@
   <link href="https://awrylabs.com/stories/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://awrylabs.com/stories/" rel="alternate" type="text/html"/>
   <id>https://awrylabs.com/stories/</id>
-  <updated>2026-06-27T12:00:00Z</updated>
+  <updated>2026-12-24T12:00:00Z</updated>
   <author><name>Robert Hoekstra</name><uri>https://awrylabs.com/me/</uri></author>
   <icon>https://awrylabs.com/favicon.svg</icon>
+
+  <entry>
+    <title>The art I couldn't draw</title>
+    <link href="https://awrylabs.com/stories/the-art-i-couldnt-draw/" rel="alternate" type="text/html"/>
+    <id>https://awrylabs.com/stories/the-art-i-couldnt-draw/</id>
+    <published>2026-12-24T12:00:00Z</published>
+    <updated>2026-12-24T12:00:00Z</updated>
+    <category term="Thallo"/>
+    <summary>The backstory behind Thallo: a first encounter with fractals at a high school math center, a lifelong love of art without much talent for making it, and a drawing toy that settles the difference.</summary>
+  </entry>
 
   <entry>
     <title>The problem that wouldn't let go</title>

@@ -101,6 +101,7 @@ PROJECTS = [
 ]
 
 STORIES = [
+    ("the-art-i-couldnt-draw", "Backstory · Thallo", "The art I couldn't draw", "", "#a82bff", "stories/the-art-i-couldnt-draw"),
     ("the-line-you-cant-draw", "Backstory · Morass", "The line you can't quite draw", "", "#d08a5e", "stories/the-line-you-cant-draw"),
     ("the-question-routing-doesnt-ask", "Backstory · Gravel", "The question routing libraries don't ask", "", "#5a9cd6", "stories/the-question-routing-doesnt-ask"),
     ("the-problem-that-wouldnt-let-go", "Backstory · Kindling", "The problem that wouldn't let go", "", "#e8743c", "stories/the-problem-that-wouldnt-let-go"),
