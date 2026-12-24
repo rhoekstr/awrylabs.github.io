@@ -94,6 +94,7 @@ PROJECTS = [
     ("morass", "Game · iOS, iPadOS, macOS, watchOS", "Morass", "A calm strategy game about the complexity of power.", "#28b487", "morass"),
     ("gravel", "C++ / Python library", "Gravel", "Network-graph fragility: where is a place one closure from cut off?", "#5a9cd6", "gravel"),
     ("kindling", "Python + Rust library", "Kindling", "A recommender that catches fast and grows with your data. No training loop, no GPU.", "#e8743c", "kindling"),
+    ("thallo", "Web · Vanilla JS", "Thallo", "Draw a line and watch it grow into fractal art, then move.", "#a82bff", "thallo"),
     ("wopr", "Web · React", "WOPR", "Five strategy games, and a war sim whose best ending is not playing.", "#00ff41", "wopr"),
     ("tyche", "Web · React + TypeScript", "Tyche", "A psychedelic randomizer for the small decisions you can't make.", "#ff3df0", "tyche"),
     ("embeddings", "Web · Vanilla JS", "Embedding Playground", "Meaning is geometry. Play with real word vectors in your browser.", "#e4c46a", "embeddings"),

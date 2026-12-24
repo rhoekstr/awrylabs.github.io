@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thallo: draw something and watch it bloom · awryLabs</title>
+  <meta name="description" content="Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking." />
+  <meta name="author" content="Robert Hoekstra">
+  <link rel="canonical" href="https://awrylabs.com/thallo.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/awry.css?v=9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thallo: draw something and watch it bloom · awryLabs">
+  <meta property="og:description" content="Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking.">
+  <meta property="og:url" content="https://awrylabs.com/thallo.html">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/thallo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Thallo",
+        "url": "https://awrylabs.com/thallo.html",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript",
+        "installUrl": "https://thallo.awrylabs.com/",
+        "description": "Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, from a simple rotation to hyperbolic geometry. Free, works offline, no tracking.",
+        "author": { "@id": "https://awrylabs.com/#robert" },
+        "publisher": { "@id": "https://awrylabs.com/#organization" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Thallo", "item": "https://awrylabs.com/thallo.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .th-fig { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .th-head { display: flex; align-items: center; gap: 0.9rem; }
+    .th-head img { width: 64px; height: 64px; border-radius: 14px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Thallo</span>
+  </nav>
+
+  <main class="main">
+
+    <!-- ====================================================
+         HERO
+         ==================================================== -->
+    <article class="card card--large palette-slate">
+      <div class="status status--corner" role="status">Live · Draw now</div>
+      <div class="th-head">
+        <img src="assets/thallo/icon.svg" alt="" width="64" height="64">
+        <h1 class="card__title">Thallo</h1>
+      </div>
+      <p class="card__desc">
+        A free drawing toy. Draw a line, lift your finger, and wait two seconds.
+        The line repeats itself, one round at a time, until it fills the screen.
+        Then it moves. You don't need to be able to draw. A wobble works fine,
+        and is often better.
+      </p>
+      <div class="badges">
+        <span class="badge">Phone, tablet, computer</span>
+        <span class="badge">Works offline</span>
+        <span class="badge">No words on screen</span>
+        <span class="badge">No tracking</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+        <a class="repo-link" href="https://thallo.awrylabs.com/" target="_blank" rel="noopener" style="background: #A82BFF; color: #fff;">
+          Draw at thallo.awrylabs.com
+        </a>
+      </div>
+      <footer class="card__footer">thallo.awrylabs.com &middot; Free</footer>
+    </article>
+
+    <!-- ====================================================
+         HOW IT GROWS
+         ==================================================== -->
+    <article class="card card--section palette-slate">
+      <h2 class="card__title">One line, a few seconds later</h2>
+      <img class="th-fig" src="assets/thallo/steps.webp" width="1872" height="450"
+           alt="Four stages, left to right: a single curved line, eight copies of it turned around a center, larger and smaller rounds appearing, and the finished pattern filling the frame.">
+      <p class="card__desc">
+        The first copy is always your own line, exactly where you drew it.
+        Everything after that is one rule, applied over and over.
+      </p>
+    </article>
+
+    <!-- ====================================================
+         NINE STYLES
+         ==================================================== -->
+    <article class="card card--section palette-slate">
+      <h2 class="card__title">Nine rules to choose from</h2>
+      <img class="th-fig" src="assets/thallo/styles.webp" width="1398" height="1398" loading="lazy" style="max-width: 720px; margin: 0 auto;"
+           alt="All nine styles in rainbow colors: a rotating bloom, a kaleidoscope, shrinking copies, a snowflake-like edge, a disk that crowds toward its rim, a sunflower, two whirlpools, a folded paper dragon, and branches.">
+      <p class="card__desc">
+        Some are the ones you'd guess: turn it, mirror it, shrink it. Others borrow
+        from stranger places. The sunflower turns each copy by the golden angle,
+        about 137.5 degrees, the way real seed heads pack. The dragon is a strip of paper
+        folded in half again and again. The disk is a flat map of hyperbolic space, so
+        every tile in it is the same size, however small it looks near the rim.
+      </p>
+      <p class="card__desc">
+        One button shows all nine at once with your drawing in each. Tap the one you like.
+      </p>
+    </article>
+
+    <!-- ====================================================
+         KEEPING IT
+         ==================================================== -->
+    <article class="card card--section palette-slate">
+      <h2 class="card__title">Keep what you make</h2>
+      <div class="grid" style="--cols: 3;">
+        <div class="obj">
+          <div class="obj__num">Photo</div>
+          <div class="obj__title">A large JPEG</div>
+          <div class="obj__desc">About 2,800 pixels on the long side. Big enough for a wallpaper or a print.</div>
+        </div>
+        <div class="obj">
+          <div class="obj__num">GIF</div>
+          <div class="obj__title">A loop</div>
+          <div class="obj__desc">One full cycle of the motion, cut so the end meets the beginning.</div>
+        </div>
+        <div class="obj">
+          <div class="obj__num">SVG</div>
+          <div class="obj__title">The shapes themselves</div>
+          <div class="obj__desc">For plotters, vinyl cutters, and anyone who wants to keep editing.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ====================================================
+         PRIVACY
+         ==================================================== -->
+    <article class="card card--section" data-theme="launching">
+      <h2 class="card__title">Your drawings stay with you</h2>
+      <p class="card__desc">
+        Thallo has no accounts, no analytics, and no cookies. Your drawings are kept in your
+        own browser and are never sent anywhere. The page comes from GitHub Pages, which, like
+        any web host, sees that a page was asked for. After the first visit it opens with no
+        connection at all. On an iPhone, use Share, then Add to Home Screen, and open it once
+        while you're online.
+      </p>
+    </article>
+
+    <!-- ====================================================
+         NAME
+         ==================================================== -->
+    <article class="card card--section palette-slate">
+      <h2 class="card__title">Why "Thallo"</h2>
+      <p class="card__desc">
+        <strong>Θαλλώ</strong>, Thallo, was the Greek goddess of spring buds. Her name comes from
+        the word for blooming, which is the whole app in one verb.
+      </p>
+    </article>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <span class="sep">·</span>
+    <a href="https://thallo.awrylabs.com/" target="_blank" rel="noopener">Live</a>
+    <span class="sep">·</span>
+    <a href="about.html">About</a>
+    <span class="sep">·</span>
+    <a href="privacy.html">Privacy</a>
+    <span class="sep">·</span>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>
