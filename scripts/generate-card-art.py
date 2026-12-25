@@ -342,8 +342,8 @@ def thallo():
 def embeddings():
     a = Art(11)
     navy, gold = "#1A2845", "#B8860B"
-    man, king, woman, queen = (17, 71), (29, 29), (61, 75), (73, 33)  # the same step takes man to king and woman to queen
-    word = lambda p, s, dy: f'<text x="{p[0]}" y="{p[1] + dy}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12.500" fill="{navy}">{s}</text>'
+    man, king, woman, queen = (19, 67), (31, 26), (60, 71), (72, 30)  # the same step takes man to king and woman to queen
+    word = lambda p, s, dy: f'<text x="{p[0]}" y="{p[1] + dy}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11.500" fill="{navy}">{s}</text>'
     dot = lambda p, s, dy: f'<circle cx="{p[0]}" cy="{p[1]}" r="5" fill="{navy}"/>' + word(p, s, dy)
 
     def line(p, q, t, d, look, gap=8):

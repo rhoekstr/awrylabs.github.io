@@ -19,6 +19,11 @@
   --color-success:  #2E7D32;
   --color-warning:  #F9A825;
   --color-danger:   #C62828;
+
+  /* Coloured text is its accent mixed toward this, so small labels stay readable. */
+  --ink-mix:  #000;
+  --ink-keep: 52%;
+  --button-keep: 76%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,6 +36,9 @@
     --color-success:  #4CAF50;
     --color-warning:  #FFD54F;
     --color-danger:   #EF5350;
+    --ink-mix:  #fff;
+    --ink-keep: 52%;
+    --button-keep: 58%;
   }
 }
 
@@ -261,6 +269,8 @@ p { text-wrap: pretty; }
    gradient still applies if anything in the cascade short-circuits the
    variable lookup. */
 .palette-neon {
+  --ink-mix: #fff;
+  --ink-keep: 58%;
   background: linear-gradient(135deg, #1A0633 0%, #4D1494 45%, #8B26FF 100%);
   color: #F0E6FF;
   --card-bg:          linear-gradient(135deg, #1A0633 0%, #4D1494 45%, #8B26FF 100%);
@@ -295,7 +305,7 @@ p { text-wrap: pretty; }
   --card-border:      #c9bfa3;
   --card-pill:        #e4dcc3;
   --card-accent:      #b8860b;
-  --card-text:        #5a5340;
+  --card-text:        #4f4938;
   --card-text-strong: #1a2845;
   --card-border-style: solid;
   --card-status-bg:   #f0ebdd;
@@ -325,6 +335,8 @@ p { text-wrap: pretty; }
    so the dark surface still applies if anything in the cascade
    short-circuits the variable lookup. */
 .palette-phosphor {
+  --ink-mix: #fff;
+  --ink-keep: 58%;
   background: #000900;
   color: #a8eeb4;
   --card-bg:          #000900;
@@ -349,53 +361,48 @@ p { text-wrap: pretty; }
 
 .tint-amber {
   --card-accent:      #B8862B;
-  --card-text-strong: #B8862B;
   --card-surface:     rgba(184, 134, 43, 0.16);
   --card-pill:        rgba(184, 134, 43, 0.28);
 }
 .tint-rose {
   --card-accent:      #B84545;
-  --card-text-strong: #B84545;
   --card-surface:     rgba(184, 69, 69, 0.16);
   --card-pill:        rgba(184, 69, 69, 0.26);
 }
 .tint-teal {
   --card-accent:      #0E8A80;
-  --card-text-strong: #0E8A80;
   --card-surface:     rgba(14, 138, 128, 0.16);
   --card-pill:        rgba(14, 138, 128, 0.26);
 }
 .tint-violet {
   --card-accent:      #6B46C1;
-  --card-text-strong: #6B46C1;
   --card-surface:     rgba(107, 70, 193, 0.16);
   --card-pill:        rgba(107, 70, 193, 0.26);
 }
 .tint-green {
   --card-accent:      #1E9E70;
-  --card-text-strong: #1E9E70;
   --card-surface:     rgba(30, 158, 112, 0.16);
   --card-pill:        rgba(30, 158, 112, 0.26);
 }
 .tint-success {
   --card-accent:      var(--color-success);
-  --card-text-strong: var(--color-success);
   --card-surface:     rgba(46, 125, 50, 0.14);
   --card-pill:        rgba(46, 125, 50, 0.22);
 }
 .tint-danger {
   --card-accent:      var(--color-danger);
-  --card-text-strong: var(--color-danger);
   --card-surface:     rgba(198, 40, 40, 0.14);
   --card-pill:        rgba(198, 40, 40, 0.22);
 }
 
+[class*="tint-"] { --card-text-strong: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix)); }
+
 @media (prefers-color-scheme: dark) {
-  .tint-amber  { --card-accent: #E0B35C; --card-text-strong: #E0B35C; }
-  .tint-rose   { --card-accent: #E07070; --card-text-strong: #E07070; }
-  .tint-teal   { --card-accent: #4FB8AC; --card-text-strong: #4FB8AC; }
-  .tint-violet { --card-accent: #9E80E8; --card-text-strong: #9E80E8; }
-  .tint-green  { --card-accent: #4FBE9A; --card-text-strong: #4FBE9A; }
+  .tint-amber  { --card-accent: #E0B35C; }
+  .tint-rose   { --card-accent: #E07070; }
+  .tint-teal   { --card-accent: #4FB8AC; }
+  .tint-violet { --card-accent: #9E80E8; }
+  .tint-green  { --card-accent: #4FBE9A; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -673,7 +680,7 @@ p { text-wrap: pretty; }
 .card__desc {
   font-size: 0.92rem;
   color: var(--card-text);
-  opacity: 0.85;
+  opacity: 0.95;
   line-height: 1.6;
   margin: 0;
 }
@@ -686,7 +693,7 @@ p { text-wrap: pretty; }
   border-top: 1px solid var(--card-border);
   font-size: 0.78rem;
   color: var(--card-text);
-  opacity: 0.7;
+  opacity: 0.92;
 }
 
 /* Project page introduction: words on the left, the project's picture on the right. */
@@ -823,7 +830,7 @@ p { text-wrap: pretty; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix));
 }
 
 .obj__title {
@@ -896,13 +903,13 @@ p { text-wrap: pretty; }
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix));
 }
 
 .kpi__caption {
   font-size: 0.78rem;
   color: var(--card-text);
-  opacity: 0.8;
+  opacity: 0.95;
   line-height: 1.45;
 }
 
@@ -962,7 +969,7 @@ p { text-wrap: pretty; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #378ADD;
+  color: color-mix(in srgb, #378ADD var(--ink-keep), var(--ink-mix));
   margin-bottom: 0.35rem;
 }
 
@@ -974,7 +981,6 @@ p { text-wrap: pretty; }
 
 @media (prefers-color-scheme: dark) {
   .tldr { background: rgba(90, 156, 214, 0.09); border-left-color: #5A9CD6; }
-  .tldr__label { color: #5A9CD6; }
 }
 
 .policy {
@@ -1029,6 +1035,7 @@ code {
   background: var(--card-pill, var(--page-rule));
   color: var(--card-text-strong, inherit);
   border-radius: 3px;
+  overflow-wrap: anywhere;
 }
 
 pre.code {
@@ -1048,6 +1055,7 @@ pre.code code {
   background: none;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
   color: inherit;
   border-radius: 0;
 }
@@ -1057,7 +1065,7 @@ pre.code code {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix));
   margin-bottom: 0.3rem;
 }
 
@@ -1126,7 +1134,7 @@ pre.code code {
   padding: 0.6rem 0.9rem 0;
   font-size: 0.78rem;
   color: var(--card-text);
-  opacity: 0.75;
+  opacity: 0.95;
   text-align: left;
   font-style: italic;
 }
@@ -1140,7 +1148,7 @@ pre.code code {
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 0.95rem;
-  background: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) var(--button-keep), #000);
   color: #fff;
   border-radius: 6px;
   text-decoration: none;
@@ -1179,8 +1187,8 @@ pre.code code {
 }
 
 .chip--green { background: rgba(46, 125, 50, 0.15);  color: #1E5F23; }
-.chip--amber { background: rgba(249, 168, 37, 0.18); color: #8A6A1A; }
-.chip--info  { background: rgba(55, 138, 221, 0.12); color: #2A6FB6; }
+.chip--amber { background: rgba(249, 168, 37, 0.18); color: #6B5110; }
+.chip--info  { background: rgba(55, 138, 221, 0.12); color: #1F5A99; }
 
 @media (prefers-color-scheme: dark) {
   .chip--green { background: rgba(76, 175, 80, 0.2);  color: #7FD085; }
@@ -1304,6 +1312,7 @@ pre.code code {
   .nav:has(.nav-crumb) :is(.nav-current, .nav-crumb + .nav-sep) { display: none; }  /* long story titles */
   .card--large { padding: 1.25rem 1.25rem; }
   .bar-row { grid-template-columns: 110px 1fr 56px; gap: 0.5rem; font-size: 0.82rem; }
-  .table { font-size: 0.82rem; }
+  .table { font-size: 0.82rem; display: block; overflow-x: auto; }
+  .main div { min-width: 0; }
   pre.code { font-size: 0.76rem; padding: 0.7rem 0.85rem; }
 }

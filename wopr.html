@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=11">
+  <link rel="stylesheet" href="assets/awry.css?v=12">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: five turn-based strategy games · awryLabs">
   <meta property="og:description" content="Five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames. Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator.">
@@ -86,7 +86,7 @@
             Connect Four, Dots &amp; Boxes, Go) sit alongside a full Global
             Thermonuclear War simulator with a nuclear triad, interceptor doctrine,
             six CPU personalities, and a DEFCON ladder. Pure React, no analytics,
-            no accounts, deliberately written as a single ~2,700-line file.
+            no accounts, deliberately written as a single ~3,300-line file.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
             <a class="repo-link" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener" style="background: #00ff41; color: #000900;">
@@ -101,7 +101,7 @@
         </div>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="hero-row__art" src="/assets/cards/wopr.svg" alt="" width="200" height="200" style="view-transition-name: art-wopr"></picture>
       </div>
-      <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Single-file ~2,700 LOC &middot; last commit <span data-stat="last-commit">2026-06-29</span></footer>
+      <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Single-file ~3,300 LOC &middot; last commit <span data-stat="last-commit">2026-06-29</span></footer>
     </article>
 
     <!-- ====================================================
@@ -118,7 +118,7 @@
         </div>
         <div class="kpi tint-amber">
           <span class="kpi__label">Source size</span>
-          <span class="kpi__value">~2.7K</span>
+          <span class="kpi__value">~3.3K</span>
           <span class="kpi__caption">Lines in <code>src/games.jsx</code>. Deliberately one file: easy to grep, easy to ship.</span>
         </div>
         <div class="kpi tint-violet">
@@ -187,7 +187,7 @@
           </div>
         </div>
 
-        <div class="obj" style="--card-accent: #00ff41; --card-pill: rgba(0, 255, 65, 0.22); --card-bg: rgba(0, 9, 0, 0.04); grid-column: span 2;">
+        <div class="obj" style="--card-accent: #12913A; --card-pill: rgba(0, 255, 65, 0.22); --card-bg: rgba(0, 9, 0, 0.04); grid-column: span 2;">
           <div class="obj__num">The big one</div>
           <div class="obj__title">Global Thermonuclear War</div>
           <div class="obj__desc">
@@ -297,7 +297,7 @@
           From the in-tree CPU-vs-CPU simulator at current settings: ~43%
           conclusive endings, ~45% negotiated peace via DEFCON-5 de-escalation,
           ~13% silo stalemate. Average game runs four rounds. The most common
-          outcome is "the only winning move is not to play" — by design.
+          outcome is "the only winning move is not to play," by design.
         </p>
       </div>
     </article>
@@ -309,7 +309,7 @@
       <h2 class="card__title">Single-file by choice</h2>
       <p class="card__desc">
         <code>src/games.jsx</code> contains every game's logic and UI in one
-        ~2,700-line module. That sounds heretical, but for a small static SPA
+        ~3,300-line module. That sounds heretical, but for a small static SPA
         it's the right call: one file to grep, one bundle to ship, no
         cross-file plumbing for what is fundamentally five small pieces of
         state and five components.
@@ -368,7 +368,7 @@ npm run preview      # serves dist/ locally</code></pre>
           <span class="callout__title">Source</span>
           <p class="callout__text">
             <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">github.com/rhoekstr/wopr</a>:
-            Apache-friendly fork-and-tinker target. Reference docs live in the
+            the whole thing, open to read. Reference docs live in the
             repo's <code>REFERENCE.md</code>.
           </p>
         </div>
@@ -376,7 +376,7 @@ npm run preview      # serves dist/ locally</code></pre>
     </article>
 
     <nav class="more" aria-label="Other projects">
-      <p class="section-label">More from awryLabs</p>
+      <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
         <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
         <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>

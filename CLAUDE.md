@@ -13,6 +13,15 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - Per-app **privacy pages**: `morass-privacy.html`, `mire-privacy.html`, `privacy.html` — linked from the apps / App Store. Keep them accurate when an app's data behavior changes.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
+## Shared pieces
+- One stylesheet, `assets/awry.css` (plus `assets/blog.css` for stories). **Bump the `?v=` on every page when it changes.** Coloured label text comes from `--ink-mix` / `--ink-keep`, which keep it readable in light and dark; don't set label colours by hand.
+- Every page repeats the same top bar, skip link and footer by hand; change one, change all.
+- Card pictures: `scripts/generate-card-art.py` writes `assets/cards/<name>.svg` (animated) and `<name>-still.svg` (reduced motion, small thumbnails).
+- Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
+- `python3 scripts/build-sitemap.py` after adding or removing a page.
+- A story's title, date and read time also live in `stories/index.html`, `stories/feed.xml`, and (newest four) the home page's "The stories behind them".
+- Versions and dates in `data-stat` spans are filled in daily by the "Refresh project stats" workflow; GitHub switches it off after a long quiet spell, so check it's enabled.
+
 ## Run / deploy
 No build — open any `.html` locally, or serve the folder. **Deploy = push to `main`** → GitHub Pages
 publishes. **Don't delete `CNAME`** (it binds awrylabs.com). HTTPS enforced.

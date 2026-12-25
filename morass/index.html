@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/awry.css?v=12">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Morass: a calm turn-based strategy game · awryLabs">
   <meta property="og:description" content="A calm, turn-based strategy game of territory on living terrain. Place pins, read the terrain, hold the line. Free, no ads, no tracking.">
@@ -68,8 +68,8 @@
   <style>
     /* Morass-specific components, built on awryLabs tokens so they
        inherit each card's palette and respect light/dark mode. */
-    .ms { --morass-rust: #B5532A; }
-    @media (prefers-color-scheme: dark) { .ms { --morass-rust: #D08A5E; } }
+    .ms { --morass-rust: #9A4220; --morass-button: #A84A24; }
+    @media (prefers-color-scheme: dark) { .ms { --morass-rust: #E0A47E; } }
 
     /* Device bezel for screenshots */
     .ms-shot { background: #0c0b0a; border-radius: 22px; padding: 6px;
@@ -124,7 +124,7 @@
     .ms-finalcta h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.35rem; }
     .ms-finalcta p { color: var(--page-text-mute); font-size: 0.92rem; margin: 0 0 1rem; }
     .ms-store { display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--morass-rust); color: #fff; padding: 0.7rem 1.3rem; border-radius: 10px;
+      background: var(--morass-button); color: #fff; padding: 0.7rem 1.3rem; border-radius: 10px;
       font-weight: 600; font-size: 0.95rem; letter-spacing: -0.005em; text-decoration: none;
       transition: filter 0.15s ease; }
     .ms-store:hover { filter: brightness(1.06); }
@@ -336,7 +336,7 @@
 
     <!-- A closer look -->
     <section>
-      <p class="section-label">A closer look</p>
+      <h2 class="section-label">A closer look</h2>
       <div class="ms-gallery">
         <figure><div class="ms-shot"><img src="/morass/screenshots/01-home.webp" width="760" height="1648" alt="Your games at a glance" loading="lazy"></div><figcaption>Your games, and where each is settling.</figcaption></figure>
         <figure><div class="ms-shot"><img src="/morass/screenshots/02-game.webp" width="760" height="1648" alt="A live board" loading="lazy"></div><figcaption>Pins on terrain; territory redrawn each move.</figcaption></figure>
@@ -389,7 +389,7 @@
     </section>
 
     <nav class="more" aria-label="Other projects">
-      <p class="section-label">More from awryLabs</p>
+      <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
         <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
         <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>

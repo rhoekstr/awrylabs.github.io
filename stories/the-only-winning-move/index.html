@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=11">
-  <link rel="stylesheet" href="/assets/blog.css?v=2">
+  <link rel="stylesheet" href="/assets/awry.css?v=12">
+  <link rel="stylesheet" href="/assets/blog.css?v=3">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The only winning move">
   <meta property="og:description" content="The backstory behind WOPR: an AI that can build tic-tac-toe but can't play it, a WarGames homage, and a nuclear war sim whose best ending is not playing.">
@@ -197,7 +197,7 @@
             <path class="loop" d="M704 84 L704 132 L72 132 L72 88" marker-end="url(#wp2-ah)"/>
             <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos preempted</text>
           </svg>
-          <figcaption>One round, five phases. Resolution preempts struck silos, then adjusts DEFCON. Then it loops.</figcaption>
+          <figcaption style="color: var(--card-text);">One round, five phases. Resolution preempts struck silos, then adjusts DEFCON. Then it loops.</figcaption>
         </figure>
 
         <h2>What the simulation believes</h2>
@@ -225,7 +225,7 @@
 
         <p>
           Two design calls worth owning. First, the whole thing lives in a single file:
-          <code>src/games.jsx</code>, around 2,700 lines, every game's logic and interface in
+          <code>src/games.jsx</code>, around 3,300 lines, every game's logic and interface in
           one module. That sounds heretical, and for a large app it would be. But the point was
           portability, not tidiness. There is no build, no repository to clone, nothing to
           install. You save one file and the game runs, the way a 1980s type-in program ran: a

@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=11">
+  <link rel="stylesheet" href="assets/awry.css?v=12">
   <style>
     /* 2.5.0 dashboard demo card */
     .gv-demo { display: block; position: relative; border-radius: 12px; overflow: hidden;
@@ -108,9 +108,9 @@
             road network coming apart as the water rises.
           </p>
           <div class="badges">
-            <span class="badge" style="background: #B8862B; color: #fff;">Apache 2.0</span>
+            <span class="badge" style="background: #8A641F; color: #fff;">Apache 2.0</span>
             <span class="badge" style="background: #B84545; color: #fff;">C++20</span>
-            <span class="badge" style="background: #0E8A80; color: #fff;">Python 3.10+</span>
+            <span class="badge" style="background: #0B6E66; color: #fff;">Python 3.10+</span>
             <span class="badge" style="background: #6B46C1; color: #fff;">Linux · macOS · Windows</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
@@ -126,7 +126,7 @@
       </div>
       <footer class="card__footer">
         <span data-stat="version">v3.1.0</span>
-        &middot; released <span data-stat="released">April 2026</span>
+        &middot; first released <span data-stat="released">April 2026</span>
         &middot; last commit <span data-stat="last-commit">2026-07-15</span>
         &middot; <a href="https://github.com/rhoekstr/gravel">rhoekstr/gravel</a>
       </footer>
@@ -136,7 +136,7 @@
          NEW IN 2.5.0, see fragility, don't just compute it
          ==================================================== -->
     <article class="card card--section" data-theme="published">
-      <div class="status status--corner">New in <span data-stat="version">v3.1.0</span></div>
+      <div class="status status--corner">Since v2.5.0</div>
       <h2 class="card__title">Now you can watch fragility happen</h2>
       <p class="card__desc">
         Fragility used to be a number Gravel returned. As of 2.5.0 it's something you can
@@ -580,7 +580,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
       <div class="grid" style="--cols: 2;">
 
         <div style="--card-accent: var(--color-danger); --card-pill: rgba(198, 40, 40, 0.18);">
-          <div class="code-label" style="color: var(--color-danger);">Most vulnerable states</div>
+          <div class="code-label">Most vulnerable states</div>
           <div class="bar-row">
             <span class="bar-row__label">New Hampshire</span>
             <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 100;"></span></span>
@@ -604,7 +604,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
         </div>
 
         <div style="--card-accent: var(--color-success); --card-pill: rgba(46, 125, 50, 0.18);">
-          <div class="code-label" style="color: var(--color-success);">Most resilient states</div>
+          <div class="code-label">Most resilient states</div>
           <div class="bar-row">
             <span class="bar-row__label">Kansas</span>
             <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 23;"></span></span>
@@ -802,7 +802,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
     </article>
 
     <nav class="more" aria-label="Other projects">
-      <p class="section-label">More from awryLabs</p>
+      <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
         <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
         <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>

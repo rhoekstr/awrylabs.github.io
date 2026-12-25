@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=11">
+  <link rel="stylesheet" href="assets/awry.css?v=12">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kindling: a hybrid recommender · awryLabs">
   <meta property="og:description" content="An open-source hybrid recommender that catches fast and grows with your data. Closed-form, no training loop, no GPU. Python API over a Rust core.">
@@ -91,8 +91,8 @@
             net, no knobs to babysit. The numerics run in a Rust core.
           </p>
           <div class="badges">
-            <span class="badge" style="background: #B8862B; color: #fff;">Apache 2.0</span>
-            <span class="badge" style="background: #0E8A80; color: #fff;">Python 3.11+</span>
+            <span class="badge" style="background: #8A641F; color: #fff;">Apache 2.0</span>
+            <span class="badge" style="background: #0B6E66; color: #fff;">Python 3.11+</span>
             <span class="badge" style="background: #B84545; color: #fff;">Rust core</span>
             <span class="badge" style="background: #6B46C1; color: #fff;">PyPI · kindling-rec</span>
           </div>
@@ -109,7 +109,7 @@
       </div>
       <footer class="card__footer">
         <span data-stat="version">v1.0.4</span>
-        &middot; released <span data-stat="released">June 2026</span>
+        &middot; first released <span data-stat="released">June 2026</span>
         &middot; last commit <span data-stat="last-commit">2026-07-17</span>
         &middot; <a href="https://github.com/rhoekstr/kindling">rhoekstr/kindling</a>
       </footer>
@@ -160,8 +160,8 @@
         #kg .kg__metric { display:inline-flex; border:1px solid var(--card-border); border-radius:7px; overflow:hidden; }
         #kg .kg__btn { font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:transparent; border:0; padding:0.34rem 0.7rem; cursor:pointer; }
         #kg .kg__btn + .kg__btn { border-left:1px solid var(--card-border); }
-        #kg .kg__btn.is-on { background:#e8590c; color:#fff; }
-        #kg .kg__meta { font:600 0.74rem -apple-system,system-ui,sans-serif; color:var(--card-text); opacity:0.7; letter-spacing:0.01em; }
+        #kg .kg__btn.is-on { background:#c2470a; color:#fff; }
+        #kg .kg__meta { font:600 0.74rem -apple-system,system-ui,sans-serif; color:var(--card-text); letter-spacing:0.01em; }
         #kg #kg-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
         #kg .kg__legend { display:flex; flex-wrap:wrap; gap:0.4rem 0.9rem; margin-top:0.6rem; }
         #kg .kg__leg { display:inline-flex; align-items:center; gap:0.4rem; font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:none; border:0; padding:0; cursor:pointer; }
@@ -557,8 +557,7 @@ engine.recommend_for_items(item_ids=[], n=10)</code></pre>
         <div class="callout">
           <span class="callout__title">License</span>
           <p class="callout__text">
-            Apache 2.0, free for commercial, research, and government use. Alpha, and PRs are
-            welcome via GitHub Issues and Pull Requests.
+            Apache 2.0, free for commercial, research, and government use. PRs are welcome via GitHub Issues and Pull Requests.
           </p>
         </div>
       </div>
@@ -609,7 +608,7 @@ engine.recommend_for_items(item_ids=[], n=10)</code></pre>
     </article>
 
     <nav class="more" aria-label="Other projects">
-      <p class="section-label">More from awryLabs</p>
+      <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
         <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
         <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>

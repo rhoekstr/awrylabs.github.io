@@ -44,7 +44,7 @@
   color: var(--page-text);
 }
 .note-row:last-child { border-bottom: 1px solid var(--page-rule); }
-.note-row:hover .note-row__title { color: var(--article-accent); }
+.note-row:hover .note-row__title { color: color-mix(in srgb, var(--article-accent) var(--ink-keep), var(--ink-mix)); }
 
 .note-row__art { grid-row: 1 / span 3; align-self: start; margin-top: 0.2rem; border-radius: 16px; }
 .article__art { display: block; width: fit-content; margin-bottom: 1.4rem; }
@@ -56,7 +56,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--article-accent);
+  color: color-mix(in srgb, var(--article-accent) var(--ink-keep), var(--ink-mix));
 }
 .note-row__title {
   font-size: 1.4rem;
@@ -94,7 +94,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--article-accent);
+  color: color-mix(in srgb, var(--article-accent) var(--ink-keep), var(--ink-mix));
   margin-bottom: 0.85rem;
 }
 
@@ -149,7 +149,7 @@
   float: left;
   line-height: 0.82;
   padding: 0.05em 0.12em 0 0;
-  color: var(--article-accent);
+  color: color-mix(in srgb, var(--article-accent) var(--ink-keep), var(--ink-mix));
   font-family: Georgia, serif;
 }
 
@@ -227,7 +227,7 @@
   margin-top: 2rem;
   font-size: 0.9rem;
 }
-.article__more a { color: var(--article-accent); text-decoration: none; font-weight: 600; }
+.article__more a { color: color-mix(in srgb, var(--article-accent) var(--ink-keep), var(--ink-mix)); text-decoration: none; font-weight: 600; }
 .article__more a:hover { text-decoration: underline; }
 
 @media (max-width: 720px) {

@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/awry.css?v=12">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asheville flood fragility · Gravel">
   <meta property="og:description" content="A severe FEMA flood over Asheville's roads: flooded crossings drop out, the roads they strand turn yellow, and 38% of trips are severed. Built with Gravel 2.5.0.">
@@ -48,8 +48,8 @@
   }
   </script>
   <style>
-    .gv { --flood: #B5532A; }
-    @media (prefers-color-scheme: dark) { .gv { --flood: #D08A5E; } }
+    .gv { --flood: #C0392B; }
+    @media (prefers-color-scheme: dark) { .gv { --flood: #F08A80; } }
 
     .gv-lead { font-size: 1.05rem; line-height: 1.6; color: var(--page-text); max-width: 62ch; }
     .gv-lead .hot { color: var(--flood); font-weight: 650; }
@@ -100,7 +100,7 @@
         The Asheville metro road network, about 50,000 intersections and 103,000 road
         segments, under a severe FEMA flood scenario. Press play: flooded crossings drop
         out in <span class="hot">red</span>, the dry roads they strand turn
-        <span class="hot" style="--flood:#C9A227; color:#9A7B0A;">yellow</span>, and the
+        <span class="hot" style="color: color-mix(in srgb, #C9A227 var(--ink-keep), var(--ink-mix));">yellow</span>, and the
         chart tracks the cost. By full inundation, <span class="hot">38% of trips are
         severed</span>. The damage isn't where the water is; it's downstream of it.
       </p>
@@ -136,7 +136,7 @@
         a single self-contained HTML file rendered client-side; it makes no external calls.
       </p>
       <div class="gv-actions">
-        <a class="repo-link" href="dashboard.html" target="_blank" rel="noopener" style="background: var(--card-accent); color:#fff;">Open full-screen &rarr;</a>
+        <a class="repo-link" href="dashboard.html" target="_blank" rel="noopener">Open full-screen &rarr;</a>
         <a class="repo-link" href="/gravel.html">&larr; Back to Gravel</a>
         <a class="repo-link" href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">gravel-fragility on PyPI</a>
         <a class="repo-link" href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
