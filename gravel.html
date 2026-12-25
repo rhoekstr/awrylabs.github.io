@@ -27,6 +27,8 @@
     .gv-demo__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.7rem 0.95rem;
       background: linear-gradient(to top, rgba(0,0,0,0.74), rgba(0,0,0,0)); color: #fff;
       font-size: 0.85rem; font-weight: 600; }
+    /* on phones the badge sits above the heading instead of on top of it */
+    @media (max-width: 560px) { .card--section > .status--corner { position: static; align-self: flex-start; } }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravel: network graph fragility analysis · awryLabs">
@@ -184,6 +186,66 @@
             it natively for smaller share files.
           </p>
         </div>
+      </div>
+    </article>
+
+    <!-- ====================================================
+         NEW IN 3.2, count people, catch crossings, corrected scores
+         ==================================================== -->
+    <article class="card card--section" data-theme="published">
+      <div class="status status--corner">New in v3.2</div>
+      <h2 class="card__title">Count people, not just intersections</h2>
+      <p class="card__desc">
+        Losing a crossroads nobody lives near is not the same as losing a town. 3.2 lets you
+        score isolation by who lives there, and it gets closer to how floods really close
+        roads. It also corrects several scores, so some results will differ from 3.1.
+      </p>
+
+      <div class="grid" style="--cols: 2;">
+        <div class="callout tint-teal">
+          <span class="callout__title">Who gets cut off</span>
+          <p class="callout__text">
+            Give each intersection a population with <code>node_weights</code>, and
+            isolation is measured over the people in range. A crowded valley now counts
+            for more than an empty ridge.
+          </p>
+        </div>
+        <div class="callout tint-rose">
+          <span class="callout__title">Roads that cross the water</span>
+          <p class="callout__text">
+            By default, a road counts as flooded only if both its ends are in the flood zone.
+            In a Swain County test, that missed about half the roads crossing a 20-meter strip.
+            <code>HazardRule.INTERSECTS</code> checks the whole road. It flags bridges too,
+            even ones that would stay dry, so decide how to treat those.
+          </p>
+        </div>
+        <div class="callout tint-amber">
+          <span class="callout__title">Closed in both directions</span>
+          <p class="callout__text">
+            Random failures treat each direction separately, so at a 30% closure chance a
+            two-way road closes completely in only 9% of runs. Turn on
+            <code>pair_directions</code> and it's the full 30%.
+          </p>
+        </div>
+        <div class="callout tint-teal">
+          <span class="callout__title">Results as tables</span>
+          <p class="callout__text">
+            Call <code>to_frame()</code> on a result to get a pandas DataFrame, ready to
+            sort, join, or chart.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout__title">Coming from 3.1? Rerun these</span>
+        <p class="callout__text">
+          The county score had a real mistake in it: its route test never closed a road, so
+          every county got the same answer for that part. Recompute any county
+          <code>composite_index</code>, anything run with <code>GREEDY_FRAGILITY</code>, and
+          your inter-region results before comparing them with 3.2. The
+          <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md">changelog</a>
+          has the full list.
+        </p>
       </div>
     </article>
 
