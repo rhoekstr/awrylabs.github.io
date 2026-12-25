@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asheville flood fragility · Gravel · awryLabs</title>
-  <meta name="description" content="A severe FEMA flood over Asheville's roads, rendered with Gravel: flooded crossings drop out, the roads they strand turn yellow, and 38% of trips severed." />
+  <meta name="description" content="A severe FEMA flood over Asheville's roads, rendered with Gravel: flooded roads close, the ones they strand turn yellow, and flooding alone severs a third of all trips." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/gravel/asheville/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/assets/awry.css?v=14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asheville flood fragility · Gravel">
-  <meta property="og:description" content="A severe FEMA flood over Asheville's roads: flooded crossings drop out, the roads they strand turn yellow, and 38% of trips are severed. Built with Gravel 2.5.0.">
+  <meta property="og:description" content="A severe FEMA flood over Asheville's roads: flooded roads close, the ones they strand turn yellow, and flooding alone severs a third of all trips. Built with Gravel.">
   <meta property="og:url" content="https://awrylabs.com/gravel/asheville/">
   <meta property="og:image" content="https://awrylabs.com/gravel/asheville/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@type": "WebPage",
         "name": "Asheville flood fragility",
         "url": "https://awrylabs.com/gravel/asheville/",
-        "description": "An interactive fragility dashboard: a severe FEMA flood over the Asheville metro road network, built with Gravel 2.5.0.",
+        "description": "An interactive fragility dashboard: a severe FEMA flood over the Asheville metro road network, built with Gravel.",
         "isPartOf": { "@id": "https://awrylabs.com/#website" },
         "about": { "@id": "https://awrylabs.com/gravel.html" },
         "image": "https://awrylabs.com/gravel/asheville/og.jpg"
@@ -94,22 +94,22 @@
   <main id="main" class="main">
 
     <header>
-      <p class="section-label">Built with Gravel 2.5.0</p>
+      <p class="section-label">Built with Gravel &middot; December 2026</p>
       <h1 class="card__title" style="font-size: 1.9rem; margin: 0.2rem 0 0.6rem;">A flood, playing out on Asheville's roads</h1>
       <p class="gv-lead">
-        The Asheville metro road network, about 50,000 intersections and 103,000 road
-        segments, under a severe FEMA flood scenario. Press play: flooded crossings drop
-        out in <span class="hot">red</span>, the dry roads they strand turn
+        The Asheville road network, about 52,000 stretches of road, under a severe FEMA flood
+        scenario with storm debris. Press play: closed roads drop out in <span class="hot">red</span>, the dry roads they strand turn
         <span class="hot" style="color: color-mix(in srgb, #C9A227 var(--ink-keep), var(--ink-mix));">yellow</span>, and the
-        chart tracks the cost. By full inundation, <span class="hot">38% of trips are
-        severed</span>. The damage isn't where the water is; it's downstream of it.
+        chart tracks the cost. By the end, <span class="hot">80% of trips are severed</span>.
+        The flood alone severs 34%, by closing 904 stretches of road, under 2% of the network.
+        Debris does the rest. The damage isn't where the water is; it's downstream of it.
       </p>
     </header>
 
     <!-- Click-to-load dashboard (deck.gl, ~14.8 MB, self-contained, no external calls) -->
     <div class="dash" id="dash">
       <button class="dash__poster" id="dashLoad" type="button" aria-label="Load and play the interactive flood dashboard">
-        <img src="preview.jpg" width="1280" height="800" alt="A frame from the dashboard: the dense Asheville road grid with FEMA flood zones tracing the rivers, red blocked crossings and yellow stranded roads, and a chart showing 33% of trips severed." />
+        <img src="preview.jpg" width="1280" height="800" alt="A frame from the dashboard: the dense Asheville road grid with FEMA flood zones tracing the rivers, red blocked crossings and yellow stranded roads, and a chart showing 34% of trips severed." />
         <span class="dash__play" aria-hidden="true">&#9654;</span>
         <span class="dash__hint">Play the interactive dashboard &middot; ~15&nbsp;MB</span>
       </button>
@@ -132,7 +132,10 @@
       </p>
       <p class="card__desc" style="opacity:0.82; font-size:0.86rem;">
         Data: FEMA National Flood Hazard Layer (Special Flood Hazard Area + 500-year),
-        with storm-debris closures. Road geometry from OpenStreetMap. The whole dashboard is
+        December 2026. The closures are assumptions, not measurements: a 95% chance for a road in
+        the 100-year floodplain, 70% in the 500-year, and 3% everywhere else for debris. Closed
+        roads close in both directions. About 5% of trips have no route even before the storm,
+        mostly because the map stops at its edges. Road geometry from OpenStreetMap. The whole dashboard is
         a single self-contained HTML file rendered client-side; it makes no external calls.
       </p>
       <div class="gv-actions">

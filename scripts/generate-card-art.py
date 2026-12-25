@@ -243,7 +243,7 @@ def gravel():
     water = {"river": "", "flood": "", "worst": ""}
     for zone in zones["features"]:
         p, g = zone["properties"], zone["geometry"]
-        name = "river" if "FLOODWAY" in (p["ZONE_SUBTY"] or "") else "flood" if p["zone"] in ("AE", "A") else "worst"
+        name = "river" if "FLOODWAY" in (p["ZONE_SUBTY"] or "") else "flood" if p["FLD_ZONE"] in ("AE", "A") else "worst"
         for ring in (r for poly in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]) for r in poly):
             pts = [tuple(max(-9 * q, min(105 * q, v)) for v in spot(c)) for c in ring]
             pts = [b for a_, b in zip([None] + pts, pts) if a_ != b]

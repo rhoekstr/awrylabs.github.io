@@ -148,7 +148,7 @@
         <img src="/gravel/asheville/preview.jpg" width="1280" height="800" loading="lazy"
              alt="A frame from the interactive dashboard: the dense Asheville road grid with FEMA flood zones tracing the rivers, red blocked crossings and yellow stranded roads, and a chart showing a third of trips severed.">
         <span class="gv-demo__play" aria-hidden="true">&#9654;</span>
-        <span class="gv-demo__cap">Asheville under a severe FEMA flood &middot; 38% of trips severed at full inundation &middot; play the interactive dashboard &rarr;</span>
+        <span class="gv-demo__cap">Asheville under a severe FEMA flood &middot; the flood alone severs a third of all trips &middot; play the interactive dashboard &rarr;</span>
       </a>
 
       <div class="grid" style="--cols: 2;">
@@ -565,7 +565,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
       <h2 class="card__title">What the national run found</h2>
       <p class="card__desc">
         Running per-county isolation fragility across all 3,221 US counties produced
-        ranked results. Mean risk per state, April 2026 run.
+        ranked results. Mean risk per state, December 2026 run.
       </p>
 
       <div>
@@ -579,23 +579,23 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
           <div class="code-label">Most vulnerable states</div>
           <div class="bar-row">
             <span class="bar-row__label">New Hampshire</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 100;"></span></span>
-            <span class="bar-row__value">0.638</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-row__label">Maine</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 89;"></span></span>
-            <span class="bar-row__value">0.571</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 100; display: block;"></span></span>
+            <span class="bar-row__value">0.642</span>
           </div>
           <div class="bar-row">
             <span class="bar-row__label">Rhode Island</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 89;"></span></span>
-            <span class="bar-row__value">0.570</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 95; display: block;"></span></span>
+            <span class="bar-row__value">0.607</span>
           </div>
           <div class="bar-row">
             <span class="bar-row__label">Connecticut</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 88;"></span></span>
-            <span class="bar-row__value">0.563</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 91; display: block;"></span></span>
+            <span class="bar-row__value">0.581</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-row__label">Maine</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 89; display: block;"></span></span>
+            <span class="bar-row__value">0.570</span>
           </div>
         </div>
 
@@ -603,23 +603,23 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
           <div class="code-label">Most resilient states</div>
           <div class="bar-row">
             <span class="bar-row__label">Kansas</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 23;"></span></span>
-            <span class="bar-row__value">0.146</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 23; display: block;"></span></span>
+            <span class="bar-row__value">0.145</span>
           </div>
           <div class="bar-row">
             <span class="bar-row__label">Nebraska</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 25;"></span></span>
-            <span class="bar-row__value">0.162</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 25; display: block;"></span></span>
+            <span class="bar-row__value">0.160</span>
           </div>
           <div class="bar-row">
             <span class="bar-row__label">Iowa</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 26;"></span></span>
-            <span class="bar-row__value">0.163</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 25; display: block;"></span></span>
+            <span class="bar-row__value">0.160</span>
           </div>
           <div class="bar-row">
-            <span class="bar-row__label">North Dakota</span>
-            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 26;"></span></span>
-            <span class="bar-row__value">0.165</span>
+            <span class="bar-row__label">South Dakota</span>
+            <span class="bar-row__track"><span class="bar-row__fill" style="--bar-value: 26; display: block;"></span></span>
+            <span class="bar-row__value">0.167</span>
           </div>
         </div>
 
