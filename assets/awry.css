@@ -1127,6 +1127,7 @@ pre.code code {
   font-variant-numeric: tabular-nums;
 }
 
+.table code { overflow-wrap: normal; }
 .table td strong { color: var(--card-text-strong); font-weight: 600; }
 
 .table caption {
