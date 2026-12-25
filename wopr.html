@@ -179,7 +179,8 @@
       <p class="card__desc">
         Each game has its own background, accent color, and AI ladder. They
         share a small set of UI primitives (the Back button, mode toggle,
-        difficulty toggle) so the menu feels like one app rather than five.
+        difficulty toggle) so the menu feels like one app rather than five. The
+        four board games also work from a keyboard and with a screen reader.
       </p>
 
       <div class="grid" style="--cols: 2;">
@@ -286,7 +287,7 @@
         <line class="arr" x1="628" y1="62" x2="652" y2="62" marker-end="url(#wp-ah)"/>
         <!-- loop-back: resolve → us_launch (next round) -->
         <path class="loop" d="M704 84 L704 132 L72 132 L72 88" marker-end="url(#wp-ah)"/>
-        <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos are gone</text>
+        <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos never fire</text>
       </svg>
 
       <div class="grid" style="--cols: 2;">
@@ -305,10 +306,10 @@
           <span class="callout__title">Phase machine</span>
           <p class="callout__text">
             Each round runs <code>us_launch → ru_launch → us_intercept
-            → ru_intercept → resolve</code>. Resolution knocks
-            out struck silos, rolls intercepts and bomber AAA, then applies
-            casualties and adjusts DEFCON. A struck silo is gone for good, but
-            anything it launched that round still flies.
+            → ru_intercept → resolve</code>. Interceptors and
+            anti-aircraft fire roll first. A silo that's hit loses whatever it was
+            about to launch, so a first strike can work, and so can defending
+            against one. Then come the casualties, and DEFCON moves.
           </p>
         </div>
         <div class="callout">
@@ -334,15 +335,16 @@
       <div class="callout" style="--card-surface: rgba(0, 255, 65, 0.08); --card-text-strong: #00ff41;">
         <span class="callout__title">A strange game</span>
         <p class="callout__text" style="font-style: italic; color: #6ade7a;">
-          The computer played itself 20,000 times on Hard. 48% ended in peace,
-          with both sides standing down to DEFCON 5. 38% ended in a win or in both
-          sides destroyed, and 14% ran out of weapons. The average war lasted five
-          rounds. The most common outcome is "the only winning move is not to
+          The computer played itself 100,000 times on Hard. 49% ended in peace,
+          with both sides standing down to DEFCON 5. 26% ended in a win or in both
+          sides destroyed, and 25% ran out of weapons. The average war lasted
+          between five and six rounds. The most common outcome is "the only winning move is not to
           play."
         </p>
         <p class="callout__text" style="color: #6ade7a;">
-          This page used to say 45, 43 and 13. That came from 200 games, which wasn't
-          enough to trust.
+          This page used to say 45, 43 and 13. That was only 200 games, and struck
+          silos were firing anyway because of a bug.
+          <a href="/stories/the-only-winning-move/" style="color: #00ff41;">The story</a> has the rest.
         </p>
       </div>
     </article>

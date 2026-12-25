@@ -38,7 +38,7 @@
         "url": "https://awrylabs.com/stories/the-only-winning-move/",
         "mainEntityOfPage": "https://awrylabs.com/stories/the-only-winning-move/",
         "datePublished": "2026-05-07",
-        "dateModified": "2026-05-07",
+        "dateModified": "2026-12-25",
         "image": "https://awrylabs.com/assets/og/the-only-winning-move.png",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -199,24 +199,24 @@
 
         <p>
           I let the CPU play itself to see what the system actually believes, as opposed to what I
-          hoped it would. Two hundred games at the current settings, averaging four rounds each:
+          hoped it would. A hundred thousand games on Hard, averaging between five and six rounds each:
         </p>
 
         <figure class="article__figure wp-fig">
-          <p class="fig-title">How 200 wars ended</p>
+          <p class="fig-title">How 100,000 wars ended</p>
           <table class="fig-bars">
             <tbody>
-              <tr class="top"><th scope="row">Peace</th><td><i style="width:100%"></i></td><td>45%</td></tr>
-              <tr><th scope="row">War, decided</th><td><i style="width:95.6%"></i></td><td>43%</td></tr>
-              <tr><th scope="row">Stalemate</th><td><i style="width:28.9%"></i></td><td>13%</td></tr>
+              <tr class="top"><th scope="row">Peace</th><td><i style="width:100%"></i></td><td>49%</td></tr>
+              <tr><th scope="row">War, decided</th><td><i style="width:54.1%"></i></td><td>26%</td></tr>
+              <tr><th scope="row">Stalemate</th><td><i style="width:51.1%"></i></td><td>25%</td></tr>
             </tbody>
           </table>
           <figcaption>CPU against CPU. "Decided" means one side won or both were destroyed. Figures are rounded.</figcaption>
         </figure>
 
         <p>
-          Read that top number again. Two points over two hundred games is a hair, not a landslide,
-          but peace keeps up with war, and I did not script it to. I tuned the incentives until the
+          Read that top number again. Peace comes up almost twice as often as a war that somebody
+          wins or everybody loses, and I did not script it to. I tuned the incentives until the
           math arrived there on its own, which is the only version of the lesson I actually trust. A
           message you can measure in the system is worth more than one you printed on the loading
           screen.
@@ -229,11 +229,13 @@
         <h2>What I got wrong, or chose wrong</h2>
 
         <p>
-          Two design calls worth owning. First, all five games live in a single file:
+          Three things worth owning. First, I put all five games in a single file:
           <code>src/games.jsx</code>, around 3,300 lines, every game's logic and interface in
           one module. For a large app that would be heresy. But the point was portability, not
           tidiness. It leans on React and nothing else, so you can carry the whole arcade around as
-          one file and read it top to bottom, the way you could a 1980s type-in program.
+          one file and read it top to bottom, the way you could a 1980s type-in program. That held
+          until the war moved onto a globe, which needed files of its own. The five games still
+          share one.
         </p>
 
         <p>
@@ -243,6 +245,15 @@
           exactly inverted. So I turned it around. It now ticks down toward 1 as the launches fly
           and climbs back toward 5 as the rounds go quiet, and reaching 5 again is the de-escalation
           that ends the game. The lesson lands harder when the gauge is the real one.
+        </p>
+
+        <p>
+          The third one hid until December. That rule about silos, the one that makes a first
+          strike work? It didn't. The log said a struck silo was disarmed before launch, and then
+          its missiles landed anyway, every single time. Interceptors couldn't save a silo either.
+          And the first version of the chart above came from only two hundred games, with peace and
+          war nearly tied. Fix the rule and play enough games, and they are not close. A simulation
+          will tell you what it believes, but you still have to check that it does what it says.
         </p>
 
         <p>
