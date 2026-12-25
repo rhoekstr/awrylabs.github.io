@@ -7,7 +7,11 @@
   <meta name="description" content="Meaning is geometry: measure word distances, do analogy math (king − man + woman ≈ queen), and see bias, live in your browser on real GloVe embeddings." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/embeddings.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Embedding Playground: word vector math · awryLabs">
@@ -16,6 +20,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/embeddings.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Embedding Playground: word vector math · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -32,9 +37,16 @@
         "codeRepository": "https://github.com/rhoekstr/embedding-playground",
         "installUrl": "https://embeddings.awrylabs.com/",
         "description": "An interactive demonstration that meaning is geometry: measure the distance between words, do arithmetic on meaning (king − man + woman ≈ queen), walk a word's neighborhood, and watch a polysemous word's senses compete over one vector, live in your browser on real GloVe word embeddings.",
-        "author": { "@id": "https://awrylabs.com/#robert" },
-        "publisher": { "@id": "https://awrylabs.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://awrylabs.com/assets/og/embeddings.png"
       },
       {
         "@type": "BreadcrumbList",
@@ -57,13 +69,11 @@
 
   <main class="main">
 
-    <p class="sr-only">The Embedding Playground is an interactive, single-page web app that demonstrates how language models place words in a geometric space. Four modes: a color-mapped grid of cosine similarities between any words you choose; an animated visualization of analogy arithmetic such as king minus man plus woman approximately equals queen; a neighborhood walker that maps a word's nearest neighbors and lets you step through the space link by link; and a sense-disambiguation radial that puts a polysemous word like court at the center, shows its competing senses on spokes, and shifts the distribution live as you add context words. Built on a curated 755-word slice of Stanford NLP's GloVe 300-dimensional word embeddings, with every calculation running client-side in vanilla JavaScript. No backend, no analytics, no network calls after page load. Live at embeddings.awrylabs.com.</p>
-
     <!-- ====================================================
          HERO
          ==================================================== -->
     <article class="card card--large palette-scholar">
-      <div class="status status--corner" role="status">Live · Open tool</div>
+      <div class="status status--corner">Live · Open tool</div>
       <h1 class="card__title">Embedding Playground</h1>
       <p class="card__desc">
         An interactive demonstration that <em>meaning is geometry</em>, and
@@ -99,7 +109,7 @@
       <h2 class="card__title">Meaning, as geometry</h2>
       <p class="card__desc">
         The same step that turns <em>man</em> into <em>king</em> turns <em>woman</em> into
-        <em>queen</em>. That parallel <em>is</em> the analogy — and it's why you can do
+        <em>queen</em>. That parallel <em>is</em> the analogy, and it's why you can do
         arithmetic on words.
       </p>
 

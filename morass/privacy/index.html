@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy, Morass · awryLabs</title>
-  <meta name="description" content="Morass collects no data. No tracking, no analytics, no accounts. Here's exactly what that means." />
+  <meta name="description" content="Morass collects no data: no tracking, no analytics, no accounts. Here is exactly what that means on iPhone, iPad, Mac, and Apple Watch." />
   <link rel="canonical" href="https://awrylabs.com/morass/privacy/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Morass · awryLabs">
@@ -15,6 +19,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Privacy, Morass · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -27,34 +32,21 @@
         "url": "https://awrylabs.com/morass/privacy/",
         "name": "Privacy · Morass",
         "description": "Morass collects no data. No tracking, no analytics, no accounts.",
-        "isPartOf": {
-          "@id": "https://awrylabs.com/#website"
-        },
+        "isPartOf": { "@id": "https://awrylabs.com/#website" },
         "publisher": {
-          "@id": "https://awrylabs.com/#organization"
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
         }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "awryLabs",
-            "item": "https://awrylabs.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Morass",
-            "item": "https://awrylabs.com/morass/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Privacy",
-            "item": "https://awrylabs.com/morass/privacy/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Morass", "item": "https://awrylabs.com/morass/" },
+          { "@type": "ListItem", "position": 3, "name": "Privacy", "item": "https://awrylabs.com/morass/privacy/" }
         ]
       }
     ]

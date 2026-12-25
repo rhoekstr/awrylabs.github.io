@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WOPR: five turn-based strategy games · awryLabs</title>
-  <meta name="description" content="WOPR: five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames. Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator." />
+  <meta name="description" content="Five turn-based strategy games in one browser menu, themed on WarGames (1983), from Tic-Tac-Toe and Go to a full Global Thermonuclear War simulator." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/wopr.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: five turn-based strategy games · awryLabs">
@@ -16,6 +20,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/wopr.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WOPR: five turn-based strategy games · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -33,9 +38,16 @@
         "codeRepository": "https://github.com/rhoekstr/wopr",
         "installUrl": "https://wopr.awrylabs.com/",
         "description": "Five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames: Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator with a nuclear triad, six CPU personalities, and a DEFCON ladder.",
-        "author": { "@id": "https://awrylabs.com/#robert" },
-        "publisher": { "@id": "https://awrylabs.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://awrylabs.com/assets/og/wopr.png"
       },
       {
         "@type": "BreadcrumbList",
@@ -58,13 +70,11 @@
 
   <main class="main">
 
-    <p class="sr-only">WOPR is a mobile-first React app hosting five turn-based strategy games on a single menu, themed around the 1983 film WarGames. The games are Tic-Tac-Toe, Connect Four, Dots and Boxes, Go, and a full Global Thermonuclear War simulation with nuclear-triad units, six CPU personalities, and a five-phase round system. Live at wopr.awrylabs.com, source at github.com/rhoekstr/wopr.</p>
-
     <!-- ====================================================
          HERO
          ==================================================== -->
     <article class="card card--large palette-phosphor">
-      <div class="status status--corner" role="status">Live · Play now</div>
+      <div class="status status--corner">Live · Play now</div>
       <h1 class="card__title">WOPR</h1>
       <p class="card__desc">
         Five turn-based strategy games on a single mobile-first menu, themed

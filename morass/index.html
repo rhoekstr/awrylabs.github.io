@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morass: a calm turn-based strategy game · awryLabs</title>
-  <meta name="description" content="Morass: a calm, turn-based strategy game of territory on living terrain. Place pins, read the terrain, hold the line. Free, no ads, no tracking. iPhone, iPad, Mac, Apple Watch." />
+  <meta name="description" content="Morass is a calm, turn-based strategy game of shifting territory for iPhone, iPad, Mac, and Apple Watch. Free, with no ads and no tracking." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/morass/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Morass: a calm turn-based strategy game · awryLabs">
@@ -16,6 +20,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/morass.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Morass: a calm turn-based strategy game · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -30,11 +35,25 @@
         "applicationCategory": "GameApplication",
         "operatingSystem": "iOS, iPadOS, macOS, watchOS",
         "gamePlatform": ["iOS", "iPadOS", "macOS", "watchOS"],
-        "image": "https://awrylabs.com/morass/screenshots/02-game.png",
+        "image": "https://awrylabs.com/assets/og/morass.png",
         "description": "A calm, turn-based strategy game of territory on living terrain. Place pins and watch the border between your ground and theirs settle like water finding its level. One universal app for iPhone, iPad, Mac, and Apple Watch. Free, no ads, no tracking.",
-        "author": { "@id": "https://awrylabs.com/#robert" },
-        "publisher": { "@id": "https://awrylabs.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "installUrl": "https://apps.apple.com/app/id6782670807",
+        "downloadUrl": "https://apps.apple.com/app/id6782670807",
+        "sameAs": ["https://apps.apple.com/app/id6782670807"],
+        "screenshot": [
+          "https://awrylabs.com/morass/screenshots/02-game.webp",
+          "https://awrylabs.com/morass/screenshots/08-game-river.webp",
+          "https://awrylabs.com/morass/screenshots/09-game-cliff.webp"
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -55,13 +74,15 @@
     /* Device bezel for screenshots */
     .ms-shot { background: #0c0b0a; border-radius: 22px; padding: 6px;
       box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.55); }
-    .ms-shot img { width: 100%; display: block; border-radius: 17px; }
+    .ms-shot img { width: 100%; height: auto; display: block; border-radius: 17px; }
 
     /* Hero */
     .ms-hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.5rem; align-items: center; }
     .ms-hero__art { justify-self: center; width: 100%; max-width: 270px; }
     .ms-tag { color: var(--morass-rust); font-weight: 700; font-size: 1.05rem;
       letter-spacing: -0.01em; margin: 0; }
+
+    .ms-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
 
     /* How it plays: steps */
     .ms-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -107,12 +128,12 @@
       font-weight: 600; font-size: 0.95rem; letter-spacing: -0.005em; text-decoration: none;
       transition: filter 0.15s ease; }
     .ms-store:hover { filter: brightness(1.06); }
-    .ms-store small { font-weight: 500; opacity: 0.85; font-size: 0.78rem; }
 
     @media (max-width: 720px) {
       .ms-hero { grid-template-columns: 1fr; text-align: center; }
       .ms-hero__art { max-width: 230px; order: -1; }
-      .ms-hero .badges, .ms-hero .status { justify-content: center; }
+      .ms-hero .badges, .ms-links { justify-content: center; }
+      .ms-hero .status { margin: 0 auto; }
       .ms-steps { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
       .ms-tiers { grid-template-columns: 1fr; }
       .ms-macrow { grid-template-columns: 1fr; }
@@ -129,14 +150,12 @@
 
   <main class="main">
 
-    <p class="sr-only">Morass product page. A calm, turn-based strategy game of territory on living terrain, for iPhone, iPad, Mac, and Apple Watch. Free, with no ads and no tracking.</p>
-
     <!-- Hero -->
     <article class="card card--large palette-morass">
-      <div class="status status--corner" role="status">On the App Store · <span data-stat="version">v1.1</span></div>
       <div class="ms-hero">
         <div>
-          <h1 class="card__title">Morass</h1>
+          <div class="status">On the App Store · <span data-stat="version">v1.1</span></div>
+          <h1 class="card__title" style="margin-top: 0.7rem;">Morass</h1>
           <p class="ms-tag">Claim the shifting ground.</p>
           <p class="card__desc" style="margin-top:0.6rem;">
             A calm, turn-based strategy game about the hardest line to draw: the edge of
@@ -149,10 +168,13 @@
             <span class="badge">No tracking</span>
             <span class="badge">Rated 4+</span>
           </div>
-          <a class="repo-link" href="/stories/the-line-you-cant-draw/" style="margin-top:0.9rem; background: var(--card-accent); color: #fff;">Read the story →</a>
+          <div class="ms-links">
+            <a class="ms-store" href="https://apps.apple.com/app/id6782670807">Get it on the App Store</a>
+            <a class="repo-link" href="/stories/the-line-you-cant-draw/" style="background: var(--card-pill); color: var(--card-text-strong); border: 1px solid var(--card-border);">Read the story →</a>
+          </div>
         </div>
         <div class="ms-hero__art">
-          <div class="ms-shot"><img src="/morass/screenshots/02-game.png" alt="A live Morass board: pins on terrain, territory redrawn after every move." loading="eager"></div>
+          <div class="ms-shot"><img src="/morass/screenshots/02-game.webp" width="760" height="1648" alt="A live Morass board: pins on terrain, territory redrawn after every move." fetchpriority="high"></div>
         </div>
       </div>
       <footer class="card__footer">One universal app · iPhone, iPad, Mac &amp; Apple Watch</footer>
@@ -173,21 +195,21 @@
       <p class="card__desc">Three taps to understand it; a long time to exhaust it.</p>
       <div class="ms-steps">
         <div class="ms-step">
-          <div class="ms-shot"><img src="/morass/screenshots/02-game.png" alt="Tapping an open spot to place a pin" loading="lazy"></div>
+          <div class="ms-shot"><img src="/morass/screenshots/02-game.webp" width="760" height="1648" alt="Tapping an open spot to place a pin" loading="lazy"></div>
           <div class="ms-step__cap">
             <h3><span class="n">1.</span> Place a pin</h3>
             <p>Tap an open spot. Each pin extends your claim, shaped by the land around it.</p>
           </div>
         </div>
         <div class="ms-step">
-          <div class="ms-shot"><img src="/morass/screenshots/09-game-cliff.png" alt="Territory redrawing around a cliff ridge" loading="lazy"></div>
+          <div class="ms-shot"><img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648" alt="Territory redrawing around a cliff ridge" loading="lazy"></div>
           <div class="ms-step__cap">
             <h3><span class="n">2.</span> Watch the ground answer</h3>
             <p>High ground reaches further; clustered pins harden into a stronghold; a cliff bends the border.</p>
           </div>
         </div>
         <div class="ms-step">
-          <div class="ms-shot"><img src="/morass/screenshots/03-result.png" alt="The end-card showing the final share of ground" loading="lazy"></div>
+          <div class="ms-shot"><img src="/morass/screenshots/03-result.webp" width="760" height="1648" alt="The end-card showing the final share of ground" loading="lazy"></div>
           <div class="ms-step__cap">
             <h3><span class="n">3.</span> Win the settle</h3>
             <p>When the borders stop moving, the larger share of ground takes it.</p>
@@ -231,10 +253,10 @@
         resizable window with your games listed alongside the board. Nothing added,
         nothing louder, just more room to think.
       </p>
-      <div class="ms-shot"><img src="/morass/screenshots/mac-01-hero.png" alt="Morass on the Mac: the games list and a live board side by side in one window." loading="lazy"></div>
+      <div class="ms-shot"><img src="/morass/screenshots/mac-01-hero.webp" width="1280" height="800" alt="Morass on the Mac: the games list and a live board side by side in one window." loading="lazy"></div>
       <div class="ms-macrow">
-        <figure><div class="ms-shot"><img src="/morass/screenshots/mac-04-newgame.png" alt="The new-game panel on Mac: tutorial, practice, two players, or play the computer." loading="lazy"></div><figcaption>Start a game: solo, practice, or across the table.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/mac-03-trend.png" alt="The ownership-over-time chart on Mac, the lead tightening move by move." loading="lazy"></div><figcaption>Ownership over time, the lead tightening.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/mac-04-newgame.webp" width="1280" height="800" alt="The new-game panel on Mac: tutorial, practice, two players, or play the computer." loading="lazy"></div><figcaption>Start a game: solo, practice, or across the table.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/mac-03-trend.webp" width="1280" height="800" alt="The ownership-over-time chart on Mac, the lead tightening move by move." loading="lazy"></div><figcaption>Ownership over time, the lead tightening.</figcaption></figure>
       </div>
     </article>
 
@@ -314,16 +336,16 @@
     <section>
       <p class="section-label">A closer look</p>
       <div class="ms-gallery">
-        <figure><div class="ms-shot"><img src="/morass/screenshots/01-home.png" alt="Your games at a glance" loading="lazy"></div><figcaption>Your games, and where each is settling.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/02-game.png" alt="A live board" loading="lazy"></div><figcaption>Pins on terrain; territory redrawn each move.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/07-game-lake.png" alt="Open water on the board" loading="lazy"></div><figcaption>Water carves open, unclaimable ground.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/08-game-river.png" alt="A river splitting the map" loading="lazy"></div><figcaption>A river splits the map in two.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/09-game-cliff.png" alt="A cliff ridge on the board" loading="lazy"></div><figcaption>A cliff bends the border around it.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/10-trend.png" alt="Ownership over time chart" loading="lazy"></div><figcaption>Ownership over time, the lead tightening.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/03-result.png" alt="The settle end-card" loading="lazy"></div><figcaption>The settle, the final share of ground.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/04-newgame.png" alt="New game options" loading="lazy"></div><figcaption>Solo, practice, pass-and-play, or online.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/05-tutorial.png" alt="The tutorial" loading="lazy"></div><figcaption>Three short lessons.</figcaption></figure>
-        <figure><div class="ms-shot"><img src="/morass/screenshots/06-coffee.png" alt="The optional tip jar" loading="lazy"></div><figcaption>The only purchase: a tip jar.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/01-home.webp" width="760" height="1648" alt="Your games at a glance" loading="lazy"></div><figcaption>Your games, and where each is settling.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/02-game.webp" width="760" height="1648" alt="A live board" loading="lazy"></div><figcaption>Pins on terrain; territory redrawn each move.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/07-game-lake.webp" width="760" height="1648" alt="Open water on the board" loading="lazy"></div><figcaption>Water carves open, unclaimable ground.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/08-game-river.webp" width="760" height="1648" alt="A river splitting the map" loading="lazy"></div><figcaption>A river splits the map in two.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648" alt="A cliff ridge on the board" loading="lazy"></div><figcaption>A cliff bends the border around it.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/10-trend.webp" width="760" height="1648" alt="Ownership over time chart" loading="lazy"></div><figcaption>Ownership over time, the lead tightening.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/03-result.webp" width="760" height="1648" alt="The settle end-card" loading="lazy"></div><figcaption>The settle, the final share of ground.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/04-newgame.webp" width="760" height="1648" alt="New game options" loading="lazy"></div><figcaption>Solo, practice, pass-and-play, or online.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/05-tutorial.webp" width="760" height="1648" alt="The tutorial" loading="lazy"></div><figcaption>Three short lessons.</figcaption></figure>
+        <figure><div class="ms-shot"><img src="/morass/screenshots/06-coffee.webp" width="760" height="1648" alt="The optional tip jar" loading="lazy"></div><figcaption>The only purchase: a tip jar.</figcaption></figure>
       </div>
     </section>
 
@@ -353,7 +375,7 @@
         </div>
       </div>
       <div class="alert alert--success">
-        Morass <span data-stat="version">v1.1</span> is on the App Store now — free, for iPhone, iPad, Mac, and Apple Watch.
+        Morass <span data-stat="version">v1.1</span> is on the App Store now, free, for iPhone, iPad, Mac, and Apple Watch.
       </div>
     </article>
 
@@ -361,7 +383,7 @@
     <section class="ms-finalcta">
       <h2>Find the line.</h2>
       <p>Free on iPhone, iPad, Mac, and Apple Watch.</p>
-      <a class="ms-store" href="https://apps.apple.com/app/id6782670807" aria-label="Download Morass on the App Store">&#63743;&nbsp; <span>Download on the<br><small>App Store</small></span></a>
+      <a class="ms-store" href="https://apps.apple.com/app/id6782670807">Get it on the App Store</a>
     </section>
 
   </main>

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the OpenGraph / Twitter card image (1200×630 PNG).
 
-Output: assets/og-image.png
+Output: assets/og-image.png, plus the square icons drawn to match favicon.svg:
+apple-touch-icon.png (180px) and assets/logo.png (512px, used in the search metadata).
 
 Run manually whenever the wordmark / tagline / project list changes:
 
@@ -47,6 +48,14 @@ def load_font(kind: str, size: int) -> ImageFont.FreeTypeFont:
             except OSError:
                 continue
     return ImageFont.load_default()
+
+
+def icons() -> None:
+    """The favicon's italic "a", as PNGs for iPhone home screens and search engines."""
+    for path, size in ((OUT.parent.parent / "apple-touch-icon.png", 180), (OUT.parent / "logo.png", 512)):
+        img = Image.new("RGB", (size, size), "#1a1a1a")
+        ImageDraw.Draw(img).text((size / 2, size * .75), "a", font=load_font("italic", round(size * .75)), fill="#ffffff", anchor="ms")
+        img.save(path, "PNG", optimize=True)
 
 
 def main() -> None:
@@ -114,3 +123,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    icons()

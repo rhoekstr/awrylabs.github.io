@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kindling: a hybrid recommender · awryLabs</title>
-  <meta name="description" content="Kindling: an open-source hybrid recommender that catches fast and grows with your data. Closed-form, no training loop, no GPU. Python API over a Rust core; channels gate on by data regime." />
+  <meta name="description" content="Kindling is an open-source hybrid recommender for Python with a Rust core. Closed-form, no training loop, no GPU, and it sharpens as your data grows." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/kindling.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kindling: a hybrid recommender · awryLabs">
@@ -16,6 +20,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/kindling.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kindling: a hybrid recommender · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -36,9 +41,16 @@
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "softwareVersion": "1.0.4",
         "description": "An open-source hybrid recommender system: a fused closed-form base (EASE / Wilson-normalized cooccurrence) plus auto-gated channels (trend, last-item, transitions, user-CF), with a Rust core for the numerics. No training loop, no GPU. Channels activate by the measured shape of the data at fit time.",
-        "author": { "@id": "https://awrylabs.com/#robert" },
-        "publisher": { "@id": "https://awrylabs.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://awrylabs.com/assets/og/kindling.png"
       },
       {
         "@type": "BreadcrumbList",
@@ -61,13 +73,11 @@
 
   <main class="main">
 
-    <p class="sr-only">Kindling is an open-source hybrid recommender system with a Python API and a Rust numerics core. Released under Apache 2.0 on PyPI as kindling-rec. It fuses a closed-form base (EASE for small catalogs, Wilson-normalized cooccurrence for large ones) with auto-gated refinement channels that switch on by the measured shape of the data at fit time, with no training loop, no GPU, and sub-millisecond serving.</p>
-
     <!-- ====================================================
          HERO
          ==================================================== -->
     <article class="card card--large" data-theme="published">
-      <div class="status status--corner" role="status">Published · <span data-stat="version">v1.0.4</span></div>
+      <div class="status status--corner">Published · <span data-stat="version">v1.0.4</span></div>
       <h1 class="card__title">Kindling</h1>
       <p class="card__desc">
         A hybrid recommender that catches fast and grows with your data. Point it at a table of
@@ -123,7 +133,7 @@
         <svg id="kg-svg" viewBox="0 0 740 340" role="img" aria-label="Interactive growth-curve chart of recommendation accuracy versus amount of training history, per dataset."></svg>
         <div id="kg-legend" class="kg__legend" aria-label="Series, click to toggle"></div>
         <noscript>
-          <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/main/docs/RESULTS.md">RESULTS.md</a>.</p>
+          <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md">RESULTS.md</a>.</p>
         </noscript>
       </div>
 
@@ -132,7 +142,7 @@
         where Kindling pulls away from the field. On discovery datasets, popularity is a stubborn
         cold-start baseline; Kindling's edge shows up as the data warms and it ends on top. The
         negative results are filed beside the wins in
-        <a href="https://github.com/rhoekstr/kindling/blob/main/docs/EXPERIMENTS.md">EXPERIMENTS.md</a>.
+        <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/EXPERIMENTS.md">EXPERIMENTS.md</a>.
       </p>
 
       <style>
@@ -293,7 +303,7 @@
           <tr><td>rating-weighting</td>                <td>true ratings present</td>                        <td>weights the base by explicit rating, not just clicks</td></tr>
           <tr><td>repeat gate</td>                      <td>genuine reorder regime (held-out check)</td>     <td>promotes repeat consumption; declines fake-repeat</td></tr>
         </tbody>
-        <caption>The activation table, condensed. Full gate logic in <a href="https://github.com/rhoekstr/kindling/blob/main/docs/REFERENCE.md">REFERENCE.md</a> §2.</caption>
+        <caption>The activation table, condensed. Full gate logic in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/REFERENCE.md">REFERENCE.md</a> §2.</caption>
       </table>
     </article>
 
@@ -382,16 +392,14 @@ engine.recommend_for_items(item_ids=[], n=10)</code></pre>
           <tr><td>amazon-beauty</td>      <td class="num">0.033</td> <td>+ user-CF channel</td></tr>
           <tr><td>amazon-book-chrono</td> <td class="num">0.032</td> <td>timestamps activate trend / transitions</td></tr>
         </tbody>
-        <caption>Engine-default NDCG@10. The full record, including the negative results, is in <a href="https://github.com/rhoekstr/kindling/blob/main/docs/EXPERIMENTS.md">EXPERIMENTS.md</a>.</caption>
+        <caption>Engine-default NDCG@10. The full record, including the negative results, is in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/EXPERIMENTS.md">EXPERIMENTS.md</a>.</caption>
       </table>
 
       <div class="callout">
         <span class="callout__title">The repeat regime is where it separates</span>
         <p class="callout__text">
           On datasets where people genuinely rebuy and replay (grocery, retail), a held-out gate
-          turns on reorder recommendation. Under repeat-aware evaluation, Kindling pulls away from
-          the field — Dunnhumby <strong>0.48 NDCG@10 versus ~0.05</strong> for every baseline —
-          while <em>correctly declining</em> on fake-repeat data like Steam, where a re-log isn't a
+          turns on reorder recommendation. Under repeat-aware evaluation, Kindling pulls away from the field: Dunnhumby <strong>0.48 NDCG@10 versus ~0.05</strong> for every baseline, while <em>correctly declining</em> on fake-repeat data like Steam, where a re-log isn't a
           repurchase. The gate that turns the win on is the same gate that refuses the false one.
         </p>
       </div>
@@ -532,11 +540,11 @@ engine.recommend_for_items(item_ids=[], n=10)</code></pre>
         <div class="callout">
           <span class="callout__title">Reference</span>
           <p class="callout__text">
-            <a href="https://github.com/rhoekstr/kindling/blob/main/README.md">README</a> ·
-            <a href="https://github.com/rhoekstr/kindling/blob/main/docs/REFERENCE.md">API reference</a> ·
-            <a href="https://github.com/rhoekstr/kindling/blob/main/docs/RESULTS.md">Results</a> ·
-            <a href="https://github.com/rhoekstr/kindling/blob/main/docs/EXPERIMENTS.md">Experiment log</a> ·
-            <a href="https://github.com/rhoekstr/kindling/blob/main/docs/REPEAT-GATE.md">Repeat gate</a>
+            <a href="https://github.com/rhoekstr/kindling/blob/HEAD/README.md">README</a> ·
+            <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/REFERENCE.md">API reference</a> ·
+            <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md">Results</a> ·
+            <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/EXPERIMENTS.md">Experiment log</a> ·
+            <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/REPEAT-GATE.md">Repeat gate</a>
           </p>
         </div>
         <div class="callout">

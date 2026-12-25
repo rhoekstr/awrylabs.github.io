@@ -7,7 +7,11 @@
   <meta name="description" content="Gravel: C++/Python network graph fragility analysis. Built for roads, works on any network. Now renders fragility visually, with a built-in FEMA flood pipeline." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/gravel.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=10">
   <style>
     /* 2.5.0 dashboard demo card */
@@ -31,6 +35,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/gravel.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gravel: network graph fragility analysis · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -51,9 +56,16 @@
         "softwareVersion": "3.1.0",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "description": "A C++/Python library for network graph fragility analysis. Built-in OpenStreetMap support for road networks; the same engine operates on any directed weighted graph (electrical grids, telecom, water) for disaster and national-security planning.",
-        "author": { "@id": "https://awrylabs.com/#robert" },
-        "publisher": { "@id": "https://awrylabs.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://awrylabs.com/assets/og/gravel.png"
       },
       {
         "@type": "BreadcrumbList",
@@ -76,13 +88,11 @@
 
   <main class="main">
 
-    <p class="sr-only">Gravel is a C++ library with Python bindings for network graph fragility analysis. Released under Apache 2.0. Built-in loaders for OpenStreetMap road data, but the fragility engine operates on any directed weighted graph, applicable to electrical grids, telecom networks, water systems, or arbitrary graphs supplied from an edge list.</p>
-
     <!-- ====================================================
          HERO
          ==================================================== -->
     <article class="card card--large" data-theme="published">
-      <div class="status status--corner" role="status">Published · <span data-stat="version">v3.1.0</span></div>
+      <div class="status status--corner">Published · <span data-stat="version">v3.1.0</span></div>
       <h1 class="card__title">Gravel</h1>
       <p class="card__desc">
         Network graph fragility analysis. Given a graph and a notion of "failure,"
@@ -119,7 +129,7 @@
          NEW IN 2.5.0, see fragility, don't just compute it
          ==================================================== -->
     <article class="card card--section" data-theme="published">
-      <div class="status status--corner" role="status">New in <span data-stat="version">v3.1.0</span></div>
+      <div class="status status--corner">New in <span data-stat="version">v3.1.0</span></div>
       <h2 class="card__title">Now you can watch fragility happen</h2>
       <p class="card__desc">
         Fragility used to be a number Gravel returned. As of 2.5.0 it's something you can
