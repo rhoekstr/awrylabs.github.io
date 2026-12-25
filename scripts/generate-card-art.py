@@ -38,7 +38,7 @@ class Art:
 
     def save(self, name, bg, body, defs=""):
         base = "*{transform-box:view-box;transform-origin:0 0}.c,.c *{transform-box:fill-box;transform-origin:center}"
-        still = re.sub(r' class="k\d+"', "", body)
+        still = re.sub(r' class="[kf]\d+"', "", body)
         for file, css, art in ((name, base + "".join(self.css), body), (f"{name}-still", base, still)):
             s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><style>{css}</style>{defs}<rect width="96" height="96" fill="{bg}"/>{art}</svg>\n'
             (OUT / f"{file}.svg").write_text(s)
@@ -173,37 +173,53 @@ def tyche():
 
 
 def kindling():
-    a = Art(12)
-    glyphs = ("M7 5L15 10L7 15Z", "M6 4H14V16L10 12.500L6 16Z", "M10 4L16 10L10 16L4 10Z", "M10 4.500A5.500 5.500 0 1 0 10 15.500A5.500 5.500 0 1 0 10 4.500Z",
-              "M10 3.500L11.900 8L16.500 8.300L13 11.300L14.100 16L10 13.400L5.900 16L7 11.300L3.500 8.300L8.100 8Z", "M5 5H15V15H5Z")
-    X, picks = (13, 38, 63), {4: (0, 1.2), 0: (1, 3.2), 5: (2, 5.2)}  # which item goes to which slot, and when
-    tile = lambda f, s, g, gc: f'<rect width="20" height="20" rx="4.500" fill="{f}" stroke="{s}" stroke-width="1.600"/><path d="{g}" fill="{gc}"/>'
-    slots = "".join(f'<rect x="{x}" y="9" width="20" height="20" rx="4.500" fill="none" stroke="#7A5038" stroke-width="1.600" stroke-dasharray="3 2.600"/>' for x in X)
-    rest = lift = ""
-    for i, g in enumerate(glyphs):
-        x, y = X[i % 3], (38, 62)[i // 3]
-        if i not in picks:
-            rest += f'<g transform="translate({x} {y})">{tile("#3A2318", "#5E3E2C", g, "#8A6450")}</g>'
-            continue
-        slot, t = picks[i]
-        here, there, up = f"transform:translate({x}px,{y}px)", f"transform:translate({X[slot]}px,9px)", f"transform:translate({(x + X[slot]) / 2}px,{(y + 9) / 2 - 4}px) scale(1.12)"
-        glow = a.move((0, "opacity:0"), (t - .5, "opacity:0"), (t, "opacity:1"), (12, "opacity:1"))
-        go = a.move((0, here), (t, here), (t + .5, up), (t + 1, there), (12, there))
-        lift += f'<g transform="translate({X[slot]} 9)" {go}>{tile("#3A2318", "#5E3E2C", g, "#8A6450")}<g {glow}>{tile("#FFB02E", "#FFE3A3", g, "#4A1C05")}</g></g>'
-    # The fire climbs a step with every pick
-    tongue = lambda x, w, h: f"M{x - w} 100C{x - w * 1.1} {96 - h * .45} {x - w * .1} {96 - h * .5} {x} {96 - h}C{x + w * .15} {96 - h * .55} {x + w * 1.1} {96 - h * .4} {x + w} 100Z"
-    fire = ""
-    for color, fl in (("#C93A06", ((3, 13, 86), (22, 13, 34), (42, 13, 42), (62, 13, 32), (80, 13, 40), (94, 13, 90))),
-                      ("#F47A12", ((2, 9, 60), (17, 10, 24), (35, 10, 27), (54, 10, 30), (72, 10, 22), (95, 9, 64))),
-                      ("#FFC445", ((2, 6, 26), (26, 7, 14), (46, 7, 17), (64, 7, 13), (83, 7, 18), (95, 6, 27)))):
-        for k, f in enumerate(fl):
-            a.n += 1
-            a.css.append(f"@keyframes k{a.n}{{to{{transform:scaleY({.8 + .05 * (k % 3)}) skewX({(-1) ** k * 4}deg)}}}}.k{a.n}{{transform-origin:0 96px;animation:k{a.n} {.42 + .07 * ((k * 5 + len(fire)) % 4):.2f}s ease-in-out infinite alternate}}")
-            fire += f'<path d="{tongue(*f)}" fill="{color}" class="k{a.n}"/>'
-    level = lambda y: f"transform:translateY({y}px)"
-    climb = a.move((0, level(74)), (1.4, level(70)), (2.6, level(50)), (3.6, level(48)), (4.8, level(28)), (5.6, level(26)), (7.4, level(0)), (12, level(0)))
-    body = slots + rest + f'<g transform="translate(0 18)" {climb}>{fire}</g>' + lift
-    a.save("kindling", "#1C0F0A", f'<g {a.move((0, "opacity:0"), (.4, "opacity:1"), (11.4, "opacity:1"), (12, "opacity:0"))}>{body}</g>')
+    """Rows are people, columns are things. Heat goes from what you like, to people who like it too, to the thing they
+    have and you don't. That one catches fire, and the fire takes everything."""
+    a = Art(14)
+    M, you = ("100100", "010011", "010110", "010100", "101001", "001110"), 3
+    ash, at = "#4B2C1F", lambda i: 13 + i * 14
+    mine = [c for c in range(6) if M[you][c] == "1"]
+    alike = [r for r in range(6) if r != you and any(M[r][c] == "1" for c in mine)]
+    pick = max((c for c in range(6) if c not in mine), key=lambda c: sum(M[r][c] == "1" for r in alike))
+    found, caught, out_at = 4.4, 6, 11.6  # the recommendation glows, catches, and the fire starts to die
+    gone = (12.9, "transform:scale(1);opacity:0"), (14, "transform:scale(0);opacity:0")
+    dots, lines, fire = "", "", ["", "", ""]  # the fire is drawn a colour at a time, so the flames run together
+    for k in range(4):  # four ways to flicker, shared by all the flames
+        a.css.append(f"@keyframes f{k}{{0%{{transform:skewX({4 - k}deg)}}35%{{transform:skewX({k - 5}deg) scaleY(.86)}}70%{{transform:skewX({k + 1}deg) scaleY(1.08)}}100%{{transform:skewX(-3deg) scaleY(.93)}}}}.f{k}{{animation:f{k} {.62 + k * .11:.2f}s ease-in-out infinite alternate}}")
+    for r in range(6):
+        for c in range(6):
+            x, y, here = at(c), at(r), (r, c) == (you, pick)
+            if M[r][c] == "0" and not here:
+                dots += f'<circle cx="{x}" cy="{y}" r="1.5" fill="{ash}"/>'
+                continue
+            if not here:
+                dots += f'<circle cx="{x}" cy="{y}" r="5" fill="{ash}"/>'
+            if r == you: t, hue = .6 + (0 if here else mine.index(c) * .25), "#FFC445"
+            elif r in alike and c in mine: t, hue = 1.5 + abs(r - you) * .26, "#F47A12"
+            elif r in alike: t, hue = 2.8 + abs(c - pick) * .12 + r * .1, "#D9480F" if c == pick else "#A8330A"
+            else: t = None  # nobody passed the heat on, until the fire
+            if t and not here:
+                m = a.move((0, "transform:scale(0);opacity:0"), (t, "transform:scale(0);opacity:1"), (t + .22, "transform:scale(1.35);opacity:1"), (t + .6, "transform:scale(1);opacity:1"), (out_at, "transform:scale(1);opacity:1"), *gone)
+                dots += f'<g transform="translate({x} {y})"><circle r="5.4" fill="{hue}" {m}/></g>'
+            if r in alike and c == pick:  # this column's heat runs into the empty place in your row
+                m = a.move((0, "stroke-dashoffset:100;opacity:0"), (found - .75, "stroke-dashoffset:100;opacity:0"), (found - .7, "stroke-dashoffset:100;opacity:1"), (found, "stroke-dashoffset:0;opacity:1"), (out_at - 2, "stroke-dashoffset:0;opacity:1"), (out_at - 1.5, "stroke-dashoffset:0;opacity:0"), (14, "stroke-dashoffset:0;opacity:0"))
+                lines += f'<path d="M{x} {y}V{at(you)}" pathLength="100" stroke-dasharray="100" stroke="#D9480F" stroke-width="3.4" {m}/>'
+            # Fire climbs faster than it falls
+            far = math.hypot(c - pick, (r - you) * (.75 if r < you else 1.25))
+            t = caught if here else caught + .55 + far * .5
+            big = 1.45 if here else 1.12 - .06 * ((r * 5 + c * 3) % 4)
+            s, end = lambda q: f"transform:scale({q * big:.2f})", out_at + (.9 if here else .12 * ((r * 3 + c) % 5))
+            m = a.move((0, s(0) + ";opacity:0"), (t, s(0) + ";opacity:1"), (t + .3, s(1.3) + ";opacity:1"), (t + .65, s(1) + ";opacity:1"), (9.2, s(1.05) + ";opacity:1"), (10.4, s(1.5) + ";opacity:1"), (end, s(1.3) + ";opacity:1"), (end + .7, s(0) + ";opacity:1"), (14, s(0) + ";opacity:0"))
+            for i in range(3):
+                fire[i] += f'<g transform="translate({x} {y + (6 if here else 4)}) scale({(-1) ** (r + c)} 1)"><g transform="scale({big:.2f})" opacity="{int(here)}" {m}><use href="#f{i}" class="f{(r + c * 2) % 4}"/></g></g>'
+    beats = [(found + .7 + i * .45, f"transform:scale({(1.12, .9)[i % 2]});opacity:1") for i in range(3)]
+    m = a.move((0, "transform:scale(0);opacity:0"), (found, "transform:scale(0);opacity:1"), (found + .3, "transform:scale(1.4);opacity:1"), *beats, (caught + .3, "transform:scale(1.08);opacity:1"), (out_at, "transform:scale(1);opacity:1"), *gone)
+    star = f'<g transform="translate({at(pick)} {at(you)})"><g {m}><circle r="15" fill="url(#h)"/><circle r="7.2" fill="#FFF3CF"/></g></g>'
+    glow = a.move((0, "opacity:0"), (caught, "opacity:0"), (caught + 3, "opacity:1"), (out_at, "opacity:1"), (13.2, "opacity:0"), (14, "opacity:0"))
+    a.save("kindling", "#1A0D09", f'<rect width="96" height="96" fill="url(#b)" opacity="0" {glow}/>' + dots + lines + star + "".join(fire),
+           '<defs><radialGradient id="h"><stop offset=".3" stop-color="#FFB02E"/><stop offset="1" stop-color="#F47A12" stop-opacity="0"/></radialGradient>'
+           '<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A1208"/><stop offset="1" stop-color="#8A2A08"/></linearGradient>'
+           '<path id="f0" d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path id="f1" d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path id="f2" d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></defs>')
 
 
 def thallo():
