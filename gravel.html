@@ -163,8 +163,8 @@
         <div class="callout tint-rose">
           <span class="callout__title">FEMA flood data, built in</span>
           <p class="callout__text">
-            <code>fetch_nfhl_flood_zones</code> pulls live hazard polygons from FEMA's
-            National Flood Hazard Layer; <code>flood_edge_probabilities</code> turns them
+            <code>nfhl.fetch</code> pulls live hazard polygons from FEMA's
+            National Flood Hazard Layer; <code>nfhl.edge_probabilities</code> turns them
             into per-edge closure probabilities that feed the fragility model.
           </p>
         </div>
@@ -419,7 +419,7 @@
       <h2 class="card__title">Installation</h2>
 
       <div>
-        <div class="code-label">From PyPI, prebuilt for Linux, macOS and Windows</div>
+        <div class="code-label">From PyPI, prebuilt for Linux, macOS (Apple silicon) and Windows</div>
 <pre class="code"><code>pip install gravel-fragility</code></pre>
       </div>
 
@@ -441,7 +441,8 @@ cmake --build build -j</code></pre>
       </div>
 
       <p class="card__desc">
-        OSM loading requires <code>libosmium</code>. Install separately via
+        The PyPI builds load OSM data out of the box. Building from source, OSM loading
+        needs <code>libosmium</code>: install it with
         <code>brew install libosmium</code> on macOS or
         <code>apt install libosmium2-dev</code> on Debian/Ubuntu. If you're bringing your
         own graph and don't need OSM, skip it entirely: the core and fragility libraries
@@ -497,7 +498,7 @@ print(f"directional coverage:  {result.directional_coverage:.2f}")</code></pre>
 from gravel import viz
 from gravel.datasets import nfhl, osm
 
-sg = gravel.simplify_graph(osm.load("asheville.osm")).graph
+sg = gravel.simplify_graph(osm.load("asheville.osm.pbf")).graph
 bbox = (-82.66, 35.50, -82.46, 35.69)            # west, south, east, north
 flood, source = nfhl.fetch(bbox)                 # live FEMA flood zones
 probs = nfhl.edge_probabilities(sg, flood)
