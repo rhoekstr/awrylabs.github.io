@@ -78,16 +78,16 @@ with tempfile.TemporaryDirectory() as folder:
     screen, sugar = shop.screen("sugar"), named(shop, "Sugar & Sweeteners")
     assert sugar in screen.results
     near = groups(shop, sugar)
-    purposes = next(o for o in shop.top.options if o.label == "By Purpose")
+    purposes = next(o for o in shop.top.options if o.label == "Uses")
     baking = next(o for o in purposes.options if o.label == "Baking")
     assert sugar in baking.options
     home = [o for o in shop.top.options if is_menu(o)]
     shelf = lambda o: f'<li><b>{escape(o.label)}</b><small>{size(o)}</small><span>{escape(", ".join(x.label for x in o.options[:4]))}…</span></li>'
     scenes = f'''<div {on(1)}><h4>Shop by aisle</h4><ul class="tk-aisles">{"".join(f"<li>{escape(o.label)}<small>{size(o)}</small></li>" for o in home[:-1])}</ul></div>
               <div {on(2)}><h4>Results</h4><ul class="tk-tiles">{"".join(tile(e, 2 if e is sugar or e == sugar else 0) for e in screen.results)}</ul><h4>On these shelves</h4><ul class="tk-shelves">{"".join(map(shelf, screen.menus))}</ul></div>
-              <div {on(3)}><div class="tk-item">{product(sugar.label)}<div><p class="tk-path">{" › ".join(map(escape, shop.path(sugar.id)))}</p><h3>{escape(sugar.label)}</h3><p class="tk-path tk-also">Also in <u data-tap="3">By Purpose › Baking</u></p></div></div>
-                <h4>Same purpose</h4><ul class="tk-tiles">{"".join(map(tile, near["Same Purpose"]))}</ul><h4>Similar</h4><p class="tk-line">{escape(" · ".join(e.label for e in near["Similar"]))}</p></div>
-              <div {on(4)}><p class="tk-path">By Purpose › Baking</p><h3>Baking <small>{size(baking)} things</small></h3><ul class="tk-tiles tk-many">{"".join(map(tile, baking.options))}</ul></div>'''
+              <div {on(3)}><div class="tk-item">{product(sugar.label)}<div><p class="tk-path">{" › ".join(map(escape, shop.path(sugar.id)))}</p><h3>{escape(sugar.label)}</h3><p class="tk-path tk-also">Also in <u data-tap="3">{purposes.label} › {baking.label}</u></p></div></div>
+                <h4>{baking.label}</h4><ul class="tk-tiles">{"".join(map(tile, near[baking.label]))}</ul><h4>Similar</h4><p class="tk-line">{escape(" · ".join(e.label for e in near["Similar"]))}</p></div>
+              <div {on(4)}><p class="tk-path">{purposes.label} › {baking.label}</p><h3>Baking <small>{size(baking)} things</small></h3><ul class="tk-tiles tk-many">{"".join(map(tile, baking.options))}</ul></div>'''
     store = window("shop", "Grocery store", "sugar", '<span class="tk-side">Cart</span>', scenes, [
         "They type <b>sugar</b>.",
         "The closest matches, and the shelves to look on. A sugar apple is a fruit, but fair enough.",
@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory() as folder:
     scenes = f'''<div {on(1)}><h4>{count} books</h4><p class="tk-big">What do you feel like reading?</p></div>
               <div {on(2)}><h4>Results</h4><ul class="tk-books">{"".join(cover(e, 2 if e is book or e == book else 0) for e in found)}</ul></div>
               <div {on(3)}><div class="tk-book"><ul class="tk-books">{cover(book)}</ul><div><h3>{escape(title)}</h3><p class="tk-path">{escape(writer)}</p><h4>Similar books</h4><ul class="tk-books tk-small">{"".join(map(cover, near["Similar"]))}</ul></div></div>
-                <h4>More by {escape(writer)}</h4><ul class="tk-books tk-small">{"".join(map(cover, near["Same Author"]))}</ul></div>
+                <h4>More by {escape(writer)}</h4><ul class="tk-books tk-small">{"".join(map(cover, near[author]))}</ul></div>
               <div {on(4)}><h4>Results from {few} children's books</h4><ul class="tk-books">{"".join(map(cover, young))}</ul></div>'''
     side = f'<span class="tk-side tk-card" data-tap="3"><span {on(1, 2, 3)}>Adult card</span><span {on(4)}>Child\'s card</span></span>'
     books = window("library", "Library", typed, side, scenes, [
