@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=10">
+  <link rel="stylesheet" href="assets/awry.css?v=11">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: five turn-based strategy games · awryLabs">
   <meta property="og:description" content="Five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames. Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator.">
@@ -61,14 +61,16 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">WOPR</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main">
+  <main id="main" class="main">
 
     <!-- ====================================================
          HERO
@@ -76,23 +78,28 @@
     <article class="card card--large palette-phosphor">
       <div class="status status--corner">Live · Play now</div>
       <h1 class="card__title">WOPR</h1>
-      <p class="card__desc">
-        Five turn-based strategy games on a single mobile-first menu, themed
-        around the 1983 film <em>WarGames</em>. Classic abstracts (Tic-Tac-Toe,
-        Connect Four, Dots &amp; Boxes, Go) sit alongside a full Global
-        Thermonuclear War simulator with a nuclear triad, interceptor doctrine,
-        six CPU personalities, and a DEFCON ladder. Pure React, no analytics,
-        no accounts, deliberately written as a single ~2,700-line file.
-      </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-        <a class="repo-link" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener" style="background: #00ff41; color: #000900;">
-          ▶ Play at wopr.awrylabs.com
-        </a>
-        <a class="repo-link" href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">
-          <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          rhoekstr/wopr
-        </a>
-        <a class="repo-link" href="/stories/the-only-winning-move/" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">Read the story →</a>
+      <div class="hero-row">
+        <div class="hero-row__text">
+          <p class="card__desc">
+            Five turn-based strategy games on a single mobile-first menu, themed
+            around the 1983 film <em>WarGames</em>. Classic abstracts (Tic-Tac-Toe,
+            Connect Four, Dots &amp; Boxes, Go) sit alongside a full Global
+            Thermonuclear War simulator with a nuclear triad, interceptor doctrine,
+            six CPU personalities, and a DEFCON ladder. Pure React, no analytics,
+            no accounts, deliberately written as a single ~2,700-line file.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <a class="repo-link" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener" style="background: #00ff41; color: #000900;">
+              ▶ Play at wopr.awrylabs.com
+            </a>
+            <a class="repo-link" href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">
+              <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              rhoekstr/wopr
+            </a>
+            <a class="repo-link" href="/stories/the-only-winning-move/" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">Read the story →</a>
+          </div>
+        </div>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="hero-row__art" src="/assets/cards/wopr.svg" alt="" width="200" height="200" style="view-transition-name: art-wopr"></picture>
       </div>
       <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Single-file ~2,700 LOC &middot; last commit <span data-stat="last-commit">2026-06-29</span></footer>
     </article>
@@ -368,19 +375,27 @@ npm run preview      # serves dist/ locally</code></pre>
       </div>
     </article>
 
+    <nav class="more" aria-label="Other projects">
+      <p class="section-label">More from awryLabs</p>
+      <div class="more__list">
+        <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
+        <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
+        <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>
+        <a href="/thallo.html"><img src="/assets/cards/thallo-still.svg" alt="" width="56" height="56" loading="lazy">Thallo</a>
+        <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
+        <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
+      </div>
+    </nav>
+
   </main>
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
-    <a href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">Live</a>
-    <span class="sep">·</span>
-    <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">rhoekstr/wopr</a>
-    <span class="sep">·</span>
-    <a href="about.html">About</a>
-    <span class="sep">·</span>
-    <a href="privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 

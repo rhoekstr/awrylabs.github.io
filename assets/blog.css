@@ -1,6 +1,6 @@
 /* ============================================================
    awryLabs — long-form article styles (Medium-inspired)
-   Loaded only on /blog/ pages, on top of awry.css. Headings use
+   Loaded only on /stories/ pages, on top of awry.css. Headings use
    the system sans; body is serif for a calm reading column. Built
    on the --page-* tokens so it respects light/dark automatically.
    Each post may override --article-accent to tie to its project.
@@ -35,8 +35,8 @@
 
 .note-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.4rem 1.5rem;
+  grid-template-columns: 72px 1fr auto;
+  gap: 0.4rem 1.25rem;
   align-items: baseline;
   padding: 1.4rem 0;
   border-top: 1px solid var(--page-rule);
@@ -46,8 +46,12 @@
 .note-row:last-child { border-bottom: 1px solid var(--page-rule); }
 .note-row:hover .note-row__title { color: var(--article-accent); }
 
+.note-row__art { grid-row: 1 / span 3; align-self: start; margin-top: 0.2rem; border-radius: 16px; }
+.article__art { display: block; width: fit-content; margin-bottom: 1.4rem; }
+.article__art img { display: block; border-radius: 20px; }
+
 .note-row__eyebrow {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -62,7 +66,7 @@
   transition: color 0.15s ease;
 }
 .note-row__dek {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   font-size: 0.98rem;
   color: var(--page-text-mute);
   line-height: 1.55;
@@ -216,6 +220,10 @@
 .article__end-body a { color: var(--page-text); text-decoration: underline; text-decoration-color: var(--article-accent); }
 
 .article__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
   margin-top: 2rem;
   font-size: 0.9rem;
 }
@@ -223,6 +231,9 @@
 .article__more a:hover { text-decoration: underline; }
 
 @media (max-width: 720px) {
+  .note-row { grid-template-columns: 56px 1fr; gap: 0.35rem 1rem; }
+  .note-row__art { width: 56px; height: 56px; grid-row: 1 / span 4; }
+  .note-row__meta { grid-column: 2; }
   .article__body { font-size: 1.12rem; }
   .article__body > p:first-of-type::first-letter { font-size: 2.8rem; }
 }

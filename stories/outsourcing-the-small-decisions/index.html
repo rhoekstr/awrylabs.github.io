@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=10">
-  <link rel="stylesheet" href="/assets/blog.css?v=1">
+  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Outsourcing the small decisions">
   <meta property="og:description" content="The backstory behind Tyche: a family Disney habit (Mammoth Club's randomizer challenges) turned into an app, and the sharper trick hiding inside a coin flip.">
@@ -69,6 +69,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
@@ -76,12 +77,14 @@
     <a class="nav-crumb" href="/stories/">Stories</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Outsourcing the small decisions</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main" style="--article-accent: #9D2BD8;">
+  <main id="main" class="main" style="--article-accent: #9D2BD8;">
 
     <article class="article">
 
+      <a class="article__art" href="/tyche.html" aria-label="Tyche project page"><img src="/assets/cards/tyche-still.svg" alt="" width="88" height="88" style="view-transition-name: art-tyche"></a>
       <p class="article__eyebrow">Backstory · Tyche</p>
       <h1 class="article__title">Outsourcing the small decisions</h1>
       <p class="article__standfirst">
@@ -254,7 +257,10 @@
         </div>
       </div>
 
-      <p class="article__more"><a href="/stories/">← All stories</a></p>
+      <nav class="article__more" aria-label="More stories">
+        <a href="/stories/">← All stories</a>
+        <a href="/stories/the-question-routing-doesnt-ask/">Next: The question routing libraries don't ask →</a>
+      </nav>
 
     </article>
 
@@ -262,13 +268,11 @@
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
     <a href="/stories/">Stories</a>
-    <span class="sep">·</span>
+    <a href="/about.html">About</a>
     <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
     <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 

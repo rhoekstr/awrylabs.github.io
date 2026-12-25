@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=10">
-  <link rel="stylesheet" href="/assets/blog.css?v=1">
+  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Stories · awryLabs">
   <meta property="og:description" content="The background story behind each awryLabs project: why it exists, what it taught me, and what I got wrong building it.">
@@ -136,14 +136,16 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Stories</span>
+    <span class="nav-links"><a href="/stories/" aria-current="page">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main main--narrow">
+  <main id="main" class="main main--narrow">
 
     <header class="notes-head">
       <h1>Stories</h1>
@@ -156,6 +158,7 @@
     <div class="notes-list">
 
       <a class="note-row" href="/stories/the-art-i-couldnt-draw/">
+        <img class="note-row__art" src="/assets/cards/thallo-still.svg" alt="" width="72" height="72" style="view-transition-name: art-thallo">
         <span class="note-row__eyebrow">Thallo</span>
         <span class="note-row__title">The art I couldn't draw</span>
         <span class="note-row__meta">Dec 2026 · 4 min</span>
@@ -166,6 +169,7 @@
       </a>
 
       <a class="note-row" href="/stories/the-problem-that-wouldnt-let-go/">
+        <img class="note-row__art" src="/assets/cards/kindling-still.svg" alt="" width="72" height="72" style="view-transition-name: art-kindling">
         <span class="note-row__eyebrow">Kindling</span>
         <span class="note-row__title">The problem that wouldn't let go</span>
         <span class="note-row__meta">Jun 2026 · 5 min</span>
@@ -176,6 +180,7 @@
       </a>
 
       <a class="note-row" href="/stories/the-line-you-cant-draw/">
+        <img class="note-row__art" src="/assets/cards/morass-still.svg" alt="" width="72" height="72" style="view-transition-name: art-morass">
         <span class="note-row__eyebrow">Morass</span>
         <span class="note-row__title">The line you can't quite draw</span>
         <span class="note-row__meta">Jun 2026 · 5 min</span>
@@ -186,6 +191,7 @@
       </a>
 
       <a class="note-row" href="/stories/meaning-is-geometry/">
+        <img class="note-row__art" src="/assets/cards/embeddings-still.svg" alt="" width="72" height="72" style="view-transition-name: art-embeddings">
         <span class="note-row__eyebrow">Embedding Playground</span>
         <span class="note-row__title">Meaning is geometry</span>
         <span class="note-row__meta">Jun 2026 · 4 min</span>
@@ -196,6 +202,7 @@
       </a>
 
       <a class="note-row" href="/stories/the-only-winning-move/">
+        <img class="note-row__art" src="/assets/cards/wopr-still.svg" alt="" width="72" height="72" style="view-transition-name: art-wopr">
         <span class="note-row__eyebrow">WOPR</span>
         <span class="note-row__title">The only winning move</span>
         <span class="note-row__meta">May 2026 · 5 min</span>
@@ -206,6 +213,7 @@
       </a>
 
       <a class="note-row" href="/stories/outsourcing-the-small-decisions/">
+        <img class="note-row__art" src="/assets/cards/tyche-still.svg" alt="" width="72" height="72" style="view-transition-name: art-tyche" loading="lazy">
         <span class="note-row__eyebrow">Tyche</span>
         <span class="note-row__title">Outsourcing the small decisions</span>
         <span class="note-row__meta">May 2026 · 4 min</span>
@@ -216,6 +224,7 @@
       </a>
 
       <a class="note-row" href="/stories/the-question-routing-doesnt-ask/">
+        <img class="note-row__art" src="/assets/cards/gravel-still.svg" alt="" width="72" height="72" style="view-transition-name: art-gravel" loading="lazy">
         <span class="note-row__eyebrow">Gravel</span>
         <span class="note-row__title">The question routing libraries don't ask</span>
         <span class="note-row__meta">Apr 2026 · 5 min</span>
@@ -231,13 +240,11 @@
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
-    <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
+    <a href="/stories/">Stories</a>
     <a href="/about.html">About</a>
-    <span class="sep">·</span>
+    <a href="/me/">Robert Hoekstra</a>
     <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 

@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=10">
+  <link rel="stylesheet" href="assets/awry.css?v=11">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About · awryLabs">
   <meta property="og:description" content="awryLabs is the independent software practice of Robert Hoekstra, a one-person operation building games, libraries, and web apps. No subscriptions, no ad SDKs, no roadmap to monetize you.">
@@ -46,14 +46,16 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">About</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html" aria-current="page">About</a></span>
   </nav>
 
-  <main class="main main--narrow">
+  <main id="main" class="main main--narrow">
 
     <!-- ====================================================
          HERO
@@ -90,36 +92,43 @@
 
       <div class="grid" style="--cols: 2;">
         <a class="obj" style="--card-accent: #1D9E75; --card-pill: rgba(29, 158, 117, 0.32); text-decoration: none;" href="/morass/">
+          <img class="obj__art" src="/assets/cards/morass-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">App Store</div>
           <div class="obj__title">Morass</div>
           <div class="obj__desc">Calm, turn-based territory game for iPhone, iPad, Mac, and Apple Watch. A living border that settles like water.</div>
         </a>
         <a class="obj" style="--card-accent: #378ADD; --card-pill: rgba(55, 138, 221, 0.32); text-decoration: none;" href="gravel.html">
+          <img class="obj__art" src="/assets/cards/gravel-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Published</div>
           <div class="obj__title">Gravel</div>
           <div class="obj__desc">C++ / Python library for network graph fragility analysis. Roads, electrical grids, telecom, anything with edges.</div>
         </a>
         <a class="obj" style="--card-accent: #e8590c; --card-pill: rgba(232, 89, 12, 0.28); text-decoration: none;" href="kindling.html">
+          <img class="obj__art" src="/assets/cards/kindling-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Published</div>
           <div class="obj__title">Kindling</div>
           <div class="obj__desc">Open-source hybrid recommender. Closed-form, no training loop, no GPU; channels gate on by the shape of your data. Python API over a Rust core.</div>
         </a>
         <a class="obj" style="--card-accent: #A82BFF; --card-pill: rgba(168, 43, 255, 0.24); text-decoration: none;" href="thallo.html">
+          <img class="obj__art" src="/assets/cards/thallo-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Live</div>
           <div class="obj__title">Thallo</div>
           <div class="obj__desc">Draw a line and watch it grow into full-screen fractal art, then move. Nine ways to repeat, works offline.</div>
         </a>
         <a class="obj" style="--card-accent: #00aa30; --card-pill: rgba(0, 170, 48, 0.28); text-decoration: none;" href="wopr.html">
+          <img class="obj__art" src="/assets/cards/wopr-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Live</div>
           <div class="obj__title">WOPR</div>
           <div class="obj__desc">Five turn-based strategy games on a single mobile-first menu. WarGames-themed.</div>
         </a>
         <a class="obj" style="--card-accent: #6B46C1; --card-pill: rgba(107, 70, 193, 0.32); text-decoration: none;" href="tyche.html">
+          <img class="obj__art" src="/assets/cards/tyche-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Live</div>
           <div class="obj__title">Tyche</div>
           <div class="obj__desc">Psychedelic randomizer for small decisions. 27 official lists, five animation styles, custom lists. Named for the Greek goddess of fortune.</div>
         </a>
         <a class="obj" style="--card-accent: #b8860b; --card-pill: rgba(184, 134, 11, 0.28); text-decoration: none;" href="embeddings.html">
+          <img class="obj__art" src="/assets/cards/embeddings-still.svg" alt="" width="44" height="44" loading="lazy">
           <div class="obj__num">Live</div>
           <div class="obj__title">Embedding Playground</div>
           <div class="obj__desc">Interactive demonstration that meaning is geometry. Vanilla-JS exploration of word embeddings: similarity grids, analogy arithmetic, neighborhood walks, and sense competition.</div>
@@ -192,13 +201,13 @@
   </main>
 
   <footer class="footer">
-    <span>© 2026 awryLabs</span>
-    <span class="sep">·</span>
-    <a href="/">Home</a>
-    <span class="sep">·</span>
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
     <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
-    <a href="privacy.html">Privacy</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
   </footer>
 
 </body>

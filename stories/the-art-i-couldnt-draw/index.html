@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=10">
-  <link rel="stylesheet" href="/assets/blog.css?v=1">
+  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The art I couldn't draw">
   <meta property="og:description" content="The backstory behind Thallo: a first encounter with fractals at a high school math center, a lifelong love of art without much talent for making it, and a drawing toy that settles the difference.">
@@ -69,6 +69,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
@@ -76,12 +77,14 @@
     <a class="nav-crumb" href="/stories/">Stories</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">The art I couldn't draw</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main" style="--article-accent: #A82BFF;">
+  <main id="main" class="main" style="--article-accent: #A82BFF;">
 
     <article class="article">
 
+      <a class="article__art" href="/thallo.html" aria-label="Thallo project page"><img src="/assets/cards/thallo-still.svg" alt="" width="88" height="88" style="view-transition-name: art-thallo"></a>
       <p class="article__eyebrow">Backstory · Thallo</p>
       <h1 class="article__title">The art I couldn't draw</h1>
       <p class="article__standfirst">
@@ -211,7 +214,10 @@
         </div>
       </div>
 
-      <p class="article__more"><a href="/stories/">← All stories</a></p>
+      <nav class="article__more" aria-label="More stories">
+        <a href="/stories/">← All stories</a>
+        <a href="/stories/the-problem-that-wouldnt-let-go/">Next: The problem that wouldn't let go →</a>
+      </nav>
 
     </article>
 
@@ -219,13 +225,11 @@
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
     <a href="/stories/">Stories</a>
-    <span class="sep">·</span>
+    <a href="/about.html">About</a>
     <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
     <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 

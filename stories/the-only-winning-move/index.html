@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=10">
-  <link rel="stylesheet" href="/assets/blog.css?v=1">
+  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The only winning move">
   <meta property="og:description" content="The backstory behind WOPR: an AI that can build tic-tac-toe but can't play it, a WarGames homage, and a nuclear war sim whose best ending is not playing.">
@@ -69,6 +69,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
@@ -76,12 +77,14 @@
     <a class="nav-crumb" href="/stories/">Stories</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">The only winning move</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main" style="--article-accent: #1F8F3F;">
+  <main id="main" class="main" style="--article-accent: #1F8F3F;">
 
     <article class="article">
 
+      <a class="article__art" href="/wopr.html" aria-label="WOPR project page"><img src="/assets/cards/wopr-still.svg" alt="" width="88" height="88" style="view-transition-name: art-wopr"></a>
       <p class="article__eyebrow">Backstory · WOPR</p>
       <h1 class="article__title">The only winning move</h1>
       <p class="article__standfirst">
@@ -263,7 +266,10 @@
         </div>
       </div>
 
-      <p class="article__more"><a href="/stories/">← All stories</a></p>
+      <nav class="article__more" aria-label="More stories">
+        <a href="/stories/">← All stories</a>
+        <a href="/stories/outsourcing-the-small-decisions/">Next: Outsourcing the small decisions →</a>
+      </nav>
 
     </article>
 
@@ -271,13 +277,11 @@
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
     <a href="/stories/">Stories</a>
-    <span class="sep">·</span>
+    <a href="/about.html">About</a>
     <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
     <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 

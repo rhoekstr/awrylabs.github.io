@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=10">
-  <link rel="stylesheet" href="/assets/blog.css?v=1">
+  <link rel="stylesheet" href="/assets/awry.css?v=11">
+  <link rel="stylesheet" href="/assets/blog.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The question routing libraries don't ask">
   <meta property="og:description" content="The backstory behind Gravel: a closed mountain road and a disaster dissertation, and the question routing skips, can you put a number on how cut off a place can become?">
@@ -69,6 +69,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
@@ -76,12 +77,14 @@
     <a class="nav-crumb" href="/stories/">Stories</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">The question routing libraries don't ask</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
-  <main class="main" style="--article-accent: #2A6FB6;">
+  <main id="main" class="main" style="--article-accent: #2A6FB6;">
 
     <article class="article">
 
+      <a class="article__art" href="/gravel.html" aria-label="Gravel project page"><img src="/assets/cards/gravel-still.svg" alt="" width="88" height="88" style="view-transition-name: art-gravel"></a>
       <p class="article__eyebrow">Backstory · Gravel</p>
       <h1 class="article__title">The question routing libraries don't ask</h1>
       <p class="article__standfirst">
@@ -354,7 +357,10 @@
         </div>
       </div>
 
-      <p class="article__more"><a href="/stories/">← All stories</a></p>
+      <nav class="article__more" aria-label="More stories">
+        <a href="/stories/">← All stories</a>
+        <a href="/stories/the-art-i-couldnt-draw/">Next: The art I couldn't draw →</a>
+      </nav>
 
     </article>
 
@@ -362,13 +368,11 @@
 
   <footer class="footer">
     <a href="/">awryLabs</a>
-    <span class="sep">·</span>
     <a href="/stories/">Stories</a>
-    <span class="sep">·</span>
+    <a href="/about.html">About</a>
     <a href="/me/">Robert Hoekstra</a>
-    <span class="sep">·</span>
     <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
+    <a href="/stories/feed.xml">Feed</a>
     <span>© 2026 awryLabs</span>
   </footer>
 
