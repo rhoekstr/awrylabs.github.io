@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Outsourcing the small decisions">
   <meta property="og:description" content="The backstory behind Tyche: a family Disney habit (Mammoth Club's randomizer challenges) turned into an app, and the sharper trick hiding inside a coin flip.">
@@ -84,21 +84,25 @@
 
     <article class="article">
 
-      <a class="article__art" href="/tyche.html" aria-label="Tyche project page"><img src="/assets/cards/tyche-still.svg" alt="" width="88" height="88" style="view-transition-name: art-tyche"></a>
-      <p class="article__eyebrow">Backstory · Tyche</p>
-      <h1 class="article__title">Outsourcing the small decisions</h1>
-      <p class="article__standfirst">
-        A randomizer that started as a family Disney habit. And the sharper trick hiding inside
-        every flip.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Tyche</p>
+          <h1 class="article__title">Outsourcing the small decisions</h1>
+          <p class="article__standfirst">
+            A randomizer that started as a family Disney habit. And the sharper trick hiding inside
+            every flip.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">May 2026 · 5 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">May 2026 · 5 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/tyche.html" aria-label="Tyche project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tyche-still.svg"><img src="/assets/cards/tyche.svg" alt="" width="224" height="224" style="view-transition-name: art-tyche"></picture></a>
+      </header>
 
       <div class="article__body">
 
@@ -107,109 +111,84 @@
           Disney family, and one of our favorites is Mammoth Club, where two relentlessly cheerful
           park obsessives walk into Walt Disney World, let a randomizer hand them a list of rides
           and snacks and shows, and then race to clear all of it before the day runs out. The
-          optimized touring plan is the enemy: chance picks the day, and the fun is watching
+          optimized touring plan is the enemy. Chance picks the day, and the fun is watching
           capable people surrender to it. My kid wanted to do exactly that, our way, with our own
-          lists and our own flavor. So I built the randomizer.
+          lists. So I built the randomizer.
         </p>
 
         <p>
           It could have stayed a one-family gadget, except side projects drift. If I was already
           building a randomizer for our Disney days, why should it only know about Disney? So it
-          grew up a little. Tyche now picks from any list you hand it: 28 ship with it (cuisines,
-          dishes, Disney rides, workouts, party games) and you can build your own.
+          grew up a little. <a href="/tyche.html">Tyche</a> now picks from any list you hand it: 28
+          ship with it (cuisines, dishes, Disney rides, workouts, party games) and you can build
+          your own.
         </p>
 
         <p>
           The same engine wears five animations: a slot machine, a coin, a tumbling die, a
           flipping card, and a rock-paper-scissors prism. The prism nods to Mammoth Club's other
-          staple, where a dead-serious round of rock paper scissors decides who picks dinner,
-          except Tyche's version is single-player on purpose: two people roll on their own phones
-          and compare in person, the same ritual without one shared screen. The whole thing glows
-          in loud neon for the most honest design reason on this entire site: my kid loves bright
-          colors, and it is, in every way that counts, my kid's app. It is named for Τύχη, the
-          Greek goddess of fortune, after a brief and regrettable first life as "So Random!", a
-          name I keep around as a monument to not naming things at 11pm.
+          staple, where a dead-serious round of rock paper scissors decides who picks dinner.
+          Tyche's version is single-player on purpose. Two people roll on their own phones and
+          compare in person, the same ritual without one shared screen.
+        </p>
+
+        <figure class="article__figure article__figure--wide ty-fig">
+          <style>
+            .ty-fig { padding: 1.6rem 1.2rem; background: linear-gradient(135deg, #1A0633 0%, #4D1494 55%, #7A1FE0 100%); border-radius: 20px; }
+            .ty-fig ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 0.5rem; list-style: none; padding: 0; margin: 0; }
+            .ty-fig li { flex: 0 1 9rem; text-align: center; color: #F0E6FF; font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+            .ty-fig .gl { filter: drop-shadow(0 0 5px currentColor); }
+            .ty-fig .st { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+            .ty-fig .fl { fill: currentColor; stroke: none; }
+            .ty-fig .gt { fill: currentColor; font: 800 22px var(--sans); text-anchor: middle; }
+            .article__figure.ty-fig figcaption { color: #F0E6FF; }
+            @media (max-width: 720px) { .ty-fig li { flex-basis: 28%; } }
+          </style>
+          <ul>
+            <li><svg viewBox="22 14 100 100" aria-hidden="true"><g class="gl" style="color:#FF10F0"><rect class="st" x="36" y="34" width="72" height="60" rx="10"/><text class="gt" x="54"  y="78">7</text><text class="gt" x="72"  y="78">7</text><text class="gt" x="90"  y="78">7</text></g></svg>Slot</li>
+            <li><svg viewBox="166 14 100 100" aria-hidden="true"><g class="gl" style="color:#00E5FF"><circle class="st" cx="216" cy="64" r="32"/><circle class="st" cx="216" cy="64" r="22" style="stroke-width:2.2"/><text class="gt" x="216" y="74" style="font-size:28px">★</text></g></svg>Coin</li>
+            <li><svg viewBox="310 14 100 100" aria-hidden="true"><g class="gl" style="color:#FFE600"><rect class="st" x="328" y="32" width="64" height="64" rx="13"/><circle class="fl" cx="360" cy="64" r="4.5"/><circle class="fl" cx="343" cy="47" r="4.5"/><circle class="fl" cx="377" cy="47" r="4.5"/><circle class="fl" cx="343" cy="81" r="4.5"/><circle class="fl" cx="377" cy="81" r="4.5"/></g></svg>Dice</li>
+            <li><svg viewBox="454 14 100 100" aria-hidden="true"><g class="gl" style="color:#B45CFF"><rect class="st" x="476" y="28" width="56" height="74" rx="8"/><text class="fl" x="487" y="46" style="font:700 13px -apple-system,system-ui,sans-serif; text-anchor:middle;">A</text><text class="gt" x="504" y="80" style="font-size:28px">♥</text></g></svg>Card</li>
+            <li><svg viewBox="598 14 100 100" aria-hidden="true"><g class="gl" style="color:#39FF14"><path class="st" d="M648 32 L682 94 L614 94 Z"/><line class="st" x1="648" y1="32" x2="648" y2="94" style="stroke-width:2.2; opacity:0.85"/></g></svg>Rock-paper-scissors</li>
+          </ul>
+          <figcaption>Five animations, one randomizer underneath.</figcaption>
+        </figure>
+
+        <p>
+          The whole thing glows in loud neon for the best design reason on this entire site: my kid
+          loves bright colors, and it is, in every way that counts, my kid's app. It is named for
+          Τύχη, the Greek goddess of fortune, after a brief and regrettable first life as "So
+          Random!", a name I keep around as a monument to not naming things at 11pm.
         </p>
 
         <h2>Decide, versus relieve</h2>
 
         <p>
-          There are two honest positions on letting chance make your choices, and the argument
-          between them never ends because each is right about a different kind of decision. The
-          rationalist position is that you should decide by reasons: weigh the options, optimize,
-          own the call. The relief position is that for trivial choices, deliberation is pure
-          cost, a tax you pay in attention for an outcome that barely matters. The rationalist is
-          right about the decisions that deserve reasons. The relief camp is right that most of
-          what we agonize over does not, and that the agonizing, not the choice, is the actual
-          problem.
+          There is a long argument about letting chance make your choices, and it never ends because
+          each side is right about a different kind of decision. The rationalist position is that
+          you should decide by reasons: weigh the options, optimize, own the call. The relief
+          position is that for trivial choices, deliberation is pure cost, a tax you pay in attention
+          for an outcome that barely matters. The rationalist is right about the decisions that
+          deserve reasons. The relief camp is right that most of what we agonize over does not, and
+          that the agonizing, not the choice, is the actual problem.
         </p>
 
         <p>
           Tyche lives only in the second category, and it is unapologetic about it. It will not
           help you choose a career. It picks dinner, so the part of you that would have spent
-          twenty minutes on dinner can go be useful somewhere else. The value is not a better
-          answer. It is the attention you get back. Mammoth Club worked this out long before I
-          did: the day gets better not because chance chose well, but because you finally stopped
-          trying to optimize it.
+          twenty minutes on dinner can go be useful somewhere else. What you get is not a better
+          answer. It is the attention back. Mammoth Club worked this out long before I did: the day
+          gets better not because chance chose well, but because you finally stopped trying to
+          optimize it.
         </p>
-
-        <figure class="article__figure"
-                style="background:linear-gradient(135deg,#1A0633 0%,#4D1494 55%,#8B26FF 100%);
-                       border-radius:12px; padding:1.3rem 1rem;">
-          <svg class="ty-fig" viewBox="0 0 720 152" role="img"
-               aria-label="The five Tyche animation styles, left to right: slot machine, coin flip, tumbling die, card flip, and a triangular rock-paper-scissors prism.">
-            <style>
-              .ty-fig { width: 100%; height: auto; display: block; }
-              .ty-fig .gl   { filter: drop-shadow(0 0 5px currentColor); }
-              .ty-fig .st   { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
-              .ty-fig .fl   { fill: currentColor; stroke: none; }
-              .ty-fig .gt   { fill: currentColor; font: 800 22px -apple-system, system-ui, sans-serif; text-anchor: middle; }
-              .ty-fig .lab  { fill: #F0E6FF; font: 700 12px -apple-system, system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.12em; }
-            </style>
-            <g class="gl" style="color:#FF10F0">
-              <rect class="st" x="36" y="34" width="72" height="60" rx="10"/>
-              <text class="gt" x="54"  y="78">7</text>
-              <text class="gt" x="72"  y="78">7</text>
-              <text class="gt" x="90"  y="78">7</text>
-            </g>
-            <text class="lab" x="72" y="128">SLOT</text>
-            <g class="gl" style="color:#00E5FF">
-              <circle class="st" cx="216" cy="64" r="32"/>
-              <circle class="st" cx="216" cy="64" r="22" style="stroke-width:2.2"/>
-              <text class="gt" x="216" y="74" style="font-size:28px">★</text>
-            </g>
-            <text class="lab" x="216" y="128">COIN</text>
-            <g class="gl" style="color:#FFE600">
-              <rect class="st" x="328" y="32" width="64" height="64" rx="13"/>
-              <circle class="fl" cx="360" cy="64" r="4.5"/>
-              <circle class="fl" cx="343" cy="47" r="4.5"/>
-              <circle class="fl" cx="377" cy="47" r="4.5"/>
-              <circle class="fl" cx="343" cy="81" r="4.5"/>
-              <circle class="fl" cx="377" cy="81" r="4.5"/>
-            </g>
-            <text class="lab" x="360" y="128">DICE</text>
-            <g class="gl" style="color:#B45CFF">
-              <rect class="st" x="476" y="28" width="56" height="74" rx="8"/>
-              <text class="fl" x="487" y="46" style="font:700 13px -apple-system,system-ui,sans-serif; text-anchor:middle;">A</text>
-              <text class="gt" x="504" y="80" style="font-size:28px">♥</text>
-            </g>
-            <text class="lab" x="504" y="128">CARD</text>
-            <g class="gl" style="color:#39FF14">
-              <path class="st" d="M648 32 L682 94 L614 94 Z"/>
-              <line class="st" x1="648" y1="32" x2="648" y2="94" style="stroke-width:2.2; opacity:0.85"/>
-            </g>
-            <text class="lab" x="648" y="128">RPS</text>
-          </svg>
-          <figcaption>Five animations, one randomizer underneath. Slot, coin, dice, card, and a rock-paper-scissors prism.</figcaption>
-        </figure>
 
         <h2>What the flip actually measures</h2>
 
         <p>
-          Here is the part I find genuinely interesting. A coin flip is supposed to remove your
-          preference — and instead it reveals it. The moment the coin is in the air you notice
-          which side you are quietly rooting for, and the flash of disappointment or relief when
-          it lands is data you did not have a second earlier.
+          Here is the part I find most interesting. A coin flip is supposed to remove your
+          preference, and instead it reveals it. The moment the coin is in the air you notice
+          which side you are rooting for, and the flash of disappointment or relief when it lands is
+          data you did not have a second earlier.
         </p>
 
         <p class="pull">
@@ -223,26 +202,28 @@
           indifferent, and once you notice it, the coin earns its keep even when you overrule it.
         </p>
 
-        <h2>The honest part</h2>
+        <h2>The magician's hands</h2>
 
         <p>
           Two admissions. First, this is the least serious thing I have built, and I will not
-          dress it up: it is a toy, the world did not need it, and I made it anyway because it
-          was fun and it scratched a real itch. Second, and this is the same compression-lie the
-          embedding playground has, the five animations are pure theater. Underneath the slot
-          machine and the prism and the tumbling die is exactly one random number generator, the
-          same call every time. The slot does not roll differently than the coin. The variety
-          lives entirely in the wrapper, and the wrapper exists so the metaphor of the spin
-          matches the feel of the choice, not because it changes the odds. I think that is fine.
-          But you should be able to see the magician's hands, even when the trick is harmless.
+          dress it up. It is a toy, the world did not need it, and I made it anyway because it
+          was fun and it scratched a real itch.
         </p>
 
         <p>
-          Tyche got temples for deciding the fates of whole cities. Using her to settle tacos
+          Second, the five animations are pure theater. Underneath the slot machine and the prism
+          and the tumbling die is exactly one random number generator, the same call every time. The
+          slot does not roll differently than the coin. The wrapper exists so the feel of the spin
+          matches the feel of the choice, not because it changes the odds. I think that is fine. But
+          you should be able to see the magician's hands, even when the trick is harmless.
+        </p>
+
+        <p>
+          The goddess got temples for deciding the fates of whole cities. Using her to settle tacos
           versus ramen is a demotion she would probably find funny. So here is my question, and
           I mean it as a real one, not a closer: what is a decision you would actually hand to a
-          coin, if you trusted yourself to read your own face when it landed? Tyche is live, it
-          keeps nothing, every list and config lives in your browser.
+          coin, if you trusted yourself to read your own face when it landed? Tyche is live and it
+          keeps nothing. Every list and setting lives in your browser.
           <a href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">tyche.awrylabs.com</a>...
         </p>
 
@@ -257,10 +238,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/the-question-routing-doesnt-ask/">Next: The question routing libraries don't ask →</a>
-      </nav>
+      <a class="article__next" href="/stories/the-question-routing-doesnt-ask/" style="--article-accent: #2A6FB6;">
+        <img src="/assets/cards/gravel-still.svg" alt="" width="88" height="88" style="view-transition-name: art-gravel">
+        <span>
+          <span class="article__next-label">Next story · Gravel</span>
+          <span class="article__next-title">The question routing libraries don't ask</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

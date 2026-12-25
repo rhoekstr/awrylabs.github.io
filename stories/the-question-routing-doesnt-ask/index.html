@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The question routing libraries don't ask">
   <meta property="og:description" content="The backstory behind Gravel: a closed mountain road and a disaster dissertation, and the question routing skips, can you put a number on how cut off a place can become?">
@@ -84,21 +84,25 @@
 
     <article class="article">
 
-      <a class="article__art" href="/gravel.html" aria-label="Gravel project page"><img src="/assets/cards/gravel-still.svg" alt="" width="88" height="88" style="view-transition-name: art-gravel"></a>
-      <p class="article__eyebrow">Backstory · Gravel</p>
-      <h1 class="article__title">The question routing libraries don't ask</h1>
-      <p class="article__standfirst">
-        Every routing library computes the shortest path. The more useful question is what
-        happens to the network when one edge fails.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Gravel</p>
+          <h1 class="article__title">The question routing libraries don't ask</h1>
+          <p class="article__standfirst">
+            Every routing library computes the shortest path. The more useful question is what
+            happens to the network when one edge fails.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">April 2026 · 6 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">April 2026 · 6 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/gravel.html" aria-label="Gravel project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/gravel-still.svg"><img src="/assets/cards/gravel.svg" alt="" width="224" height="224" style="view-transition-name: art-gravel"></picture></a>
+      </header>
 
       <div class="article__body">
 
@@ -116,73 +120,72 @@
           around the range turns a ninety-minute trip into two and a half hours each way. A full
           day, erased, because a single road shut for an afternoon. I sat with that number and
           got annoyed in a very specific, professional way. This was not bad luck. It was a
-          property of the network, and the network had been quietly telling me it had no second
-          way out the whole time.
+          property of the network, and the network had been telling me the whole time that it had no
+          second way out.
         </p>
 
         <p>
           The annoyance landed on top of something I was already living in. My dissertation is on
           how communities absorb disasters, and I spent years in disaster response watching this
-          exact thing at much higher stakes: a road closes and a neighborhood is not
-          inconvenienced but cut off, and the mutual-aid networks we picture as resilient turn
-          out to hang on a few fragile threads. I had just watched Helene tear through western
-          North Carolina and sever whole communities in the mountains, where an alternate route
-          is a luxury the terrain refuses to give you. My badge renewal was the same problem in
-          miniature. The question underneath both is the one I could not put down: how do you put
-          a number on how cut off a place can become?
+          exact thing at much higher stakes. A road closes and a neighborhood is not inconvenienced
+          but cut off, and the mutual-aid networks we picture as resilient turn out to hang on a few
+          fragile threads. I had just watched Helene tear through western North Carolina and sever
+          whole communities in the mountains, where an alternate route is a luxury the terrain
+          refuses to give you.
+        </p>
+
+        <p>
+          My badge renewal was the same problem in miniature. The question underneath both is the
+          one I could not put down: how do you put a number on how cut off a place can become?
         </p>
 
         <p>
           That is a network problem, and network problems are a real, slightly strange passion of
-          mine. Social networks, flow networks, all of it. My LinkedIn banner is a map of
-          international arms flows between countries, if that tells you anything about how I relax.
-          So I jumped in, with three questions stacked on top of each other. How do you quantify
-          whether a community is fragile? How do you tell, before the storm, that a place is about
-          to become hard to reach? And, much closer to home, how do I keep my own employer from
-          sending me down a route one closure can erase? Gravel is my answer to all three, and
-          getting there turned out to be a genuinely novel measurement problem sitting on top of a
-          genuinely brutal performance one.
+          mine. My LinkedIn banner is a map of international arms flows between countries, if that
+          tells you anything about how I relax. So I jumped in, with three questions stacked on top
+          of each other. How do you quantify whether a community is fragile? How do you tell, before
+          the storm, that a place is about to become hard to reach? And, much closer to home, how do
+          I keep my own employer from sending me down a route one closure can erase?
+          <a href="/gravel.html">Gravel</a> is my answer to all three, and getting there turned out
+          to be a novel measurement problem sitting on top of a brutal performance one.
         </p>
 
         <h2>Old, versus alone</h2>
 
         <p>
-          Infrastructure risk gets argued two ways, and each is half right. The asset-condition
-          camp grades the parts: this bridge is rated poor, that transformer is past its service
-          life, here is the maintenance backlog in dollars. The network-topology camp grades the
-          shape: this corridor has no alternative, that town hangs off a single line. The
-          condition people are right that physical state is real and fails in real weather. The
-          topology people are right that a brand-new bridge with no detour is still a single
-          point of failure, while a crumbling one with five parallels nearby is a nuisance, not
-          a catastrophe.
+          Infrastructure risk gets graded two ways. The asset-condition camp grades the parts: this
+          bridge is rated poor, that transformer is past its service life, here is the maintenance
+          backlog in dollars. The network-topology camp grades the shape: this corridor has no
+          alternative, that town hangs off a single line. The condition people are right that
+          physical state is real and fails in real weather. The topology people are right that a
+          brand-new bridge with no detour is still a single point of failure, while a crumbling one
+          with five parallels nearby is a nuisance, not a catastrophe.
         </p>
 
         <p>
-          Gravel sits on the topology side and tries to turn it into a number. Not "this bridge
-          is old" but "these regions have no topological alternative." Fragility is dependence,
-          scored: given a graph and a notion of failure, how badly does connectivity degrade,
-          which edges are load-bearing, and which nodes get stranded when those edges go.
+          Gravel sits on the topology side and tries to turn it into a number. Fragility is
+          dependence, scored: given a graph and a notion of failure, how badly does connectivity
+          degrade, which edges are load-bearing, and which nodes get stranded when those edges go.
         </p>
 
-        <figure class="article__figure"
-                style="--card-accent: var(--article-accent); --card-border: var(--page-text-mute); --card-text-strong: var(--page-text); --card-text: var(--page-text-mute); --card-pill: var(--page-rule);">
-          <svg class="gv-fig" viewBox="0 0 740 300" role="img"
-               aria-label="A network of two node clusters joined by one critical bridge edge. On the left the graph is intact; on the right the bridge has failed and the entire right-hand cluster is isolated.">
-            <style>
-              .gv-fig { width: 100%; height: auto; display: block; }
-              .gv-fig .e   { stroke: var(--card-border); stroke-width: 2.4; fill: none; }
-              .gv-fig .n   { fill: var(--card-accent); }
-              .gv-fig .hub { fill: var(--card-text-strong); }
-              .gv-fig .crit{ stroke: var(--card-accent); stroke-width: 5; fill: none; stroke-linecap: round; }
-              .gv-fig .dead{ stroke: var(--card-border); stroke-width: 3; stroke-dasharray: 4 7; opacity: 0.45; fill: none; }
-              .gv-fig .ie  { stroke: var(--card-border); stroke-width: 2.2; opacity: 0.35; fill: none; }
-              .gv-fig .in  { fill: var(--card-pill); stroke: var(--card-border); stroke-width: 2; }
-              .gv-fig .lab { fill: var(--card-text); font: 600 13px -apple-system, system-ui, sans-serif; }
-              .gv-fig .cap { fill: var(--card-text); opacity: 0.7; font: 700 11px -apple-system, system-ui, sans-serif; letter-spacing: 0.12em; }
-              .gv-fig .x   { stroke: var(--color-danger); stroke-width: 3.5; stroke-linecap: round; }
-            </style>
-            <g>
-              <text class="cap" x="22" y="24">INTACT: ONE CONNECTED GRAPH</text>
+        <figure class="article__figure article__figure--wide article__figure--panel">
+          <style>
+            .gv-fig p { font-size: 0.92rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.5rem; }
+            .gv-fig p span { display: block; font-weight: 400; font-size: 0.86rem; opacity: 0.85; }
+            .gv-fig .e { stroke: var(--page-text); opacity: 0.5; stroke-width: 2.2; }
+            .gv-fig .n { fill: var(--article-accent); }
+            .gv-fig .hub { fill: var(--page-text); }
+            .gv-fig .crit { stroke: var(--article-accent); stroke-width: 6; stroke-linecap: round; }
+            .gv-fig .dead { stroke: var(--page-text); stroke-width: 3; stroke-dasharray: 4 7; opacity: 0.4; }
+            .gv-fig .ie { stroke: var(--page-text); stroke-width: 2; opacity: 0.25; }
+            .gv-fig .in { fill: var(--page-bg); stroke: var(--page-text); stroke-width: 2; }
+            .gv-fig .x { stroke: var(--color-danger); stroke-width: 4; stroke-linecap: round; }
+            .gv-fig { gap: 2.5rem; }
+          </style>
+          <div class="fig-row fig-row--stack gv-fig">
+            <div>
+              <p>What routing sees <span>One connected graph</span></p>
+              <svg viewBox="24 46 334 200" role="img" aria-label="A network of two clusters joined by one highlighted link.">
               <line class="e" x1="55" y1="86" x2="110" y2="66"/>
               <line class="e" x1="55" y1="86" x2="45" y2="152"/>
               <line class="e" x1="110" y1="66" x2="105" y2="152"/>
@@ -194,7 +197,6 @@
               <line class="e" x1="105" y1="152" x2="175" y2="146"/>
               <line class="e" x1="130" y1="216" x2="175" y2="146"/>
               <line class="crit" x1="175" y1="146" x2="232" y2="146"/>
-              <text class="lab" x="203" y="132" text-anchor="middle" style="font-size:11px; fill: var(--card-text-strong);">critical edge</text>
               <line class="e" x1="232" y1="146" x2="282" y2="80"/>
               <line class="e" x1="232" y1="146" x2="292" y2="160"/>
               <line class="e" x1="282" y1="80" x2="332" y2="100"/>
@@ -216,10 +218,11 @@
               <circle class="n" cx="292" cy="160" r="7"/>
               <circle class="n" cx="336" cy="170" r="7"/>
               <circle class="n" cx="300" cy="228" r="7"/>
-            </g>
-            <line class="ie" x1="370" y1="40" x2="370" y2="262"/>
-            <g transform="translate(380,0)">
-              <text class="cap" x="22" y="24" style="fill: var(--color-danger); opacity: 0.85;">EDGE FAILS, RIGHT SIDE STRANDED</text>
+              </svg>
+            </div>
+            <div>
+              <p>What fragility sees <span>One closure, six places cut off</span></p>
+              <svg viewBox="24 46 334 200" role="img" aria-label="The same network with that link broken. The six points on the right are stranded.">
               <line class="e" x1="55" y1="86" x2="110" y2="66"/>
               <line class="e" x1="55" y1="86" x2="45" y2="152"/>
               <line class="e" x1="110" y1="66" x2="105" y2="152"/>
@@ -254,88 +257,87 @@
               <circle class="in" cx="292" cy="160" r="7"/>
               <circle class="in" cx="336" cy="170" r="7"/>
               <circle class="in" cx="300" cy="228" r="7"/>
-              <text class="lab" x="300" y="258" text-anchor="middle" style="fill: var(--color-danger);">6 nodes isolated</text>
-            </g>
-          </svg>
-          <figcaption>Two clusters joined by one edge. Routing sees a connected graph. Fragility sees the link whose loss strands everything behind it.</figcaption>
-        </figure>
-
-        <h2>Make it comparable</h2>
-
-        <p>
-          The whole point is comparison. A fragility score is only useful if New Hampshire's
-          number and Kansas's number mean the same thing, so you can rank them and act on the
-          ranking instead of a hunch. I ran isolation fragility for all 3,221 US counties. The
-          Great Plains came out most resilient (Kansas lowest, at 0.146): flat terrain,
-          rectangular road grids, redundancy everywhere. The mountain and coastal states came
-          out most fragile (New Hampshire highest, at 0.638): constrained geography forces
-          traffic through single corridors. And the mountain county this whole story starts in
-          scores worse than any state's average. Jackson County, North Carolina comes in at
-          0.673: the terrain telling you, in one number, that it never built you a second way
-          out.
-        </p>
-
-        <figure class="article__figure">
-          <iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, all 3,221 counties" loading="lazy" style="width:100%; aspect-ratio: 975 / 672; border:0; border-radius:10px;"></iframe>
-          <figcaption>Every US county, scored. Green is resilient; red is a closure away from cut off. The Great Plains hold together, the Appalachians and mountain West do not, and the western North Carolina mountains this story starts in sit in the red. Hover any county for its number.</figcaption>
+              </svg>
+            </div>
+          </div>
+          <figcaption>Two clusters joined by one edge, before and after it fails.</figcaption>
         </figure>
 
         <p class="pull">
           It does not tell you a bridge is old. It tells you which regions have no plan B.
         </p>
 
+        <h2>Make it comparable</h2>
+
         <p>
-          That is the kind of pattern the method exists to surface, and underneath it is really
-          a question about power: who can be cut off, and by the failure of what. Power, water,
-          telecom, and roads turn out to be the same math wearing different clothes — and
-          the math does not care which one you hand it.
+          The whole point is comparison. A fragility score is only useful if New Hampshire's
+          number and Kansas's number mean the same thing, so you can rank them and act on the
+          ranking instead of a hunch. So I ran isolation fragility for all 3,221 US counties.
+        </p>
+
+        <figure class="article__figure article__figure--wide">
+          <iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, all 3,221 counties" loading="lazy" style="width:100%; aspect-ratio: 975 / 672; border:0; border-radius:16px; display:block;"></iframe>
+          <figcaption>Every US county, scored. Green is resilient; red is a closure away from cut off. Hover any county for its number.</figcaption>
+        </figure>
+
+        <p>
+          The Great Plains came out most resilient, with Kansas lowest at 0.146: flat terrain,
+          rectangular road grids, redundancy everywhere. The mountain and coastal states came out
+          most fragile, with New Hampshire highest at 0.638, because constrained geography forces
+          traffic through single corridors. And the mountain county this whole story starts in
+          scores worse than any state's average. Jackson County, North Carolina comes in at 0.673:
+          the terrain telling you, in one number, that it never built you a second way out.
+        </p>
+
+        <p>
+          That is the kind of pattern the method exists to surface, and underneath it is a question
+          about power: who can be cut off, and by the failure of what. Electricity, water, telecom,
+          and roads all turn out to be the same math, and the math does not care which one you hand
+          it.
         </p>
 
         <h2>What I got wrong, and shipped anyway</h2>
 
         <p>
-          Version 2.1 of the location-fragility analysis was about four hundred times slower
-          than 2.2. Not a typo: 400×. The speedup did not come from more cores or a smaller
-          memory footprint. It came from running the whole thing backwards.
+          The first version of the location-fragility analysis was about four hundred times slower
+          than the one that replaced it. Not a typo: 400×. The speedup did not come from more cores
+          or a smaller memory footprint. It came from running the whole thing backwards.
         </p>
 
         <p>
           Fragility, mechanically, is a demolition. I take the road network and pull edges out
           one at a time, recomputing connectivity after each removal to see who just got
-          stranded. Version 2.1 did exactly that, in order, and it was honest and unusable at
-          national scale. What I had not noticed is an asymmetry buried in the
-          contraction-hierarchy index that makes the queries fast in the first place: pulling
-          an edge out forces a full re-evaluation of the tree, because a deletion can
-          invalidate shortcuts anywhere in it, while adding an edge back only triggers a small
-          incremental update right where it lands. Deletion is global and expensive. Insertion
-          is local and almost free. The two operations were doing the same work, and only one
-          of them was paying full price for it.
+          stranded. The first version did exactly that, in order, and it was honest and unusable at
+          national scale. What I had not noticed is an asymmetry. Pulling an edge out can invalidate
+          shortest paths anywhere, so it forces a full re-evaluation. Adding an edge back only
+          triggers a small update right where it lands. Deletion is global and expensive. Insertion
+          is local and almost free.
         </p>
 
         <p>
           So I stopped deleting. I pull out every edge I mean to remove up front, drop the
           network into its most-degraded state, then add them back one at a time and read the
           same measurements off in reverse. Identical sequence of network states, identical
-          fragility numbers, at a fraction of the cost, because every step is now a cheap
-          insertion instead of an expensive teardown. That is a 400× speedup I am only allowed
-          to be proud of if I also admit the first version earned it by doing the obvious thing
-          in the obvious, expensive direction.
+          fragility numbers, at a fraction of the cost. It is a speedup I am only allowed to be
+          proud of if I also admit the first version earned it by doing the obvious thing in the
+          obvious, expensive direction.
         </p>
 
         <p>
           Gravel is also deliberately not several things. It is not turn-by-turn navigation
-          (use OSRM). It is not a transit planner. And it assumes a static graph, because
-          contraction hierarchies do: no live traffic, no edges that change under you. Those are
-          real limits, not modesty. The moment your network is changing every second, this is
-          the wrong tool, and I would rather tell you that than hand you a fragility score that
-          is already stale.
+          (use OSRM). It is not a transit planner. And it assumes a static graph: no live traffic, no
+          edges that change under you. Those are real limits, not modesty. The moment your network
+          is changing every second, this is the wrong tool, and I would rather tell you that than
+          hand you a fragility score that is already stale.
         </p>
+
+        <h2>Try it on your own street</h2>
 
         <p>
           So here is the question I would actually want you to sit with. Pick a system you
           depend on (your commute, your power, the one road off your street) and ask not whether
-          it is in good repair, but whether it has an alternative. If the honest answer is no,
-          that is fragility, and now there is a way to put a number on it.
+          it is in good repair, but whether it has an alternative. If the answer is no, that is
+          fragility, and now there is a way to put a number on it.
         </p>
 
         <p>
@@ -357,10 +359,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/the-art-i-couldnt-draw/">Next: The art I couldn't draw →</a>
-      </nav>
+      <a class="article__next" href="/stories/the-art-i-couldnt-draw/" style="--article-accent: #A82BFF;">
+        <img src="/assets/cards/thallo-still.svg" alt="" width="88" height="88" style="view-transition-name: art-thallo">
+        <span>
+          <span class="article__next-label">Next story · Thallo</span>
+          <span class="article__next-title">The art I couldn't draw</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

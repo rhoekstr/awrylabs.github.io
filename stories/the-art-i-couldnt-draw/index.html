@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The art I couldn't draw">
   <meta property="og:description" content="The backstory behind Thallo: a first encounter with fractals at a high school math center, a lifelong love of art without much talent for making it, and a drawing toy that settles the difference.">
@@ -84,21 +84,25 @@
 
     <article class="article">
 
-      <a class="article__art" href="/thallo.html" aria-label="Thallo project page"><img src="/assets/cards/thallo-still.svg" alt="" width="88" height="88" style="view-transition-name: art-thallo"></a>
-      <p class="article__eyebrow">Backstory · Thallo</p>
-      <h1 class="article__title">The art I couldn't draw</h1>
-      <p class="article__standfirst">
-        I met fractals in high school and never got over them. Thallo is what happens when someone
-        who loves art, and is not much good at making it, finally does something about both.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Thallo</p>
+          <h1 class="article__title">The art I couldn't draw</h1>
+          <p class="article__standfirst">
+            I met fractals in high school and never got over them. Thallo is what happens when someone
+            who loves art, and is not much good at making it, finally does something about both.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">December 2026 · 4 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">December 2026 · 4 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/thallo.html" aria-label="Thallo project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/thallo-still.svg"><img src="/assets/cards/thallo.svg" alt="" width="224" height="224" style="view-transition-name: art-thallo"></picture></a>
+      </header>
 
       <div class="article__body">
 
@@ -112,11 +116,10 @@
         </p>
 
         <p>
-          I should also admit that I have not been particularly blessed as an artist. But an
-          appreciation of art and creativity has driven a lot of the rest of me: what I value, how
-          I think about design, why I fell for the subjects I fell for. That is a slightly awkward
-          combination, caring a great deal about beautiful things without being especially good at
-          making them.
+          I should also admit that I have not been particularly blessed as an artist. But a love of
+          art has driven a lot of the rest of me: what I value, how I think about design, why I fell
+          for the subjects I fell for. Caring a great deal about beautiful things without being
+          especially good at making them is a slightly awkward place to live.
         </p>
 
         <p>
@@ -150,11 +153,7 @@
           like you meant it.
         </p>
 
-        <p class="pull">
-          The rule belongs to everybody. The wobble is yours.
-        </p>
-
-        <figure class="article__figure">
+        <figure class="article__figure article__figure--wide">
           <img src="/assets/thallo/three-lines.webp" width="1368" height="904" loading="lazy"
                alt="Three simple red lines on top: a nearly straight stroke, a wiggle, and a small spiral. Below each, the pattern it grows into: a starburst, a twisting pinwheel, and a field of overlapping curls.">
           <figcaption>Three lines, one rule. Only the drawing changed.</figcaption>
@@ -165,6 +164,10 @@
           to stay recognizable in the result. The first copy is always your own line, exactly
           where you left it. It would have been easy to use the drawing as a seed and generate
           something slicker. But then it would be my picture with your fingerprints wiped off it.
+        </p>
+
+        <p class="pull">
+          The rule belongs to everybody. The wobble is yours.
         </p>
 
         <h2>The honest part</h2>
@@ -190,11 +193,11 @@
         <h2>Low stakes, on purpose</h2>
 
         <p>
-          Thallo is low-key and it is supposed to be fun. It doesn't teach you anything, keep score,
-          or know who you are. There are no words on the screen, because there is nothing you need
-          to be told. Underneath that is something I do care about: adding a little creativity to
-          the beauty that was already sitting in the mathematics, and getting back an image that
-          did not exist until you made it. If it sparks some joy, it worked.
+          Thallo is low-key, and it is supposed to be fun. It doesn't teach you anything, keep
+          score, or know who you are. There are no words on the screen, because there is nothing
+          you need to be told. Underneath that is something I do care about: adding a little
+          creativity to the beauty that was already sitting in the mathematics, and getting back an
+          image that did not exist until you made it. If it sparks some joy, it worked.
         </p>
 
         <p>
@@ -214,10 +217,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/the-problem-that-wouldnt-let-go/">Next: The problem that wouldn't let go →</a>
-      </nav>
+      <a class="article__next" href="/stories/the-problem-that-wouldnt-let-go/" style="--article-accent: #C75B2A;">
+        <img src="/assets/cards/kindling-still.svg" alt="" width="88" height="88" style="view-transition-name: art-kindling">
+        <span>
+          <span class="article__next-label">Next story · Kindling</span>
+          <span class="article__next-title">The problem that wouldn't let go</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

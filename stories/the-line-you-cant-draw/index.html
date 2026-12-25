@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The line you can't quite draw">
   <meta property="og:description" content="The backstory behind Morass: how power theory, national-security competition, and clustering algorithms turned out to be the same problem, and became a calm strategy game.">
@@ -84,21 +84,25 @@
 
     <article class="article">
 
-      <a class="article__art" href="/morass/" aria-label="Morass project page"><img src="/assets/cards/morass-still.svg" alt="" width="88" height="88" style="view-transition-name: art-morass"></a>
-      <p class="article__eyebrow">Backstory · Morass</p>
-      <h1 class="article__title">The line you can't quite draw</h1>
-      <p class="article__standfirst">
-        Power theory, national-security competition, and clustering algorithms turned out to be
-        the same problem. Morass is the calm game I built out of the overlap.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Morass</p>
+          <h1 class="article__title">The line you can't quite draw</h1>
+          <p class="article__standfirst">
+            Power theory, national-security competition, and clustering algorithms turned out to be
+            the same problem. Morass is the calm game I built out of the overlap.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">June 2026 · 6 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">June 2026 · 6 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/morass/" aria-label="Morass project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/morass-still.svg"><img src="/assets/cards/morass.svg" alt="" width="224" height="224" style="view-transition-name: art-morass"></picture></a>
+      </header>
 
       <div class="article__body">
 
@@ -112,8 +116,8 @@
         <p>
           In the first room I was thinking about power, the way I always do after a disaster, when
           a place reorganizes itself and you get to watch who ends up holding what. I read that
-          through Bourdieu and Foucault, and Foucault's microphysics of power, the idea that power
-          is not a thing you seize once but a field that runs through everything and has to be
+          through Bourdieu and Foucault. Foucault's microphysics of power, the idea that power is
+          not a thing you seize once but a field that runs through everything and has to be
           exercised everywhere at once, has been lodged in my head for years like a splinter I
           never wanted out.
         </p>
@@ -123,59 +127,53 @@
           the longer podcasts, thinking about stability and competition and how rarely either one
           resolves into a clean battle line. The hard truth there is that influence is malleable.
           A dictator and a revolutionary have the same problem: the ground they think they hold
-          needs constant tending and constant attention, and it slips anyway, almost always, no
-          matter how hard they press.
+          needs constant tending, and it slips anyway, almost always, no matter how hard they press.
         </p>
 
         <p>
           In the third room I was thinking about clustering algorithms, the unglamorous math of
           cutting a space into groups. Some methods force clean lines. Some insist every point
           belongs to exactly one cluster. Some let the regions bleed together until the boundary
-          is frankly a guess. That was the seam. Power, competition, and clustering are the same
-          problem wearing different clothes: all three are about where one side's claim gives way
-          to another's, and all three keep teaching the same lesson, that the line is never where
-          you assume, never still, and never clean.
+          is frankly a guess.
+        </p>
+
+        <p>
+          That was the seam. Power, competition, and clustering are one problem in three
+          vocabularies. All of them are about where one side's claim gives way to another's, and all
+          of them keep teaching the same lesson: the line is never where you assume, never still,
+          and never clean.
         </p>
 
         <p>
           I wanted to hand that over instead of explaining it, so I tried to fold it into a game,
-          with one rule about rules: there could barely be any. An organic learning curve, simple
-          at the surface the way Go is simple, nothing to study before you play. I love Go for
-          exactly that. But its grid of fixed intersections has always felt like a cage to me, a
-          lattice for someone who spends most of his time trying to rewrite the board. So I kept
-          the calm and threw out the lattice. What is left, once you do, is a border.
+          with one rule about rules: there could barely be any. Simple at the surface the way Go is
+          simple, nothing to study before you play. I love Go for exactly that. But its grid of
+          fixed intersections has always felt like a cage to me, and I spend most of my time trying
+          to rewrite the board. So I kept the calm and threw out the lattice. What is left, once you
+          do, is a border.
         </p>
 
         <h2>Two ways to own a board</h2>
 
         <p>
-          There are two traditions for territory in games, and each is half of the answer.
-          The capture tradition (Go, Reversi) draws hard edges: a stone is yours or theirs, a
-          group is alive or dead, the line is exact. The influence tradition (area control,
-          most wargames) draws soft ones: you project strength outward and the map is shaded
-          by who reaches where. The capture games are right that territory has to resolve, that
-          at some point the count is unambiguous. The influence games are right that until then,
-          a border is a balance of pressure, not a fence.
+          Games have two traditions for territory, and each has half of the answer. The capture
+          tradition (Go, Reversi) draws hard edges: a stone is yours or theirs, a group is alive or
+          dead, the line is exact. The influence tradition (area control, most wargames) draws soft
+          ones: you project strength outward and the map is shaded by who reaches where. The capture
+          games are right that territory has to resolve, that at some point the count is
+          unambiguous. The influence games are right that until then, a border is a balance of
+          pressure, not a fence.
         </p>
 
         <p>
           Morass holds both. After every move it reads the terrain and redraws the border as
           the place where your reach and your opponent's are equal, the waterline between two
           tides. While the game is live, that line is soft and it moves. When it stops moving,
-          it resolves, and the larger share of ground takes the match. Soft until it isn't — that
-          is the bog.
+          it resolves, and the larger share of ground takes the match.
         </p>
 
-        <h2>The name</h2>
-
-        <p>
-          It changed, so it is worth a note. It was Mire for a while, then Myre, until app-store
-          reality settled it: the names I wanted were taken. Morass turned out to be the better
-          word anyway. It is literally boundary ground, a bog where land and water stop being
-          distinct, which is the exact gradient the game runs on. But it carries the other meaning
-          too, the morass you are stuck in, the struggle that grows more tangled the longer you
-          are inside it. Both are the game. You are holding a line in ground that will not hold
-          still.
+        <p class="pull">
+          Soft until it isn't. That is the bog.
         </p>
 
         <h2>The terrain is not neutral</h2>
@@ -190,11 +188,28 @@
           whole time.
         </p>
 
-        <figure class="article__figure" style="text-align:center;">
-          <img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648"
-               style="max-width:300px; border-radius:20px; display:inline-block;"
-               alt="A Morass board where a cliff ridge bends the territory border around it.">
-          <figcaption>A cliff bends the border around it. The terrain decides where your reach can go.</figcaption>
+        <figure class="article__figure article__figure--wide article__figure--panel">
+          <style>
+            .mo-fig img { aspect-ratio: 760 / 1148; object-fit: cover; object-position: 50% 40.8%; border-radius: 14px; }
+            .mo-fig p { margin-top: 0.6rem; font-size: 0.86rem; line-height: 1.4; text-align: center; }
+            .mo-fig b { display: block; }
+            @media (max-width: 720px) { .mo-fig { gap: 0.5rem; } .mo-fig img { border-radius: 8px; } .mo-fig p { font-size: 0.8rem; } }
+          </style>
+          <div class="fig-row mo-fig">
+            <div>
+              <img src="/morass/screenshots/07-game-lake.webp" width="760" height="1648" loading="lazy" alt="A Morass board with a lake in the upper left. The border stops short along the water.">
+              <p><b>A lake</b> 33 to 31, you lead</p>
+            </div>
+            <div>
+              <img src="/morass/screenshots/08-game-river.webp" width="760" height="1648" loading="lazy" alt="The same pins on a board with a river running through the lower half.">
+              <p><b>A river</b> 34 to 32, you lead</p>
+            </div>
+            <div>
+              <img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648" loading="lazy" alt="The same pins on a board with a cliff cutting diagonally down the middle. The border turns ragged along it.">
+              <p><b>A cliff</b> 32 to 33, you trail</p>
+            </div>
+          </div>
+          <figcaption>The same fourteen pins, on three pieces of land. Nobody moved, and the cliff changed who is winning.</figcaption>
         </figure>
 
         <p>
@@ -208,9 +223,20 @@
 
         <p>
           Every game ends in a settle, and the settle is just a measurement. When the borders
-          stop moving, you count the share of ground. There is a small chart that tracks
-          ownership over the course of a match, the lead tightening and slipping, which is the
-          closest the game comes to showing you its own arithmetic.
+          stop moving, you count the share of ground. A small chart tracks ownership over the course
+          of a match, the lead tightening and slipping, which is the closest the game comes to
+          showing you its own arithmetic.
+        </p>
+
+        <h2>The name</h2>
+
+        <p>
+          It was Mire for a while, then Myre, until app-store reality settled it: the names I wanted
+          were taken. Morass turned out to be the better word anyway. It is literally boundary
+          ground, a bog where land and water stop being distinct, which is the exact gradient the
+          game runs on. It carries the other meaning too, the morass you are stuck in, the struggle
+          that grows more tangled the longer you are inside it. Both are the game. You are holding a
+          line in ground that will not hold still.
         </p>
 
         <h2>What I left out, and said so</h2>
@@ -229,13 +255,12 @@
         </p>
 
         <p>
-          I left it out, and I wrote exactly that on the product page, in those words. The
-          things Morass can do, it does: your pins and the opponent's are different shapes, not
-          just different colors, and the interface respects Dynamic Type, dark mode, and Reduce
-          Motion. The thing it cannot yet do, it does not pretend to do. The solo opponent gets
-          the same honesty. It scales to your skill and stays beatable at the very top, which is
-          a design choice and also an admission: I did not build a superhuman engine, and if I
-          had, it would make a worse game.
+          I left it out, and <a href="/morass/">the product page</a> says so. The things Morass can
+          do, it does: your pins and the opponent's are different shapes, not just different colors,
+          and the interface respects Dynamic Type, dark mode, and Reduce Motion. The thing it cannot
+          yet do, it does not pretend to do. The solo opponent gets the same treatment. It scales to
+          your skill and stays beatable at the very top, which is a design choice and also an
+          admission: I did not build a superhuman engine, and if I had, it would make a worse game.
         </p>
 
         <p>
@@ -251,10 +276,9 @@
         <p>
           There are no timers, no streak guilt, no energy that refills while you sleep. Put it
           down for a week and it will be exactly where you left it, which is the only kind of
-          patience I can reliably build into software. A morass is the ground where the line
-          you are trying to draw will not hold still. Play a few rounds and you start to see
-          your own line, the edge of what you can actually hold against what you only think you
-          have. So where is yours? Morass is out now on
+          patience I can reliably build into software. Play a few rounds and you start to see your
+          own line, the edge of what you can actually hold against what you only think you have.
+          So where is yours? Morass is out now on
           <a href="/morass/">iPhone, iPad, Mac, and Apple Watch</a>...
         </p>
 
@@ -269,10 +293,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/meaning-is-geometry/">Next: Meaning is geometry →</a>
-      </nav>
+      <a class="article__next" href="/stories/meaning-is-geometry/" style="--article-accent: #b8860b;">
+        <img src="/assets/cards/embeddings-still.svg" alt="" width="88" height="88" style="view-transition-name: art-embeddings">
+        <span>
+          <span class="article__next-label">Next story · Embedding Playground</span>
+          <span class="article__next-title">Meaning is geometry</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

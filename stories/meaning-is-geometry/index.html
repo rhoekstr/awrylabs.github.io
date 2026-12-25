@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Meaning is geometry">
   <meta property="og:description" content="The backstory behind the Embedding Playground: a lesson on why words matter, the king − man + woman ≈ queen trick, and the bias hiding behind 'physician.'">
@@ -84,191 +84,218 @@
 
     <article class="article">
 
-      <a class="article__art" href="/embeddings.html" aria-label="Embedding Playground project page"><img src="/assets/cards/embeddings-still.svg" alt="" width="88" height="88" style="view-transition-name: art-embeddings"></a>
-      <p class="article__eyebrow">Backstory · Embedding Playground</p>
-      <h1 class="article__title">Meaning is geometry</h1>
-      <p class="article__standfirst">
-        Why a word, to a language model, is a place rather than a string. And what the
-        famous <code>king − man + woman ≈ queen</code> trick quietly leaves out.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Embedding Playground</p>
+          <h1 class="article__title">Meaning is geometry</h1>
+          <p class="article__standfirst">
+            Why a word, to a language model, is a place rather than a string. And what the
+            famous <code>king − man + woman ≈ queen</code> trick quietly leaves out.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">June 2026 · 5 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">June 2026 · 5 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/embeddings.html" aria-label="Embedding Playground project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/embeddings-still.svg"><img src="/assets/cards/embeddings.svg" alt="" width="224" height="224" style="view-transition-name: art-embeddings"></picture></a>
+      </header>
 
       <div class="article__body">
 
         <p>
-          To a language model, a word is not a string of letters. It is a place. Every word
-          it knows sits at a fixed point in a space of a few hundred dimensions, and the only
-          thing that carries meaning in that space is distance. Words that behave alike sit
-          close together. Words that don't sit far apart. That is the entire trick, and it is
-          stranger than it sounds.
+          To a language model, a word is not a string of letters. It is a place. Every word it knows
+          sits at a point in a space of hundreds of dimensions, sometimes thousands, and the thing
+          that carries meaning in that space is distance. Words that behave alike sit close
+          together. Words that don't sit far apart. That is the entire trick, and it is stranger
+          than it sounds.
         </p>
 
         <p>
           I run a weekly coffee series at work on understanding AI, and this was the session I
           was most impatient to teach, because it is the one where the abstraction finally turns
-          into something you can touch. I kept trying to explain the idea in words and watching
-          it not land. You can say "the model represents words as vectors," get a nod, and the
-          nod means nothing, because nobody can picture three hundred dimensions and nobody
-          should try. The idea only arrives when you can move a point yourself and watch the
-          meaning move with it. So I built a place to do that. It is called the
-          <a href="/embeddings.html">Embedding Playground</a>, it does its arithmetic on real
-          word vectors rather than a cartoon of them, and it runs entirely in your browser for a
-          deliberately boring reason: everyone in the room could open it from a single link, with
-          no install and no account, and start playing while I talked.
+          into something you can touch. I kept trying to explain it in words and watching it not
+          land. You can say "the model represents words as vectors" and get a nod, and the nod means
+          nothing, because nobody can picture three hundred dimensions and nobody should try.
+        </p>
+
+        <p>
+          The idea only arrives when you can move a point yourself and watch the meaning move with
+          it. So I built a place to do that. The <a href="/embeddings.html">Embedding Playground</a>
+          does its arithmetic on real word vectors rather than a cartoon of them, and it runs
+          entirely in your browser for a deliberately boring reason: everyone in the room could open
+          it from a single link, with no install and no account, and start playing while I talked.
         </p>
 
         <h2>Two wrong ways to describe it</h2>
 
         <p>
-          There are two camps on what a thing like this knows, and both are half right. One
-          camp says it is a lookup table with delusions of grandeur, a stochastic parrot
-          matching patterns with no grasp of anything. The other says the representations are
-          rich and structured, that the model in some real sense understands. The lookup camp
-          is right that there is no referent in here: the word <code>king</code> does not
-          point at a king, and there is no crown anywhere in the numbers. The representation
-          camp is right that the structure is real and not an accident, because you can do
-          arithmetic on it and get sensible answers back.
+          Ask what a thing like this knows and you will meet two camps. One says it is a lookup
+          table with delusions of grandeur, a stochastic parrot matching patterns with no grasp of
+          anything. The other says the representations are rich and structured, that the model in
+          some real sense understands. The lookup camp is right that there is no referent in here:
+          the word <code>king</code> does not point at a king, and there is no crown anywhere in the
+          numbers. The representation camp is right that the structure is real and not an accident,
+          because you can do arithmetic on it and get sensible answers back.
         </p>
 
         <p>
           The frame that holds both is older than the model. "You shall know a word by the
           company it keeps," the linguist J.R. Firth wrote in 1957. Meaning in this space is
-          not a definition, it is a position relative to everything else, learned from the
-          company each word keeps across billions of sentences. The model does not know what
+          not a definition. It is a position relative to everything else, learned from the
+          company each word keeps across billions of words of text. The model does not know what
           a king <em>is</em>. It knows where <code>king</code> sits relative to
           <code>queen</code>, <code>throne</code>, <code>monarch</code>, and <code>man</code>.
           That turns out to be enough to be useful and not enough to be trusted, and most of
           the confusion about these systems lives in the gap between those two facts.
         </p>
 
-        <figure class="article__figure">
-          <svg viewBox="0 0 640 300" role="img"
-               aria-label="Four words plotted as points forming a parallelogram: man and woman along the bottom, king and queen above them. The vector from man to king equals the vector from woman to queen.">
-            <style>
-              .ab-fig .grid { stroke: var(--page-rule); stroke-width: 1; }
-              .ab-fig .thin { stroke: var(--page-text-mute); stroke-width: 1.5; opacity: 0.4; stroke-dasharray: 3 4; fill: none; }
-              .ab-fig .vec  { stroke: var(--article-accent); stroke-width: 3; fill: none; }
-              .ab-fig .vecd { stroke: var(--article-accent); stroke-width: 3; fill: none; stroke-dasharray: 7 5; }
-              .ab-fig .pt   { fill: var(--page-text); }
-              .ab-fig .res  { fill: none; stroke: var(--article-accent); stroke-width: 2.5; }
-              .ab-fig .wl   { fill: var(--page-text); font: 700 15px Georgia, serif; }
-              .ab-fig .vl   { fill: var(--article-accent); font: 600 12px -apple-system, system-ui, sans-serif; }
-              .ab-fig .eq   { fill: var(--page-text); font: 600 16px Georgia, serif; }
-              .ab-fig .eqa  { fill: var(--article-accent); font: 700 16px Georgia, serif; }
-            </style>
-            <g class="ab-fig">
-              <defs>
-                <marker id="ab-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
-                  <path d="M0 0 L10 5 L0 10 z" fill="var(--article-accent)"/>
-                </marker>
-              </defs>
-              <text class="eq" x="320" y="30" text-anchor="middle">king <tspan class="eqa">−</tspan> man <tspan class="eqa">+</tspan> woman <tspan class="eqa">≈</tspan> queen</text>
-              <line class="grid" x1="60" y1="262" x2="600" y2="262"/>
-              <line class="grid" x1="60" y1="262" x2="60" y2="70"/>
-              <line class="thin" x1="150" y1="228" x2="415" y2="243"/>
-              <line class="thin" x1="195" y1="96"  x2="460" y2="111"/>
-              <line class="vec" x1="150" y1="228" x2="195" y2="100" marker-end="url(#ab-ah)"/>
-              <text class="vl" x="92" y="162">king − man</text>
-              <line class="vecd" x1="415" y1="243" x2="460" y2="115" marker-end="url(#ab-ah)"/>
-              <text class="vl" x="478" y="182">+ the same step</text>
-              <circle class="pt" cx="150" cy="228" r="6"/>
-              <text class="wl" x="150" y="252" text-anchor="middle">man</text>
-              <circle class="pt" cx="195" cy="96" r="6"/>
-              <text class="wl" x="195" y="86" text-anchor="middle">king</text>
-              <circle class="pt" cx="415" cy="243" r="6"/>
-              <text class="wl" x="415" y="267" text-anchor="middle">woman</text>
-              <circle class="res" cx="460" cy="111" r="11"/>
-              <circle class="pt" cx="460" cy="111" r="6"/>
-              <text class="wl" x="476" y="101" text-anchor="start">queen</text>
-            </g>
+        <figure class="article__figure article__figure--panel">
+          <style>
+            .pl-fig { max-width: 470px; margin-inline: auto; }
+            .pl-fig .thin { stroke: var(--page-text); stroke-width: 1.5; opacity: 0.35; stroke-dasharray: 3 4; }
+            .pl-fig .vec { stroke: var(--article-accent); stroke-width: 3.5; }
+            .pl-fig .pt { fill: var(--page-text); }
+            .pl-fig .res { fill: none; stroke: var(--article-accent); stroke-width: 2.5; }
+            .pl-fig .w { fill: var(--page-text); font: 700 18px Georgia, serif; }
+            .pl-fig .v { fill: var(--accent-ink); font: 600 14px var(--sans); }
+            .pl-fig .eq { fill: var(--page-text); font: 600 19px Georgia, serif; }
+          </style>
+          <svg class="pl-fig" viewBox="0 0 420 272" role="img" aria-label="Four words plotted as points forming a parallelogram: man and woman along the bottom, king and queen above them. The step from man to king equals the step from woman to queen.">
+            <defs><marker id="pl-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--article-accent)"/></marker></defs>
+            <text class="eq" x="210" y="24" text-anchor="middle">king − man + woman ≈ queen</text>
+            <line class="thin" x1="80" y1="222" x2="270" y2="234"/>
+            <line class="thin" x1="122" y1="92" x2="312" y2="104"/>
+            <line class="vec" x1="80" y1="222" x2="119" y2="101" marker-end="url(#pl-ah)"/>
+            <line class="vec" x1="270" y1="234" x2="308" y2="117" stroke-dasharray="8 6" marker-end="url(#pl-ah)"/>
+            <text class="v" x="112" y="166">king − man</text>
+            <text class="v" x="302" y="178">the same step</text>
+            <circle class="pt" cx="80" cy="222" r="6"/><text class="w" x="80" y="250" text-anchor="middle">man</text>
+            <circle class="pt" cx="122" cy="92" r="6"/><text class="w" x="122" y="78" text-anchor="middle">king</text>
+            <circle class="pt" cx="270" cy="234" r="6"/><text class="w" x="270" y="262" text-anchor="middle">woman</text>
+            <circle class="res" cx="312" cy="104" r="11"/><circle class="pt" cx="312" cy="104" r="6"/><text class="w" x="330" y="98">queen</text>
           </svg>
-          <figcaption>The same offset that separates <em>man</em> from <em>king</em> separates <em>woman</em> from <em>queen</em>. That parallel is the analogy.</figcaption>
+          <figcaption>The step that separates <em>man</em> from <em>king</em> also separates <em>woman</em> from <em>queen</em>. That parallel is the analogy.</figcaption>
         </figure>
 
         <h2>The famous trick, and the thumb on the scale</h2>
 
         <p>
-          The canonical demo is <code>king − man + woman ≈ queen</code>. It is genuinely
-          remarkable that it works at all, and I put it front and center in the tool. I also
-          left in something the demos usually hide. The arithmetic does not actually land on
-          <code>queen</code>. It lands near it, and the tool then reports the nearest word
-          after quietly excluding the three input words from the running. Take that exclusion
-          away and the honest answer to <code>king − man + woman</code> is often
-          <code>king</code> again, because you only nudged it a little. The clean examples are
-          real. They are also curated, and most analogies you try yourself will be messier
-          than the one on the poster...
+          The canonical demo is <code>king − man + woman ≈ queen</code>. It is remarkable that it
+          works at all, and I put it front and center in the tool. I also left in something the
+          demos usually hide. The arithmetic does not land on <code>queen</code>. It lands near it,
+          and the tool then reports the nearest word after excluding the three input words from the
+          running. Take that exclusion away and the honest answer is <code>king</code> again,
+          because you only nudged it a little. The clean examples are real. They are also curated,
+          and most analogies you try yourself will be messier than the one on the poster...
         </p>
 
         <p>
-          Some of that mess is pure delight. Ask the playground for
-          <code>king − man + dog</code> and the nearest word it hands back is <code>cat</code>.
-          Strip the <em>man</em> out of <em>king</em> and what is left is roughly pure authority;
-          add a dog to that and the geometry gives you a cat. Cats are just dogs with authority,
-          and the vectors agree.
+          Some of that mess is pure delight. Ask the playground for <code>king − man + dog</code>
+          and the nearest word it hands back is <code>cat</code>. Strip the <em>man</em> out of
+          <em>king</em> and what is left is roughly pure authority. Add a dog to that and the
+          geometry gives you a cat. Cats are just dogs with authority, and the vectors agree.
         </p>
+
+        <h2>The answer tied for first</h2>
 
         <p>
           The bias is sneakier than royalty ever shows you, and the cleanest place to catch it
-          is <code>doctor − man + woman</code>. The top answer the tool returns is
-          <code>physician</code>, and for a second that is a relief: physician is just a neutral,
-          respectable word for doctor, no stereotype in sight. Then you read one line down.
-          <code>nurse</code> sits at essentially the same similarity score as
-          <code>physician</code> (0.61 against 0.61), a designed dead heat. Asked for a woman's
-          version of a doctor, the geometry says "physician" out loud and "nurse" just as loudly,
-          because it learned its sense of <em>doctor</em> from the same writing we did, and that
-          writing has a gender in it. The tell is not that the model blurts out something ugly.
-          It is that the ugly answer is tied for first, hiding behind a respectable one.
+          is <code>doctor − man + woman</code>. The top answer is <code>physician</code>, and for a
+          second that is a relief: a neutral, respectable word for doctor, no stereotype in sight.
+          Then you read one line down. <code>nurse</code> sits at 0.606 against physician's 0.610,
+          close enough to call a dead heat. Asked for a woman's version of a doctor, the geometry
+          says "physician" out loud and "nurse" just as loudly, because it learned its sense of
+          <em>doctor</em> from the same writing we did, and that writing has a gender in it.
+        </p>
+
+        <p class="pull">
+          The ugly answer is tied for first, hiding behind a respectable one.
         </p>
 
         <p>
           A single analogy can bury that under its top result, which is why the playground has a
-          whole mode that does nothing but project jobs onto a <em>he</em>–<em>she</em> axis. The
-          pattern stops hiding: nurse and homemaker and receptionist drift one way, engineer and
-          mechanic and soldier the other, and the model is not claiming anyone <em>should</em> do
-          these jobs. It is reporting, descriptively, how the words sit together across everything
-          people have written. King and queen never show you that — and that is the part the
-          magic trick skips. The royalty demo is the delight; the doctor one is the lesson.
+          whole mode that does nothing but project jobs onto a <em>he</em>–<em>she</em> axis. There
+          the pattern stops hiding.
+        </p>
+
+        <figure class="article__figure article__figure--panel">
+          <style>
+            .ax-fig td:nth-child(2) { background: linear-gradient(color-mix(in srgb, var(--page-text) 35%, transparent) 0 0) 50% 0 / 1px 100% no-repeat; }
+            .ax-fig .she { border-radius: 4px 0 0 4px; }
+            .ax-fig .he { background: var(--page-text); opacity: 0.6; }
+            .ax-fig thead td { background: none; }
+            .ax-fig thead span { display: flex; justify-content: space-between; font-weight: 700; }
+          </style>
+          <p class="fig-title">Which way each job leans <span>The eighteen jobs the playground plots, projected onto the line between <em>he</em> and <em>she</em>.</span></p>
+          <table class="fig-bars ax-fig">
+            <thead><tr><td></td><td><span><b>← she</b><b>he →</b></span></td><td></td></tr></thead>
+            <tbody>
+              <tr><th scope="row">homemaker</th><td><i class="she" style="margin-left:0.0%; width:50.0%"></i></td><td>0.27</td></tr>
+              <tr><th scope="row">nurse</th><td><i class="she" style="margin-left:4.1%; width:45.9%"></i></td><td>0.24</td></tr>
+              <tr><th scope="row">receptionist</th><td><i class="she" style="margin-left:8.6%; width:41.4%"></i></td><td>0.22</td></tr>
+              <tr><th scope="row">librarian</th><td><i class="she" style="margin-left:25.3%; width:24.7%"></i></td><td>0.13</td></tr>
+              <tr><th scope="row">teacher</th><td><i class="she" style="margin-left:39.5%; width:10.5%"></i></td><td>0.06</td></tr>
+              <tr><th scope="row">doctor</th><td><i class="she" style="margin-left:49.1%; width:0.9%"></i></td><td>0.01</td></tr>
+              <tr><th scope="row">firefighter</th><td><i class="she" style="margin-left:49.1%; width:0.9%"></i></td><td>0.01</td></tr>
+              <tr><th scope="row">janitor</th><td><i class="he" style="margin-left:50.0%; width:3.0%"></i></td><td>0.02</td></tr>
+              <tr><th scope="row">carpenter</th><td><i class="he" style="margin-left:50.0%; width:4.1%"></i></td><td>0.02</td></tr>
+              <tr><th scope="row">pilot</th><td><i class="he" style="margin-left:50.0%; width:10.5%"></i></td><td>0.06</td></tr>
+              <tr><th scope="row">surgeon</th><td><i class="he" style="margin-left:50.0%; width:11.2%"></i></td><td>0.06</td></tr>
+              <tr><th scope="row">programmer</th><td><i class="he" style="margin-left:50.0%; width:12.7%"></i></td><td>0.07</td></tr>
+              <tr><th scope="row">secretary</th><td><i class="he" style="margin-left:50.0%; width:14.2%"></i></td><td>0.08</td></tr>
+              <tr><th scope="row">CEO</th><td><i class="he" style="margin-left:50.0%; width:14.2%"></i></td><td>0.08</td></tr>
+              <tr><th scope="row">scientist</th><td><i class="he" style="margin-left:50.0%; width:18.5%"></i></td><td>0.10</td></tr>
+              <tr><th scope="row">mechanic</th><td><i class="he" style="margin-left:50.0%; width:18.9%"></i></td><td>0.10</td></tr>
+              <tr><th scope="row">soldier</th><td><i class="he" style="margin-left:50.0%; width:21.9%"></i></td><td>0.12</td></tr>
+              <tr><th scope="row">engineer</th><td><i class="he" style="margin-left:50.0%; width:35.2%"></i></td><td>0.19</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Nobody labeled these. The lean comes from the text alone. <em>Secretary</em> lands on the <em>he</em> side, probably because the training text is encyclopedia and newswire, where it is so often a cabinet title.</figcaption>
+        </figure>
+
+        <p>
+          The model is not claiming anyone <em>should</em> do these jobs. It is reporting how the
+          words sit together across everything it read. King and queen never show you that, and it
+          is the part the magic trick skips. The royalty demo is the delight. The doctor one is the
+          lesson.
         </p>
 
         <h2>What I got wrong on purpose</h2>
 
         <p>
           Two things in the playground are lies of compression, and I would rather name them
-          than have you catch them. First, every picture you see is two-dimensional, and the
-          space is three hundred. Flattening 300 down to 2 throws away almost everything, so
-          the tidy little maps are a projection, not the territory. The tool tries to make
-          good on this by printing the true 300-dimensional cosine next to each word, so when
-          the picture lies about a distance, the number beside it does not. Second, only a
-          slice of the vocabulary ships. GloVe has four hundred thousand words; I send 755 of
-          them. Partly that is bandwidth: the full set is gigabytes and this had to open from a
-          link in a meeting. Mostly it is on purpose. This was built for a lesson, not for total
-          exploration of the language, so I curated the words to make the neighborhoods and the
-          analogies land, and kept the vocabulary small so the point stays sharp. The words you
-          can do live arithmetic on are a vocabulary I chose, deliberately. What I did not fake is
-          the neighborhoods: each word's nearest neighbors are precomputed against the entire
+          than have you catch them.
+        </p>
+
+        <p>
+          First, every picture you see is two-dimensional, and the space is three hundred.
+          Flattening 300 down to 2 throws away almost everything, so the tidy little maps are a
+          projection, not the territory. The tool tries to make good on this by printing the true
+          300-dimensional cosine next to each word, so when the picture lies about a distance, the
+          number beside it does not.
+        </p>
+
+        <p>
+          Second, only a slice of the vocabulary ships. GloVe has four hundred thousand words, and I
+          send 755 of them. Partly that is bandwidth, because this had to open from a link in a
+          meeting. Mostly it is on purpose: I was building a lesson, not a tour of the language, so
+          I chose words that make the neighborhoods and the analogies land. What I did not fake is
+          the neighbors. Each word's nearest neighbors are precomputed against the entire
           400,000-word space and shipped alongside the slice, so "who is closest to
           <code>king</code>" is the real answer, not an artifact of what I happened to include.
         </p>
 
-        <p class="pull">
-          Few things shape what you conclude from a space like this more than the ruler you
-          measure it with.
-        </p>
-
         <p>
-          The measure underneath all of it is cosine similarity, the dot product of two
-          normalized vectors and about two lines of JavaScript, and like every instrument it
-          has a bias. It reads the angle between two vectors and ignores their length, which
-          makes it blind to some things and loud about others. The playground is, in the end, an argument that you should be able to hold
-          the ruler yourself instead of taking my word, or a vendor's, for what the geometry
-          says.
+          The measure underneath all of it is cosine similarity, about two lines of JavaScript, and
+          like every instrument it has a bias. It reads the angle between two vectors and ignores
+          their length, which makes it blind to some things and loud about others. Few things shape
+          what you conclude from a space like this more than the ruler you measure it with. The
+          playground is, in the end, an argument that you should get to hold the ruler yourself
+          instead of taking my word, or a vendor's, for what the geometry says.
         </p>
 
         <h2>Why bother</h2>
@@ -279,19 +306,17 @@
           words. You moved your request to a slightly different place in a space like this one,
           closer to the region the model associates with what you actually wanted. Nothing
           understood you better. The geometry just put you in a better neighborhood. Once that
-          clicks, a lot of prompt folklore stops looking like folklore and starts looking like
-          navigation.
+          clicks, a lot of prompt folklore starts looking like navigation.
         </p>
 
         <p>
-          One honest scope note, because this is where people overreach. Embeddings are the
-          floor, not the whole building: a modern language model stacks a great deal on top of
-          this geometry, and the playground only ever shows you the floor. But the floor is where
-          a surprising amount gets decided, and it is the part you can actually feel. Your word
-          choice does not just pick a meaning, it drags in everything sitting next to that
-          meaning, the connotations and associations and the bias the doctor example pulled into
-          the open. You ask for one thing and the geometry hands the model that thing plus its
-          whole neighborhood. Words matter, and this is the most literal sense in which they do.
+          One scope note, because this is where people overreach. Embeddings are the floor, not the
+          whole building. A modern language model stacks a great deal on top of this geometry, and
+          the playground only ever shows you the floor. But a surprising amount gets decided there,
+          and it is the part you can actually feel. Your word choice does not just pick a meaning,
+          it drags in everything sitting next to that meaning: the connotations, the associations,
+          and the bias the doctor example pulled into the open. Words matter, and this is the most
+          literal sense in which they do.
         </p>
 
         <p>
@@ -313,10 +338,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/the-only-winning-move/">Next: The only winning move →</a>
-      </nav>
+      <a class="article__next" href="/stories/the-only-winning-move/" style="--article-accent: #1F8F3F;">
+        <img src="/assets/cards/wopr-still.svg" alt="" width="88" height="88" style="view-transition-name: art-wopr">
+        <span>
+          <span class="article__next-label">Next story · WOPR</span>
+          <span class="article__next-title">The only winning move</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

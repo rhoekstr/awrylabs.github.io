@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The problem that wouldn't let go">
   <meta property="og:description" content="The backstory behind Kindling: the recommender-systems problem I once nearly did a PhD on, two months of not being able to leave it alone, and the unfashionable result that shallow, closed-form models still hold up.">
@@ -84,30 +84,33 @@
 
     <article class="article">
 
-      <a class="article__art" href="/kindling.html" aria-label="Kindling project page"><img src="/assets/cards/kindling-still.svg" alt="" width="88" height="88" style="view-transition-name: art-kindling"></a>
-      <p class="article__eyebrow">Backstory · Kindling</p>
-      <h1 class="article__title">The problem that wouldn't let go</h1>
-      <p class="article__standfirst">
-        I spent two months on a recommendation problem I couldn't put down. Like gear on a long hike,
-        the plain, unfashionable methods carried the load, and the clever ones mostly added to it.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · Kindling</p>
+          <h1 class="article__title">The problem that wouldn't let go</h1>
+          <p class="article__standfirst">
+            I spent two months on a recommendation problem I couldn't put down. Like gear on a long hike,
+            the plain, unfashionable methods carried the load, and the clever ones mostly added to it.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">June 2026 · 5 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">June 2026 · 5 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/kindling.html" aria-label="Kindling project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/kindling-still.svg"><img src="/assets/cards/kindling.svg" alt="" width="224" height="224" style="view-transition-name: art-kindling"></picture></a>
+      </header>
 
       <div class="article__body">
 
         <p>
           Last summer, at Rev.io, I took a quick pass at a recommendation feature. It shipped, it
-          worked, and it bothered me. Not because it was broken. Because it was unfinished. I had
-          reached for the obvious approach, gotten something plausible, and walked away with the
-          distinct sense that I had skipped the interesting part. That feeling sat there, quietly,
-          for the better part of a year.
+          worked, and it bothered me. I had reached for the obvious approach, gotten something
+          plausible, and walked away with the distinct sense that I had skipped the interesting
+          part. That feeling sat there for the better part of a year.
         </p>
 
         <p>
@@ -120,76 +123,138 @@
 
         <p>
           So a little over two months ago I finally sat down with it. What came out is a library
-          called <a href="/kindling.html">Kindling</a>. The announcement is about what it does. This
-          is about the part that actually mattered, which was not the shipping but the chewing.
+          called <a href="/kindling.html">Kindling</a>. The project page covers what it does. This
+          is about the part that mattered more to me, which was not the shipping but the chewing.
         </p>
 
         <h2>The chewing</h2>
 
         <p>
-          Two months, mostly at the edges of the day. 219 commits. 26 experiment branches. 168
-          benchmark runs across 13 datasets. 20 experiments written up in full, the failures filed
-          right beside the wins. The loop was always the same: have an idea, test it, watch the
-          numbers reject it, sit with why, come back the next day with another. Most nights it was
-          where my mind wandered whether I planned it or not. The shower, the walk, 11pm when I
-          should have been asleep.
+          Two months, mostly at the edges of the day. The loop was always the same: have an idea,
+          test it, watch the numbers reject it, sit with why, come back the next day with another.
+          Most nights it was where my mind wandered whether I planned it or not. The shower, the
+          walk, 11pm when I should have been asleep.
         </p>
+
+        <dl class="article__stats">
+          <div><dt>commits</dt><dd>219</dd></div>
+          <div><dt>experiment branches</dt><dd>26</dd></div>
+          <div><dt>benchmark runs</dt><dd>168</dd></div>
+          <div><dt>datasets</dt><dd>13</dd></div>
+        </dl>
 
         <p>
-          That is the real story of Kindling, more than any feature in it. Not a clever insight that
-          arrived whole, but a problem I could not put down, sanded smooth over sixty-odd days of
-          letting it marinate until it gave something up.
-        </p>
-
-        <p class="pull">
-          Have an idea, watch the numbers reject it, sit with why, come back the next day with
-          another. Let it marinate until it gives something up.
+          Twenty of those experiments got written up in full, the failures filed right beside the
+          wins. That is the real story of Kindling, more than any feature in it. No clever insight
+          arrived whole. There was a problem I could not put down, and sixty-odd days of chewing on
+          it until it gave something up.
         </p>
 
         <h2>Two camps, both half right</h2>
 
         <p>
-          Modern recommendation has two camps, and each is half right. One says capacity wins: give
-          a deep model enough data and it will learn structure no hand-built feature can match. The
-          other says most of the real value still lives in a handful of classical, closed-form
-          methods that have been quietly strong for a decade. The deep camp is right when the data
-          is rich. The classical camp is right that most real catalogs are not rich. They are
-          sparse, cold, and full of users you have barely seen.
+          Modern recommendation has two camps. One says capacity wins: give a deep model enough data
+          and it will learn structure no hand-built feature can match. The other says most of the
+          real value still lives in a handful of classical, closed-form methods that have been strong
+          for a decade without making a fuss about it. The deep camp is right when the data is rich.
+          The classical camp is right that most real catalogs are not rich. They are sparse, cold,
+          and full of users you have barely seen.
         </p>
 
         <p>
           The frame that holds both sits one level up: stop picking a model, and start matching the
           model to the regime the data is actually in. That is the whole design of Kindling. It
           reads the shape of your interactions when it fits, and turns on only the machinery the
-          data can support. A closed-form base for small catalogs, cooccurrence for large ones;
-          trend, sequential, and user-collaborative channels that each switch on by a measurable
-          property rather than a config flag you would have to guess at. Cold start is the baseline,
-          not a bolt-on. Repeat buying is first-class, because on grocery and retail data,
+          data can support. Small catalogs get a closed-form base, large ones get cooccurrence.
+          Trend, sequential, and user-collaborative channels each switch on by a measurable property
+          of the data rather than a config flag you would have to guess at. Cold start is the
+          baseline, not a bolt-on. Repeat buying is first-class, because on grocery and retail data,
           suppressing it throws away real accuracy.
         </p>
 
         <h2>What the chewing gave up</h2>
 
         <p>
-          What surfaced surprised me, and I will own the assumption it corrected. I had quietly
-          filed the shallow, closed-form methods under obsolete, the kind of thing you learn for
-          context before moving on to the real models. Assembled with care and measured honestly,
-          they go toe to toe with the approaches I had assumed buried them. Full-ranking NDCG@10 of
-          0.293 on MovieLens-1M, the strongest personalized model on all four headline datasets,
-          beating implicit ALS everywhere. On grocery data where people genuinely rebuy, the gap
-          stops being polite: Dunnhumby at 0.48 against about 0.05 for every baseline. And the same
-          gate that turns that win on refuses the false version of it on Steam, where a re-log is a
-          replay, not a repurchase.
+          The result surprised me, and I will own the assumption it corrected. I had filed the
+          shallow, closed-form methods under obsolete, the kind of thing you learn for context
+          before moving on to the real models. Assembled with care and measured honestly, they go
+          toe to toe with the approaches I had assumed buried them. Kindling scores a full-ranking
+          NDCG@10 of 0.293 on MovieLens-1M, it is the strongest personalized model on all four
+          headline datasets, and it beats implicit ALS on every one.
         </p>
 
         <p>
-          None of that is a single headline number, which is the point. There is a
-          <a href="/kindling.html">live chart on the Kindling page</a> that lets you watch each
-          model's accuracy grow from cold to warm, dataset by dataset. On some discovery catalogs,
-          plain popularity is a stubborn cold-start baseline that takes real history to beat, and I
-          left that in plain view. A benchmark you can only read in your own favor is not a
-          benchmark. The negative results are in the repo for the same reason. They are half the
-          value.
+          On grocery data, where people actually rebuy, the gap stops being polite: 0.48 on
+          Dunnhumby, against about 0.05 for the best baseline. And the same gate that turns that win
+          on refuses the false version of it on Steam, where a re-log is a replay, not a repurchase.
+        </p>
+
+        <figure class="article__figure article__figure--panel">
+          <p class="fig-title">Accuracy as the history fills in <span>Dunnhumby grocery data. NDCG@10 against the share of purchase history each model gets to see.</span></p>
+          <style>
+            .kd-fig .g { stroke: var(--page-text); opacity: 0.14; }
+            .kd-fig .t { fill: var(--page-text); opacity: 0.8; font: 14px var(--sans); }
+            .kd-fig .n { fill: var(--page-text); font: 700 15px var(--sans); }
+            .kd-fig path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+            .kd-fig .k { stroke: var(--article-accent); stroke-width: 3; }
+            .kd-fig .kd { fill: var(--article-accent); stroke: var(--page-bg); stroke-width: 2; }
+            .kd-fig .p { stroke: var(--page-text); stroke-width: 2; opacity: 0.75; }
+            .kd-fig .pd { fill: var(--page-text); stroke: var(--page-bg); stroke-width: 1.5; }
+            .kd-fig .b { stroke: var(--page-text); stroke-width: 1.6; opacity: 0.35; }
+            @media (max-width: 720px) { .kd-fig .t { font-size: 23px; } .kd-fig .n { font-size: 23px; } }
+          </style>
+          <svg class="kd-fig" viewBox="-12 0 700 334" role="img" aria-label="Line chart. With 1% of the history, plain popularity leads at 0.23 and Kindling scores 0.16. The lines cross by 8% of the history. With all of it, Kindling reaches 0.48 while the four baselines sit between 0.03 and 0.05.">
+            <line class="g" x1="46" y1="300.0" x2="548" y2="300.0"/><text class="t" x="38" y="305.0" text-anchor="end">0</text>
+            <line class="g" x1="46" y1="159.0" x2="548" y2="159.0"/><text class="t" x="38" y="164.0" text-anchor="end">0.25</text>
+            <line class="g" x1="46" y1="18.0" x2="548" y2="18.0"/><text class="t" x="38" y="23.0" text-anchor="end">0.5</text>
+            <text class="t" x="46.0" y="326" text-anchor="start">1%</text>
+            <text class="t" x="297.0" y="326" text-anchor="middle">10%</text>
+            <text class="t" x="548.0" y="326" text-anchor="end">100%</text>
+            <path class="b" d="M46.0 262.9 L121.6 245.0 L197.1 228.9 L272.7 227.5 L341.2 239.3 L416.8 258.9 L472.4 266.5 L516.6 275.3 L548.0 280.5"/>
+            <path class="b" d="M46.0 260.4 L121.6 254.8 L197.1 248.7 L272.7 246.3 L341.2 244.8 L416.8 248.5 L472.4 258.8 L516.6 265.7 L548.0 270.7"/>
+            <path class="b" d="M46.0 298.5 L121.6 297.1 L197.1 273.8 L272.7 228.4 L341.2 228.9 L416.8 247.9 L472.4 260.0 L516.6 268.9 L548.0 274.2"/>
+            <path class="p" d="M46.0 172.1 L121.6 181.1 L197.1 199.2 L272.7 221.3 L341.2 237.8 L416.8 258.6 L472.4 269.2 L516.6 275.2 L548.0 279.8"/>
+            <circle class="pd" cx="46.0" cy="172.1" r="4"><title>Popularity, 1% of history: 0.227</title></circle>
+            <circle class="pd" cx="121.6" cy="181.1" r="4"><title>Popularity, 2% of history: 0.211</title></circle>
+            <circle class="pd" cx="197.1" cy="199.2" r="4"><title>Popularity, 4% of history: 0.179</title></circle>
+            <circle class="pd" cx="272.7" cy="221.3" r="4"><title>Popularity, 8% of history: 0.140</title></circle>
+            <circle class="pd" cx="341.2" cy="237.8" r="4"><title>Popularity, 15% of history: 0.110</title></circle>
+            <circle class="pd" cx="416.8" cy="258.6" r="4"><title>Popularity, 30% of history: 0.073</title></circle>
+            <circle class="pd" cx="472.4" cy="269.2" r="4"><title>Popularity, 50% of history: 0.055</title></circle>
+            <circle class="pd" cx="516.6" cy="275.2" r="4"><title>Popularity, 75% of history: 0.044</title></circle>
+            <circle class="pd" cx="548.0" cy="279.8" r="4"><title>Popularity, 100% of history: 0.036</title></circle>
+            <path class="k" d="M46.0 211.5 L121.6 199.2 L197.1 202.5 L272.7 119.7 L341.2 89.5 L416.8 59.6 L472.4 46.1 L516.6 36.7 L548.0 30.4"/>
+            <circle class="kd" cx="46.0" cy="211.5" r="5"><title>Kindling, 1% of history: 0.157</title></circle>
+            <circle class="kd" cx="121.6" cy="199.2" r="5"><title>Kindling, 2% of history: 0.179</title></circle>
+            <circle class="kd" cx="197.1" cy="202.5" r="5"><title>Kindling, 4% of history: 0.173</title></circle>
+            <circle class="kd" cx="272.7" cy="119.7" r="5"><title>Kindling, 8% of history: 0.320</title></circle>
+            <circle class="kd" cx="341.2" cy="89.5" r="5"><title>Kindling, 15% of history: 0.373</title></circle>
+            <circle class="kd" cx="416.8" cy="59.6" r="5"><title>Kindling, 30% of history: 0.426</title></circle>
+            <circle class="kd" cx="472.4" cy="46.1" r="5"><title>Kindling, 50% of history: 0.450</title></circle>
+            <circle class="kd" cx="516.6" cy="36.7" r="5"><title>Kindling, 75% of history: 0.467</title></circle>
+            <circle class="kd" cx="548.0" cy="30.4" r="5"><title>Kindling, 100% of history: 0.478</title></circle>
+            <text class="n" x="562" y="28.4">Kindling</text><text class="t" x="562" y="50.4">0.48</text>
+            <text class="n" x="562" y="267.7">Baselines</text><text class="t" x="562" y="289.7">0.03–0.05</text>
+            <text class="n" x="50.0" y="150.0">Popularity</text>
+          </svg>
+          <figcaption>Popularity wins until about 4% of the history is in. Then the reorder signal arrives. The unlabeled gray lines are cooccurrence, implicit ALS, and item-kNN.</figcaption>
+        </figure>
+
+        <p>
+          None of that is a single headline number, which is the point. Look at the left edge of
+          that chart, where plain popularity is winning. On a cold catalog it is a stubborn baseline
+          that takes real history to beat, and I left that in plain view. The
+          <a href="/kindling.html">live chart on the Kindling page</a> shows the same thing dataset
+          by dataset, including a couple where Kindling does not
+          come out on top.
+        </p>
+
+        <p class="pull">
+          A benchmark you can only read in your own favor is not a benchmark.
+        </p>
+
+        <p>
+          The negative results are in the repo for the same reason. They are half the value.
         </p>
 
         <h2>A solid, unglamorous choice</h2>
@@ -202,10 +267,10 @@
 
         <p>
           I ship most things because I want them to exist in the world. This one I built because it
-          would not let me go, and because a path I had talked myself out of, once, turned out to
+          would not let me go, and because a path I had once talked myself out of turned out to
           still want walking. It is open source, Apache 2.0, at
           <a href="https://github.com/rhoekstr/kindling" target="_blank" rel="noopener">github.com/rhoekstr/kindling</a>.
-          If you have a cold catalog, I would genuinely like to know what has held up on it...
+          If you have a cold catalog, I would like to know what has held up on it...
         </p>
 
       </div>
@@ -219,10 +284,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/the-line-you-cant-draw/">Next: The line you can't quite draw →</a>
-      </nav>
+      <a class="article__next" href="/stories/the-line-you-cant-draw/" style="--article-accent: #B5532A;">
+        <img src="/assets/cards/morass-still.svg" alt="" width="88" height="88" style="view-transition-name: art-morass">
+        <span>
+          <span class="article__next-label">Next story · Morass</span>
+          <span class="article__next-title">The line you can't quite draw</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 

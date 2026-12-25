@@ -20,6 +20,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.
 - A story's title, date and read time also live in `stories/index.html`, `stories/feed.xml`, and (newest four) the home page's "The stories behind them".
+- Story figures use shared classes in `assets/blog.css`: `article__figure--wide`, `article__figure--panel`, `fig-row` (side by side, stacks on phones), `fig-bars` (bars as a real table), `article__stats`. Prefer HTML text over small SVG labels, which become unreadable on a phone.
 - Versions and dates in `data-stat` spans are filled in daily by the "Refresh project stats" workflow; GitHub switches it off after a long quiet spell, so check it's enabled.
 
 ## Run / deploy

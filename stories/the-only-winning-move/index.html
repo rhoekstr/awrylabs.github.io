@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="/assets/awry.css?v=14">
-  <link rel="stylesheet" href="/assets/blog.css?v=3">
+  <link rel="stylesheet" href="/assets/blog.css?v=4">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The only winning move">
   <meta property="og:description" content="The backstory behind WOPR: an AI that can build tic-tac-toe but can't play it, a WarGames homage, and a nuclear war sim whose best ending is not playing.">
@@ -84,158 +84,165 @@
 
     <article class="article">
 
-      <a class="article__art" href="/wopr.html" aria-label="WOPR project page"><img src="/assets/cards/wopr-still.svg" alt="" width="88" height="88" style="view-transition-name: art-wopr"></a>
-      <p class="article__eyebrow">Backstory · WOPR</p>
-      <h1 class="article__title">The only winning move</h1>
-      <p class="article__standfirst">
-        I built a nuclear war simulator whose most common ending is the one where nobody wins.
-        That was the point.
-      </p>
+      <header class="article__head">
+        <div>
+          <p class="article__eyebrow">Backstory · WOPR</p>
+          <h1 class="article__title">The only winning move</h1>
+          <p class="article__standfirst">
+            I built a nuclear war simulator whose most common ending is the one where nobody wins.
+            That was the point.
+          </p>
 
-      <div class="article__byline">
-        <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
-        <span class="article__byline-who">
-          <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
-          <span class="article__byline-meta">May 2026 · 5 min read</span>
-        </span>
-      </div>
+          <div class="article__byline">
+            <img class="article__avatar" src="/assets/robert-hoekstra.jpg" width="44" height="44" alt="Robert Hoekstra">
+            <span class="article__byline-who">
+              <a class="article__byline-name" href="/me/">Robert Hoekstra</a>
+              <span class="article__byline-meta">May 2026 · 5 min read</span>
+            </span>
+          </div>
+        </div>
+        <a class="article__art" href="/wopr.html" aria-label="WOPR project page"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img src="/assets/cards/wopr.svg" alt="" width="224" height="224" style="view-transition-name: art-wopr"></picture></a>
+      </header>
 
       <div class="article__body">
 
         <p>
-          I found out at a playground that the same AI which would help me build this whole
-          thing cannot actually play tic-tac-toe. My kid was off with friends, I was bored, so I
-          tried to get Claude to play a game with me in a chat window. It was genuinely terrible,
-          and not at strategy: it lost track of whose turn it was and missed a three-in-a-row
-          already sitting on the board. That is less of a dunk than it sounds. A large language
-          model is a language engine, and tic-tac-toe is spatial, strategic reasoning wearing a
-          thin coat of words. I was asking the wrong organ to do the job.
+          I found out at a playground that the same AI that would help me build this whole thing
+          cannot actually play tic-tac-toe. My kid was off with friends, I was bored, so I tried to
+          get Claude to play a game with me in a chat window. It was terrible, and not at strategy:
+          it lost track of whose turn it was and missed a three-in-a-row already sitting on the
+          board. That is less of a dunk than it sounds. A large language model is a language engine,
+          and tic-tac-toe is spatial, strategic reasoning wearing a thin coat of words. I was asking
+          the wrong organ to do the job.
         </p>
 
         <p>
-          The same model is genuinely good at programming, though, so within a few minutes the
-          bored experiment flipped. Instead of playing tic-tac-toe with an AI that couldn't, I
-          was building one with an AI that could, and then we kept going: Connect Four, Dots and
-          Boxes, Go, each its own small app. The real spark came when I had the thing playing
-          tic-tac-toe against itself and recognized the scene. That is the exact ending of
-          <em>WarGames</em>, the 1983 film where a military computer learns the futility of
-          nuclear war by playing tic-tac-toe against itself until it sees the game cannot be won.
-          Who doesn't love a good 1980s reference. So I built WOPR: stupid, pointless, and fun
-          precisely because it is both.
+          The same model is very good at programming, though, so within a few minutes the bored
+          experiment flipped. Instead of playing tic-tac-toe with an AI that couldn't, I was
+          building one with an AI that could, and then we kept going: Connect Four, Dots and
+          Boxes, Go.
+        </p>
+
+        <p>
+          The real spark came when I had the thing playing tic-tac-toe against itself and recognized
+          the scene. That is the ending of <em>WarGames</em>, the 1983 film where a military
+          computer learns the futility of nuclear war by playing tic-tac-toe against itself until it
+          sees the game cannot be won. Who doesn't love a good 1980s reference? So I built
+          <a href="/wopr.html">WOPR</a>: stupid, pointless, and fun precisely because it is both.
         </p>
 
         <p>
           WOPR is five turn-based games on one menu. Four are honest classics. The fifth is
           Global Thermonuclear War, and it is where the toy turned into something I cared about
           getting right. The most interesting ending in it is the one where nothing happens: both
-          sides stand down, the missiles stay in their silos, the screen tells you the war is
+          sides stand down, the missiles stay in their silos, and the screen tells you the war is
           over because nobody started it. I spent more time on that ending than on any of the
-          ways to win, because I wanted it to teach the same lesson the movie does — not by
-          lecturing but by being played.
+          ways to win, because I wanted it to teach the lesson the movie does, by being played
+          rather than by lecturing.
         </p>
 
         <h2>The hard part was the fun</h2>
 
         <p>
-          Nuclear war is not a fun subject, and that was the actual design problem. A game
-          still has to be a game. If it is not fun nobody plays it, and a lesson nobody plays
-          is a pamphlet with extra steps. Push the other way, make it pure spectacle, and the
-          fun curdles into flippancy: apocalypse as an arcade shooter, all the weight gone. So
-          the job was never to choose between serious and fun. It was to find genuine fun
-          inside the most serious thing I could name, and then trust the gravity to arrive on
-          its own, through the playing, the way it does in the film. Make it worth playing
-          first. Let it mean something second. You cannot force the seriousness; you can only
+          Nuclear war is not a fun subject, and that was the actual design problem. If the game is
+          not fun nobody plays it, and a lesson nobody plays is a pamphlet with extra steps. Push
+          the other way, make it pure spectacle, and the fun curdles into flippancy: apocalypse as
+          an arcade shooter, all the weight gone.
+        </p>
+
+        <p>
+          So the job was never to choose between serious and fun. It was to find real fun inside the
+          most serious thing I could name, and then trust the gravity to arrive on its own, through
+          the playing, the way it does in the film. You cannot force the seriousness. You can only
           earn it by making someone want to take the next turn.
         </p>
 
         <p>
-          So the war is real. Each side has a nuclear triad: silos, missile submarines, and
+          So the war plays by rules. Each side has a nuclear triad: silos, missile submarines, and
           bombers, each with different rules for what can target them and what can shoot their
-          missiles down. A round runs as a five-phase machine, launches then intercepts then
-          resolution, and resolution preempts a struck silo before it can fire. That one detail
-          means a first strike can actually work, which is part of the horror. Six CPU
-          personalities encode six theories of how power behaves, from a first-strike doctrine
-          that launches 95% of the time to a de-escalatory one that launches 10% and aims for
-          empty ground when it has to fire at all.
+          missiles down. A round runs in five phases, and the last one resolves a hit on a silo
+          before that silo can fire. That one detail means a first strike can actually work, which
+          is part of the horror. Six CPU personalities encode six theories of how power behaves,
+          from a first-strike doctrine that launches 95% of the time to a de-escalatory one that
+          launches 10% and aims for empty ground when it has to fire at all.
         </p>
 
-        <figure class="article__figure"
-                style="background:#000900; border-radius:12px; padding:1.3rem 1.1rem 1.1rem;
-                       --card-accent:#00ff41; --card-text-strong:#00ff41; --card-text:#a8eeb4;
-                       --card-surface:#001a08; --card-border:#00aa30;">
-          <svg class="wp-fig" viewBox="0 0 760 168" role="img"
-               aria-label="The five-phase round loop: US launch, then RU launch, then US intercept, then RU intercept, then resolve, which loops back to the start of the next round.">
-            <style>
-              .wp-fig { width: 100%; height: auto; display: block; }
-              .wp-fig .box { fill: var(--card-surface); stroke: var(--card-accent); stroke-width: 1.5; }
-              .wp-fig .ph  { fill: var(--card-text-strong); font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; }
-              .wp-fig .arr { stroke: var(--card-accent); stroke-width: 2; fill: none; }
-              .wp-fig .loop{ stroke: var(--card-accent); stroke-width: 2; fill: none; stroke-dasharray: 5 4; opacity: 0.8; }
-              .wp-fig .lol { fill: var(--card-text); opacity: 0.85; font: 600 11px ui-monospace, monospace; }
-            </style>
-            <defs>
-              <marker id="wp2-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--card-accent)"/>
-              </marker>
-            </defs>
-            <g>
-              <rect class="box" x="8"   y="40" width="128" height="44" rx="7"/>
-              <text class="ph" x="72"  y="67" text-anchor="middle">us_launch</text>
-              <rect class="box" x="164" y="40" width="128" height="44" rx="7"/>
-              <text class="ph" x="228" y="67" text-anchor="middle">ru_launch</text>
-              <rect class="box" x="320" y="40" width="140" height="44" rx="7"/>
-              <text class="ph" x="390" y="67" text-anchor="middle">us_intercept</text>
-              <rect class="box" x="488" y="40" width="140" height="44" rx="7"/>
-              <text class="ph" x="558" y="67" text-anchor="middle">ru_intercept</text>
-              <rect class="box" x="656" y="40" width="96" height="44" rx="7"/>
-              <text class="ph" x="704" y="67" text-anchor="middle">resolve</text>
-            </g>
-            <line class="arr" x1="136" y1="62" x2="160" y2="62" marker-end="url(#wp2-ah)"/>
-            <line class="arr" x1="292" y1="62" x2="316" y2="62" marker-end="url(#wp2-ah)"/>
-            <line class="arr" x1="460" y1="62" x2="484" y2="62" marker-end="url(#wp2-ah)"/>
-            <line class="arr" x1="628" y1="62" x2="652" y2="62" marker-end="url(#wp2-ah)"/>
-            <path class="loop" d="M704 84 L704 132 L72 132 L72 88" marker-end="url(#wp2-ah)"/>
-            <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos preempted</text>
-          </svg>
-          <figcaption style="color: var(--card-text);">One round, five phases. Resolution preempts struck silos, then adjusts DEFCON. Then it loops.</figcaption>
+        <figure class="article__figure article__figure--wide wp-fig">
+          <style>
+            .wp-fig { padding: 1.6rem; background: #000900; border-radius: 20px; color: #a8eeb4; }
+            .wp-fig ol { display: flex; list-style: none; padding: 0; margin: 0; gap: 1.6rem; font: 700 0.86rem ui-monospace, "SF Mono", Menlo, monospace; }
+            .wp-fig li { position: relative; flex: 1; padding: 0.9rem 0.4rem; text-align: center; color: #00ff41; background: #001a08; border: 1.5px solid #00aa30; border-radius: 9px; }
+            .wp-fig li + li::before { content: "→"; position: absolute; left: -1.35rem; }
+            .wp-fig .again { margin-top: 1rem; text-align: center; font: 600 0.84rem ui-monospace, "SF Mono", Menlo, monospace; }
+            .article__figure.wp-fig figcaption, .wp-fig .fig-title { color: #a8eeb4; }
+            .wp-fig .fig-title { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #00ff41; }
+            .wp-fig .fig-bars i { background: #00aa30; }
+            .wp-fig .fig-bars .top i { background: #00ff41; }
+            .wp-fig .fig-bars .top { font-weight: 700; color: #00ff41; }
+            .wp-fig .fig-bars i { height: 1.15rem; }
+            .wp-fig .fig-bars th, .wp-fig .fig-bars td { padding-block: 0.4rem; }
+            @media (max-width: 720px) {
+              .wp-fig { padding: 1.1rem; }
+              .wp-fig ol { flex-direction: column; gap: 1.5rem; }
+              .wp-fig li { padding: 0.55rem; }
+              .wp-fig li + li::before { content: "↓"; left: 0; right: 0; top: -1.45rem; }
+            }
+          </style>
+          <ol>
+            <li>US launch</li><li>RU launch</li><li>US intercept</li><li>RU intercept</li><li>resolve</li>
+          </ol>
+          <p class="again">↺ DEFCON adjusts, next round</p>
+          <figcaption>One round, five phases. A silo hit in a round never gets its shot off.</figcaption>
         </figure>
 
         <h2>What the simulation believes</h2>
 
         <p>
-          I let the CPU play itself thousands of times to see what the system actually believes,
-          as opposed to what I hoped it would. At the current settings: about 43% of games end
-          conclusively, about 45% end in a negotiated peace through DEFCON de-escalation, and
-          about 13% stall into a silo stalemate. The average game lasts four rounds.
+          I let the CPU play itself to see what the system actually believes, as opposed to what I
+          hoped it would. Two hundred games at the current settings, averaging four rounds each:
+        </p>
+
+        <figure class="article__figure wp-fig">
+          <p class="fig-title">How 200 wars ended</p>
+          <table class="fig-bars">
+            <tbody>
+              <tr class="top"><th scope="row">Peace</th><td><i style="width:100%"></i></td><td>45%</td></tr>
+              <tr><th scope="row">War, decided</th><td><i style="width:95.6%"></i></td><td>43%</td></tr>
+              <tr><th scope="row">Stalemate</th><td><i style="width:28.9%"></i></td><td>13%</td></tr>
+            </tbody>
+          </table>
+          <figcaption>CPU against CPU. "Decided" means one side won or both were destroyed. Figures are rounded.</figcaption>
+        </figure>
+
+        <p>
+          Read that top number again. Two points over two hundred games is a hair, not a landslide,
+          but peace keeps up with war, and I did not script it to. I tuned the incentives until the
+          math arrived there on its own, which is the only version of the lesson I actually trust. A
+          message you can measure in the system is worth more than one you printed on the loading
+          screen.
         </p>
 
         <p class="pull">
-          The single most common outcome, by design and by measurement, is that the only winning
-          move is not to play.
-        </p>
-
-        <p>
-          Read that middle number again. I did not script the peace ending to dominate. I tuned
-          the incentives until the math arrived there on its own, which is the only version of
-          the lesson I actually trust. A message you can measure in the system is worth more
-          than one you printed on the loading screen.
+          The most common ending is the one where both sides stop.
         </p>
 
         <h2>What I got wrong, or chose wrong</h2>
 
         <p>
-          Two design calls worth owning. First, the whole thing lives in a single file:
+          Two design calls worth owning. First, all five games live in a single file:
           <code>src/games.jsx</code>, around 3,300 lines, every game's logic and interface in
-          one module. That sounds heretical, and for a large app it would be. But the point was
-          portability, not tidiness. There is no build, no repository to clone, nothing to
-          install. You save one file and the game runs, the way a 1980s type-in program ran: a
-          JavaScript game that just works. Second, and this one I got plainly wrong: I built the
-          DEFCON ladder upside down, climbing toward danger with 5 as all-out war, because
-          higher-is-worse felt more legible on screen. Then I checked the real scale. DEFCON 1 is
-          war, DEFCON 5 is peacetime, and I had it exactly inverted. So I turned it around: it now
-          ticks down toward 1 as the launches fly and climbs back toward 5 as the rounds go quiet,
-          and reaching 5 again is the de-escalation that ends the game. The lesson lands harder
-          when the gauge is the real one.
+          one module. For a large app that would be heresy. But the point was portability, not
+          tidiness. It leans on React and nothing else, so you can carry the whole arcade around as
+          one file and read it top to bottom, the way you could a 1980s type-in program.
+        </p>
+
+        <p>
+          Second, and this one I got plainly wrong: I built the DEFCON ladder upside down, climbing
+          toward danger with 5 as all-out war, because higher-is-worse felt more legible on screen.
+          Then I checked the real scale. DEFCON 1 is war, DEFCON 5 is peacetime, and I had it
+          exactly inverted. So I turned it around. It now ticks down toward 1 as the launches fly
+          and climbs back toward 5 as the rounds go quiet, and reaching 5 again is the de-escalation
+          that ends the game. The lesson lands harder when the gauge is the real one.
         </p>
 
         <p>
@@ -249,7 +256,7 @@
           There is a line in the film, "a strange game; the only winning move is not to play,"
           and most of the engineering here is just an attempt to make that line true inside a
           system instead of stamping it on a screen. It is live, it runs in your browser, it
-          keeps no account and no analytics, and it will absolutely let you start a nuclear war
+          has no accounts and no analytics, and it will absolutely let you start a nuclear war
           if you insist. The interesting question is whether, after a few rounds, you still want
           to. Would you like to play a game?
           <a href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">wopr.awrylabs.com</a>...
@@ -266,10 +273,16 @@
         </div>
       </div>
 
-      <nav class="article__more" aria-label="More stories">
-        <a href="/stories/">← All stories</a>
-        <a href="/stories/outsourcing-the-small-decisions/">Next: Outsourcing the small decisions →</a>
-      </nav>
+      <a class="article__next" href="/stories/outsourcing-the-small-decisions/" style="--article-accent: #9D2BD8;">
+        <img src="/assets/cards/tyche-still.svg" alt="" width="88" height="88" style="view-transition-name: art-tyche">
+        <span>
+          <span class="article__next-label">Next story · Tyche</span>
+          <span class="article__next-title">Outsourcing the small decisions</span>
+        </span>
+        <span class="article__next-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="article__more"><a href="/stories/">All stories</a></p>
 
     </article>
 
