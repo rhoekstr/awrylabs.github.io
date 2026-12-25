@@ -1,6 +1,6 @@
 {
   "gravel": {
-    "version": "v3.2.0",
+    "version": "v4.0.0",
     "released": "April 2026",
     "last-commit": "2026-12-25"
   },
@@ -23,5 +23,8 @@
     "released": "July 2026",
     "updated": "2026-07-03",
     "price": "Free"
+  },
+  "tekmor": {
+    "last-commit": "2026-12-25"
   }
 }
