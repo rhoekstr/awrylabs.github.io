@@ -202,59 +202,74 @@
     </article>
 
     <!-- ====================================================
-         NEW IN 3.2, count people, catch crossings, corrected scores
+         NEW IN 4.0, realistic by default
          ==================================================== -->
     <article class="card card--section" data-theme="published">
-      <div class="status status--corner">New in v3.2</div>
-      <h2 class="card__title">Count people, not just intersections</h2>
+      <div class="status status--corner">New in v4.0</div>
+      <h2 class="card__title">Realistic by default</h2>
       <p class="card__desc">
-        Losing a crossroads nobody lives near is not the same as losing a town. 3.2 lets you
-        score isolation by who lives there, and it gets closer to how floods really close
-        roads. It also corrects several scores, so some results will differ from 3.1.
+        In 3.2 you could ask Gravel for the realistic answer, if you knew which settings to turn
+        on. In 4.0 that's the answer you get. The same code can give you different numbers than
+        before, and the new ones are closer to how floods really close roads.
       </p>
 
       <div class="grid" style="--cols: 2;">
-        <div class="callout tint-teal">
-          <span class="callout__title">Who gets cut off</span>
-          <p class="callout__text">
-            Give each intersection a population with <code>node_weights</code>, and
-            isolation is measured over the people in range. A crowded valley now counts
-            for more than an empty ridge.
-          </p>
-        </div>
         <div class="callout tint-rose">
           <span class="callout__title">Roads that cross the water</span>
           <p class="callout__text">
-            By default, a road counts as flooded only if both its ends are in the flood zone.
-            In a Swain County test, that missed about half the roads crossing a 20-meter strip.
-            <code>HazardRule.INTERSECTS</code> checks the whole road. It flags bridges too,
-            even ones that would stay dry, so decide how to treat those.
+            A flood zone now closes every road that crosses it. Before, both ends of the road had to
+            be in the zone. On our Asheville map, that doubles the number of closed roads.
           </p>
         </div>
         <div class="callout tint-amber">
-          <span class="callout__title">Closed in both directions</span>
+          <span class="callout__title">Decide about bridges</span>
           <p class="callout__text">
-            Random failures treat each direction separately, so at a 30% closure chance a
-            two-way road closes completely in only 9% of runs. Turn on
-            <code>pair_directions</code> and it's the full 30%.
+            A bridge over a flood zone counts as flooded, even if its deck would stay dry. That's a
+            big deal: in central Asheville, one flood cuts off 83% of trips if every bridge closes,
+            and 45% if they all stay open. The
+            <a href="https://github.com/rhoekstr/gravel/blob/main/REFERENCE.md#176-scenario-fragility-hazard-footprint">reference</a>
+            shows how to set them apart.
           </p>
         </div>
         <div class="callout tint-teal">
-          <span class="callout__title">Results as tables</span>
+          <span class="callout__title">Closed in both directions</span>
           <p class="callout__text">
-            Call <code>to_frame()</code> on a result to get a pandas DataFrame, ready to
-            sort, join, or chart.
+            A flooded road is closed whichever way you're driving. Random failures used to treat each
+            direction separately, so at a 30% closure chance a two-way road closed completely in only
+            9% of runs. Now it's the full 30%.
+          </p>
+        </div>
+        <div class="callout tint-teal">
+          <span class="callout__title">Steadier scores</span>
+          <p class="callout__text">
+            Location scores now average 60 simulated disruptions instead of 20, so they move around
+            less from run to run. A whole county still takes a second or two.
+          </p>
+        </div>
+        <div class="callout tint-rose">
+          <span class="callout__title">Who gets cut off <span style="opacity:0.8">(since 3.2)</span></span>
+          <p class="callout__text">
+            Give each intersection a population with <code>node_weights</code>, and isolation is
+            measured over the people in range. A crowded valley counts for more than an empty ridge.
+          </p>
+        </div>
+        <div class="callout tint-amber">
+          <span class="callout__title">A reference you can search</span>
+          <p class="callout__text">
+            Every Python function is now on the
+            <a href="https://rhoekstr.github.io/gravel/api/python.html">documentation site</a>, and
+            automated tests keep it matched to the code.
           </p>
         </div>
       </div>
 
       <div class="callout">
-        <span class="callout__title">Coming from 3.1? Rerun these</span>
+        <span class="callout__title">Coming from an older version?</span>
         <p class="callout__text">
-          The county score had a real mistake in it: its route test never closed a road, so
-          every county got the same answer for that part. Recompute any county
-          <code>composite_index</code>, anything run with <code>GREEDY_FRAGILITY</code>, and
-          your inter-region results before comparing them with 3.2. The
+          Rerun anything that used a hazard zone or random closures before comparing it with 4.0. To
+          get the old behavior back, pass <code>HazardRule.BOTH_ENDPOINTS</code> or set
+          <code>pair_directions</code> to <code>False</code>. If you're coming from 3.1 or earlier,
+          recompute your county scores too, because 3.2 fixed a real mistake in them. The
           <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md">changelog</a>
           has the full list.
         </p>
@@ -271,7 +286,7 @@
         Every big release is a stop on this drive across Asheville. The roads, the flood
         zones and the route are real, and the map changes when Gravel did: 2.5 floods it,
         3.0 sends the drive around a closure, and 3.2 catches the roads that only cross
-        the water. The dashed stop at the end is where Gravel is going next.
+        the water, which 4.0 made the standard. The dashed stop at the end is where Gravel is going next.
       </p>
 
       <picture>
@@ -279,7 +294,7 @@
         <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
         <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-wide-still.svg">
         <img class="gv-drive" src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
-             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 3.2. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. A dashed last stop, marked Next, is planned work on access to services.">
+             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 4.0. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. A dashed last stop, marked Next, is planned work on access to services.">
       </picture>
 
       <ol class="gv-log" reversed>
@@ -288,6 +303,13 @@
           <div>
             <h3>Cut off from services <span class="gv-log__private">planned</span></h3>
             <p>Not just which roads are gone, but which services people can no longer reach. No version number or date yet.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">4.0</span>
+          <div>
+            <h3>Realistic by default</h3>
+            <p><time>December 2026</time> &middot; Floods close every road they cross, in both directions, with nothing to switch on.</p>
           </div>
         </li>
         <li>
@@ -679,7 +701,6 @@ ch = gravel.build_ch(graph)
 cfg = gravel.LocationFragilityConfig()
 cfg.center = gravel.Coord(35.43, -83.45)   # Bryson City, NC
 cfg.radius_meters = 30_000                 # 30km
-cfg.monte_carlo_runs = 20
 
 result = gravel.location_fragility(graph, ch, cfg)
 print(f"isolation risk:        {result.isolation_risk:.3f}")
@@ -693,10 +714,11 @@ print(f"directional coverage:  {result.directional_coverage:.2f}")</code></pre>
 from gravel import viz
 from gravel.datasets import nfhl, osm
 
-sg = gravel.simplify_graph(osm.load("asheville.osm.pbf")).graph
+simple = gravel.simplify_graph(osm.load("asheville.osm.pbf"))
+sg, shapes = simple.graph, simple.edge_geometry      # junctions, and the road shapes between them
 bbox = (-82.66, 35.50, -82.46, 35.69)            # west, south, east, north
 flood, source = nfhl.fetch(bbox)                 # live FEMA flood zones
-probs = nfhl.edge_probabilities(sg, flood)
+probs = nfhl.edge_probabilities(sg, flood, geometry=shapes)
 flood["geometry"] = flood.simplify(0.0002)       # lighter outlines for the map
 order = viz.failure_sequence_from_probabilities(probs, seed=1, stages=50)
 viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-contained HTML file</code></pre>
@@ -723,15 +745,15 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
           </tr>
         </thead>
         <tbody>
-          <tr><td>OSM PBF load</td>                           <td class="num">0.43 s</td>   <td class="num">0.96 s</td></tr>
-          <tr><td>Contraction-hierarchy build</td>            <td class="num">0.78 s</td>   <td class="num">3.81 s</td></tr>
-          <tr><td>CH distance query</td>                      <td class="num">3.5 µs</td>   <td class="num">7.8 µs</td></tr>
-          <tr><td>CH route (with path unpacking)</td>         <td class="num">80.5 µs</td>  <td class="num">112.8 µs</td></tr>
-          <tr><td>Distance-matrix cell (10 threads)</td>      <td class="num">0.6 µs</td>   <td class="num">1.3 µs</td></tr>
-          <tr><td>Route fragility (per path edge)</td>        <td class="num">~13 ms</td>   <td class="num">~28 ms</td></tr>
-          <tr class="table__row--emphasis"><td>Location fragility (MC=20, 50-mi radius)</td> <td class="num">0.11 s</td> <td class="num">1.0 s</td></tr>
+          <tr><td>OSM PBF load</td>                           <td class="num">0.29 s</td>   <td class="num">0.91 s</td></tr>
+          <tr><td>Contraction-hierarchy build</td>            <td class="num">0.66 s</td>   <td class="num">3.60 s</td></tr>
+          <tr><td>CH distance query</td>                      <td class="num">3.3 µs</td>   <td class="num">8.2 µs</td></tr>
+          <tr><td>CH route (with path unpacking)</td>         <td class="num">69.4 µs</td>  <td class="num">113.7 µs</td></tr>
+          <tr><td>Distance-matrix cell (10 threads)</td>      <td class="num">0.5 µs</td>   <td class="num">1.1 µs</td></tr>
+          <tr><td>Route fragility (per path edge)</td>        <td class="num">~10 ms</td>   <td class="num">~23 ms</td></tr>
+          <tr class="table__row--emphasis"><td>Location fragility (60 runs, 50-mi radius)</td> <td class="num">0.13 s</td> <td class="num">1.5 s</td></tr>
         </tbody>
-        <caption>Swain Co. NC (200K nodes) and Buncombe Co. NC (593K nodes), real OSM data, 2026-07-01 baseline.</caption>
+        <caption>Swain Co. NC (200K nodes) and Buncombe Co. NC (593K nodes), real OSM data, measured December 25, 2026.</caption>
       </table>
 
       <div class="kpi-row">
@@ -935,7 +957,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
           <p class="callout__text">
             <a href="https://github.com/rhoekstr/gravel/blob/main/README.md">README</a> ·
             <a href="https://github.com/rhoekstr/gravel/blob/main/REFERENCE.md">Complete API reference</a> ·
-            <a href="https://github.com/rhoekstr/gravel/tree/main/docs">Full docs</a> ·
+            <a href="https://rhoekstr.github.io/gravel/">Documentation site</a> ·
             <a href="https://github.com/rhoekstr/gravel/tree/main/examples">Runnable examples</a>
           </p>
         </div>

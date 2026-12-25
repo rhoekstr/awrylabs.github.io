@@ -2,7 +2,8 @@
 """Draw Gravel's release timeline: assets/gravel-timeline-{wide,tall}.svg, and a -still.svg of each for reduced motion.
 
 A real drive across Asheville, computed by Gravel, with one stop per release in Gravel's HIGHLIGHTS.md. The map changes
-when Gravel did: 2.5 floods it, 3.0 sends the drive around a closure, 3.2 catches the roads that only cross the water.
+when Gravel did: 2.5 floods it, 3.0 sends the drive around a closure, 3.2 catches the roads that only cross the water
+(4.0 made that the default).
 The dashed last stop is what is planned next (NEXT): it has no version yet, so it is not in HIGHLIGHTS.md.
 
     pip install "gravel-fragility[viz,interop]"
