@@ -68,26 +68,87 @@
     .tk-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
     .tk-tabs button { font: 600 0.9rem var(--sans, system-ui, sans-serif); color: var(--card-text-strong); background: transparent; border: 1.5px solid var(--card-border); border-radius: 999px; padding: 0.45rem 0.95rem; cursor: pointer; }
     .tk-tabs button[aria-pressed="true"] { background: var(--card-text-strong); color: var(--card-bg); border-color: var(--card-text-strong); }
-    .tk-ex + .tk-ex { margin-top: 1.6rem; }
-    .tk-want { margin: 0 0 0.8rem; font-size: 0.98rem; line-height: 1.6; color: var(--card-text); }
-    .tk-want b, .tk-want q { color: var(--card-text-strong); }
-    .tk-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.8rem; align-items: start; }
-    .tk-cols > div { background: var(--card-surface); border-radius: 10px; padding: 0.8rem 0.95rem; }
-    .tk h3 { margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 650; color: var(--card-text-strong); }
     .tk ol, .tk ul, .tk-tree ul { list-style: none; margin: 0; padding: 0; }
-    .tk ol li { padding: 0.24rem 0; font-size: 0.92rem; line-height: 1.4; color: var(--card-text); }
-    .tk details, .tk-tree details { font-size: 0.92rem; color: var(--card-text); }
-    .tk details { border-top: 1px solid var(--card-border); margin-top: 0.45rem; padding-top: 0.45rem; }
-    .tk summary, .tk-tree summary, .tk-whole > summary { cursor: pointer; font-weight: 600; color: var(--card-text-strong); padding: 0.2rem 0; }
-    .tk summary span, .tk-tree summary span { font-weight: 500; font-size: 0.82rem; opacity: 0.8; margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
-    .tk details ul { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.35rem 0 0.25rem; }
-    .tk details li { font-size: 0.82rem; line-height: 1.35; padding: 0.16rem 0.5rem; border-radius: 6px; background: var(--card-bg); }
-    .tk .tk-hit { font-weight: 700; color: #3B2600; background: #FFC445; }
-    .tk .tk-hit::before, .tk-key::before { content: "★ "; }
+    .tk-play { margin-left: auto; }
+    .tk-tabs[hidden] { display: none; }
+    .tk-ex + .tk-ex { margin-top: 1.6rem; }
+    /* once playing, the apps share one spot, so the page below never moves */
+    .tk-live { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .tk-live .tk-ex { grid-area: 2 / 1; margin: 0; }
+    .tk-live .tk-ex[hidden] { display: block; visibility: hidden; }
+    .tk-live .tk-ex[hidden] * { visibility: hidden !important; }
+    .tk-win { position: relative; height: 25.5rem; overflow: hidden; border-radius: 14px; border: 1px solid var(--b); background: var(--bg); color: var(--ink); font-size: 0.86rem; line-height: 1.35; box-shadow: 0 10px 28px rgba(0, 20, 18, 0.18); }
+    .tk-shop { --bg: #FFFDF7; --bar: #1E6B3C; --on: #fff; --ink: #22301F; --mute: #5C6B57; --box: #F1F3E6; --b: #C9D3BC; --hot: #1E6B3C; }
+    .tk-library { --bg: #F6EFE1; --bar: #3A2A21; --on: #F6EFE1; --ink: #33251C; --mute: #75604F; --box: #EBDFC8; --b: #CDB994; --hot: #8C3B2B; font-family: Georgia, "Iowan Old Style", serif; }
+    .tk-data { --bg: #F8FAFD; --bar: #16294A; --on: #fff; --ink: #18263F; --mute: #55647F; --box: #E8EEF7; --b: #C4D0E2; --hot: #1F5FBF; }
+    .tk-bar { display: flex; align-items: center; gap: 0.8rem; height: 3.2rem; padding: 0 1rem; background: var(--bar); color: var(--on); }
+    .tk-bar > b { white-space: nowrap; font-size: 0.98rem; }
+    .tk-find { flex: 1; min-width: 0; height: 2rem; line-height: 2rem; padding: 0 0.8rem; border-radius: 999px; background: #fff; color: #1A1A1A; white-space: nowrap; font-size: 0.95rem; }
+    .tk-data .tk-find, .tk-library .tk-find { border-radius: 5px; }
+    .tk-typing .tk-find span::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 2px; vertical-align: -0.16em; background: #1A1A1A; }
+    .tk-side { white-space: nowrap; font-size: 0.85rem; padding: 0.25rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; }
+    .tk-view { position: relative; height: calc(100% - 3.2rem); }
+    .tk-view > .tk-s { position: absolute; inset: 0; padding: 0.9rem 1rem; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+    .tk-view > .tk-s.on { opacity: 1; visibility: visible; transform: none; }
+    .tk-side .tk-s:not(.on) { display: none; }
+    .tk-win h4 { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--mute); }
+    .tk-win ul + h4, .tk-win .tk-item + h4, .tk-win .tk-book + h4 { margin-top: 0.85rem; }
+    .tk-win h3 { margin: 0 0 0.3rem; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
+    .tk-win small { font: inherit; font-size: 0.86em; color: var(--mute); margin-left: 0.4em; font-variant-numeric: tabular-nums; }
+    .tk-win code { font: 500 0.78rem ui-monospace, Menlo, monospace; background: none; color: var(--mute); padding: 0; }
+    .tk-path { margin: 0 0 0.25rem; color: var(--mute); }
+    .tk-also { margin: 0; } .tk-also u { color: var(--hot); text-underline-offset: 3px; }
+    .tk-line { margin: 0; }
+    .tk-big { font-size: 1.5rem; margin: 5rem 0 0; text-align: center; color: var(--mute); }
+    .tk-aisles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+    .tk-win .tk-aisles li { background: var(--box); border-radius: 8px; padding: 0.55rem 0.7rem; font-weight: 600; }
+    .tk-win .tk-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55rem; }
+    .tk-tiles li { text-align: center; background: var(--box); border-radius: 10px; padding: 0.55rem 0.3rem; font-weight: 600; font-size: 0.8rem; line-height: 1.25; }
+    .tk-tiles svg { display: block; width: 3.1rem; height: 3.1rem; margin: 0 auto 0.3rem; }
+    .tk-win svg .l { fill: #fff; opacity: 0.8; }
+    .tk-many { grid-template-columns: repeat(6, 1fr) !important; margin-top: 0.6rem; } .tk-many svg { width: 1.9rem; height: 1.9rem; }
+    .tk-shelves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+    .tk-shelves li { border: 1.5px solid var(--b); border-radius: 10px; padding: 0.55rem 0.7rem; } .tk-shelves b { color: var(--hot); } .tk-shelves span { display: block; margin-top: 0.2rem; font-size: 0.8rem; color: var(--mute); }
+    .tk-item { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.85rem; } .tk-item > svg { width: 5rem; height: 5rem; padding: 0.4rem; background: var(--box); border-radius: 12px; }
+    .tk-books { display: flex; gap: 0.7rem; }
+    .tk-books li { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 0; min-width: 0; max-width: 10rem; height: 13.5rem; padding: 0.9rem 0.5rem 0.7rem 0.9rem; border-radius: 3px 6px 6px 3px; background: linear-gradient(90deg, rgba(0,0,0,0.28) 0 5px, transparent 5px), var(--c); color: #FBF3E0; box-shadow: 0 3px 8px rgba(40, 20, 5, 0.3); overflow: hidden; }
+    .tk-books b { font-size: 0.98rem; line-height: 1.2; overflow-wrap: anywhere; } .tk-books i { font-size: 0.74rem; line-height: 1.25; opacity: 0.95; }
+    .tk-win .tk-small li { max-width: 8rem; height: 6.9rem; padding: 0.55rem 0.4rem 0.45rem 0.65rem; } .tk-small b { font-size: 0.76rem; } .tk-small i { font-size: 0.66rem; }
+    .tk-book { display: flex; gap: 1.1rem; margin-bottom: 0.85rem; } .tk-book > ul { flex: 0 0 8.2rem; } .tk-book > ul li { height: 10.4rem; } .tk-book > ul b { font-size: 0.9rem; } .tk-book > div { flex: 1; min-width: 0; }
+    .tk-split { display: grid; grid-template-columns: 13.5rem 1fr; gap: 1.1rem; }
+    .tk-tree2 li { padding: 0.5rem 0.65rem; border-radius: 6px; border-left: 3px solid var(--b); margin-bottom: 0.35rem; background: var(--box); } .tk-tree2 b { color: var(--hot); } .tk-tree2 .tk-open { background: var(--hot); border-color: var(--hot); } .tk-tree2 .tk-open * { color: #fff; }
+    .tk-rows li { padding: 0.42rem 0.5rem; border-bottom: 1px solid var(--b); } .tk-rows code { display: inline-block; min-width: 4.7rem; }
+    .tk-two { columns: 2; column-gap: 1rem; } .tk-two li { break-inside: avoid; font-size: 0.8rem; padding-top: 0.3rem; padding-bottom: 0.3rem; } .tk-two code { display: block; font-size: 0.68rem; }
+    .tk-win .tk-hit { background: #FFE3A1; font-weight: 700; } .tk-win .tk-hit code { color: #5C4300; }
+    .tk-about { margin: 0 0 0.9rem; max-width: 60ch; font-size: 0.95rem; line-height: 1.5; }
+    .tk-win [data-tap] { transition: box-shadow 0.15s, transform 0.15s; } .tk-win .tk-hot { box-shadow: 0 0 0 2.5px var(--hot); } .tk-win .tk-down { transform: scale(0.96); }
+    .tk-cur { position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; opacity: 0; transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s; pointer-events: none; z-index: 3; }
+    .tk .tk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 0.8rem; counter-reset: s; }
+    .tk-steps button { width: 100%; height: 100%; text-align: left; font: inherit; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); background: none; border: 0; border-top: 3px solid var(--card-border); padding: 0.5rem 0.1rem; cursor: pointer; vertical-align: top; }
+    .tk-steps li { display: flex; } .tk-steps button { display: flex; align-items: flex-start; } .tk-steps span { display: block; }
+    .tk-steps b { color: var(--card-text-strong); }
+    .tk-steps [aria-current] { color: var(--card-text-strong); border-top-color: var(--card-accent); }
+    @media (max-width: 640px) {
+      .tk-win { height: 35rem; }
+      .tk-bar { gap: 0.5rem; padding: 0 0.7rem; } .tk-bar > b { font-size: 0.85rem; } .tk-side { padding: 0.2rem 0.5rem; font-size: 0.75rem; }
+      .tk-view > .tk-s { padding: 0.8rem 0.7rem; }
+      .tk-aisles { grid-template-columns: repeat(2, 1fr); } .tk-win .tk-aisles li { padding: 0.36rem 0.5rem; font-size: 0.75rem; }
+      .tk-win .tk-tiles { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; } .tk-tiles li { font-size: 0.74rem; padding: 0.4rem 0.2rem; } .tk-tiles svg { width: 2rem; height: 2rem; }
+      .tk-many { grid-template-columns: repeat(4, 1fr) !important; } .tk-many svg { width: 1.5rem; height: 1.5rem; } .tk-many li { font-size: 0.66rem; }
+      .tk-shelves { grid-template-columns: 1fr; gap: 0.35rem; } .tk-shelves li { padding: 0.4rem 0.6rem; }
+      .tk-books { flex-wrap: wrap; gap: 0.55rem; } .tk-books li { flex: 0 0 calc(33.3% - 0.4rem); height: 9.4rem; padding: 0.6rem 0.35rem 0.5rem 0.65rem; } .tk-books b { font-size: 0.78rem; } .tk-books i { font-size: 0.66rem; }
+      .tk-win .tk-small li { flex-basis: calc(33.3% - 0.4rem); height: 6.2rem; } .tk-small li:nth-child(n+4) { display: none; }
+      .tk-book { display: block; } .tk-book > ul { display: none; }
+      .tk-split { grid-template-columns: 1fr; gap: 0.7rem; } .tk-tree2 li { padding: 0.35rem 0.55rem; margin-bottom: 0.25rem; }
+      .tk-two li { font-size: 0.7rem; line-height: 1.2; padding: 0.2rem 0.25rem; } .tk-two code { display: none; }
+      .tk .tk-steps { grid-template-columns: 1fr; gap: 0; } .tk-steps button { border-top: 0; border-left: 3px solid var(--card-border); padding: 0.4rem 0.7rem; } .tk-steps [aria-current] { border-left-color: var(--card-accent); }
+    }
+    @media (prefers-reduced-motion: reduce) { .tk-win *, .tk-cur { transition: none !important; } }
+    .tk-tree details { font-size: 0.92rem; color: var(--card-text); }
+    .tk-tree summary, .tk-whole > summary { cursor: pointer; font-weight: 600; color: var(--card-text-strong); padding: 0.2rem 0; }
+    .tk-tree summary span { font-weight: 500; font-size: 0.82rem; opacity: 0.8; margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
     #scores .table th, #scores .table td { padding-left: 0.6rem; padding-right: 0.6rem; }
     @media (max-width: 560px) { #scores .table th { letter-spacing: 0.03em; white-space: normal; vertical-align: bottom; } }
-    .tk-key { font-weight: 700; color: #3B2600; background: #FFC445; border-radius: 6px; padding: 0.05rem 0.4rem; }
-    .tk-note { margin: 0.7rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--card-text-strong); }
     .card__desc.tk-small { font-size: 0.88rem; }
     .tk-whole > summary { font-size: 1rem; }
     .tk-whole > .card__desc { margin: 0.3rem 0 0.7rem; }
@@ -95,7 +156,6 @@
     .tk-tree > * { break-inside: avoid; }
     .tk-tree ul { padding: 0.1rem 0 0.4rem 0.9rem; }
     .tk-tree li, .tk-loose { font-size: 0.9rem; line-height: 1.6; color: var(--card-text); }
-    @media (max-width: 640px) { .tk-cols { grid-template-columns: 1fr; } }
     /* on phones the badge sits above the heading instead of on top of it */
     @media (max-width: 560px) { .card--section > .status--corner { position: static; align-self: flex-start; } }
   </style>
@@ -198,60 +258,58 @@
     <article class="card card--section palette-teal" id="try">
       <h2 class="card__title">They type one thing and need another</h2>
       <p class="card__desc">
-        This is Tekmor's real output on two of its test catalogs. Both lists use the same search.
-        The first shows eight results. The second shows three to five, then three menus you can open.
-        A <span class="tk-key">star</span> marks what would serve this person better.
+        A store, a library, and a pile of government tables shouldn't look alike. But underneath,
+        people need the same things from each: the closest match, the shelf it sits on, and what's
+        next to it.
       </p>
 
       <div class="tk" id="tk">
         <!-- examples -->
-        <div class="tk-tabs" role="group" aria-label="Pick a search" hidden><button type="button" data-ex="homework" aria-pressed="true">homework</button><button type="button" data-ex="asparagus" aria-pressed="false">asparagus</button><button type="button" data-ex="traffic" aria-pressed="false">traffic</button><button type="button" data-ex="divorce" aria-pressed="false">divorce</button><button type="button" data-ex="poverty" aria-pressed="false">poverty</button></div>
-        <section class="tk-ex" id="ex-homework">
-          <p class="tk-want"><span>Someone types</span> <b>homework</b> <span>into 754 Census tables. What they care about:</span> <q>I want to know how many kids have no way to get online for their assignments at night.</q></p>
-          <div class="tk-cols">
-            <div><h3>Search alone</h3><ol><li>Computer &amp; Internet Type</li><li>Computers in Household</li><li>Household Computer Type</li><li>Household Computer Types</li><li>Grade Enrolled Allocation</li><li>Enrollment &amp; Employment</li><li>Work Weeks Ages 16-64</li><li>Enrollment by Level &amp; Type</li></ol></div>
-            <div><h3>Tekmor</h3><ol><li>Computer &amp; Internet Type</li><li>Computers in Household</li><li>Household Computer Type</li><li>Household Computer Types</li><li>Grade Enrolled Allocation</li></ol><details open><summary>Internet &amp; Computers <span>16</span></summary><ul><li>Phone Service by Age</li><li>Household Computer Types</li><li>Internet Subscription Types</li><li>Computer &amp; Internet Type</li><li class=tk-hit>Age by Computer Ownership<span class=sr-only> (a better fit)</span></li><li>Education by Computer Access</li><li>Computers &amp; Internet Access</li><li>White Alone Computer Internet</li><li>Computers in Household</li><li>Internet Subscriptions in Household</li><li class=tk-hit>Enrollment by Computer Ownership<span class=sr-only> (a better fit)</span></li><li>Household Internet Access</li><li>Household Computer Type</li><li>Income by Internet Subscription</li><li>Household Internet Subscription Type</li><li>Labor Force by Internet</li></ul></details><details><summary>Education <span>37</span></summary><ul><li>Birthplace by Education, PR</li><li>PR Education, Prior Home</li><li>Mothers by Education</li><li>School Enrollment by Level</li><li>Enrollment by Level &amp; Type</li><li>Enrollment by Type &amp; Age</li><li>College Enrollment by Age</li><li>Enrollment &amp; Employment</li><li>Detailed School Level</li><li>Age &amp; Attainment</li><li>Attainment by Sex</li><li>Educational Attainment</li><li>Degree Field by Age</li><li>Total Degree Fields</li><li>Field Earnings by Age</li><li>Education, Employment, Language</li><li>Education by Employment Status</li><li>Quarters by School Enrollment</li><li>Citizen Voters by Education</li><li>School Enrollment</li><li>Grade Enrolled Allocation</li><li>Attainment Allocation</li><li>White Educational Attainment</li><li>Bachelor&#x27;s Degree Field</li><li>3-Type Quarters School Enrollment</li><li>3-Type Quarters Education</li><li>Tenure by Education</li><li>Field Earnings by Sex</li><li class=tk-hit>Enrollment by Computer Ownership<span class=sr-only> (a better fit)</span></li><li>US by Education</li><li>Puerto Rico by Education</li><li>US Education, Prior Home</li><li>Poverty &amp; School Enrollment</li><li>Poverty by Sex, Education</li><li>Householder Education Poverty</li><li>Field of Degree Allocation</li><li>Veterans by Education</li></ul></details><details><summary>Commuting › Transport Mode <span>41</span></summary><ul><li>Workers&#x27; Commute Mode</li><li>Commute Mode by Age</li><li>Median Commuter Age</li><li>Commute, White Alone</li><li>Commute by Citizenship</li><li>Commute by Language</li><li>Commute by Earnings</li><li>Median Commuter Earnings</li><li>Commute by Poverty Status</li><li>Commute by Occupation</li><li>Commute by Industry</li><li>Commute by Worker Class</li><li>Commute by Workplace County</li><li>Commute by Departure Time</li><li>Commute by Travel Time</li><li>Commute by Housing Tenure</li><li>Commute by Vehicles Available</li><li>Transportation to Work</li><li>Sex by Transportation</li><li>Transportation by Age</li><li>Median Age by Transportation</li><li>Transportation, White Alone</li><li>Transportation by Citizenship</li><li>Transportation by Language</li><li>Transportation by Earnings</li><li>Transportation by Poverty</li><li>Transportation by Occupation</li><li>Transportation by Industry</li><li>Transportation by Class</li><li>Transportation by Arrival Time</li><li>Transportation by Travel Time</li><li>Commute Mode by Tenure</li><li>Commute Mode by Vehicles</li><li>Commute Mode</li><li>Transport to Work Allocation</li><li>Private Vehicle Occupancy</li><li>Transport, Workplace Area</li><li>Median Earnings by Transportation</li><li>Total Commute Vehicles</li><li>Commute Minutes by Mode</li><li>Commute Minutes by Transport</li></ul></details></div>
+        <div class="tk-tabs" role="group" aria-label="Pick an app" hidden><button type="button" data-ex="shop" aria-pressed="false">Grocery store</button><button type="button" data-ex="library" aria-pressed="false">Library</button><button type="button" data-ex="data" aria-pressed="false">Data finder</button><button type="button" class="tk-play" data-play>Pause</button></div>
+        <section class="tk-ex" id="ex-shop" aria-label="Grocery store">
+          <div class="tk-win tk-shop" aria-hidden="true">
+            <div class="tk-bar"><b>Grocery store</b><span class="tk-find"><span data-type="sugar">sugar</span></span><span class="tk-side">Cart</span></div>
+            <div class="tk-view"><div class="tk-s" data-on="1"><h4>Shop by aisle</h4><ul class="tk-aisles"><li>Alcohol<small>12</small></li><li>Bakery<small>21</small></li><li>Beverages<small>19</small></li><li>Cleaning Supplies<small>38</small></li><li>Dairy &amp; Eggs<small>16</small></li><li>Produce<small>81</small></li><li>Storage<small>16</small></li><li>Laundry<small>20</small></li><li>Pantry<small>40</small></li><li>Prepared Foods<small>8</small></li><li>Condiments &amp; Toppings<small>25</small></li><li>Shoe Care<small>7</small></li><li>Snacks<small>17</small></li><li>Waste Disposal<small>7</small></li><li>Pest Control<small>4</small></li><li>Floor Protection<small>4</small></li></ul></div>
+              <div class="tk-s" data-on="2"><h4>Results</h4><ul class="tk-tiles"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg><span>Sugar Apples</span></li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg><span>Floss Sugar</span></li><li data-tap=2><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Sugar &amp; Sweeteners</span></li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg><span>Marshmallows</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg><span>Candied &amp; Chocolate Covered Fruit</span></li></ul><h4>On these shelves</h4><ul class="tk-shelves"><li><b>Beverages</b><small>19</small><span>Coffee, Fruit Flavored Drinks, Hot Chocolate, Juice…</span></li><li><b>Pantry</b><small>40</small><span>Food Coloring, Baking Chocolate, Baking Flavors &amp; Extracts, Baking Powder…</span></li><li><b>Produce › Tropical Fruit</b><small>17</small><span>Atemoyas, Babacos, Breadfruit, Cherimoyas…</span></li></ul></div>
+              <div class="tk-s on" data-on="3"><div class="tk-item"><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><div><p class="tk-path">Bakery</p><h3>Sugar &amp; Sweeteners</h3><p class="tk-path tk-also">Also in <u data-tap="3">By Purpose › Baking</u></p></div></div>
+                <h4>Same purpose</h4><ul class="tk-tiles"><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg><span>Baking Soda</span></li><li><svg viewBox="0 0 40 40" fill="#7A4A2B"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Food Coloring</span></li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Corn Syrup</span></li><li><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Baking Powder</span></li><li><svg viewBox="0 0 40 40" fill="#7A4A2B"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Baking Flavors &amp; Extracts</span></li></ul><h4>Similar</h4><p class="tk-line">Honey · Baking Soda · Food Coloring · Corn Syrup · Marshmallows</p></div>
+              <div class="tk-s" data-on="4"><p class="tk-path">By Purpose › Baking</p><h3>Baking <small>18 things</small></h3><ul class="tk-tiles tk-many"><li><svg viewBox="0 0 40 40" fill="#C99148"><path d="M6 32V20q0-10 14-10t14 10v12z"/><path d="M14 15l3 5m3-7l3 5m3-3l3 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg><span>Bread &amp; Pastry Dough</span></li><li><svg viewBox="0 0 40 40" fill="#C99148"><path d="M6 32V20q0-10 14-10t14 10v12z"/><path d="M14 15l3 5m3-7l3 5m3-3l3 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg><span>Cookie &amp; Brownie Dough</span></li><li><svg viewBox="0 0 40 40" fill="#B4753A"><path d="M6 32V20q0-10 14-10t14 10v12z"/><path d="M14 15l3 5m3-7l3 5m3-3l3 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg><span>Pie Crusts</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg><span>Baking Chips</span></li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg><span>Baking Soda</span></li><li><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Sugar &amp; Sweeteners</span></li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Buttermilk</span></li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg><span>Egg Whites</span></li><li><svg viewBox="0 0 40 40" fill="#B4653A"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg><span>Liquid &amp; Frozen Eggs</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg><span>Quince</span></li><li><svg viewBox="0 0 40 40" fill="#7A4A2B"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Food Coloring</span></li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg><span>Baking Chocolate</span></li><li><svg viewBox="0 0 40 40" fill="#7A4A2B"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Baking Flavors &amp; Extracts</span></li><li><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Baking Powder</span></li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M17 4h6v8q6 3 6 9v12q0 2-2 2H13q-2 0-2-2V21q0-6 6-9z"/><path class="l" d="M11 21h18v8H11z"/></svg><span>Corn Syrup</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg><span>Meal</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Shortening &amp; Lard</span></li><li><svg viewBox="0 0 40 40" fill="#C8553D"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg><span>Yeast</span></li></ul></div></div>
+            <svg class="tk-cur" viewBox="0 0 24 24"><path d="M5 2l14 11h-7l4 8-3 1.5-4-8-4 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
           </div>
-          <p class="tk-note">The word they typed is about school. The answer is filed under computers.</p>
+          <ol class="tk-steps"><li><button type="button" data-go="1"><span>They type <b>sugar</b>.</span></button></li><li><button type="button" data-go="2"><span>The closest matches, and the shelves to look on. A sugar apple is a fruit, but fair enough.</span></button></li><li><button type="button" data-go="3"><span>Open the sugar, and what you'd bake with is right beside it: baking soda, corn syrup, baking powder.</span></button></li><li><button type="button" data-go="4"><span>One tap more and there's everything for baking, wherever else in the store it lives.</span></button></li></ol>
         </section>
-        <section class="tk-ex" id="ex-asparagus">
-          <p class="tk-want"><span>Someone types</span> <b>asparagus</b> <span>into 300 groceries. What they care about:</span> <q>I need a green vegetable to serve as a fancy starter that my guests can pull apart with their fingers.</q></p>
-          <div class="tk-cols">
-            <div><h3>Search alone</h3><ol><li>Asparagus</li><li>Mangoes</li><li>Parsnips</li><li>Carrots</li><li>Jicama</li><li>Mamey</li><li>Hummus</li><li>Arracachas</li></ol></div>
-            <div><h3>Tekmor</h3><ol><li>Asparagus</li><li>Mangoes</li><li>Parsnips</li></ol><details open><summary>Produce › Stalks &amp; Shoots <span>10</span></summary><ul><li class=tk-hit>Artichokes<span class=sr-only> (a better fit)</span></li><li>Asparagus</li><li>Celery</li><li>Fennel Bulbs</li><li>Rhubarb</li><li>Wheatgrass</li><li>Gai Lan</li><li>Bok Choy</li><li>Choy Sum</li><li>Kohlrabi</li></ul></details><details><summary>By Purpose › Cooking <span>9</span></summary><ul><li class="tk-sub">Dairy &amp; Eggs ›</li><li class="tk-sub">Produce ›</li><li class="tk-sub">Pantry ›</li><li class="tk-sub">Condiments &amp; Toppings ›</li><li>Cooking Wine</li><li>Bread Crumbs</li><li>Vinegar</li><li>Fresh &amp; Frozen Seafood</li><li>Household Thermometers</li></ul></details><details><summary>Produce › Tropical Fruit <span>17</span></summary><ul><li>Atemoyas</li><li>Babacos</li><li>Breadfruit</li><li>Cherimoyas</li><li>Coconuts</li><li>Feijoas</li><li>Guavas</li><li>Kiwis</li><li>Lychees</li><li>Mamey</li><li>Papayas</li><li>Passion Fruit</li><li>Rambutans</li><li>Mangoes</li><li>Sugar Apples</li><li>Tamarindo</li><li>Tamarillos</li></ul></details></div>
+        <section class="tk-ex" id="ex-library" aria-label="Library">
+          <div class="tk-win tk-library" aria-hidden="true">
+            <div class="tk-bar"><b>Library</b><span class="tk-find"><span data-type="sea adventure">sea adventure</span></span><span class="tk-side tk-card" data-tap="3"><span class="tk-s on" data-on="1 2 3">Adult card</span><span class="tk-s" data-on="4">Child's card</span></span></div>
+            <div class="tk-view"><div class="tk-s" data-on="1"><h4>1,205 books</h4><p class="tk-big">What do you feel like reading?</p></div>
+              <div class="tk-s" data-on="2"><h4>Results</h4><ul class="tk-books"><li data-tap=2 style="--c:#1F4E5F"><b>Vanderdecken</b><i>H. De Vere Stacpoole</i></li><li style="--c:#1F4E5F"><b>Command</b><i>William McFee</i></li><li style="--c:#6B4A1F"><b>Captains of adventure</b><i>Roger Pocock</i></li><li style="--c:#1F4E5F"><b>Treasure of the Seas</b><i>James De Mille</i></li><li style="--c:#3D5A3A"><b>The Unknown Sea</b><i>Clemence Housman</i></li></ul></div>
+              <div class="tk-s on" data-on="3"><div class="tk-book"><ul class="tk-books"><li style="--c:#1F4E5F"><b>Vanderdecken</b><i>H. De Vere Stacpoole</i></li></ul><div><h3>Vanderdecken</h3><p class="tk-path">H. De Vere Stacpoole</p><h4>Similar books</h4><ul class="tk-books tk-small"><li style="--c:#1F4E5F"><b>Treasure of the Seas</b><i>James De Mille</i></li><li style="--c:#4A3565"><b>The Blue Lagoon</b><i>H. De Vere Stacpoole</i></li><li style="--c:#1F4E5F"><b>Command</b><i>William McFee</i></li><li style="--c:#3D5A3A"><b>The Unknown Sea</b><i>Clemence Housman</i></li><li style="--c:#4A3565"><b>Black Bartlemy&#x27;s Treasure</b><i>Jeffery Farnol</i></li></ul></div></div>
+                <h4>More by H. De Vere Stacpoole</h4><ul class="tk-books tk-small"><li style="--c:#4A3565"><b>The Blue Lagoon</b><i>H. De Vere Stacpoole</i></li><li style="--c:#3D5A3A"><b>The Ghost Girl</b><i>H. De Vere Stacpoole</i></li><li style="--c:#1F4E5F"><b>The Story of Gombi</b><i>H. De Vere Stacpoole</i></li><li style="--c:#2B3A67"><b>The Gates of Morning</b><i>H. De Vere Stacpoole</i></li><li style="--c:#6B4A1F"><b>The New Optimism</b><i>H. De Vere Stacpoole</i></li></ul></div>
+              <div class="tk-s" data-on="4"><h4>Results from 106 children's books</h4><ul class="tk-books"><li style="--c:#7A2E2E"><b>The Iceberg Express</b><i>David Cory</i></li><li style="--c:#6B4A1F"><b>The School by the Sea</b><i>Angela Brazil</i></li><li style="--c:#1F4E5F"><b>The Voyage of the Hoppergrass</b><i>Edmund Lester Pearson</i></li></ul></div></div>
+            <svg class="tk-cur" viewBox="0 0 24 24"><path d="M5 2l14 11h-7l4 8-3 1.5-4-8-4 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
           </div>
-          <p class="tk-note">The answer sits on the same shelf, which is how it works in a store too.</p>
+          <ol class="tk-steps"><li><button type="button" data-go="1"><span>They type <b>sea adventure</b>.</span></button></li><li><button type="button" data-go="2"><span>Five books, from more than a thousand on Project Gutenberg.</span></button></li><li><button type="button" data-go="3"><span>Pull one up. Similar books sit next to it, and so does everything else here by H. De Vere Stacpoole.</span></button></li><li><button type="button" data-go="4"><span>Now it's a child's card. The same search sees only the children's books, and the others never show up.</span></button></li></ol>
         </section>
-        <section class="tk-ex" id="ex-traffic">
-          <p class="tk-want"><span>Someone types</span> <b>traffic</b> <span>into 754 Census tables. What they care about:</span> <q>I want to know how early people around here have to get out the door in the morning.</q></p>
-          <div class="tk-cols">
-            <div><h3>Search alone</h3><ol><li>Transportation to Work</li><li>Arrival Time at Work</li><li>Departure Time Allocation</li><li>Total Commute Minutes</li><li>Travel Time, Workplace Area</li><li>Workers&#x27; Travel Time</li><li>Commute Minutes by Workplace</li><li>Private Vehicle Occupancy</li></ol></div>
-            <div><h3>Tekmor</h3><ol><li>Transportation to Work</li><li>Arrival Time at Work</li><li>Departure Time Allocation</li><li>Total Commute Minutes</li><li>Travel Time, Workplace Area</li></ol><details open><summary>Commuting › Transport Mode <span>41</span></summary><ul><li>Workers&#x27; Commute Mode</li><li>Commute Mode by Age</li><li>Median Commuter Age</li><li>Commute, White Alone</li><li>Commute by Citizenship</li><li>Commute by Language</li><li>Commute by Earnings</li><li>Median Commuter Earnings</li><li>Commute by Poverty Status</li><li>Commute by Occupation</li><li>Commute by Industry</li><li>Commute by Worker Class</li><li>Commute by Workplace County</li><li class=tk-hit>Commute by Departure Time<span class=sr-only> (a better fit)</span></li><li>Commute by Travel Time</li><li>Commute by Housing Tenure</li><li>Commute by Vehicles Available</li><li>Transportation to Work</li><li>Sex by Transportation</li><li>Transportation by Age</li><li>Median Age by Transportation</li><li>Transportation, White Alone</li><li>Transportation by Citizenship</li><li>Transportation by Language</li><li>Transportation by Earnings</li><li>Transportation by Poverty</li><li>Transportation by Occupation</li><li>Transportation by Industry</li><li>Transportation by Class</li><li>Transportation by Arrival Time</li><li>Transportation by Travel Time</li><li>Commute Mode by Tenure</li><li>Commute Mode by Vehicles</li><li>Commute Mode</li><li>Transport to Work Allocation</li><li>Private Vehicle Occupancy</li><li>Transport, Workplace Area</li><li>Median Earnings by Transportation</li><li>Total Commute Vehicles</li><li>Commute Minutes by Mode</li><li>Commute Minutes by Transport</li></ul></details><details><summary>Commuting › Travel Time <span>13</span></summary><ul><li>Workers&#x27; Travel Time</li><li>Total Commute Minutes</li><li>Commute Minutes by Workplace</li><li>Commute Minutes by Duration</li><li>Commute Minutes by Mode</li><li>Travel Time to Work</li><li>Sex by Travel Time</li><li>Commute Minutes by Transport</li><li>Commute Length</li><li>Travel Time Allocation</li><li>Travel Time, Workplace Area</li><li>Commute by Travel Time</li><li>Commute Minutes by Departure</li></ul></details><details><summary>Commuting › Departure &amp; Arrival <span>8</span></summary><ul><li class=tk-hit>Workers&#x27; Departure Time<span class=sr-only> (a better fit)</span></li><li>Commute Minutes by Departure</li><li class=tk-hit>Departure Time to Work<span class=sr-only> (a better fit)</span></li><li>Arrival Time at Work</li><li>Departure Time Allocation</li><li>Arrival Time, Workplace Area</li><li class=tk-hit>Commute by Departure Time<span class=sr-only> (a better fit)</span></li><li>Transportation by Arrival Time</li></ul></details></div>
+        <section class="tk-ex" id="ex-data" aria-label="Data finder">
+          <div class="tk-win tk-data" aria-hidden="true">
+            <div class="tk-bar"><b>Data finder</b><span class="tk-find"><span data-type="homework">homework</span></span></div>
+            <div class="tk-view"><div class="tk-s" data-on="1"><h4>754 tables from the American Community Survey</h4><ul class="tk-aisles"><li>Birthplace<small>41</small></li><li>Commuting<small>69</small></li><li>Education<small>37</small></li><li>Group Living<small>38</small></li><li>Health Insurance<small>35</small></li><li>Households<small>70</small></li><li>Housing<small>136</small></li><li>Income<small>110</small></li><li>Internet &amp; Computers<small>16</small></li><li>Language<small>22</small></li><li>Marriage<small>32</small></li><li>Moving<small>62</small></li><li>Age &amp; Sex<small>65</small></li><li>Poverty<small>65</small></li><li>Race<small>42</small></li><li>Data Quality<small>71</small></li><li>Veterans<small>14</small></li><li>Jobs<small>81</small></li><li>By Breakdown<small>740</small></li><li>By Measure<small>754</small></li><li>By Scope<small>751</small></li></ul></div>
+              <div class="tk-s" data-on="2"><div class="tk-split"><div><h4>Where to look</h4><ul class="tk-tree2"><li data-tap=2><b>Internet &amp; Computers</b><small>16</small></li><li><b>Education</b><small>37</small></li><li><b>Commuting › Transport Mode</b><small>41</small></li></ul></div><div><h4>Tables</h4><ul class="tk-rows"><li><code>B28003</code>Computer &amp; Internet Type</li><li><code>B28010</code>Computers in Household</li><li><code>B99282</code>Household Computer Type</li><li><code>B28001</code>Household Computer Types</li><li><code>B99142</code>Grade Enrolled Allocation</li></ul></div></div></div>
+              <div class="tk-s on" data-on="3"><div class="tk-split"><div><h4>Where to look</h4><ul class="tk-tree2"><li class=tk-open><b>Internet &amp; Computers</b><small>16</small></li><li><b>Education</b><small>37</small></li><li><b>Commuting › Transport Mode</b><small>41</small></li></ul></div><div><h4>Internet &amp; Computers</h4><ul class="tk-rows tk-two"><li><code>B25043</code>Phone Service by Age</li><li><code>B28001</code>Household Computer Types</li><li><code>B28002</code>Internet Subscription Types</li><li><code>B28003</code>Computer &amp; Internet Type</li><li class=tk-hit><code>B28005</code>Age by Computer Ownership</li><li><code>B28006</code>Education by Computer Access</li><li><code>B28008</code>Computers &amp; Internet Access</li><li><code>B28009</code>White Alone Computer Internet</li><li><code>B28010</code>Computers in Household</li><li><code>B28011</code>Internet Subscriptions in Household</li><li data-tap=3 class=tk-hit><code>B28012</code>Enrollment by Computer Ownership</li><li><code>B99281</code>Household Internet Access</li><li><code>B99282</code>Household Computer Type</li><li><code>B28004</code>Income by Internet Subscription</li><li><code>B99283</code>Household Internet Subscription Type</li><li><code>B28007</code>Labor Force by Internet</li></ul></div></div></div>
+              <div class="tk-s" data-on="4"><p class="tk-path">Education</p><h3>Enrollment by Computer Ownership <code>B28012</code></h3><p class="tk-about">Counts people by age and whether they are enrolled in school, sorted by whether their home has a computer and internet access.</p><h4>Similar tables</h4><ul class="tk-rows"><li class=tk-hit><code>B28005</code>Age by Computer Ownership</li><li><code>B28006</code>Education by Computer Access</li><li><code>B28008</code>Computers &amp; Internet Access</li><li><code>B28003</code>Computer &amp; Internet Type</li><li><code>B14007</code>Detailed School Level</li></ul></div></div>
+            <svg class="tk-cur" viewBox="0 0 24 24"><path d="M5 2l14 11h-7l4 8-3 1.5-4-8-4 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
           </div>
-          <p class="tk-note">Search answers with trips and travel times. The menus also offer departures.</p>
-        </section>
-        <section class="tk-ex" id="ex-divorce">
-          <p class="tk-want"><span>Someone types</span> <b>divorce</b> <span>into 754 Census tables. What they care about:</span> <q>I want to know if couples here tend to stay together for the long haul.</q></p>
-          <div class="tk-cols">
-            <div><h3>Search alone</h3><ol><li>Divorced in Past Year</li><li>Divorces in Last Year</li><li>Prior US Marital Status</li><li>Marital Status</li><li>Marital Status Birthplace, US</li><li>Sex by Marital Status</li><li>Prior Puerto Rico Marital</li><li>US by Marital Status</li></ol></div>
-            <div><h3>Tekmor</h3><ol><li>Divorced in Past Year</li><li>Divorces in Last Year</li><li>Prior US Marital Status</li><li>Marital Status</li></ol><details open><summary>Marriage <span>32</span></summary><ul><li>Marital Status Birthplace, US</li><li>Marital Status Birthplace, PR</li><li>Grandparent Marital Status</li><li>Sex by Marital Status</li><li>Marital Status by Age</li><li>Marital Status Labor Force</li><li>Median Age at Marriage</li><li>Marriages in Last Year</li><li>Marriages Ending in Widowhood</li><li>Divorces in Last Year</li><li class=tk-hit>Duration of Current Marriage<span class=sr-only> (a better fit)</span></li><li class=tk-hit>Number of Times Married<span class=sr-only> (a better fit)</span></li><li>Mothers by Partner Presence</li><li>Married-Couple Children by Work</li><li>Quarters by Marital Status</li><li>Marital Status</li><li>Divorced in Past Year</li><li>Married in Past Year</li><li>Widowed in Past Year</li><li>Times Married</li><li>Year Last Married</li><li>Women&#x27;s Marital Status</li><li>Mothers by Education</li><li>3-Type Quarters Marital Status</li><li>Cohabiting Couple Households</li><li>Coupled Households by Type</li><li>US by Marital Status</li><li>Current Puerto Rico Marital</li><li>Prior US Marital Status</li><li>Prior Puerto Rico Marital</li><li>Mothers, Marital Status, Age</li><li>Mothers by Nativity</li></ul></details><details><summary>By Breakdown › Marital Status <span>7</span></summary><ul><li class="tk-sub">Marriage ›</li><li class="tk-sub">Moving ›</li><li>Marital Status Birthplace, US</li><li>Marital Status Birthplace, PR</li><li>3-Type Quarters Marital Status</li><li>Quarters by Marital Status</li><li>Mothers, Marital Status, Age</li></ul></details><details><summary>Households › Relationships <span>14</span></summary><ul><li>Children by Family Type</li><li>Children&#x27;s Householder Relationship</li><li>Household Type by Relationship</li><li>Seniors&#x27; Relationship by Household</li><li>Grandchildren by Age</li><li>Grandchildren by Parent Presence</li><li>Grandparent Years Responsible</li><li>Grandparent Nativity</li><li>Grandparents Raising Grandchildren</li><li>Relatives &amp; Nonrelatives Households</li><li>Cohabiting Couple Households</li><li>Population in Subfamilies</li><li>Allocation of Relationship</li><li>Grandparents Living With Grandkids</li></ul></details></div>
-          </div>
-          <p class="tk-note">They typed the ending. What they want to know about is the lasting.</p>
-        </section>
-        <section class="tk-ex" id="ex-poverty">
-          <p class="tk-want"><span>Someone types</span> <b>poverty</b> <span>into 754 Census tables. What they care about:</span> <q>I want to know how big the gap is between the rich and everybody else in my county.</q></p>
-          <div class="tk-cols">
-            <div><h3>Search alone</h3><ol><li>Unrelated Poverty, Age</li><li>Poverty by Sex, Age</li><li>Poverty by Sex, Education</li><li>Poverty &amp; School Enrollment</li><li>Householder Education Poverty</li><li>Poverty by Age</li><li>Poverty by Living Arrangement</li><li>Poverty, Unrelated, Householder</li></ol></div>
-            <div><h3>Tekmor</h3><ol><li>Unrelated Poverty, Age</li><li>Poverty by Sex, Age</li><li>Poverty by Sex, Education</li><li>Poverty &amp; School Enrollment</li><li>Householder Education Poverty</li></ol><details><summary>Poverty › Population <span>41</span></summary><ul><li>Birthplace by Poverty, US</li><li>Birthplace by Poverty, PR</li><li>Grandparent Poverty Status</li><li>Mothers by Poverty Status</li><li>Poverty &amp; School Enrollment</li><li>Poverty by Age, Language</li><li>Poverty by Sex, Age</li><li>Poverty by Sex, Education</li><li>Poverty by Sex, Work</li><li>Poverty by Sex, Employment</li><li>Child Poverty, Family Type</li><li>Unrelated Poverty, Age</li><li>Aggregate Income Deficit, Unrelated</li><li>Poverty, Unrelated, Householder</li><li>Family Poverty, Child Age</li><li>Household Poverty, Children Count</li><li>Household Poverty, Family Size</li><li>Household Poverty, Workers Count</li><li>Family Poverty, Work Experience</li><li>Householder Age Poverty</li><li>Householder Education Poverty</li><li>Family Poverty by Tenure</li><li>Poverty by Age</li><li>Poverty by Living Arrangement</li><li>Poverty by Own Children</li><li>Poverty by Nativity</li><li>Poverty in Housing Units</li><li>Poverty &amp; Disability 20-64</li><li>Citizen Voters by Poverty</li><li>Disability &amp; Poverty</li><li>Commute by Poverty Status</li><li>Transportation by Poverty</li><li>Coverage Poverty Ratio</li><li>Public Insurance Poverty Ratio</li><li>US by Poverty Status</li><li>Current Puerto Rico Poverty</li><li>Prior US Movers&#x27; Poverty</li><li>Prior Puerto Rico Poverty</li><li>Unrelated Poverty Allocation</li><li>Family Poverty Allocation</li><li>Veteran Poverty &amp; Disability</li></ul></details><details><summary>Poverty › Income Ratios <span>6</span></summary><ul><li>Poverty Ratio, Children&#x27;s Nativity</li><li>Child Age Income Ratio</li><li>Age by Income Ratio</li><li>Family Income Ratio</li><li>Income to Poverty Ratio</li><li>Poverty Ratio by Disability</li></ul></details><details><summary>By Breakdown › Sex <span>14</span></summary><ul><li class="tk-sub">Birthplace ›</li><li class="tk-sub">Commuting ›</li><li class="tk-sub">Education ›</li><li class="tk-sub">Group Living ›</li><li class="tk-sub">Health Insurance ›</li><li class="tk-sub">Households ›</li><li class="tk-sub">Income ›</li><li class="tk-sub">Marriage ›</li><li class="tk-sub">Moving ›</li><li class="tk-sub">Age &amp; Sex ›</li><li class="tk-sub">Poverty ›</li><li class="tk-sub">Jobs ›</li><li>Coverage Rate by Sex</li><li>Allocation of Sex</li></ul></details></div>
-          </div>
-          <p class="tk-note">This one it misses. The tables on inequality are filed under Income, and nothing on this screen points there.</p>
+          <ol class="tk-steps"><li><button type="button" data-go="1"><span>They type <b>homework</b>. What they want to know is which kids can't get online at night.</span></button></li><li><button type="button" data-go="2"><span>None of the five tables is about that. But one of the headings is.</span></button></li><li><button type="button" data-go="3"><span>Under Internet &amp; Computers, there it is, twice.</span></button></li><li><button type="button" data-go="4"><span>And the next useful tables are already beside it.</span></button></li></ol>
         </section>
         <!-- /examples -->
       </div>
 
       <p class="card__desc tk-small">
-        These five were picked to show how it behaves, including once when it doesn't work. The
-        <a href="#scores">scores</a> below cover all 627.
+        The apps are made up, but the results, shelves, counts and order are what Tekmor really returned
+        for its test catalogs. The library was built with no language model at all. It doesn't always
+        work: type "poverty" into the data finder when you care about the gap between rich and poor, and
+        nothing on the screen points to the right tables. The <a href="#scores">scores</a> cover 627 searches like
+        these.
       </p>
     </article>
 
@@ -444,11 +502,11 @@ menu.save("catalog.tekmor.json")</code></pre>
       <div class="grid" style="--cols: 3;">
         <div class="callout">
           <span class="callout__title">Not finished</span>
-          <p class="callout__text">It works, but details may still change. You can't lock a category or retrain a single branch yet.</p>
+          <p class="callout__text">It works, but details may still change. The word search follows English rules today. The goal is an engine that doesn't care what language you use, and lets you configure it. Ordering things to one person's taste is in the works too.</p>
         </div>
         <div class="callout">
           <span class="callout__title">Not a widget</span>
-          <p class="callout__text">Tekmor decides what to show. Drawing it is up to your app. It's a Python library, and it's English only for now.</p>
+          <p class="callout__text">Tekmor decides what to show. Drawing it is up to your app. It's a Python library.</p>
         </div>
         <div class="callout">
           <span class="callout__title">Not proven against a chatbot</span>
@@ -475,8 +533,9 @@ menu.save("catalog.tekmor.json")</code></pre>
         <div class="callout">
           <span class="callout__title">License and data</span>
           <p class="callout__text">
-            Tekmor is Apache 2.0. The examples use grocery names from Google's public product taxonomy and
-            table names from the Census Bureau's 2024 American Community Survey. Neither endorses it.
+            Tekmor is Apache 2.0. The examples use grocery names from Google's public product taxonomy,
+            table names from the Census Bureau's 2024 American Community Survey, and book titles from Project
+            Gutenberg. None of them endorses it.
           </p>
         </div>
       </div>
@@ -510,15 +569,52 @@ menu.save("catalog.tekmor.json")</code></pre>
   </main>
 
   <script>
+  // Plays the three small apps. Every step can also be picked by hand, and nothing moves by itself if motion is turned off.
   (function () {
-    var root = document.getElementById("tk"), tabs = root.querySelector(".tk-tabs");
-    function show(name) {
-      root.querySelectorAll(".tk-ex").forEach(function (s) { s.hidden = s.id !== "ex-" + name; });
-      tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ex === name)); });
+    var root = document.getElementById("tk"), tabs = root.querySelector(".tk-tabs"), play = tabs.querySelector("[data-play]");
+    var apps = [].slice.call(root.querySelectorAll(".tk-ex")), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var app = 0, step = 1, playing = !still, seen = false, timers = [];
+    function later(ms, f) { timers.push(setTimeout(f, ms)); }
+    function show(n, typing) {
+      timers.forEach(clearTimeout); timers = []; step = n;
+      var ex = apps[app], win = ex.querySelector(".tk-win"), cur = ex.querySelector(".tk-cur"), box = ex.querySelector("[data-type]"), last = ex.querySelectorAll(".tk-steps button").length;
+      ex.querySelectorAll(".tk-s").forEach(function (s) { s.classList.toggle("on", s.dataset.on.split(" ").indexOf(String(n)) >= 0); });
+      ex.querySelectorAll(".tk-steps button").forEach(function (b, i) { if (i + 1 === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      ex.querySelectorAll(".tk-hot, .tk-down").forEach(function (e) { e.classList.remove("tk-hot", "tk-down"); });
+      cur.style.opacity = 0; win.classList.remove("tk-typing"); box.textContent = box.dataset.type;
+      if (!typing) return;
+      var next = function () { if (n < last) show(n + 1, true); else pick((app + 1) % apps.length); };
+      if (n === 1) {
+        var word = box.dataset.type; box.textContent = ""; win.classList.add("tk-typing");
+        for (var i = 1; i <= word.length; i++) (function (i) { later(900 + i * 110, function () { box.textContent = word.slice(0, i); }); })(i);
+        return later(1700 + word.length * 110, next);
+      }
+      var target = [].filter.call(ex.querySelectorAll('[data-tap="' + n + '"]'), function (e) { return e.offsetParent; })[0];
+      if (!target) return later(n === last ? 6000 : 3500, next);
+      later(3000, function () {
+        var a = win.getBoundingClientRect(), b = target.getBoundingClientRect();
+        cur.style.transform = "translate(" + (b.left - a.left + b.width * 0.55) + "px," + (b.top - a.top + b.height * 0.55) + "px)"; cur.style.opacity = 1;
+      });
+      later(3850, function () { target.classList.add("tk-hot"); });
+      later(4250, function () { target.classList.add("tk-down"); });
+      later(4500, next);
     }
-    tabs.hidden = false;
-    show(tabs.querySelector("button").dataset.ex);
-    tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(b.dataset.ex); });
+    function go(n) { show(n, playing && seen); }
+    function pick(i) {
+      app = i;
+      apps.forEach(function (a, k) { a.hidden = k !== i; });
+      tabs.querySelectorAll("[data-ex]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+      go(playing ? 1 : 2);
+    }
+    function run(on) { playing = on; play.textContent = on ? "Pause" : "Play"; go(step); }
+    tabs.hidden = false; root.classList.add("tk-live");
+    run(playing); pick(0);
+    tabs.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b === play) run(!playing); else pick([].indexOf.call(tabs.querySelectorAll("[data-ex]"), b));
+    });
+    root.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { run(false); show(+b.dataset.go); } });
+    new IntersectionObserver(function (es) { var now = es[es.length - 1].isIntersecting; if (now !== seen) { seen = now; if (playing) go(step); } }, { threshold: 0.35 }).observe(root);
   })();
   </script>
 
