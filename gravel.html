@@ -163,8 +163,8 @@
         <div class="callout tint-rose">
           <span class="callout__title">FEMA flood data, built in</span>
           <p class="callout__text">
-            <code>fetch_nfhl_flood_zones</code> pulls live hazard polygons from FEMA's
-            National Flood Hazard Layer; <code>flood_edge_probabilities</code> turns them
+            <code>nfhl.fetch</code> pulls live hazard polygons from FEMA's
+            National Flood Hazard Layer; <code>nfhl.edge_probabilities</code> turns them
             into per-edge closure probabilities that feed the fragility model.
           </p>
         </div>
@@ -350,8 +350,8 @@
       <p class="card__desc">
         Gravel's analysis operates on a generic <code>ArrayGraph</code>: nodes, directed
         weighted edges, optional coordinates. The road-specific parts (OSM PBF loading,
-        TIGER/Census boundaries, speed profiles) live in the <code>gravel-geo</code> and
-        <code>gravel-us</code> sub-libraries. Everything else (contraction hierarchies,
+        TIGER/Census boundaries, speed profiles) live in the <code>gravel-geo</code>,
+        <code>gravel-datasets</code> and <code>gravel-us</code> sub-libraries. Everything else (contraction hierarchies,
         replacement-path analysis, isolation scoring, scenario fragility) doesn't care
         what your edges represent.
       </p>
@@ -418,15 +418,9 @@
     <article class="card card--section palette-amber">
       <h2 class="card__title">Installation</h2>
 
-      <div class="grid" style="--cols: 2;">
-        <div>
-          <div class="code-label">conda, recommended</div>
-<pre class="code"><code>conda install -c conda-forge gravel-fragility</code></pre>
-        </div>
-        <div>
-          <div class="code-label">pip, source build</div>
+      <div>
+        <div class="code-label">From PyPI, prebuilt for Linux, macOS (Apple silicon) and Windows</div>
 <pre class="code"><code>pip install gravel-fragility</code></pre>
-        </div>
       </div>
 
       <div>
@@ -447,7 +441,8 @@ cmake --build build -j</code></pre>
       </div>
 
       <p class="card__desc">
-        OSM loading requires <code>libosmium</code>. Install separately via
+        The PyPI builds load OSM data out of the box. Building from source, OSM loading
+        needs <code>libosmium</code>: install it with
         <code>brew install libosmium</code> on macOS or
         <code>apt install libosmium2-dev</code> on Debian/Ubuntu. If you're bringing your
         own graph and don't need OSM, skip it entirely: the core and fragility libraries
@@ -483,8 +478,7 @@ print(f"distance: {result.distance:.2f}, "
         <div class="code-label">Location fragility, real OSM data</div>
 <pre class="code"><code>import gravel
 
-graph = gravel.load_osm_graph("county.osm.pbf",
-                              gravel.SpeedProfile.car())
+graph = gravel.datasets.osm.load("county.osm.pbf")
 ch = gravel.build_ch(graph)
 
 cfg = gravel.LocationFragilityConfig()
@@ -501,12 +495,14 @@ print(f"directional coverage:  {result.directional_coverage:.2f}")</code></pre>
       <div>
         <div class="code-label">Flood scenario → a self-contained dashboard</div>
 <pre class="code"><code>import gravel
-from gravel import hazards, viz
+from gravel import viz
+from gravel.datasets import nfhl, osm
 
-g, _ = gravel.load_osm_graph_with_metadata("asheville.osm")
-sg = gravel.simplify_graph(g).graph
-flood = hazards.fetch_nfhl_flood_zones(bbox)                 # live FEMA NFHL
-probs = hazards.flood_edge_probabilities(sg, flood)
+sg = gravel.simplify_graph(osm.load("asheville.osm.pbf")).graph
+bbox = (-82.66, 35.50, -82.46, 35.69)            # west, south, east, north
+flood, source = nfhl.fetch(bbox)                 # live FEMA flood zones
+probs = nfhl.edge_probabilities(sg, flood)
+flood["geometry"] = flood.simplify(0.0002)       # lighter outlines for the map
 order = viz.failure_sequence_from_probabilities(probs, seed=1, stages=50)
 viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-contained HTML file</code></pre>
         <p class="card__desc" style="font-size:0.86rem; opacity:0.85; margin-top:0.5rem;">
@@ -647,7 +643,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
     <article class="card card--section palette-violet">
       <h2 class="card__title">Architecture</h2>
       <p class="card__desc">
-        Six sub-libraries with a strict dependency DAG. Consumers link only what they
+        Seven sub-libraries with a strict dependency DAG. Consumers link only what they
         need: a router-only tool never pulls in Eigen, Spectra, or libosmium.
       </p>
 
@@ -664,8 +660,9 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
           <tr><td><code>gravel-ch</code></td>        <td>Contraction hierarchy + blocked-edge queries</td>              <td>core</td></tr>
           <tr><td><code>gravel-simplify</code></td>  <td>Degree-2 contraction, bridges, reduced-graph builder</td>      <td>core, ch</td></tr>
           <tr><td><code>gravel-fragility</code></td> <td>All fragility analysis, Eigen + Spectra</td>                  <td>core, ch, simplify</td></tr>
-          <tr><td><code>gravel-geo</code></td>       <td>OSM loading, regions, snapping, boundary nodes (libosmium)</td><td>core, simplify</td></tr>
-          <tr><td><code>gravel-us</code></td>        <td>TIGER/Census loaders, FIPS crosswalk</td>                      <td>geo</td></tr>
+          <tr><td><code>gravel-geo</code></td>       <td>Regions, snapping, boundary nodes</td>                         <td>core, simplify</td></tr>
+          <tr><td><code>gravel-datasets</code></td>  <td>OSM, TIGER and infrastructure loaders (libosmium)</td>         <td>core, simplify, geo</td></tr>
+          <tr><td><code>gravel-us</code></td>        <td>US Census specializations, FIPS crosswalk</td>                 <td>geo, datasets</td></tr>
         </tbody>
       </table>
 
@@ -674,7 +671,7 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
         <p class="callout__text">
           <code>gravel-fragility</code> does <strong>not</strong> depend on
           <code>gravel-geo</code>. Road-specific and geography-specific code is isolated
-          to two leaf sub-libraries. The moment you bring your own graph, you drop those
+          to three leaf sub-libraries. The moment you bring your own graph, you drop those
           dependencies and link against the domain-agnostic core.
         </p>
       </div>
