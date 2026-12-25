@@ -37,6 +37,10 @@ for (let i = 1; i < lines.length; i++) {
   });
 }
 
+// Two counties were renamed and recoded in 2015; the results keep the old codes.
+for (const [now, was, name] of [['46102', '46113', 'Oglala Lakota County'], ['02158', '02270', 'Kusilvak CA']])
+  if (!data.has(now) && data.has(was)) data.set(now, { ...data.get(was), name });
+
 // ---- color ramp: RdYlGn reversed (green = resilient, red = fragile), domain [0, 0.7] ----
 const STOPS = ['#1a9850','#66bd63','#a6d96a','#d9ef8b','#ffffbf','#fee08b','#fdae61','#f46d43','#d73027']
   .map(h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]);
@@ -96,7 +100,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <svg viewBox="0 0 975 672" role="img" aria-label="Choropleth map of road-network isolation risk for all 3,221 US counties. The Great Plains and Midwest are low-risk (green); the Appalachians, the mountain West, and many coastal, island, and peninsular counties are high-risk (red). Jackson County, North Carolina scores 0.673.">
+  <svg viewBox="0 0 975 672" role="img" aria-label="Choropleth map of road-network isolation risk for US counties. Puerto Rico was scored but is not drawn. The Great Plains and Midwest are low-risk (green); the Appalachians, the mountain West, and many coastal, island, and peninsular counties are high-risk (red). Jackson County, North Carolina scores 0.661.">
     <defs>
       <linearGradient id="lg" x1="0" x2="1" y1="0" y2="0">
         <stop offset="0" stop-color="#1a9850"/><stop offset=".25" stop-color="#a6d96a"/>
@@ -111,7 +115,7 @@ const html = `<!DOCTYPE html>
       <text class="lk" x="0" y="11">Resilient</text>
       <rect x="78" y="2" width="220" height="11" rx="5.5" fill="url(#lg)"/>
       <text class="lk" x="306" y="11">fragile, cut off</text>
-      <text class="lk2" x="967" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties</text>
+      <text class="lk2" x="967" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties (Puerto Rico not drawn)</text>
     </g>
   </svg>
   <div class="tip" hidden></div>
