@@ -638,6 +638,20 @@ a { color: inherit; }
   opacity: 0.7;
 }
 
+/* Tags on the left, project picture on the right, footer below both. */
+.card__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+.card__row .pills { flex: 1; margin-top: 0; }
+.card__row picture { display: contents; }
+.card__art { flex: none; width: 84px; height: 84px; border-radius: 18px; }
+.card__row + .card__footer { margin-top: 0; overflow-wrap: anywhere; }
+.grid > .card--large .card__title { padding-right: 7rem; }  /* clears the status badge */
+
 /* ============================================================
    STATUS BADGE
    ============================================================ */

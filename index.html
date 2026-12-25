@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/">
   <link rel="alternate" type="application/atom+xml" title="awryLabs Stories" href="/stories/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/awry.css?v=9">
+  <link rel="stylesheet" href="assets/awry.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="awryLabs — independent software, a little off on purpose">
   <meta property="og:description" content="A strategy game, a graph-fragility library, and a few privacy-first web tools, a little off on purpose. By Robert Hoekstra.">
@@ -57,15 +57,6 @@
     ]
   }
   </script>
-  <style>
-    /* Project picture in each card's lower right corner. The pills and footer make room for it. */
-    .card__art { position: absolute; right: 1.1rem; bottom: 1.1rem; width: 84px; height: 84px; border-radius: 18px; }
-    .card picture { display: contents; }
-    .card picture source { display: none; }
-    .card--large:has(.card__art) :is(.pills, .card__footer) { margin-right: 84px; }
-    .card--large:has(.card__art) .card__title { padding-right: 7rem; }
-    .card--large:has(.card__art) .card__footer { min-height: 3.4rem; overflow-wrap: anywhere; }
-  </style>
 </head>
 <body>
 
@@ -101,14 +92,16 @@
           watch the border between your ground and theirs settle like water finding its
           level. One universal app. And it collects nothing.
         </p>
-        <div class="pills">
-          <span class="pill">iOS · iPadOS</span>
-          <span class="pill">macOS</span>
-          <span class="pill">watchOS</span>
-          <span class="pill">No tracking</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">iOS · iPadOS</span>
+            <span class="pill">macOS</span>
+            <span class="pill">watchOS</span>
+            <span class="pill">No tracking</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/morass-still.svg"><img class="card__art" src="assets/cards/morass.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">On the App Store · Free</footer>
-        <img class="card__art" src="assets/cards/morass.webp" alt="" width="84" height="84">
       </a>
 
       <a class="card card--large card--link" href="gravel.html" data-theme="published">
@@ -120,14 +113,16 @@
           on any directed weighted graph (electrical grids, telecom, water, or
           your own edge list) for disaster and national-security planning.
         </p>
-        <div class="pills">
-          <span class="pill">C++20</span>
-          <span class="pill">Python 3.10+</span>
-          <span class="pill">Apache 2.0</span>
-          <span class="pill">Linux · macOS · Windows</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">C++20</span>
+            <span class="pill">Python 3.10+</span>
+            <span class="pill">Apache 2.0</span>
+            <span class="pill">Cross-platform</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/gravel-still.svg"><img class="card__art" src="assets/cards/gravel.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">Released · April 2026</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/gravel-still.svg"><img class="card__art" src="assets/cards/gravel.svg" alt="" width="84" height="84"></picture>
       </a>
 
       <a class="card card--large card--link" href="kindling.html" data-theme="published">
@@ -139,14 +134,16 @@
           your data, no training loop, no GPU. Strongest personalized model on
           all four headline benchmarks, with a Rust core serving sub-millisecond.
         </p>
-        <div class="pills">
-          <span class="pill">Python 3.11+</span>
-          <span class="pill">Rust core</span>
-          <span class="pill">Apache 2.0</span>
-          <span class="pill">No GPU</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">Python 3.11+</span>
+            <span class="pill">Rust core</span>
+            <span class="pill">Apache 2.0</span>
+            <span class="pill">No GPU</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/kindling-still.svg"><img class="card__art" src="assets/cards/kindling.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">pip install kindling-rec · github.com/rhoekstr/kindling</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/kindling-still.svg"><img class="card__art" src="assets/cards/kindling.svg" alt="" width="84" height="84"></picture>
       </a>
 
       <a class="card card--large card--link palette-slate" href="thallo.html">
@@ -157,14 +154,16 @@
           becomes a garden, and then the whole thing starts to move. It's for
           anyone, especially people who say they can't draw.
         </p>
-        <div class="pills">
-          <span class="pill">Vanilla JS</span>
-          <span class="pill">Works offline</span>
-          <span class="pill">Mobile-first</span>
-          <span class="pill">No tracking</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">Vanilla JS</span>
+            <span class="pill">Works offline</span>
+            <span class="pill">Mobile-first</span>
+            <span class="pill">No tracking</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/thallo-still.svg"><img class="card__art" src="assets/cards/thallo.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">thallo.awrylabs.com · Free</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/thallo-still.svg"><img class="card__art" src="assets/cards/thallo.svg" alt="" width="84" height="84"></picture>
       </a>
 
       <a class="card card--large card--link palette-phosphor" href="wopr.html">
@@ -176,14 +175,16 @@
           &amp; Boxes, Go, and a full Global Thermonuclear War sim with
           interceptors, six CPU personalities, and a DEFCON ladder.
         </p>
-        <div class="pills">
-          <span class="pill">React 18</span>
-          <span class="pill">Single-file</span>
-          <span class="pill">Mobile-first</span>
-          <span class="pill">No tracking</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">React 18</span>
+            <span class="pill">Single-file</span>
+            <span class="pill">Mobile-first</span>
+            <span class="pill">No tracking</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/wopr-still.svg"><img class="card__art" src="assets/cards/wopr.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">wopr.awrylabs.com · github.com/rhoekstr/wopr</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/wopr-still.svg"><img class="card__art" src="assets/cards/wopr.svg" alt="" width="84" height="84"></picture>
       </a>
 
       <a class="card card--large card--link palette-neon" href="tyche.html">
@@ -196,14 +197,16 @@
           and five animation styles (slot, coin, dice, card, RPS prism).
           Named for the Greek goddess of fortune.
         </p>
-        <div class="pills">
-          <span class="pill" style="background: #FF10F0; color: #1A0A33; --pill-glow: rgba(255, 16, 240, 0.6);">React 19</span>
-          <span class="pill" style="background: #00E5FF; color: #001F2E; --pill-glow: rgba(0, 229, 255, 0.6);">TypeScript 6</span>
-          <span class="pill" style="background: #39FF14; color: #001A00; --pill-glow: rgba(57, 255, 20, 0.55);">Mobile-first</span>
-          <span class="pill" style="background: #FFFF00; color: #2E1F00; --pill-glow: rgba(255, 255, 0, 0.55);">No tracking</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill" style="background: #FF10F0; color: #1A0A33; --pill-glow: rgba(255, 16, 240, 0.6);">React 19</span>
+            <span class="pill" style="background: #00E5FF; color: #001F2E; --pill-glow: rgba(0, 229, 255, 0.6);">TypeScript 6</span>
+            <span class="pill" style="background: #39FF14; color: #001A00; --pill-glow: rgba(57, 255, 20, 0.55);">Mobile-first</span>
+            <span class="pill" style="background: #FFFF00; color: #2E1F00; --pill-glow: rgba(255, 255, 0, 0.55);">No tracking</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/tyche-still.svg"><img class="card__art" src="assets/cards/tyche.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">tyche.awrylabs.com · github.com/rhoekstr/tyche</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/tyche-still.svg"><img class="card__art" src="assets/cards/tyche.svg" alt="" width="84" height="84"></picture>
       </a>
 
       <a class="card card--large card--link palette-scholar" href="embeddings.html">
@@ -216,14 +219,16 @@
           senses fight over a single vector. Every calculation runs live
           in your browser on real GloVe word embeddings.
         </p>
-        <div class="pills">
-          <span class="pill">Vanilla JS</span>
-          <span class="pill">GloVe 300d</span>
-          <span class="pill">No build step</span>
-          <span class="pill">No tracking</span>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">Vanilla JS</span>
+            <span class="pill">GloVe 300d</span>
+            <span class="pill">No build step</span>
+            <span class="pill">No tracking</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/embeddings-still.svg"><img class="card__art" src="assets/cards/embeddings.svg" alt="" width="84" height="84"></picture>
         </div>
         <footer class="card__footer">embeddings.awrylabs.com · github.com/rhoekstr/<wbr>embedding-playground</footer>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/embeddings-still.svg"><img class="card__art" src="assets/cards/embeddings.svg" alt="" width="84" height="84"></picture>
       </a>
 
     </div>

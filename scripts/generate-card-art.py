@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{wopr,tyche,gravel,kindling,thallo,embeddings}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings}.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
 The plain attributes are the still picture. It is saved as <name>-still.svg, and index.html shows it to people
@@ -37,10 +37,11 @@ class Art:
         """body appears at t seconds."""
         return f'<g {self.move((0, "opacity:0"), (t, "opacity:0"), (t + .18, "opacity:1"), (self.T, "opacity:1"))}>{body}</g>'
 
-    def save(self, name, bg, body, defs=""):
+    def save(self, name, bg, body, defs="", still=None):
         base = "*{transform-box:view-box;transform-origin:0 0}.c,.c *{transform-box:fill-box;transform-origin:center}"
-        still = re.sub(r' class="[kf]\d+"', "", body)
-        for file, css, art in ((name, base + "".join(self.css), body), (f"{name}-still", base, still)):
+        plain = "" if still else defs
+        still, plain = (re.sub(r' class="[kf]\d+"', "", part) for part in (still or body, plain))
+        for file, css, art, defs in ((name, base + "".join(self.css), body, defs), (f"{name}-still", base, still, plain)):
             s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><style>{css}</style>{defs}<rect width="96" height="96" fill="{bg}"/>{art}</svg>\n'
             (OUT / f"{file}.svg").write_text(s)
             print(f"  {file}.svg {len(s) / 1024:.1f} KB, {self.T} s")
@@ -171,6 +172,25 @@ def tyche():
         body += f'<g {a.move(*k, ease="linear")}>{g}</g>'
     out += a.scene(12, 15, body)
     a.save("tyche", "url(#g)", out, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2B0A55"/><stop offset="1" stop-color="#8B26FF"/></linearGradient><clipPath id="w"><rect x="13" y="30" width="70" height="36" rx="6"/></clipPath></defs>')
+
+
+def morass():
+    """A real game, move by move: the shipped engine playing itself, saved in scripts/data/morass-game.json.
+    Each move spreads out from its pin, and the borders settle where the engine put them."""
+    game = json.loads((Path(__file__).parent / "data/morass-game.json").read_text())
+    a, T, end = Art(16), 16, 15.2
+    land, clips, pins = "", "", ""
+    for i, move in enumerate(game["moves"]):
+        (x, y), t = move["at"], .4 + i * .78
+        grow = lambda k: f"transform:translate({x}px,{y}px) scale({k})"
+        clips += f'<clipPath id="c{i}"><circle r="140" {a.move((0, grow(0)), (t, grow(0)), (t + .9, grow(.43)), (t + 1.3, grow(1)), (T, grow(1)), ease="ease-out")}/></clipPath>'
+        board = f'<path d="M0 0H96V96H0Z" fill="#5A5243" stroke="none"/><path d="{move["sand"]}" fill="#D7C7A8"/><path d="{move["slate"]}" fill="#7F929B"/>'
+        land += f'<g clip-path="url(#c{i})">{board}</g>'
+        shape = f'<circle cx="{x}" cy="{y}" r="3.2" fill="#8A5440" stroke="#EAD9B8" stroke-width=".9"/>' if move["player"] == 1 else f'<path d="M{x} {y - 4}l4 4l-4 4l-4 -4Z" fill="#22282B" stroke="#C3CDD1" stroke-width=".9"/>'
+        pins += a.pop(t, shape)
+    show = a.move((0, "opacity:0"), (.3, "opacity:1"), (end, "opacity:1"), (T - .1, "opacity:0"), (T, "opacity:0"), ease="linear")
+    draw = lambda ground: f'<g {show}><g stroke="#15120D" stroke-width="1" stroke-linejoin="round">{ground}</g></g><path d="{game["hills"]}" fill="none" stroke="#4A3B28" stroke-opacity=".28" stroke-width=".7"/><g {show}>{pins}</g>'
+    a.save("morass", "#5A5243", draw(land), f"<defs>{clips}</defs>", still=draw(board))  # the still needs only the last board
 
 
 def gravel():
@@ -346,4 +366,4 @@ def embeddings():
 
 
 if __name__ == "__main__":
-    wopr(); tyche(); gravel(); kindling(); thallo(); embeddings()
+    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings()
