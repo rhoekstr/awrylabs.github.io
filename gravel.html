@@ -27,6 +27,16 @@
     .gv-demo__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.7rem 0.95rem;
       background: linear-gradient(to top, rgba(0,0,0,0.74), rgba(0,0,0,0)); color: #fff;
       font-size: 0.85rem; font-weight: 600; }
+    /* release timeline */
+    .gv-drive { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .gv-log { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+    .gv-log li { display: grid; grid-template-columns: 2.6rem 1fr; }
+    .gv-log__v { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--card-text-strong); }
+    .gv-log h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.45; color: var(--card-text-strong); }
+    .gv-log p { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.55; }
+    .gv-log time { opacity: 0.8; }
+    .gv-log__private { font-size: 0.8rem; font-weight: 500; opacity: 0.8; margin-left: 0.3rem; }
+    @media (max-width: 720px) { .gv-log { grid-template-columns: 1fr; } }
     /* on phones the badge sits above the heading instead of on top of it */
     @media (max-width: 560px) { .card--section > .status--corner { position: static; align-self: flex-start; } }
   </style>
@@ -247,6 +257,120 @@
           has the full list.
         </p>
       </div>
+    </article>
+
+    <!-- ====================================================
+         RELEASE TIMELINE, from Gravel's HIGHLIGHTS.md
+         Picture: scripts/generate-gravel-timeline.py
+         ==================================================== -->
+    <article class="card card--section" data-theme="published">
+      <h2 class="card__title">How Gravel got here</h2>
+      <p class="card__desc">
+        Every big release is a stop on this drive across Asheville. The roads, the flood
+        zones and the route are real, and the map changes when Gravel did: 2.5 floods it,
+        3.0 sends the drive around a closure, and 3.2 catches the roads that only cross
+        the water.
+      </p>
+
+      <picture>
+        <source media="(max-width: 620px) and (prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-tall-still.svg" width="400" height="680">
+        <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-wide-still.svg">
+        <img class="gv-drive" src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
+             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 3.2. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2.">
+      </picture>
+
+      <ol class="gv-log" reversed>
+        <li>
+          <span class="gv-log__v">3.2</span>
+          <div>
+            <h3>Realistic hazards, scored by people</h3>
+            <p><time>December 2026</time> &middot; Measure how many people get cut off, and catch every road a flood crosses.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">3.0</span>
+          <div>
+            <h3>What a closure costs everyone else</h3>
+            <p><time>July 2026</time> &middot; Estimate the delay across a whole region when a road closes and drivers reroute. Still experimental.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.8</span>
+          <div>
+            <h3>Rank every edge in a network</h3>
+            <p><time>July 2026</time> &middot; One call finds the weak points. Finding every bridge in a network of 28 million edges takes about 10 seconds.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.7</span>
+          <div>
+            <h3>Beyond roads</h3>
+            <p><time>July 2026</time> &middot; Power grids, the internet, airlines and transit, loaded in one line each.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.6</span>
+          <div>
+            <h3>Hazard data built in</h3>
+            <p><time>July 2026</time> &middot; FEMA flood maps, USGS earthquake shaking and US drought data, turned into closure risk.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.5</span>
+          <div>
+            <h3>See it fail</h3>
+            <p><time>July 2026</time> &middot; Interactive maps, animations and dashboards that show a network coming apart.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.4</span>
+          <div>
+            <h3>Uncertainty and cascades</h3>
+            <p><time>July 2026</time> &middot; Give each road its own chance of failing, and get a range instead of a single guess.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.3</span>
+          <div>
+            <h3>At home in Python, on every core</h3>
+            <p><time>June 2026</time> &middot; Works with NetworkX and GeoPandas, and key analyses run about 4.6 times faster on a Mac.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.2</span>
+          <div>
+            <h3>Connections between regions <span class="chip chip--green">First public release</span></h3>
+            <p><time>April 2026</time> &middot; Measures how easily neighboring counties are cut off from each other.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.1</span>
+          <div>
+            <h3>Minutes to seconds <span class="gv-log__private">private</span></h3>
+            <p><time>April 2026</time> &middot; County isolation scores in about 2 seconds, down from more than 80 minutes.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">2.0</span>
+          <div>
+            <h3>Watch a network degrade <span class="gv-log__private">private</span></h3>
+            <p><time>December 2025</time> &middot; Remove roads one by one, and see where a region breaks.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gv-log__v">1.0</span>
+          <div>
+            <h3>The foundation <span class="gv-log__private">private</span></h3>
+            <p><time>September 2025</time> &middot; Fast shortest paths, and one question: what happens when a road is gone?</p>
+          </div>
+        </li>
+      </ol>
+      <p class="card__desc" style="font-size:0.86rem; opacity:0.85;">
+        Every change and fix is in the
+        <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md">changelog</a>.
+        Map: roads &copy; OpenStreetMap contributors, flood zones from FEMA.
+      </p>
     </article>
 
     <!-- ====================================================
