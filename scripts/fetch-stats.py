@@ -36,6 +36,7 @@ STORE = ROOT / "data" / "project-stats.json"
 PROJECTS: dict[str, dict[str, str]] = {
     "gravel": {"repo": "rhoekstr/gravel", "version": "pypi:gravel-fragility"},
     "kindling": {"repo": "rhoekstr/kindling", "version": "pypi:kindling-rec"},
+    "tekmor": {"repo": "rhoekstr/tekmor"},  # add "version": "pypi:tekmor" once it is on PyPI
     "wopr": {"repo": "rhoekstr/wopr"},
     "tyche": {"repo": "rhoekstr/tyche"},
     "embeddings": {"repo": "rhoekstr/embedding-playground"},

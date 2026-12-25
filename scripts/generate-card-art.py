@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor}.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
 The plain attributes are the still picture. It is saved as <name>-still.svg, and index.html shows it to people
@@ -365,5 +365,51 @@ def embeddings():
     a.save("embeddings", "#FAF7F0", grid + f'<g {a.move((0, "opacity:1"), (10.4, "opacity:1"), (10.95, "opacity:0"), (11, "opacity:0"), ease="linear")}>{body}</g>')
 
 
+# The Produce part of a grocery menu that Tekmor built from 300 items. For each thing: where the meaning of its name puts it
+# (two dimensions of the real vectors), the heading Tekmor filed it under, and its place there. Then each heading's circle.
+PRODUCE = (
+    "12,40,0,72.4,38.7 10,25,0,67.9,36.4 89,46,0,70.8,43.1 67,60,0,73.6,34.6 9,18,1,28.2,76.6 64,40,1,26.1,74.8 18,30,1,28.5,80.6 37,36,1,31.1,72.8 57,38,1"
+    ",22.7,77.6 65,55,2,40.7,60.1 50,15,2,36.2,57.7 29,29,2,39.1,64.5 35,41,3,68.5,58.4 25,56,3,66.4,56.5 81,33,3,68.8,62.4 16,50,3,71.4,54.6 33,76,3,63,59"
+    ".4 38,78,3,73.8,61.8 28,79,4,47.2,39.7 47,58,4,45.1,37.8 85,49,4,47.5,43.7 85,44,4,50.1,35.9 19,54,4,41.7,40.7 80,67,4,52.5,43.1 63,67,4,45.4,33.1 84,"
+    "64,4,43.8,46.3 33,71,4,54.6,37 84,59,4,39.4,36.5 14,73,4,50.9,47.7 53,64,4,50,30.9 37,73,5,88.4,52.2 21,71,5,83.9,49.9 54,57,5,86.8,56.6 25,13,6,30,27"
+    ".3 14,28,6,25.5,25 21,11,6,28.4,31.7 72,58,6,31.2,23.2 73,38,7,53.2,79.1 8,43,7,51.1,77.3 51,86,7,53.5,83.1 69,85,7,56.1,75.3 56,87,7,47.6,80.1 80,23,"
+    "7,58.4,82.5 71,63,7,51.4,72.5 42,85,7,49.7,85.7 64,23,7,60.6,76.4 31,88,7,45.4,75.9 51,70,7,56.9,87.2 10,49,7,55.9,70.3 15,44,7,44.8,84 71,79,7,63,81."
+    "3 26,75,7,47.1,70.6 60,17,7,51.8,89.9 76,81,7,61.7,71.9 40,52,8,84.6,24.9 41,68,8,82.5,23 56,79,8,84.9,28.9 48,82,8,87.5,21.1 70,53,8,79.1,25.9 43,81,"
+    "8,89.9,28.3 30,24,9,63.6,23.1 17,68,9,59.1,20.8 22,50,9,62,27.5 77,12,10,17.2,49.6 76,35,10,15.1,47.7 44,45,10,17.6,53.6 68,19,10,20.2,45.8 33,10,10,1"
+    "1.7,50.6 78,19,10,22.5,53 46,8,10,15.4,43 45,14,10,13.8,56.2 61,63,10,24.6,46.9 79,29,10,9.4,46.4 56,22,10,21,57.7 40,32,10,20,40.8 62,36,10,8.8,54.5 "
+    "28,9,10,27.1,51.8 23,17,10,11.2,41.1 88,31,10,15.8,60.4 59,26,10,25.8,42.4"
+)
+HEADINGS = "70.4,38.7,9.2 28.2,76.6,9.6 38.7,60.1,8.4 68.5,58.4,10.3 47.2,39.7,13.2 86.4,52.2,8.4 28,27.3,9.2 53.2,79.1,15.1 84.6,24.9,10.3 61.6,23.1,8.4 17.2,49.6,15.2"
+ARTICHOKES = 54  # under Stalks & Shoots
+
+
+def tekmor():
+    """Eighty kinds of produce, scattered, gather under eleven headings. Then there is a way to the one you want."""
+    a = Art(13)
+    pale, gold = "#8FDDD1", "#FFC445"
+    things = [tuple(map(float, t.split(","))) for t in PRODUCE.split()]
+    homes = [tuple(map(float, t.split(","))) for t in HEADINGS.split()]
+    sort, way, end = 1.6, 5.6, 11.8
+    rings = dots = ""
+    for i, (x, y, r) in enumerate(homes):
+        t = sort + 1.5 + i * .09
+        m = a.move((0, "opacity:0"), (t, "opacity:0"), (t + .5, "opacity:1"), (end, "opacity:1"), (end + .4, "opacity:0"), (13, "opacity:0"))
+        rings += f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="#0C3F39" stroke="#2F7F75" stroke-width="1.2" {m}/>'
+    tx, ty, home = things[ARTICHOKES][3], things[ARTICHOKES][4], homes[int(things[ARTICHOKES][2])]
+    for i, (x0, y0, g, x, y) in enumerate(things):
+        t, off = sort + g * .09 + (i % 7) * .05, f"transform:translate({x0 - x:.1f}px,{y0 - y:.1f}px)"
+        m = a.move((0, off), (t, off), (t + 1.5, "transform:none"), (end, "transform:none"), (12.9, off), (13, off))
+        dots += f'<circle cx="{x:g}" cy="{y:g}" r="2.1" fill="{pale}" {m}/>'
+    draw = lambda t, d: a.move((0, "stroke-dashoffset:100;opacity:0"), (t - .02, "stroke-dashoffset:100;opacity:0"), (t, "stroke-dashoffset:100;opacity:1"), (t + d, "stroke-dashoffset:0;opacity:1"), (end - .4, "stroke-dashoffset:0;opacity:1"), (end, "stroke-dashoffset:0;opacity:0"), (13, "stroke-dashoffset:0;opacity:0"))
+    show = lambda t: a.move((0, "opacity:0"), (t, "opacity:0"), (t + .25, "opacity:1"), (end - .4, "opacity:1"), (end, "opacity:0"), (13, "opacity:0"))
+    lit = f'<circle cx="{home[0]:g}" cy="{home[1]:g}" r="{home[2]:g}" fill="none" stroke="{gold}" stroke-width="2" {show(way + .8)}/>'
+    u = math.dist((48, 7), home[:2]); edge = (home[0] + (48 - home[0]) / u * home[2], home[1] + (7 - home[1]) / u * home[2])
+    path = f'<path d="M48 7L{edge[0]:.1f} {edge[1]:.1f}" pathLength="100" stroke-dasharray="100" stroke="{gold}" stroke-width="2.4" stroke-linecap="round" {draw(way, .8)}/>'
+    pulse = a.move((0, "transform:scale(0)"), (way + 1.2, "transform:scale(0)"), (way + 1.5, "transform:scale(1.5)"), (way + 1.9, "transform:scale(1)"), (way + 3, "transform:scale(1)"), (way + 3.3, "transform:scale(1.35)"), (way + 3.7, "transform:scale(1)"), (end - .4, "transform:scale(1)"), (end, "transform:scale(0)"), (13, "transform:scale(0)"))
+    found = f'<g class="c"><circle cx="{tx:g}" cy="{ty:g}" r="3.6" fill="{gold}" {pulse}/></g>'
+    start = f'<circle cx="48" cy="7" r="3.4" fill="{gold}" {show(way - .3)}/>'
+    a.save("tekmor", "#06231F", rings + path + lit + dots + start + found)
+
+
 if __name__ == "__main__":
-    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings()
+    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor()

@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by scripts/build-sitemap.py. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://awrylabs.com/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/about.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/embeddings.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://awrylabs.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/about.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/embeddings.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://awrylabs.com/gravel.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://awrylabs.com/kindling.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/privacy.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/thallo.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/tyche.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/wopr.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://awrylabs.com/kindling.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/privacy.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/tekmor.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/thallo.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/tyche.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/wopr.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://awrylabs.com/embeddings/privacy/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/gravel/asheville/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/gravel/privacy/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/kindling/privacy/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/me/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://awrylabs.com/morass/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://awrylabs.com/me/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/morass/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://awrylabs.com/morass/children/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/morass/privacy/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/stories/</loc><lastmod>2026-12-24</lastmod></url>
@@ -26,7 +27,8 @@
   <url><loc>https://awrylabs.com/stories/the-only-winning-move/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/stories/the-problem-that-wouldnt-let-go/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/stories/the-question-routing-doesnt-ask/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://awrylabs.com/thallo/privacy/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://awrylabs.com/tekmor/privacy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://awrylabs.com/thallo/privacy/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://awrylabs.com/tyche/privacy/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://awrylabs.com/wopr/privacy/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

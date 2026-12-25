@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy, Tekmor · awryLabs</title>
+  <meta name="description" content="Tekmor runs on your own computer or server and collects nothing. Item text goes to a language model only if you choose one." />
+  <link rel="canonical" href="https://awrylabs.com/tekmor/privacy/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="stylesheet" href="/assets/awry.css?v=14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy, Tekmor · awryLabs">
+  <meta property="og:description" content="Tekmor runs on your own computer or server and collects nothing. Item text goes to a language model only if you choose one.">
+  <meta property="og:url" content="https://awrylabs.com/tekmor/privacy/">
+  <meta property="og:image" content="https://awrylabs.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Privacy, Tekmor · awryLabs">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://awrylabs.com/tekmor/privacy/#webpage",
+        "url": "https://awrylabs.com/tekmor/privacy/",
+        "name": "Privacy · Tekmor",
+        "description": "Tekmor runs on your own computer or server and collects nothing. Item text goes to a language model only if you choose one.",
+        "isPartOf": { "@id": "https://awrylabs.com/#website" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tekmor", "item": "https://awrylabs.com/tekmor.html" },
+          { "@type": "ListItem", "position": 3, "name": "Privacy", "item": "https://awrylabs.com/tekmor/privacy/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <a class="nav-crumb" href="/tekmor.html">Tekmor</a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Privacy</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main main--narrow">
+
+    <header class="page-header">
+      <h1>Privacy policy, Tekmor</h1>
+      <p>Last updated December 2026 &nbsp;·&nbsp; Applies to the Tekmor library</p>
+    </header>
+
+    <div class="tldr">
+      <div class="tldr__label">The short version</div>
+      <p>
+        Tekmor is a library that runs on your own computer or server. It has no telemetry, no analytics, and no account, and we never see your catalog or what people search for. If you give it an online language model, your items' text goes to that model's provider.
+      </p>
+    </div>
+
+    <div class="policy">
+
+      <section>
+        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <p>
+          We don't run a server for Tekmor. Building a menu, searching it, and learning from visits all happen wherever you run it, and none of it reaches us.
+        </p>
+      </section>
+
+      <section>
+        <h2>Language models <span class="chip chip--amber">Only if you choose one</span></h2>
+        <p>
+          Tekmor works without a language model. If you pass it one, it sends the text and fields of your items, and the menu headings, to that model when you build a menu, add or change items, or retrain. With Claude, that means <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic</a>, under the terms of your own account. With a model on your own computer, nothing leaves it.
+        </p>
+        <p>
+          <strong>Searches aren't sent to the model unless you ask for that.</strong> There are two ways to ask: calling <code>place</code> with <code>seconds</code> set sends the description you wrote of the person and the moment, and <code>retrain(show_searches=True)</code> sends up to 40 searches people typed. Both are off by default.
+        </p>
+      </section>
+
+      <section>
+        <h2>The one download <span class="chip chip--amber">First use</span></h2>
+        <p>
+          The built-in embedding models turn text into numbers on your machine. The first time you use one, it downloads: about 30 MB for the small one, 90 MB for the larger. They come from a public model host such as <a href="https://huggingface.co/privacy" target="_blank" rel="noopener">Hugging Face</a>, which sees that request the way any website would. Your items and searches aren't part of it. Pass your own embedder and nothing is downloaded.
+        </p>
+      </section>
+
+      <section>
+        <h2>If you record what people search for <span class="chip chip--info">Your responsibility</span></h2>
+        <p>
+          Tekmor learns from visits only when your app calls <code>record</code>. The words you pass as <code>context</code> are saved in the menu file, along with what was opened. Searches can be personal, so leave out anything about the person, and protect that file.
+        </p>
+        <p>
+          If you use <code>CachedModel</code>, the model's replies are kept in a file on your disk, and they can describe your items. Vectors are kept on disk only if you name a file for them.
+        </p>
+      </section>
+
+      <section>
+        <h2>Downloads and GitHub <span class="chip chip--amber">Third-party</span></h2>
+        <p>
+          You install Tekmor and read its code from <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>, and its other parts come from PyPI. Those services see your request the way any download site does, and they may show us totals. Those totals don't tell us who you are. Anything you post in a GitHub issue is public.
+        </p>
+      </section>
+
+      <section>
+        <h2>Changes to this policy</h2>
+        <p>
+          If Tekmor ever changes what it does with data, we'll update this page and the date at the top.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
+        </p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/tekmor/privacy/">Tekmor privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>

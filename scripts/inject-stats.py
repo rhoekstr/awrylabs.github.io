@@ -42,6 +42,7 @@ VERSION_FORMS: dict[str, re.Pattern[str]] = {
 PAGES: list[dict] = [
     {"file": "gravel.html", "project": "gravel", "cascade": True},
     {"file": "kindling.html", "project": "kindling", "cascade": True},
+    {"file": "tekmor.html", "project": "tekmor"},
     {"file": "wopr.html", "project": "wopr"},
     {"file": "tyche.html", "project": "tyche"},
     {"file": "embeddings.html", "project": "embeddings"},

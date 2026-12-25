@@ -9,7 +9,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 
 ## Structure
 - `index.html` (home), `about.html`, `me/` — studio / personal.
-- Per-project pages: `morass.html`, `gravel.html`, `embeddings.html` (+ more as projects ship).
+- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `embeddings.html` (+ more as projects ship).
 - **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
@@ -17,6 +17,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - One stylesheet, `assets/awry.css` (plus `assets/blog.css` for stories). **Bump the `?v=` on every page when it changes.** Coloured label text comes from `--ink-mix` / `--ink-keep`, which keep it readable in light and dark; don't set label colours by hand.
 - Every page repeats the same top bar, skip link and footer by hand; change one, change all.
 - Card pictures: `scripts/generate-card-art.py` writes `assets/cards/<name>.svg` (animated) and `<name>-still.svg` (reduced motion, small thumbnails).
+- The examples and grocery menu on `tekmor.html` are real output, filled in by `scripts/generate-tekmor-examples.py`; don't edit them by hand.
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.
 - A story's title, date and read time also live in `stories/index.html`, `stories/feed.xml`, and (newest four) the home page's "The stories behind them".
