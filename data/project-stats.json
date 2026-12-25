@@ -1,8 +1,8 @@
 {
   "gravel": {
-    "version": "v3.1.0",
+    "version": "v3.1.1",
     "released": "April 2026",
-    "last-commit": "2026-07-15"
+    "last-commit": "2026-12-25"
   },
   "kindling": {
     "version": "v1.0.4",
@@ -10,13 +10,13 @@
     "last-commit": "2026-07-17"
   },
   "wopr": {
-    "last-commit": "2026-06-29"
+    "last-commit": "2026-12-25"
   },
   "tyche": {
-    "last-commit": "2026-06-29"
+    "last-commit": "2026-12-25"
   },
   "embeddings": {
-    "last-commit": "2026-06-29"
+    "last-commit": "2026-12-25"
   },
   "morass": {
     "version": "v1.1",
