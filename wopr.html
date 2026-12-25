@@ -65,6 +65,9 @@
     .wp-shots figure + figure { flex-grow: 0.4621; }
     .wp-shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
     .wp-shots figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
+    .wp-menu { margin: 0; }
+    .wp-menu img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .wp-menu figcaption { margin-top: 0.5rem; font-size: 0.88rem; color: var(--card-text); }
     @media (max-width: 640px) {
       .wp-shots { flex-direction: column; align-items: center; }
       .wp-shots figure { flex: none; width: 100%; }
@@ -183,6 +186,15 @@
         difficulty toggle) so the menu feels like one app rather than five. The
         four board games also work from a keyboard and with a screen reader.
       </p>
+
+      <figure class="wp-menu">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/assets/wopr/menu-phone.webp" width="780" height="1573">
+          <img src="/assets/wopr/menu.webp" width="1720" height="829" loading="lazy"
+               alt="The WOPR menu, headed Shall we play a game? Five cards, one for each game, each with a small picture of that game being played: a finished line in Tic-Tac-Toe, four in a row in Connect Four, claimed boxes, stones on a Go board, and missiles crossing a globe.">
+        </picture>
+        <figcaption>Each icon on the menu plays out a short game of its own.</figcaption>
+      </figure>
 
       <div class="grid" style="--cols: 2;">
 
