@@ -35,6 +35,8 @@
     .gv-log h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.45; color: var(--card-text-strong); }
     .gv-log p { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.55; }
     .gv-log time { opacity: 0.8; }
+    .gv-log__next { grid-column: 1 / -1; padding: 0.7rem 0.9rem; border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent); border-radius: 10px; }
+    .gv-log .gv-log__next { grid-template-columns: 3.2rem 1fr; }
     .gv-log__private { font-size: 0.8rem; font-weight: 500; opacity: 0.8; margin-left: 0.3rem; }
     @media (max-width: 720px) { .gv-log { grid-template-columns: 1fr; } }
     /* on phones the badge sits above the heading instead of on top of it */
@@ -269,7 +271,7 @@
         Every big release is a stop on this drive across Asheville. The roads, the flood
         zones and the route are real, and the map changes when Gravel did: 2.5 floods it,
         3.0 sends the drive around a closure, and 3.2 catches the roads that only cross
-        the water.
+        the water. The dashed stop at the end is where Gravel is going next.
       </p>
 
       <picture>
@@ -277,10 +279,17 @@
         <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
         <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-wide-still.svg">
         <img class="gv-drive" src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
-             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 3.2. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2.">
+             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 3.2. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. A dashed last stop, marked Next, is planned work on access to services.">
       </picture>
 
       <ol class="gv-log" reversed>
+        <li class="gv-log__next">
+          <span class="gv-log__v">Next</span>
+          <div>
+            <h3>Cut off from services <span class="gv-log__private">planned</span></h3>
+            <p>Not just which roads are gone, but which services people can no longer reach. No version number or date yet.</p>
+          </div>
+        </li>
         <li>
           <span class="gv-log__v">3.2</span>
           <div>

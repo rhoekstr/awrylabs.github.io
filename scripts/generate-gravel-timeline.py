@@ -3,6 +3,7 @@
 
 A real drive across Asheville, computed by Gravel, with one stop per release in Gravel's HIGHLIGHTS.md. The map changes
 when Gravel did: 2.5 floods it, 3.0 sends the drive around a closure, 3.2 catches the roads that only cross the water.
+The dashed last stop is what is planned next (NEXT): it has no version yet, so it is not in HIGHLIGHTS.md.
 
     pip install "gravel-fragility[viz,interop]"
     python3 scripts/generate-gravel-timeline.py HIGHLIGHTS.md asheville.osm.pbf flood.gpkg
@@ -23,6 +24,7 @@ from gravel.datasets import nfhl, osm
 OUT = Path(__file__).parent.parent / "assets"
 PRIVATE, PUBLIC = ("1.0", "2.0", "2.1"), "2.2"  # nothing before 2.2 was published
 FLOODS, REROUTES, CROSSES = "2.5", "3.0", "3.2"
+NEXT = ("Next", "access to services")  # planned, not released
 STEP, HOLD = 1.15, 6  # seconds per release, and at the end
 Q = 2  # grid steps per unit
 # name: width, height, middle (lat, lon), km across, the drive's ends (lat, lon), label size
@@ -33,9 +35,9 @@ SHAPES = {
 
 log, pbf, zones = sys.argv[1:4]
 RELEASES = [m[1] for m in re.finditer(r"(?m)^## (\d+\.\d+): .+ \(.+\)$", Path(log).read_text())][::-1]
-END = STEP * len(RELEASES) + .6
+END = STEP * (len(RELEASES) + 1) + .6
 T = END + HOLD
-when = {v: .6 + STEP * i for i, v in enumerate(RELEASES)}
+when = {v: .6 + STEP * i for i, v in enumerate([*RELEASES, NEXT[0]])}
 
 cfg = gravel.SimplificationConfig()
 cfg.emit_geometry, cfg.estimate_degradation = True, False
@@ -139,7 +141,7 @@ def draw(name):
                 pts = [b for a, b in zip([None] + pts, pts) if a != b]
                 if len(pts) > 3 and inside(pts, 0):
                     water += steps(pts) + "z"
-    red, amber, calm = "#FF4B3E", "#FFC83D", "#2F608F"
+    red, amber, calm, soon = "#FF4B3E", "#FFC83D", "#2F608F", "#A9D2FF"
     turn = lambda kind, t, color, w: f'<path d="{join(kinds[kind])}" stroke="{color}" stroke-width="{w}" ' + move((0, f"stroke:{calm};stroke-width:2"), (t, f"stroke:{calm};stroke-width:2"), (t + .7, f"stroke:{color};stroke-width:{w}"), (T - .7, f"stroke:{color};stroke-width:{w}"), (T, f"stroke:{calm};stroke-width:2")) + "/>"
     art = f'<path d="{water}" fill="#134A80" fill-rule="evenodd" {appear(when[FLOODS], 1)}/>'
     art += f'<g fill="none" stroke="{calm}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{join(kinds["dry"])}"/>'
@@ -153,7 +155,7 @@ def draw(name):
     path = [q for p, q in zip([None] + path, path) if p != q]
     run = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(path, path[1:])])])
     at = lambda d: tuple(float(np.interp(d, run, [p[j] for p in path])) for j in (0, 1))
-    far = [run[-1] * (.02 + .96 * i / (len(RELEASES) - 1)) for i in range(len(RELEASES))]
+    far = [run[-1] * (.02 + .96 * i / len(RELEASES)) for i in range(len(RELEASES) + 1)]
 
     def piece(d0, d1):
         return [at(d0)] + [p for p, d in zip(path, run) if d0 < d < d1] + [at(d1)]
@@ -167,6 +169,8 @@ def draw(name):
             body += f'<path d="{d}" stroke-dasharray="3 13" {appear(t - STEP + .2, STEP - .3)}/>'
         else:
             body += f'<path d="{d}" pathLength="100" stroke-dasharray="100" ' + move((0, "stroke-dashoffset:100"), (t - STEP + .25, "stroke-dashoffset:100"), (t, "stroke-dashoffset:0"), (T - .7, "stroke-dashoffset:0;opacity:1"), (T - .01, "stroke-dashoffset:0;opacity:0"), (T, "stroke-dashoffset:100;opacity:0")) + "/>"
+    d = "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in piece(far[-2], far[-1]))
+    planned = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" {appear(when[NEXT[0]] - .5)}><path d="{d}" stroke="#071A2C" stroke-width="13" opacity=".75"/><path d="{d}" stroke="{soon}" stroke-width="5" stroke-dasharray="16 15"/></g>'
     # 3.0: the stretch before it closes, and the drive goes around
     n = RELEASES.index(REROUTES)
     mids = np.cumsum([0] + [sum(math.dist(p, q) for p, q in zip(l, l[1:])) for l in map(line_of, route)])
@@ -180,13 +184,14 @@ def draw(name):
     print(f"{name}: drive {minutes(route):.1f} min, around the closure {minutes(around):.1f} min")
     art_route = f'<g fill="none" stroke="#071A2C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".75">{re.sub(r" stroke-dasharray=.3 13.", "", body)}</g>'
     art_route += f'<path d="{lines}" fill="none" stroke="#7CF0C8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" {appear(when[REROUTES] + .3)}/>'
+    art_route += planned
     art_route += f'<g fill="none" stroke="#F2F8FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">{body}</g>'
     x, y = at((far[n - 1] + far[n]) / 2)
     art_route += f'<g {appear(when[REROUTES], .3)}><circle cx="{x:.0f}" cy="{y:.0f}" r="15" fill="#071A2C"/><path d="M{x - 8:.0f} {y - 8:.0f}l16 16m0-16l-16 16" stroke="{red}" stroke-width="6" stroke-linecap="round"/></g>'
 
     # the stops
     stops, put = "", []
-    for i, v in enumerate(RELEASES):
+    for i, v in enumerate([*RELEASES, NEXT[0]]):
         x, y = at(far[i])
         p, q = at(max(0, far[i] - 30)), at(min(run[-1], far[i] + 30))
         dx, dy = q[0] - p[0], q[1] - p[1]
@@ -194,9 +199,11 @@ def draw(name):
         nx, ny = -dy / long, dx / long
         options = []
         for side in (1, -1):
-            for reach in (21, 25, 30):
+            for reach in (21, 25, 30) if v != NEXT[0] else (36, 42, 50):
                 lx, ly = x + side * nx * reach * Q, y + side * ny * reach * Q
                 w, h = size * .62 * len(v) * Q / 2 + 4, size * Q / 2
+                if v == NEXT[0]:
+                    w, h = size * .37 * len(NEXT[1]) * Q / 2 + 4, size * Q * .9
                 off = max(0, w - lx + 8, lx + w - width * Q + 8, h - ly + 8, ly + h - height * Q + 8)
                 hit = sum(max(0, w + w2 - abs(lx - x2)) * max(0, h + h2 - abs(ly - y2)) for x2, y2, w2, h2 in put)
                 over = sum(abs(px - lx) < w and abs(py - ly) < h for px, py in (at(d) for d in np.linspace(0, run[-1], 400)))
@@ -204,6 +211,9 @@ def draw(name):
         _, lx, ly, w, h = min(options)
         put.append((lx, ly, w, h))
         private, t = v in PRIVATE, when[v]
+        if v == NEXT[0]:
+            stops += f'<g {appear(t, .4)}><circle cx="{x:.0f}" cy="{y:.0f}" r="21" fill="#071A2C" stroke="{soon}" stroke-width="5" pathLength="80" stroke-dasharray="6 4"/><text x="{lx:.0f}" y="{ly:.0f}" style="fill:{soon}">{v}<tspan x="{lx:.0f}" dy="{size * Q * .72:.0f}" style="font-size:{size * Q * .66:.0f}px;font-weight:600">{NEXT[1]}</tspan></text></g>'
+            continue
         r = 15 if v == PUBLIC or v.endswith(".0") else 11
         dot = f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{"#071A2C" if private else "#F2F8FF"}" stroke="{"#F2F8FF" if private else "#071A2C"}" stroke-width="4"/>'
         ring = f'<circle cx="{x:.0f}" cy="{y:.0f}" r="24" fill="none" stroke="#7CF0C8" stroke-width="5"/>' if v == PUBLIC else ""
