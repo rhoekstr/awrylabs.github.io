@@ -65,14 +65,17 @@
     .wp-shots figure + figure { flex-grow: 0.4621; }
     .wp-shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
     .wp-shots figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
-    .wp-menu { margin: 0; }
+    .wp-pair { display: flex; gap: 1rem; align-items: flex-start; }
+    .wp-menu { margin: 0; flex: 2.075 1 0; min-width: 0; }
+    .wp-menu + .wp-menu { flex-grow: 1; }
     .wp-menu img { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .wp-menu figcaption { margin-top: 0.5rem; font-size: 0.88rem; color: var(--card-text); }
+    .wp-menu figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
     .wp-end { margin: 0.5rem auto 1rem; max-width: 34rem; }
     .wp-end img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
     .wp-end figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: #6ade7a; }
     @media (max-width: 640px) {
-      .wp-shots { flex-direction: column; align-items: center; }
+      .wp-shots, .wp-pair { flex-direction: column; align-items: center; }
+      .wp-menu, .wp-menu + .wp-menu { flex: none; width: 100%; }
       .wp-shots figure { flex: none; width: 100%; }
       .wp-shots figure + figure { width: min(100%, 17rem); }
     }
@@ -190,6 +193,7 @@
         four board games also work from a keyboard and with a screen reader.
       </p>
 
+      <div class="wp-pair">
       <figure class="wp-menu">
         <picture>
           <source media="(max-width: 640px)" srcset="/assets/wopr/menu-phone.webp" width="780" height="1573">
@@ -198,6 +202,12 @@
         </picture>
         <figcaption>Each icon on the menu plays out a short game of its own.</figcaption>
       </figure>
+      <figure class="wp-menu">
+        <img src="/assets/wopr/dots.webp" width="900" height="900" loading="lazy"
+             alt="A 4 by 4 Dots &amp; Boxes board late in a game. Thick red and blue lines join cream dots, and dotted lines mark the moves still open. Red has claimed six boxes and blue two.">
+        <figcaption>Dots &amp; Boxes, computer against computer. Lines keep the color of whoever drew them.</figcaption>
+      </figure>
+      </div>
 
       <div class="grid" style="--cols: 2;">
 
@@ -241,7 +251,7 @@
           </div>
         </div>
 
-        <div class="obj" style="--card-accent: #12913A; --card-pill: rgba(0, 255, 65, 0.22); --card-bg: rgba(0, 9, 0, 0.04); grid-column: span 2;">
+        <div class="obj" style="--card-accent: #12913A; --card-pill: rgba(0, 255, 65, 0.22); --card-bg: rgba(0, 9, 0, 0.04); grid-column: 1 / -1;">
           <div class="obj__num">The big one</div>
           <div class="obj__title">Global Thermonuclear War</div>
           <div class="obj__desc">
