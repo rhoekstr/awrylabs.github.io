@@ -10,7 +10,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 ## Structure
 - `index.html` (home), `about.html`, `me/` — studio / personal.
 - Per-project pages: `morass.html`, `gravel.html`, `embeddings.html` (+ more as projects ship).
-- Per-app **privacy pages**: `morass-privacy.html`, `mire-privacy.html`, `privacy.html` — linked from the apps / App Store. Keep them accurate when an app's data behavior changes.
+- **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
 ## Shared pieces

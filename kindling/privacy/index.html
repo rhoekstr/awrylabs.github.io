@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy, Kindling · awryLabs</title>
+  <meta name="description" content="Kindling runs on your own computer or server and collects nothing. Your interaction data is never sent to us or anyone else." />
+  <link rel="canonical" href="https://awrylabs.com/kindling/privacy/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="stylesheet" href="/assets/awry.css?v=14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy, Kindling · awryLabs">
+  <meta property="og:description" content="Kindling runs on your own computer or server and collects nothing. Your interaction data is never sent to us or anyone else.">
+  <meta property="og:url" content="https://awrylabs.com/kindling/privacy/">
+  <meta property="og:image" content="https://awrylabs.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Privacy, Kindling · awryLabs">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://awrylabs.com/kindling/privacy/#webpage",
+        "url": "https://awrylabs.com/kindling/privacy/",
+        "name": "Privacy · Kindling",
+        "description": "Kindling runs on your own computer or server and collects nothing. Your interaction data is never sent to us or anyone else.",
+        "isPartOf": { "@id": "https://awrylabs.com/#website" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Kindling", "item": "https://awrylabs.com/kindling.html" },
+          { "@type": "ListItem", "position": 3, "name": "Privacy", "item": "https://awrylabs.com/kindling/privacy/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <a class="nav-crumb" href="/kindling.html">Kindling</a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Privacy</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main main--narrow">
+
+    <header class="page-header">
+      <h1>Privacy policy, Kindling</h1>
+      <p>Last updated December 2026 &nbsp;·&nbsp; Applies to the Kindling library (kindling-rec)</p>
+    </header>
+
+    <div class="tldr">
+      <div class="tldr__label">The short version</div>
+      <p>
+        Kindling is a library that runs on your own computer or server. It has no telemetry, no analytics, and no account. The data you train it on is never sent to us, or to anyone.
+      </p>
+    </div>
+
+    <div class="policy">
+
+      <section>
+        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <p>
+          Fitting and recommending both happen on your machine and make no network calls. We don't run a server for Kindling, and we never see your data, your models, or your results.
+        </p>
+      </section>
+
+      <section>
+        <h2>The one download <span class="chip chip--amber">Only if you call it</span></h2>
+        <p>
+          The MovieLens example, <code>movielens.load_1m()</code>, downloads a public dataset from <a href="https://grouplens.org/" target="_blank" rel="noopener">GroupLens</a> at the University of Minnesota the first time you run it, then keeps a copy in <code>~/.cache/kindling</code>. GroupLens sees that request the way any website would. The other dataset loaders read files you've already downloaded.
+        </p>
+      </section>
+
+      <section>
+        <h2>If your data is about people <span class="chip chip--info">Your responsibility</span></h2>
+        <p>
+          A recommender usually learns from what real people bought, watched, or clicked. That data stays with you, and so does the duty to look after it.
+        </p>
+        <p>
+          A saved Kindling model is not anonymous. <strong>It contains your user and item IDs and which items each user has had</strong>, so protect it as carefully as the original data. The example web server has no login of its own; add one before you put it on the open internet.
+        </p>
+      </section>
+
+      <section>
+        <h2>Downloads and GitHub <span class="chip chip--amber">Third-party</span></h2>
+        <p>
+          You install Kindling from <a href="https://pypi.org/project/kindling-rec/" target="_blank" rel="noopener">PyPI</a> and read its code on GitHub. Those services see your request the way any download site does, and they publish or show us totals, such as how many times a version was downloaded. Those totals don't tell us who you are. Anything you post in a GitHub issue is public.
+        </p>
+      </section>
+
+      <section>
+        <h2>Changes to this policy</h2>
+        <p>
+          If Kindling ever changes what it does with data, we'll update this page and the date at the top.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
+        </p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/kindling/privacy/">Kindling privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>

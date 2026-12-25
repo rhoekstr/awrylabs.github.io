@@ -1004,6 +1004,7 @@ p { text-wrap: pretty; }
 }
 
 .policy section p:last-child { margin-bottom: 0; }
+.policy section ul { padding-left: 1.2rem; font-size: 0.92rem; color: var(--page-text-mute); line-height: 1.75; }
 
 .policy section strong {
   color: var(--page-text);
