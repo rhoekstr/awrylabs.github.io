@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{wopr,tyche,kindling,thallo,embeddings}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{wopr,tyche,gravel,kindling,thallo,embeddings}.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
 The plain attributes are the still picture. It is saved as <name>-still.svg, and index.html shows it to people
@@ -172,6 +172,52 @@ def tyche():
     a.save("tyche", "url(#g)", out, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2B0A55"/><stop offset="1" stop-color="#8B26FF"/></linearGradient><clipPath id="w"><rect x="13" y="30" width="70" height="36" rx="6"/></clipPath></defs>')
 
 
+def gravel():
+    """A road network and a river. The flood takes the crossings one at a time, and when the last one goes,
+    a whole neighborhood that never got wet is cut off."""
+    a = Art(13)
+    road, cut, lost = "#CFE4F8", "#FF5A4F", "#FFC94D"
+    river = "M55 -8C52 10 41 22 43 38C45 56 70 52 104 65"
+    spill = "M50 -8C57 12 38 20 45 36C49 45 62 53 76 59C86 63.3 94 62 104 68"  # floods don't follow the banks
+    nodes = ((13, 13), (27, 19), (11, 38), (25, 42), (13, 64), (31, 62), (20, 84), (46, 77), (66, 83), (85, 82),  # the mainland
+             (70, 11), (86, 13), (64, 29), (79, 25), (88, 39), (74, 36))  # across the river
+    roads = ((0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 5), (4, 6), (5, 7), (6, 7), (7, 8), (8, 9), (1, 2),
+             (10, 11), (10, 12), (11, 13), (12, 13), (13, 14), (12, 15), (14, 15), (10, 13))
+    crossings = ((1, 10, 2.6), (9, 14, 3.7), (8, 15, 4.8), (3, 12, 6.6))  # the last one carries everyone, for a while
+    last, back, T = 6.6, 11.2, 13
+    ends = lambda p, q: f"M{nodes[p][0]} {nodes[p][1]}L{nodes[q][0]} {nodes[q][1]}"
+    late = lambda n: last + .15 + math.dist(nodes[n], nodes[12]) * .022  # word travels out from the lost bridge
+    water = ""
+    for path, color, low, high in ((spill, "#4FA3E3", 0, 25), (river, "#4FA3E3", 8, 27), (spill, "#1C6DB5", 0, 21.5), (river, "#1C6DB5", 5, 23.5)):
+        w = lambda k: f"stroke-width:{low + (high - low) * k:.1f}"
+        water += f'<path d="{path}" stroke="{color}" stroke-width="{high}" {a.move((0, w(0)), (1, w(0)), (2.6, w(.35)), (3.2, w(.4)), (4.8, w(.75)), (5.6, w(.78)), (6.6, w(1)), (8, w(.96)), (9.4, w(1)), (10.2, w(.98)), (12, w(0)), (T, w(0)))}/>'
+    a.css.append("@keyframes f0{to{stroke-dashoffset:-28}}.f0{animation:f0 1.3s linear infinite}")
+    water += f'<path d="{river}" stroke="#8CCBF7" stroke-width="1.6" stroke-dasharray="6 22" class="f0"/>'
+    lines = dots = ""
+    for p, q in roads:
+        if p < 10:
+            lines += f'<path d="{ends(p, q)}" stroke="{road}"/>'
+        else:
+            t = (late(p) + late(q)) / 2
+            lines += f'<path d="{ends(p, q)}" stroke="{lost}" {a.move((0, f"stroke:{road}"), (t, f"stroke:{road}"), (t + .25, f"stroke:{lost}"), (back + .7, f"stroke:{lost}"), (back + 1.1, f"stroke:{road}"), (T, f"stroke:{road}"))}/>'
+    for p, q, t in crossings:
+        mid = ((nodes[p][0] + nodes[q][0]) / 2, (nodes[p][1] + nodes[q][1]) / 2)
+        whole, broken = f"stroke-dashoffset:0;stroke:{road}", f"stroke-dashoffset:58;stroke:{cut}"
+        warn = [(4.9, whole + ";stroke-width:2.6"), (5.3, f"stroke-dashoffset:0;stroke:{lost};stroke-width:4.4"), (5.7, whole + ";stroke-width:3.4"), (6.1, f"stroke-dashoffset:0;stroke:{lost};stroke-width:4.4")] if t == last else []
+        m = a.move((0, whole + ";stroke-width:2.6"), *warn, (t - .3, whole + ";stroke-width:2.6") if not warn else (t - .2, f"stroke-dashoffset:0;stroke:{lost};stroke-width:3.4"), (t, f"stroke-dashoffset:0;stroke:{cut};stroke-width:4.6"), (t + .35, broken + ";stroke-width:3.4"), (back, broken + ";stroke-width:3.4"), (back + .8, whole + ";stroke-width:2.6"), (T, whole + ";stroke-width:2.6"))
+        for n in (p, q):
+            lines += f'<path d="M{nodes[n][0]} {nodes[n][1]}L{mid[0]} {mid[1]}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="58" stroke="{cut}" stroke-width="3.4" {m}/>'
+    for n, (x, y) in enumerate(nodes):
+        if n < 10:
+            dots += f'<circle cx="{x}" cy="{y}" r="3.7" fill="{road}"/>'
+            continue
+        t = late(n)
+        s = lambda k, c: f"transform:scale({k});fill:{c}"
+        m = a.move((0, s(1, road)), (t, s(1, road)), (t + .2, s(1.5, lost)), (t + .55, s(1.1, lost)), (8.4, s(1.1, lost)), (8.8, s(1.4, lost)), (9.2, s(1.1, lost)), (9.6, s(1.4, lost)), (10, s(1.1, lost)), (back + .7, s(1.1, lost)), (back + 1.1, s(1, road)), (T, s(1, road)))
+        dots += f'<g transform="translate({x} {y})"><circle r="3.9" fill="{lost}" {m}/></g>'
+    a.save("gravel", "#0A2138", f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">{water}{lines}</g>{dots}')
+
+
 def kindling():
     """Rows are people, columns are things. Heat goes from what you like, to people who like it too, to the thing they
     have and you don't. That one catches fire, and the fire takes everything."""
@@ -277,4 +323,4 @@ def embeddings():
 
 
 if __name__ == "__main__":
-    wopr(); tyche(); kindling(); thallo(); embeddings()
+    wopr(); tyche(); gravel(); kindling(); thallo(); embeddings()
