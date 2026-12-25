@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WOPR: five turn-based strategy games · awryLabs</title>
-  <meta name="description" content="Five turn-based strategy games in one browser menu, themed on WarGames (1983), from Tic-Tac-Toe and Go to a full Global Thermonuclear War simulator." />
+  <meta name="description" content="Five turn-based strategy games in one browser menu, themed on WarGames (1983), from Tic-Tac-Toe and Go to Global Thermonuclear War on a rotating globe." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/wopr.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: five turn-based strategy games · awryLabs">
-  <meta property="og:description" content="Five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames. Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator.">
+  <meta property="og:description" content="Five turn-based strategy games on one menu, themed around the 1983 film WarGames. Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator.">
   <meta property="og:url" content="https://awrylabs.com/wopr.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/wopr.png">
   <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
         "gamePlatform": "Web browser",
         "codeRepository": "https://github.com/rhoekstr/wopr",
         "installUrl": "https://wopr.awrylabs.com/",
-        "description": "Five turn-based strategy games on one mobile-first menu, themed around the 1983 film WarGames: Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator with a nuclear triad, six CPU personalities, and a DEFCON ladder.",
+        "description": "Five turn-based strategy games on one menu, themed around the 1983 film WarGames: Tic-Tac-Toe, Connect Four, Dots & Boxes, Go, and a Global Thermonuclear War simulator on a rotating globe, with a nuclear triad, six CPU personalities, and a DEFCON ladder.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -59,6 +59,18 @@
     ]
   }
   </script>
+  <style>
+    .wp-shots { display: flex; gap: 1rem; align-items: flex-start; }
+    .wp-shots figure { margin: 0; flex: 1.0975 1 0; min-width: 0; }
+    .wp-shots figure + figure { flex-grow: 0.4621; }
+    .wp-shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
+    .wp-shots figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
+    @media (max-width: 640px) {
+      .wp-shots { flex-direction: column; align-items: center; }
+      .wp-shots figure { flex: none; width: 100%; }
+      .wp-shots figure + figure { width: min(100%, 17rem); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -81,12 +93,12 @@
       <div class="hero-row">
         <div class="hero-row__text">
           <p class="card__desc">
-            Five turn-based strategy games on a single mobile-first menu, themed
-            around the 1983 film <em>WarGames</em>. Classic abstracts (Tic-Tac-Toe,
-            Connect Four, Dots &amp; Boxes, Go) sit alongside a full Global
-            Thermonuclear War simulator with a nuclear triad, interceptor doctrine,
-            six CPU personalities, and a DEFCON ladder. Pure React, no analytics,
-            no accounts, deliberately written as a single ~3,300-line file.
+            Five turn-based strategy games on a single menu, themed around the
+            1983 film <em>WarGames</em>. Four are classics: Tic-Tac-Toe, Connect
+            Four, Dots &amp; Boxes and Go. The fifth is Global Thermonuclear War,
+            played on a spinning globe with missiles arcing over the pole, six
+            CPU personalities and a DEFCON ladder. It runs on phones, tablets
+            and desktops. No analytics, no accounts.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
             <a class="repo-link" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener" style="background: #00ff41; color: #000900;">
@@ -101,7 +113,7 @@
         </div>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="hero-row__art" src="/assets/cards/wopr.svg" alt="" width="200" height="200" style="view-transition-name: art-wopr"></picture>
       </div>
-      <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Single-file ~3,300 LOC &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; <a href="/wopr/privacy/">Privacy</a></footer>
+      <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Free &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; <a href="/wopr/privacy/">Privacy</a></footer>
     </article>
 
     <!-- ====================================================
@@ -117,20 +129,45 @@
           <span class="kpi__caption">Tic-Tac-Toe · Connect Four · Dots &amp; Boxes · Go · Global Thermonuclear War, all behind one menu.</span>
         </div>
         <div class="kpi tint-amber">
-          <span class="kpi__label">Source size</span>
-          <span class="kpi__value">~3.3K</span>
-          <span class="kpi__caption">Lines in <code>src/games.jsx</code>. Deliberately one file: easy to grep, easy to ship.</span>
+          <span class="kpi__label">Screens</span>
+          <span class="kpi__value">Any</span>
+          <span class="kpi__caption">Phone, tablet or desktop, upright or sideways. Turn the device mid-game and the game carries on.</span>
         </div>
         <div class="kpi tint-violet">
           <span class="kpi__label">Non-React deps</span>
           <span class="kpi__value">0</span>
-          <span class="kpi__caption">No Tailwind, no game library, no animation library. Inline styles, plain SVG.</span>
+          <span class="kpi__caption">No Tailwind, no game library, no animation library. Even the globe is drawn from scratch.</span>
         </div>
         <div class="kpi tint-success">
           <span class="kpi__label">Tracking</span>
           <span class="kpi__value">0</span>
           <span class="kpi__caption">No accounts, no analytics, no localStorage. Each visit is fresh.</span>
         </div>
+      </div>
+    </article>
+
+    <!-- ====================================================
+         THE GLOBE
+         ==================================================== -->
+    <article class="card card--section palette-phosphor">
+      <h2 class="card__title">The war now has a world</h2>
+      <p class="card__desc">
+        Global Thermonuclear War used to be played on a flat map. Now it's on a globe, with real
+        coastlines, and cities and missile bases where they really are. You can finally see why both sides
+        were watching the North Pole: it's the short way. Each round plays out in front of you, with
+        trails, interceptors and shockwaves, and there's a Skip button if you'd rather not watch.
+      </p>
+      <div class="wp-shots">
+        <figure>
+          <img src="/assets/wopr/globe.webp" width="1317" height="1200" loading="lazy"
+               alt="A dark globe seen from above the North Pole, the USSR in pink at the top and the USA in green at the bottom. Green and pink missile trails cross over the Arctic, and rings spread from the places already hit.">
+          <figcaption>Round one, computer against computer. Drag to turn it, pinch or scroll to zoom.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/wopr/phone.webp" width="780" height="1688" loading="lazy"
+               alt="The same game on a phone. The top half is a map of the USA with its silos, bombers, submarines and cities. Below it, every launcher is also a button.">
+          <figcaption>On a phone, everything on the globe is a button too.</figcaption>
+        </figure>
       </div>
     </article>
 
@@ -191,8 +228,8 @@
           <div class="obj__num">The big one</div>
           <div class="obj__title">Global Thermonuclear War</div>
           <div class="obj__desc">
-            Real Russia and USA SVG outlines. Nuclear triad: silos, SSBNs,
-            bombers, each with different rules for targetability, intercept,
+            The USA against the 1983 USSR, on a globe you can turn. Nuclear
+            triad: silos, SSBNs, bombers, each with different rules for targetability, intercept,
             and per-round limits. Six CPU personalities (firstStrike,
             populationStrike, decapitation, defenseHeavy, deescalatory,
             erratic), five-phase rounds, and four end conditions including
@@ -249,26 +286,29 @@
         <line class="arr" x1="628" y1="62" x2="652" y2="62" marker-end="url(#wp-ah)"/>
         <!-- loop-back: resolve → us_launch (next round) -->
         <path class="loop" d="M704 84 L704 132 L72 132 L72 88" marker-end="url(#wp-ah)"/>
-        <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos preempted</text>
+        <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos are gone</text>
       </svg>
 
       <div class="grid" style="--cols: 2;">
         <div class="callout">
           <span class="callout__title">The triad</span>
           <p class="callout__text">
-            Each side has 8 silos (2 missiles, targetable, interceptable),
-            2 SSBNs (2 missiles, hidden, interceptable), and 3 bombers (1
-            sortie each, hidden, cannot be intercepted). 23 launches max
-            per side if everything fires.
+            Every game deals each side a different arsenal: 5 to 8 silos (2
+            missiles each, and they can be hit), 1 to 3 submarines (2 missiles,
+            can't be targeted), and 2 to 4 bombers (one sortie each).
+            Interceptors can stop missiles but not bombers. Those have to get
+            past anti-aircraft fire, and the farther they fly the worse their
+            odds.
           </p>
         </div>
         <div class="callout">
           <span class="callout__title">Phase machine</span>
           <p class="callout__text">
             Each round runs <code>us_launch → ru_launch → us_intercept
-            → ru_intercept → resolve</code>. Resolution preempts struck
-            silos before they can fire, rolls intercepts and bomber AAA,
-            then applies casualties and adjusts DEFCON.
+            → ru_intercept → resolve</code>. Resolution knocks
+            out struck silos, rolls intercepts and bomber AAA, then applies
+            casualties and adjusts DEFCON. A struck silo is gone for good, but
+            anything it launched that round still flies.
           </p>
         </div>
         <div class="callout">
@@ -294,10 +334,15 @@
       <div class="callout" style="--card-surface: rgba(0, 255, 65, 0.08); --card-text-strong: #00ff41;">
         <span class="callout__title">A strange game</span>
         <p class="callout__text" style="font-style: italic; color: #6ade7a;">
-          From the in-tree CPU-vs-CPU simulator at current settings: ~43%
-          conclusive endings, ~45% negotiated peace via DEFCON-5 de-escalation,
-          ~13% silo stalemate. Average game runs four rounds. The most common
-          outcome is "the only winning move is not to play," by design.
+          The computer played itself 20,000 times on Hard. 48% ended in peace,
+          with both sides standing down to DEFCON 5. 38% ended in a win or in both
+          sides destroyed, and 14% ran out of weapons. The average war lasted five
+          rounds. The most common outcome is "the only winning move is not to
+          play."
+        </p>
+        <p class="callout__text" style="color: #6ade7a;">
+          This page used to say 45, 43 and 13. That came from 200 games, which wasn't
+          enough to trust.
         </p>
       </div>
     </article>
@@ -306,20 +351,18 @@
          ARCHITECTURE
          ==================================================== -->
     <article class="card card--section palette-amber">
-      <h2 class="card__title">Single-file by choice</h2>
+      <h2 class="card__title">Small on purpose</h2>
       <p class="card__desc">
-        <code>src/games.jsx</code> contains every game's logic and UI in one
-        ~3,300-line module. That sounds heretical, but for a small static SPA
-        it's the right call: one file to grep, one bundle to ship, no
-        cross-file plumbing for what is fundamentally five small pieces of
-        state and five components.
+        All five games live together in <code>src/games.jsx</code>. That sounds heretical, but for a
+        small static site it's the right call: five small games, one place to look. The globe
+        outgrew it, so the drawing code and the coastlines have files of their own.
       </p>
 
       <div class="grid" style="--cols: 2;">
         <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
           <div class="obj__num">React 18</div>
           <div class="obj__title">Hooks only</div>
-          <div class="obj__desc"><code>useState</code>, <code>useEffect</code>, <code>useRef</code>. No reducers, no context, no third-party state library. <code>GameRoom</code> keeps a single <code>screen</code> string and renders the matching component.</div>
+          <div class="obj__desc"><code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useMemo</code>. No reducers, no context, no third-party state library. <code>GameRoom</code> keeps a single <code>screen</code> string and renders the matching component.</div>
         </div>
         <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
           <div class="obj__num">Vite 5</div>
@@ -329,12 +372,12 @@
         <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
           <div class="obj__num">Inline styles</div>
           <div class="obj__title">No CSS toolchain</div>
-          <div class="obj__desc">Every component sets its own styles inline. No Tailwind, no CSS modules, no styled-components. SVG for game boards, HTML for chrome. Each game has its own background-color and accent so identity reads at a glance.</div>
+          <div class="obj__desc">Every component sets its own styles inline. No Tailwind, no CSS modules, no styled-components. SVG for the boards, canvas for the globe, HTML for the rest. Each game has its own background-color and accent so identity reads at a glance.</div>
         </div>
         <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
-          <div class="obj__num">Mobile-first</div>
-          <div class="obj__title">420px column</div>
-          <div class="obj__desc">Every game's root caps width at 420px and centers, so on desktop you get a phone-sized column on a black field. The page looks identical full-screen on a phone.</div>
+          <div class="obj__num">Any screen</div>
+          <div class="obj__title">Boards that scale</div>
+          <div class="obj__desc">Every game used to sit in a phone-sized column, even on a big monitor. Now the board grows to fit the screen, and in landscape the controls move beside it.</div>
         </div>
       </div>
     </article>
@@ -369,7 +412,8 @@ npm run preview      # serves dist/ locally</code></pre>
           <p class="callout__text">
             <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">github.com/rhoekstr/wopr</a>:
             the whole thing, open to read. Reference docs live in the
-            repo's <code>REFERENCE.md</code>.
+            repo's <code>REFERENCE.md</code>. The coastlines come from Natural
+            Earth, which is public domain.
           </p>
         </div>
       </div>
