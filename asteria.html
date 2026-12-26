@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asteria: what's above you right now · awryLabs</title>
-  <meta name="description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are." />
+  <meta name="description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, moons and distant probes, for wherever you are." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/asteria.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=15">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asteria: what's above you right now · awryLabs">
-  <meta property="og:description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are.">
+  <meta property="og:description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, moons and distant probes, for wherever you are.">
   <meta property="og:url" content="https://awrylabs.com/asteria.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/asteria.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
         "installUrl": "https://asteria.awrylabs.com/",
-        "description": "A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are.",
+        "description": "A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, moons and distant probes, for wherever you are.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -129,7 +129,24 @@
         </p>
       </section>
 
+      <section class="as-text">
+        <h2>One long zoom</h2>
+        <p>
+          Start with your own sky. Keep zooming out, and you pass the satellites around Earth, then the planets
+          and their moons, and then the farthest things people have ever sent.
+          Zoom back in and you're home.
+        </p>
+      </section>
+
       <section class="as-views">
+        <div>
+          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
+          <h3>Sky</h3>
+          <p>
+            The dome over your head, with the Moon and the planets where they are now. Turn it to match the
+            way you're facing, and that bright thing by the Moon has a name.
+          </p>
+        </div>
         <div>
           <img src="assets/asteria/globe.webp" width="1080" height="900" loading="lazy" alt="A small Earth surrounded by GPS satellites. Gold lines run from the ones in reach to Asheville.">
           <h3>Globe</h3>
@@ -138,12 +155,16 @@
             no signal, and which way should you face? Which ones are slowly losing height?
           </p>
         </div>
-        <div>
-          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
-          <h3>Sky</h3>
+        <div class="as-wide">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/asteria/solar-phone.webp" width="1080" height="900">
+            <img src="assets/asteria/solar.webp" width="2000" height="1000" loading="lazy" alt="The solar system, tilted. The planets circle the Sun among the dots of the asteroid belt and the Kuiper Belt, with Voyager 1 and other probes on their way out past them.">
+          </picture>
+          <h3>Solar system</h3>
           <p>
-            The dome over your head, with the Moon and the planets where they are now. Turn it to match the
-            way you're facing, and that bright thing by the Moon has a name.
+            Turn it, tilt it, and go in close to <a href="https://asteria.awrylabs.com/#solar//body:Saturn" target="_blank" rel="noopener">Saturn</a>
+            to watch its moons go round. Dwarf planets, asteroids and Halley's Comet are out there too. So is Voyager 1:
+            say hello today, at the speed of light, and it gets there tomorrow.
           </p>
         </div>
         <div class="as-wide">
@@ -153,26 +174,9 @@
           </picture>
           <h3>Ride</h3>
           <p>
-            Take a seat on a satellite and look around. Earth slides by below, and the 40 nearest others go past,
+            Or step off the zoom and take a seat on a satellite and look around. Earth slides by below, and the 40 nearest others go past,
             each with its distance, all as it's happening. You can hop to a neighbor and ride that one instead. Or start with
             <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the Space Station</a>, at 17,100 miles an hour.
-          </p>
-        </div>
-        <div>
-          <img src="assets/asteria/balloons.webp" width="1080" height="900" loading="lazy" alt="A map of the eastern United States with weather balloons over it, many labeled with their height, from 1 to 14 miles up.">
-          <h3>Balloons</h3>
-          <p>
-            Twice a day, weather stations around the world let go of balloons at about the same time.
-            They climb for miles, pop, and drift down on a small parachute. Follow one live, see where it may land,
-            and if it's close and safe to reach, go find it.
-          </p>
-        </div>
-        <div>
-          <img src="assets/asteria/probes.webp" width="1080" height="900" loading="lazy" alt="The solar system from above, with the Voyagers, the Pioneers and New Horizons far outside the planets. Voyager 1 sits at a dotted circle marked one day at the speed of light.">
-          <h3>Probes</h3>
-          <p>
-            The farthest things people have ever sent. Say hello to Voyager 1 today, at the speed of light,
-            and it gets there tomorrow.
           </p>
         </div>
       </section>
@@ -182,9 +186,7 @@
         <p>
           It's for looking up, not for steering by. Positions are close enough to find something in the
           sky, and no closer than that, so when two dots meet on a ride, it isn't a near miss. Asteria shows what's losing height, but it won't say when anything
-          will fall, and it links to the people whose job that is. Balloons only show up where a volunteer
-          with a radio can hear them, so an empty map doesn't mean an empty sky. When the live readings
-          aren't available, Asteria says so and shows a real evening it saved instead.
+          will fall, and it links to the people whose job that is.
         </p>
         <p>
           It's also a working draft. Expect things to move around.
@@ -192,26 +194,10 @@
       </section>
 
       <section class="as-text">
-        <h2>The people listening for balloons</h2>
-        <p>
-          The balloon view exists because of <a href="https://sondehub.org/" target="_blank" rel="noopener">SondeHub</a>.
-          Around the world, volunteers set up their own radios, listen for weather balloons, and share what
-          they hear with everyone. They run the servers too, on donations. Asteria asks for as little as it
-          can, but it's still their work you're looking at.
-        </p>
-        <p>
-          If you enjoy the balloons, please support them. You can
-          <a href="https://sondehub.org/go/donate" target="_blank" rel="noopener">chip in for the servers</a>, or
-          <a href="https://github.com/projecthorus/radiosonde_auto_rx/wiki" target="_blank" rel="noopener">set up a receiver of your own</a>
-          and fill in a quiet spot on the map.
-        </p>
-      </section>
-
-      <section class="as-text">
         <h2>Where the rest comes from</h2>
         <p>
-          Satellite orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, probe
-          positions from <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a>, and
+          Satellite orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, probes, moons
+          and asteroids from <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a>, and
           the map from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. The
           <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">code</a> is free to use under the MIT License.
         </p>
@@ -224,11 +210,8 @@
       <section class="as-text">
         <p class="small">
           No ads, no account, no cookies, no analytics. Pick a city, or tap to use your location. Your exact
-          location stays in your browser. The only outside service Asteria contacts is SondeHub, and only
-          when you open the balloons.
+          location stays in your browser. Asteria doesn't contact any outside service.
           <a href="/asteria/privacy/">Read the privacy page</a>.
-          The balloon picture shows SondeHub readings from December 25, 2026, with each balloon where it was last heard, shared under
-          <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>.
         </p>
       </section>
 
