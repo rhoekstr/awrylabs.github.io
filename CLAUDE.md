@@ -19,7 +19,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - Card pictures: `scripts/generate-card-art.py` writes `assets/cards/<name>.svg` (animated) and `<name>-still.svg` (reduced motion, small thumbnails).
 - The examples and grocery menu on `tekmor.html` are real output, filled in by `scripts/generate-tekmor-examples.py`; don't edit them by hand.
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
-- Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
+- Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. The "runs on" tag has an icon (the `on-…` symbols at the top of `index.html`) and keeps its words, except a row of devices, which is icons with a text label for screen readers. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.
 - A story's title, date and read time also live in `stories/index.html`, `stories/feed.xml`, and (newest four) the home page's "The stories behind them".
 - Story figures use shared classes in `assets/blog.css`: `article__figure--wide`, `article__figure--panel`, `fig-row` (side by side, stacks on phones), `fig-bars` (bars as a real table), `article__stats`. Prefer HTML text over small SVG labels, which become unreadable on a phone.
