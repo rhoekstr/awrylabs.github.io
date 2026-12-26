@@ -122,7 +122,7 @@
         </div>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="hero-row__art" src="/assets/cards/wopr.svg" alt="" width="200" height="200" style="view-transition-name: art-wopr"></picture>
       </div>
-      <footer class="card__footer">Five games &middot; React 18 + Vite 5 &middot; Free &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; <a href="/wopr/privacy/">Privacy</a></footer>
+      <footer class="card__footer">Five games &middot; React 18 + Vite 6 &middot; Free &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; <a href="/wopr/privacy/">Privacy</a></footer>
     </article>
 
     <!-- ====================================================
@@ -241,8 +241,8 @@
           <div class="obj__title">Dots &amp; Boxes</div>
           <div class="obj__desc">
             Three board sizes (4×4 / 6×6 / 8×8). Iterative-deepening alpha-beta
-            with a chain-aware heuristic. Hard and Impossible plan inside a
-            3–6 second time budget.
+            with a chain-aware heuristic. Hard gets 3 seconds to think and
+            Impossible gets 6.
           </div>
         </div>
 
@@ -367,8 +367,8 @@
         <span class="callout__title">A strange game</span>
         <figure class="wp-end">
           <picture>
-            <source media="(max-width: 640px)" srcset="/assets/wopr/peace-phone.webp?v=3" width="780" height="836">
-            <img src="/assets/wopr/peace.webp?v=3" width="1320" height="1067" loading="lazy"
+            <source media="(max-width: 640px)" srcset="/assets/wopr/peace-phone.webp?v=4" width="780" height="836">
+            <img src="/assets/wopr/peace.webp?v=4" width="1320" height="1067" loading="lazy"
                  alt="The end of a war nobody fought. Over the globe, a card with a peace sign reads: DEFCON 5. Peace. The only winning move is not to play. Both sides still have all 10 cities and no dead.">
           </picture>
           <figcaption>Both sides held fire until DEFCON 5. All 20 cities are still there.</figcaption>
@@ -395,18 +395,19 @@
       <h2 class="card__title">Small on purpose</h2>
       <p class="card__desc">
         All five games live together in <code>src/games.jsx</code>. That sounds heretical, but for a
-        small static site it's the right call: five small games, one place to look. The globe
-        outgrew it, so the drawing code and the coastlines have files of their own.
+        small static site it's the right call: five small games, one place to look. A few parts
+        outgrew it and have files of their own: the globe, the icons, and the Dots &amp; Boxes
+        opponent, which thinks in the background so the board never freezes.
       </p>
 
       <div class="grid" style="--cols: 2;">
         <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
           <div class="obj__num">React 18</div>
           <div class="obj__title">Hooks only</div>
-          <div class="obj__desc"><code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useMemo</code>. No reducers, no context, no third-party state library. <code>GameRoom</code> keeps a single <code>screen</code> string and renders the matching component.</div>
+          <div class="obj__desc"><code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useMemo</code>. No reducers, no context, no third-party state library. The one class is there to catch a crash and offer you the menu instead of a blank page. <code>GameRoom</code> keeps a single <code>screen</code> string and renders the matching component.</div>
         </div>
         <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
-          <div class="obj__num">Vite 5</div>
+          <div class="obj__num">Vite 6</div>
           <div class="obj__title">Build pipeline</div>
           <div class="obj__desc">Vite + <code>@vitejs/plugin-react</code>, plain JSX, no TypeScript. <code>npm run build</code> writes <code>dist/</code>; the deploy workflow ships it to GitHub Pages on every push to main.</div>
         </div>
