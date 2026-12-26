@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gravel: network graph fragility analysis · awryLabs</title>
-  <meta name="description" content="Gravel: C++/Python network graph fragility analysis. Built for roads, works on any network. Now renders fragility visually, with a built-in FEMA flood pipeline." />
+  <meta name="description" content="Gravel: C++/Python network graph fragility analysis. Built for roads, works on any network. See which roads fail in a flood, and who can no longer reach a hospital." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/gravel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,8 +35,11 @@
     .gv-log h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.45; color: var(--card-text-strong); }
     .gv-log p { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.55; }
     .gv-log time { opacity: 0.8; }
-    .gv-log__next { grid-column: 1 / -1; padding: 0.7rem 0.9rem; border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent); border-radius: 10px; }
-    .gv-log .gv-log__next { grid-template-columns: 3.2rem 1fr; }
+    .gv-access { margin: 0; }
+    .gv-access figcaption { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.5; }
+    .gv-key { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; color: var(--card-text-strong); }
+    .gv-key i { width: 0.85rem; height: 0.85rem; box-sizing: border-box; border-radius: 50%; }
+    .gv-key b { width: 1.1rem; height: 1.1rem; box-sizing: border-box; border: 1.5px solid #134A80; border-radius: 4px; background: #F2F8FF; color: #134A80; font-size: 0.72rem; line-height: 0.95rem; text-align: center; }
     .gv-log__private { font-size: 0.8rem; font-weight: 500; opacity: 0.8; margin-left: 0.3rem; }
     @media (max-width: 720px) { .gv-log { grid-template-columns: 1fr; } }
     /* on phones the badge sits above the heading instead of on top of it */
@@ -44,7 +47,7 @@
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravel: network graph fragility analysis · awryLabs">
-  <meta property="og:description" content="A C++/Python library for network graph fragility analysis. Built for roads, works on any network. Now renders fragility visually, with a built-in FEMA flood-hazard pipeline.">
+  <meta property="og:description" content="A C++/Python library for network graph fragility analysis. Built for roads, works on any network. See which roads fail in a flood, and who can no longer reach a hospital.">
   <meta property="og:url" content="https://awrylabs.com/gravel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/gravel.png">
   <meta property="og:image:width" content="1200">
@@ -147,6 +150,93 @@
     </article>
 
     <!-- ====================================================
+         NEW IN 5.0, access to services
+         Map: scripts/generate-gravel-access.py, from Gravel's example 12. Numbers: examples 12, 13 and 14.
+         ==================================================== -->
+    <article class="card card--section" data-theme="published">
+      <div class="status status--corner">New in 5.0</div>
+      <h2 class="card__title">Who can still reach a hospital?</h2>
+      <p class="card__desc">
+        Gravel could already tell you which roads were gone. Now you can ask what that means for
+        the people who live there: who can't drive to a hospital anymore, how much longer the trip
+        takes for everyone else, and who misses a time limit you choose.
+      </p>
+
+      <figure class="gv-access">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-access-still.svg">
+          <img class="gv-drive" src="/assets/gravel-access.svg" width="1000" height="544" loading="lazy"
+               alt="A map of the eight westernmost counties of North Carolina with 195 neighborhoods drawn as circles. In the flood, 90 of them turn yellow because they are cut off from every listed hospital, including several right beside one.">
+        </picture>
+        <figcaption>
+          <span class="gv-key"><i style="background:#FFC83D"></i>Cut off in more than half of 200 runs</span>
+          <span class="gv-key"><i style="border:2px solid currentColor"></i>Can usually still get to one</span>
+          <span class="gv-key"><b>H</b>Listed hospital</span>
+          <span>Western North Carolina if every mapped flood zone flooded at once and the bridges stayed open. Bigger circles have more people.</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid" style="--cols: 2;">
+        <div class="callout tint-rose">
+          <span class="callout__title">About half are cut off</span>
+          <p class="callout__text">
+            Of about 236,000 people in these eight counties, 48% couldn't drive to any listed
+            hospital. If the bridges flooded too, it would be 66%. On a normal day 95% are within 30
+            minutes of one. In this flood, 36% are.
+          </p>
+        </div>
+        <div class="callout tint-amber">
+          <span class="callout__title">Any service, in either direction</span>
+          <p class="callout__text">
+            People drive to a hospital, but a fire engine drives to them. Hospitals, ambulances, fire
+            stations, police and schools are built in for the US. For pharmacies, shelters or anything
+            else, bring your own list.
+          </p>
+        </div>
+        <div class="callout tint-teal">
+          <span class="callout__title">Slow roads count too</span>
+          <p class="callout__text">
+            Say heavy snow makes main roads take one and a half times as long, and the rest three
+            times. The share of people a fire engine could drive to within 10 minutes falls from 89%
+            to 27%, without a single road closing.
+          </p>
+        </div>
+        <div class="callout tint-rose">
+          <span class="callout__title">Or just lose one hospital</span>
+          <p class="callout__text">
+            No storm needed. Close each hospital in turn and see who has to drive farther. Here, the
+            one that matters most would leave about 18,000 more people over 30 minutes away.
+          </p>
+        </div>
+        <div class="callout tint-teal">
+          <span class="callout__title">Every location shows its source</span>
+          <p class="callout__text">
+            Each one has a source and a date, and a correction never erases the original. You'll want
+            that: when we looked up 108 of the government's records in this area, 10 were wrong.
+          </p>
+        </div>
+        <div class="callout tint-amber">
+          <span class="callout__title">What it can't tell you</span>
+          <p class="callout__text">
+            This isn't a forecast. It shows who depends on roads in flood zones. "Listed" doesn't mean
+            open, drive times ignore traffic, and each neighborhood is a single point, so if the road
+            there floods, everyone in it counts as cut off.
+          </p>
+        </div>
+      </div>
+
+      <p class="card__desc">
+        The <a href="https://github.com/rhoekstr/gravel/blob/main/docs/ACCESS_GUIDE.md">access guide</a>
+        walks through it for your own area, and there's a short version in the
+        <a href="#quick-start">quick start</a> below.
+      </p>
+      <p class="card__desc" style="font-size:0.86rem; opacity:0.85;">
+        Map: roads &copy; OpenStreetMap contributors, hospitals from USGS, people from the 2020 Census,
+        flood zones from FEMA.
+      </p>
+    </article>
+
+    <!-- ====================================================
          NEW IN 2.5.0, see fragility, don't just compute it
          ==================================================== -->
     <article class="card card--section" data-theme="published">
@@ -202,10 +292,10 @@
     </article>
 
     <!-- ====================================================
-         NEW IN 4.0 AND 4.1, realistic by default
+         SINCE 4.0 AND 4.1, realistic by default
          ==================================================== -->
     <article class="card card--section" data-theme="published">
-      <div class="status status--corner">New in 4.0 and 4.1</div>
+      <div class="status status--corner">Since 4.0 and 4.1</div>
       <h2 class="card__title">Realistic by default</h2>
       <p class="card__desc">
         In 3.2 you could ask Gravel for the realistic answer, if you knew which settings to turn
@@ -222,7 +312,7 @@
           </p>
         </div>
         <div class="callout tint-amber">
-          <span class="callout__title">Decide about bridges <span style="opacity:0.8">(new in 4.1)</span></span>
+          <span class="callout__title">Decide about bridges <span style="opacity:0.8">(since 4.1)</span></span>
           <p class="callout__text">
             Out of the box, a bridge over a flood zone counts as flooded, even if its deck would stay
             dry. That's a big deal: across five simulated floods in central Asheville, 77 to 84% of
@@ -272,7 +362,9 @@
           Rerun anything that used a hazard zone or random closures before comparing it with 4.0. To
           get the old behavior back, pass <code>HazardRule.BOTH_ENDPOINTS</code> or set
           <code>pair_directions</code> to <code>False</code>. If you're coming from 3.1 or earlier,
-          recompute your county scores too, because 3.2 fixed a real mistake in them. The
+          recompute your county scores too, because 3.2 fixed a real mistake in them. Going
+          from 4.1 to 5.0 leaves your results alone, except that a few points may now join the map at
+          a slightly closer road. The
           <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md">changelog</a>
           has the full list.
         </p>
@@ -289,7 +381,8 @@
         Every big release is a stop on this drive across Asheville. The roads, the flood
         zones and the route are real, and the map changes when Gravel did: 2.5 floods it,
         3.0 sends the drive around a closure, and 3.2 catches the roads that only cross
-        the water, which 4.0 made the standard. In 4.1 the bridges reopen, in green. The dashed stop at the end is where Gravel is going next.
+        the water, which 4.0 made the standard. In 4.1 the bridges reopen, in green. And 5.0 adds
+        the hospitals, and turns the neighborhoods that can't reach one yellow.
       </p>
 
       <picture>
@@ -297,15 +390,15 @@
         <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
         <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-wide-still.svg">
         <img class="gv-drive" src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
-             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 4.1. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. At 4.1 the roads that cross the water on bridges turn green. A dashed last stop, marked Next, is planned work on access to services.">
+             alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 5.0. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. At 4.1 the roads that cross the water on bridges turn green. At 5.0 hospitals appear, and the neighborhoods cut off from them turn yellow.">
       </picture>
 
       <ol class="gv-log" reversed>
-        <li class="gv-log__next">
-          <span class="gv-log__v">Next</span>
+        <li>
+          <span class="gv-log__v">5.0</span>
           <div>
-            <h3>Cut off from services <span class="gv-log__private">planned</span></h3>
-            <p>Not just which roads are gone, but which services people can no longer reach. No version number or date yet.</p>
+            <h3>Who can still reach help</h3>
+            <p><time>December 2026</time> &middot; When roads close, see how many people can no longer reach a hospital, a fire station or any other service.</p>
           </div>
         </li>
         <li>
@@ -410,7 +503,7 @@
       <p class="card__desc" style="font-size:0.86rem; opacity:0.85;">
         Every change and fix is in the
         <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md">changelog</a>.
-        Map: roads &copy; OpenStreetMap contributors, flood zones from FEMA.
+        Map: roads &copy; OpenStreetMap contributors, flood zones from FEMA, hospitals from USGS, people from the 2020 Census.
       </p>
     </article>
 
@@ -680,9 +773,9 @@ cmake --build build -j</code></pre>
     <!-- ====================================================
          QUICK START
          ==================================================== -->
-    <article class="card card--section palette-teal">
+    <article class="card card--section palette-teal" id="quick-start">
       <h2 class="card__title">Quick start</h2>
-      <p class="card__desc">Three examples: a synthetic graph (no geography), a real OSM county, then a flood scenario rendered to a shareable dashboard.</p>
+      <p class="card__desc">Four examples: a synthetic graph (no geography), a real OSM county, a flood scenario rendered to a shareable dashboard, and who loses the hospital when a road closes.</p>
 
       <div>
         <div class="code-label">Synthetic graph, any network</div>
@@ -735,6 +828,27 @@ viz.dashboard_html(sg, order, "dashboard.html", hazard=flood)   # one self-conta
         <p class="card__desc" style="font-size:0.86rem; opacity:0.85; margin-top:0.5rem;">
           That last call produces exactly the kind of file behind the
           <a href="/gravel/asheville/">Asheville flood dashboard</a>.
+        </p>
+      </div>
+
+      <div>
+        <div class="code-label">A road closes: who is farther from a hospital?</div>
+<pre class="code"><code>import numpy as np
+from gravel import services
+from gravel.datasets import osm
+from gravel.services import us
+
+graph, tags = osm.load_with_metadata("asheville.osm.pbf")
+area = (-82.66, 35.50, -82.46, 35.69)            # west, south, east, north
+hospitals = us.facilities(area, services="hospital")     # USGS
+people = us.population(area)                             # 2020 Census
+
+closed = np.array(tags.get("name")) == "Biltmore Avenue"
+result = services.access(graph, hospitals, people, closed=closed, time_limits=[5, 10])
+print(result.summary())</code></pre>
+        <p class="card__desc" style="font-size:0.86rem; opacity:0.85; margin-top:0.5rem;">
+          Use a map bigger than the place you care about. The nearest hospital is often in the next
+          county, and a map that stops at the line would call people cut off who just drive next door.
         </p>
       </div>
     </article>

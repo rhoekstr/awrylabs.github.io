@@ -3,13 +3,15 @@
 
 A real drive across Asheville, computed by Gravel, with one stop per release in Gravel's HIGHLIGHTS.md. The map changes
 when Gravel did: 2.5 floods it, 3.0 sends the drive around a closure, 3.2 catches the roads that only cross the water
-(4.0 made that the default), and 4.1 reopens the bridges.
-The dashed last stop is what is planned next (NEXT): it has no version yet, so it is not in HIGHLIGHTS.md.
+(4.0 made that the default), 4.1 reopens the bridges, and 5.0 shows the hospitals and who can't reach one.
+Set NEXT to add a dashed last stop for what is planned next: it has no version yet, so it is not in HIGHLIGHTS.md.
 
     pip install "gravel-fragility[viz,interop]"
-    python3 scripts/generate-gravel-timeline.py HIGHLIGHTS.md asheville.osm.pbf flood.gpkg
+    python3 scripts/generate-gravel-timeline.py HIGHLIGHTS.md asheville.osm.pbf flood.gpkg people.csv hospitals.csv
 
-flood.gpkg is what gravel.datasets.nfhl.fetch(bbox) returns, saved with .to_file().
+flood.gpkg is what gravel.datasets.nfhl.fetch(bbox) returns, saved with .to_file(). people.csv and hospitals.csv
+come from scripts/generate-gravel-access.py, which works out who is cut off on a much larger map, because the way
+around a flood can leave this one.
 """
 import math
 import re
@@ -20,25 +22,28 @@ from pathlib import Path
 import geopandas as gpd
 import gravel
 import numpy as np
+import pandas as pd
 from gravel.datasets import nfhl, osm
 
 OUT = Path(__file__).parent.parent / "assets"
 PRIVATE, PUBLIC = ("1.0", "2.0", "2.1"), "2.2"  # nothing before 2.2 was published
-FLOODS, REROUTES, CROSSES, BRIDGES = "2.5", "3.0", "3.2", "4.1"
-NEXT = ("Next", "access to services")  # planned, not released
+FLOODS, REROUTES, CROSSES, BRIDGES, SERVICES = "2.5", "3.0", "3.2", "4.1", "5.0"
+NEXT = None  # planned, not released: ("Next", "what it is about")
 STEP, HOLD = 1.15, 6  # seconds per release, and at the end
 Q = 2  # grid steps per unit
 # name: width, height, middle (lat, lon), km across, the drive's ends (lat, lon), label size
 SHAPES = {
     "wide": (1040, 400, (35.5885, -82.5480), 10.4, ((35.5790, -82.6010), (35.5900, -82.4950)), 23),
-    "tall": (400, 680, (35.5900, -82.5560), 5.0, ((35.6215, -82.5560), (35.5575, -82.5470)), 21),
+    "tall": (400, 680, (35.5930, -82.5360), 6.2, ((35.6260, -82.5560), (35.5560, -82.5250)), 21),
 }
 
-log, pbf, zones = sys.argv[1:4]
+log, pbf, zones, people, hospitals = sys.argv[1:6]
+people, hospitals = pd.read_csv(people), pd.read_csv(hospitals)
 RELEASES = [m[1] for m in re.finditer(r"(?m)^## (\d+\.\d+): .+ \(.+\)$", Path(log).read_text())][::-1]
-END = STEP * (len(RELEASES) + 1) + .6
+STOPS = [*RELEASES, NEXT[0]] if NEXT else RELEASES
+END = STEP * len(STOPS) + .6
 T = END + HOLD
-when = {v: .6 + STEP * i for i, v in enumerate([*RELEASES, NEXT[0]])}
+when = {v: .6 + STEP * i for i, v in enumerate(STOPS)}
 
 roads, tags = osm.load_with_metadata(pbf)
 cfg = gravel.SimplificationConfig()
@@ -163,7 +168,7 @@ def draw(name):
     path = [q for p, q in zip([None] + path, path) if p != q]
     run = np.concatenate([[0], np.cumsum([math.dist(p, q) for p, q in zip(path, path[1:])])])
     at = lambda d: tuple(float(np.interp(d, run, [p[j] for p in path])) for j in (0, 1))
-    far = [run[-1] * (.02 + .96 * i / len(RELEASES)) for i in range(len(RELEASES) + 1)]
+    far = [run[-1] * (.02 + .96 * i / (len(STOPS) - 1)) for i in range(len(STOPS))]
 
     def piece(d0, d1):
         return [at(d0)] + [p for p, d in zip(path, run) if d0 < d < d1] + [at(d1)]
@@ -177,8 +182,10 @@ def draw(name):
             body += f'<path d="{d}" stroke-dasharray="3 13" {appear(t - STEP + .2, STEP - .3)}/>'
         else:
             body += f'<path d="{d}" pathLength="100" stroke-dasharray="100" ' + move((0, "stroke-dashoffset:100"), (t - STEP + .25, "stroke-dashoffset:100"), (t, "stroke-dashoffset:0"), (T - .7, "stroke-dashoffset:0;opacity:1"), (T - .01, "stroke-dashoffset:0;opacity:0"), (T, "stroke-dashoffset:100;opacity:0")) + "/>"
-    d = "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in piece(far[-2], far[-1]))
-    planned = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" {appear(when[NEXT[0]] - .5)}><path d="{d}" stroke="#071A2C" stroke-width="13" opacity=".75"/><path d="{d}" stroke="{soon}" stroke-width="5" stroke-dasharray="16 15"/></g>'
+    planned = ""
+    if NEXT:
+        d = "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in piece(far[-2], far[-1]))
+        planned = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" {appear(when[NEXT[0]] - .5)}><path d="{d}" stroke="#071A2C" stroke-width="13" opacity=".75"/><path d="{d}" stroke="{soon}" stroke-width="5" stroke-dasharray="16 15"/></g>'
     # 3.0: the stretch before it closes, and the drive goes around
     n = RELEASES.index(REROUTES)
     mids = np.cumsum([0] + [sum(math.dist(p, q) for p, q in zip(l, l[1:])) for l in map(line_of, route)])
@@ -197,9 +204,21 @@ def draw(name):
     x, y = at((far[n - 1] + far[n]) / 2)
     art_route += f'<g {appear(when[REROUTES], .3)}><circle cx="{x:.0f}" cy="{y:.0f}" r="15" fill="#071A2C"/><path d="M{x - 8:.0f} {y - 8:.0f}l16 16m0-16l-16 16" stroke="{red}" stroke-width="6" stroke-linecap="round"/></g>'
 
+    # 5.0: the hospitals, and the neighborhoods that can't drive to one
+    homes = signs = ""
+    for home in people[people["status"] == "counted"].itertuples():
+        x, y = spot(home.lat, home.lon)
+        if inside([(x, y)], -8):
+            lost, r = home.cut_off > .5, 5 + math.sqrt(home.population) / 5
+            homes += f'<circle cx="{x}" cy="{y}" r="{r:.0f}" ' + (f'fill="{amber}"/>' if lost else 'fill="none" stroke="#F2F8FF" stroke-width="3" opacity=".6"/>')
+    for x, y in (spot(h.lat, h.lon) for h in hospitals.itertuples()):
+        if inside([(x, y)], -12):
+            signs += f'<path d="M{x - 17} {y - 17}h34v34h-34z" fill="#F2F8FF" stroke="#071A2C" stroke-width="4"/><path d="M{x - 7} {y - 9}v18m14-18v18m-14-9h14" fill="none" stroke="#134A80" stroke-width="5"/>'
+    homes, signs = (f'<g {appear(when[SERVICES], .8)}>{part}</g>' for part in (homes, signs))
+
     # the stops
     stops, put = "", []
-    for i, v in enumerate([*RELEASES, NEXT[0]]):
+    for i, v in enumerate(STOPS):
         x, y = at(far[i])
         p, q = at(max(0, far[i] - 30)), at(min(run[-1], far[i] + 30))
         dx, dy = q[0] - p[0], q[1] - p[1]
@@ -207,10 +226,10 @@ def draw(name):
         nx, ny = -dy / long, dx / long
         options = []
         for side in (1, -1):
-            for reach in (21, 25, 30) if v != NEXT[0] else (36, 42, 50):
+            for reach in (21, 25, 30) if not NEXT or v != NEXT[0] else (36, 42, 50):
                 lx, ly = x + side * nx * reach * Q, y + side * ny * reach * Q
                 w, h = size * .62 * len(v) * Q / 2 + 4, size * Q / 2
-                if v == NEXT[0]:
+                if NEXT and v == NEXT[0]:
                     w, h = size * .37 * len(NEXT[1]) * Q / 2 + 4, size * Q * .9
                 off = max(0, w - lx + 8, lx + w - width * Q + 8, h - ly + 8, ly + h - height * Q + 8)
                 hit = sum(max(0, w + w2 - abs(lx - x2)) * max(0, h + h2 - abs(ly - y2)) for x2, y2, w2, h2 in put)
@@ -219,7 +238,7 @@ def draw(name):
         _, lx, ly, w, h = min(options)
         put.append((lx, ly, w, h))
         private, t = v in PRIVATE, when[v]
-        if v == NEXT[0]:
+        if NEXT and v == NEXT[0]:
             stops += f'<g {appear(t, .4)}><circle cx="{x:.0f}" cy="{y:.0f}" r="21" fill="#071A2C" stroke="{soon}" stroke-width="5" pathLength="80" stroke-dasharray="6 4"/><text x="{lx:.0f}" y="{ly:.0f}" style="fill:{soon}">{v}<tspan x="{lx:.0f}" dy="{size * Q * .72:.0f}" style="font-size:{size * Q * .66:.0f}px;font-weight:600">{NEXT[1]}</tspan></text></g>'
             continue
         r = 15 if v == PUBLIC or v.endswith(".0") else 11
@@ -228,7 +247,7 @@ def draw(name):
         stops += f'<g {appear(t, .25)}>{ring}{dot}<text x="{lx:.0f}" y="{ly + size * Q * .35:.0f}">{v}</text></g>'
     text = f'text{{font:700 {size * Q}px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-anchor:middle;fill:#F2F8FF;stroke:#071A2C;stroke-width:12px;stroke-linejoin:round;paint-order:stroke}}'
     credit = "<desc>Roads © OpenStreetMap contributors. Flood zones: FEMA National Flood Hazard Layer. Analysis: Gravel.</desc>"
-    inner = f'<g transform="scale({1 / Q})">{art}{art_route}{stops}</g>'
+    inner = f'<g transform="scale({1 / Q})">{art}{homes}{art_route}{signs}{stops}</g>'
     for file, style, drawn in ((name, text + "".join(css), inner), (f"{name}-still", text, re.sub(r' class="k\d+"', "", inner))):
         s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"><style>{style}</style>{credit}<rect width="{width}" height="{height}" fill="#071A2C"/>{drawn}</svg>\n'
         (OUT / f"gravel-timeline-{file}.svg").write_text(s)
