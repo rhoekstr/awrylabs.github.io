@@ -14,6 +14,9 @@
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=14">
+  <style>
+    .card__row .pills { flex-direction: column; align-items: flex-start; }  /* what it is, what it runs on, what sets it apart */
+  </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="awryLabs: independent software, a little off on purpose">
   <meta property="og:description" content="A strategy game, a graph-fragility library, and a few privacy-first web tools, a little off on purpose. By Robert Hoekstra.">
@@ -101,6 +104,8 @@
 
     <h2 class="section-label">Works</h2>
 
+    <!-- Every card fills the same spots. Badge: status, and version if it has one. Tags: what it is, what it runs on,
+         one thing that sets it apart. Footer: where to get it, and what it costs. -->
     <div class="grid" style="--cols: 3;">
 
       <a class="card card--large card--link palette-morass" href="/morass/">
@@ -109,18 +114,17 @@
         <p class="card__desc">
           A calm, turn-based strategy game of territory on living terrain. Place pins,
           watch the border between your ground and theirs settle like water finding its
-          level. One universal app. And it collects nothing.
+          level. One app for iPhone, iPad, Mac and Apple Watch. And it collects nothing.
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill">iOS · iPadOS</span>
-            <span class="pill">macOS</span>
-            <span class="pill">watchOS</span>
-            <span class="pill">No tracking</span>
+            <span class="pill">Strategy game</span>
+            <span class="pill">iPhone · iPad · Mac</span>
+            <span class="pill">Solo or together</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/morass-still.svg"><img class="card__art" src="/assets/cards/morass.svg" alt="" width="84" height="84" style="view-transition-name: art-morass"></picture>
         </div>
-        <footer class="card__footer">On the App Store · Free</footer>
+        <footer class="card__footer">App Store · Free</footer>
       </a>
 
       <a class="card card--large card--link" href="gravel.html" data-theme="published">
@@ -134,14 +138,13 @@
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill">C++20</span>
-            <span class="pill">Python 3.10+</span>
-            <span class="pill">Apache 2.0</span>
-            <span class="pill">Cross-platform</span>
+            <span class="pill">Code library</span>
+            <span class="pill">Python 3.10+ · C++20</span>
+            <span class="pill">Any network</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/gravel-still.svg"><img class="card__art" src="/assets/cards/gravel.svg" alt="" width="84" height="84" style="view-transition-name: art-gravel"></picture>
         </div>
-        <footer class="card__footer">Released · April 2026</footer>
+        <footer class="card__footer">PyPI · Free and open source</footer>
       </a>
 
       <a class="card card--large card--link" href="kindling.html" data-theme="published">
@@ -155,14 +158,13 @@
         </p>
         <div class="card__row">
           <div class="pills">
+            <span class="pill">Code library</span>
             <span class="pill">Python 3.11+</span>
-            <span class="pill">Rust core</span>
-            <span class="pill">Apache 2.0</span>
-            <span class="pill">No GPU</span>
+            <span class="pill">No GPU needed</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/kindling-still.svg"><img class="card__art" src="/assets/cards/kindling.svg" alt="" width="84" height="84" style="view-transition-name: art-kindling"></picture>
         </div>
-        <footer class="card__footer">pip install kindling-rec · github.com/rhoekstr/kindling</footer>
+        <footer class="card__footer">PyPI · Free and open source</footer>
       </a>
 
       <a class="card card--large card--link palette-teal" href="tekmor.html">
@@ -176,18 +178,17 @@
         </p>
         <div class="card__row">
           <div class="pills">
+            <span class="pill">Code library</span>
             <span class="pill">Python 3.11+</span>
-            <span class="pill">Search + browse</span>
-            <span class="pill">Apache 2.0</span>
-            <span class="pill">Runs locally</span>
+            <span class="pill">Search and browse</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tekmor-still.svg"><img class="card__art" src="/assets/cards/tekmor.svg" alt="" width="84" height="84" style="view-transition-name: art-tekmor" loading="lazy"></picture>
         </div>
-        <footer class="card__footer">github.com/rhoekstr/tekmor</footer>
+        <footer class="card__footer">GitHub · Free and open source</footer>
       </a>
 
       <a class="card card--large card--link palette-slate" href="thallo.html">
-        <div class="status status--corner">Live · Draw now</div>
+        <div class="status status--corner">Live</div>
         <h2 class="card__title">Thallo</h2>
         <p class="card__desc">
           Draw a line and watch it bloom. A squiggle becomes a flower, a heart
@@ -196,10 +197,9 @@
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill">Vanilla JS</span>
+            <span class="pill">Drawing app</span>
+            <span class="pill">Any browser</span>
             <span class="pill">Works offline</span>
-            <span class="pill">Mobile-first</span>
-            <span class="pill">No tracking</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/thallo-still.svg"><img class="card__art" src="/assets/cards/thallo.svg" alt="" width="84" height="84" style="view-transition-name: art-thallo" loading="lazy"></picture>
         </div>
@@ -207,7 +207,7 @@
       </a>
 
       <a class="card card--large card--link palette-phosphor" href="wopr.html">
-        <div class="status status--corner">Live · Play now</div>
+        <div class="status status--corner">Live</div>
         <h2 class="card__title">WOPR</h2>
         <p class="card__desc">
           Five turn-based strategy games on one menu, themed around
@@ -217,17 +217,17 @@
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill">React 18</span>
-            <span class="pill">Any screen</span>
-            <span class="pill">No tracking</span>
+            <span class="pill">Five games</span>
+            <span class="pill">Any browser</span>
+            <span class="pill">Solo or two players</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="card__art" src="/assets/cards/wopr.svg" alt="" width="84" height="84" style="view-transition-name: art-wopr" loading="lazy"></picture>
         </div>
-        <footer class="card__footer">wopr.awrylabs.com · github.com/rhoekstr/wopr</footer>
+        <footer class="card__footer">wopr.awrylabs.com · Free</footer>
       </a>
 
       <a class="card card--large card--link palette-neon" href="tyche.html">
-        <div class="status status--corner">Live · Spin now</div>
+        <div class="status status--corner">Live</div>
         <h2 class="card__title">Tyche</h2>
         <p class="card__desc">
           A psychedelic randomizer for the small decisions you can't make.
@@ -238,18 +238,17 @@
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill" style="background: #FF10F0; color: #1A0A33; --pill-glow: rgba(255, 16, 240, 0.6);">React 19</span>
-            <span class="pill" style="background: #00E5FF; color: #001F2E; --pill-glow: rgba(0, 229, 255, 0.6);">TypeScript 6</span>
-            <span class="pill" style="background: #39FF14; color: #001A00; --pill-glow: rgba(57, 255, 20, 0.55);">Mobile-first</span>
-            <span class="pill" style="background: #FFFF00; color: #2E1F00; --pill-glow: rgba(255, 255, 0, 0.55);">No tracking</span>
+            <span class="pill" style="background: #FF10F0; color: #1A0A33; --pill-glow: rgba(255, 16, 240, 0.6);">Randomizer</span>
+            <span class="pill" style="background: #00E5FF; color: #001F2E; --pill-glow: rgba(0, 229, 255, 0.6);">Any browser</span>
+            <span class="pill" style="background: #39FF14; color: #001A00; --pill-glow: rgba(57, 255, 20, 0.55);">Make your own lists</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tyche-still.svg"><img class="card__art" src="/assets/cards/tyche.svg" alt="" width="84" height="84" style="view-transition-name: art-tyche" loading="lazy"></picture>
         </div>
-        <footer class="card__footer">tyche.awrylabs.com · github.com/rhoekstr/tyche</footer>
+        <footer class="card__footer">tyche.awrylabs.com · Free</footer>
       </a>
 
       <a class="card card--large card--link palette-scholar" href="embeddings.html">
-        <div class="status status--corner">Live · Open tool</div>
+        <div class="status status--corner">Live</div>
         <h2 class="card__title">Embedding Playground</h2>
         <p class="card__desc">
           Words have positions. Measure the distance between them, do
@@ -260,14 +259,13 @@
         </p>
         <div class="card__row">
           <div class="pills">
-            <span class="pill">Vanilla JS</span>
-            <span class="pill">GloVe 300d</span>
-            <span class="pill">No build step</span>
-            <span class="pill">No tracking</span>
+            <span class="pill">Learning tool</span>
+            <span class="pill">Any browser</span>
+            <span class="pill">Real word data</span>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/embeddings-still.svg"><img class="card__art" src="/assets/cards/embeddings.svg" alt="" width="84" height="84" style="view-transition-name: art-embeddings" loading="lazy"></picture>
         </div>
-        <footer class="card__footer">embeddings.awrylabs.com · github.com/rhoekstr/<wbr>embedding-playground</footer>
+        <footer class="card__footer">embeddings.awrylabs.com · Free</footer>
       </a>
 
       <section class="latest">
