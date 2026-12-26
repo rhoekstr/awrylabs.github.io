@@ -9,7 +9,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 
 ## Structure
 - `index.html` (home), `about.html`, `me/` — studio / personal.
-- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `embeddings.html` (+ more as projects ship).
+- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `asteria.html`, `embeddings.html` (+ more as projects ship).
 - **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
@@ -18,6 +18,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - Every page repeats the same top bar, skip link and footer by hand; change one, change all.
 - Card pictures: `scripts/generate-card-art.py` writes `assets/cards/<name>.svg` (animated) and `<name>-still.svg` (reduced motion, small thumbnails).
 - The examples and grocery menu on `tekmor.html` are real output, filled in by `scripts/generate-tekmor-examples.py`; don't edit them by hand.
+- Asteria's pictures: `scripts/generate-asteria-art.py ../Asteria/web` draws the globe for its card and page from Asteria's own orbits, and `scripts/capture-asteria.py` retakes the four views from the live site after a design change.
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
 - Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. The "runs on" tag has an icon (the `on-…` symbols at the top of `index.html`) and keeps its words, except a row of devices: "Apple", then device icons, with a text label for screen readers. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.

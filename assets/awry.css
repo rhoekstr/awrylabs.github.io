@@ -598,7 +598,7 @@ p { text-wrap: pretty; }
 .latest__all { font-size: 0.9rem; font-weight: 600; width: fit-content; text-underline-offset: 3px; }
 
 /* The other projects, at the foot of each project page. */
-.more__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.more__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
 .more__list a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; font-size: 0.82rem; line-height: 1.3; color: var(--page-text-mute); text-decoration: none; }
 .more__list a:hover { color: var(--page-text); text-decoration: underline; text-underline-offset: 3px; }
 .more__list img { border-radius: 14px; }

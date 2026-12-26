@@ -95,6 +95,7 @@ PROJECTS = [
     ("gravel", "C++ / Python library", "Gravel", "Network-graph fragility: where is a place one closure from cut off?", "#5a9cd6", "gravel"),
     ("kindling", "Python + Rust library", "Kindling", "A recommender that catches fast and grows with your data. No training loop, no GPU.", "#e8743c", "kindling"),
     ("tekmor", "Python library", "Tekmor", "Menus people can find things in. Part search, part recommender, mostly about browsing.", "#4fb8ac", "tekmor"),
+    # asteria.png is drawn by Asteria itself: copy https://asteria.awrylabs.com/share.png
     ("thallo", "Web · Vanilla JS", "Thallo", "Draw a line and watch it grow into fractal art, then move.", "#a82bff", "thallo"),
     ("wopr", "Web · React", "WOPR", "Five strategy games, and a war sim whose best ending is not playing.", "#00ff41", "wopr"),
     ("tyche", "Web · React + TypeScript", "Tyche", "A psychedelic randomizer for the small decisions you can't make.", "#ff3df0", "tyche"),

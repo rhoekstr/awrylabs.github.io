@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asteria: what's above you right now · awryLabs</title>
+  <meta name="description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are." />
+  <meta name="author" content="Robert Hoekstra">
+  <link rel="canonical" href="https://awrylabs.com/asteria.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="stylesheet" href="assets/awry.css?v=15">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asteria: what's above you right now · awryLabs">
+  <meta property="og:description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are.">
+  <meta property="og:url" content="https://awrylabs.com/asteria.html">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/asteria.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Asteria: what's above you right now · awryLabs">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Asteria",
+        "url": "https://awrylabs.com/asteria.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript",
+        "installUrl": "https://asteria.awrylabs.com/",
+        "description": "A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are.",
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://awrylabs.com/assets/og/asteria.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Asteria", "item": "https://awrylabs.com/asteria.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .as { --deep: #1b1636; --ink: #f6f2ff; --dim: #c3bbe6; --gold: #ffd36b; display: flex; flex-direction: column; gap: 4rem; }
+    .as-hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 1rem; background: var(--deep); color: var(--ink); border-radius: 24px; padding: 1.5rem 1.5rem 1.5rem 3rem; }
+    .as-hero img { display: block; width: 100%; height: auto; }
+    .as h1 { font-size: clamp(2.3rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 1.1rem; }
+    .as h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.8rem; }
+    .as h3 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.35rem; }
+    .as p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
+    .as p + p { margin-top: 0.9rem; }
+    .as-hero p { color: var(--dim); }
+    .as-go { display: inline-block; margin-top: 1.6rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--gold); color: #1b1636; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
+    .as-go:hover { transform: scale(1.04); }
+    .as-hero .as-note { display: block; margin-top: 1rem; font-size: 0.92rem; }
+    .as-text { max-width: 680px; margin: 0 auto; width: 100%; }
+    .as-text a:not(.as-go), .as-views a { color: inherit; font-weight: 600; }
+    .as-views { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.6rem; }
+    .as-views img { display: block; width: 100%; height: auto; border-radius: 18px; }
+    .as-views p { font-size: 1.02rem; }
+    .as .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    @media (max-width: 760px) {
+      .as { gap: 3rem; }
+      .as-hero { grid-template-columns: 1fr; padding: 1.8rem 1.3rem 0.4rem; border-radius: 20px; }
+      .as-views { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .as-go { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Asteria</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main">
+    <div class="as">
+
+      <section class="as-hero">
+        <div>
+          <h1>What's above you right now?</h1>
+          <p>
+            More than you'd think, and some of it you can go outside and see. Asteria starts with the
+            next thing you can spot with your own eyes, and tells you when to look and which way to face.
+          </p>
+          <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
+          <p class="as-note">Free, in any browser. It's early, and still growing.</p>
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/asteria/globe-still.svg">
+          <img src="assets/asteria/globe.svg" width="600" height="600" alt="Earth with a few satellites crossing it. One, the Space Station, turns gold as it passes over a spot marked You.">
+        </picture>
+      </section>
+
+      <section class="as-text">
+        <h2>Two questions, not fifteen thousand dots</h2>
+        <p>
+          There are good satellite trackers already. Most of them open on a cloud of dots, and it's a
+          wonderful cloud, but then what? Asteria asks two things instead: what's above me, and what can
+          I do with it? So it opens with about ten satellites, all with names, and most with something to do.
+          Watch one cross the sky. Open today's picture from another. Each one leads to others, so you can wander.
+        </p>
+        <p>
+          The other fifteen thousand are there too, whenever you want to feel small.
+        </p>
+      </section>
+
+      <section class="as-views">
+        <div>
+          <img src="assets/asteria/globe.webp" width="1080" height="900" loading="lazy" alt="A small Earth surrounded by GPS satellites. Gold lines run from the ones in reach to Asheville.">
+          <h3>Globe</h3>
+          <p>
+            Which satellites are finding your phone this minute? Which one would carry your message with
+            no signal, and which way should you face? Which ones are slowly losing height?
+          </p>
+        </div>
+        <div>
+          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, and Saturn in the west.">
+          <h3>Sky</h3>
+          <p>
+            The dome over your head, with the Moon and the planets where they are now. Turn it to match the
+            way you're facing, and that bright thing by the Moon has a name.
+          </p>
+        </div>
+        <div>
+          <img src="assets/asteria/balloons.webp" width="1080" height="900" loading="lazy" alt="A map of the eastern United States with weather balloons over it, many labeled with their height, from 1 to 14 miles up.">
+          <h3>Balloons</h3>
+          <p>
+            Twice a day, weather stations around the world let go of balloons at about the same time.
+            They climb for miles, pop, and drift down on a small parachute. Follow one live, see where it may land,
+            and if it's close and safe to reach, go find it.
+          </p>
+        </div>
+        <div>
+          <img src="assets/asteria/probes.webp" width="1080" height="900" loading="lazy" alt="The solar system from above, with the Voyagers, the Pioneers and New Horizons far outside the planets. Voyager 1 sits at a dotted circle marked one day at the speed of light.">
+          <h3>Probes</h3>
+          <p>
+            The farthest things people have ever sent. Say hello to Voyager 1 today, at the speed of light,
+            and it gets there tomorrow.
+          </p>
+        </div>
+      </section>
+
+      <section class="as-text">
+        <h2>What it can't tell you</h2>
+        <p>
+          It's for looking up, not for steering by. Positions are close enough to find something in the
+          sky, and no closer than that. Asteria shows what's losing height, but it won't say when anything
+          will fall, and it links to the people whose job that is. Balloons only show up where a volunteer
+          with a radio can hear them, so an empty map doesn't mean an empty sky. When the live readings
+          aren't available, Asteria says so and shows a real evening it saved instead.
+        </p>
+        <p>
+          It's also a working draft. Expect things to move around.
+        </p>
+      </section>
+
+      <section class="as-text">
+        <h2>The people listening for balloons</h2>
+        <p>
+          The balloon view exists because of <a href="https://sondehub.org/" target="_blank" rel="noopener">SondeHub</a>.
+          Around the world, volunteers set up their own radios, listen for weather balloons, and share what
+          they hear with everyone. They run the servers too, on donations. Asteria asks for as little as it
+          can, but it's still their work you're looking at.
+        </p>
+        <p>
+          If you enjoy the balloons, please support them. You can
+          <a href="https://sondehub.org/go/donate" target="_blank" rel="noopener">chip in for the servers</a>, or
+          <a href="https://github.com/projecthorus/radiosonde_auto_rx/wiki" target="_blank" rel="noopener">set up a receiver of your own</a>
+          and fill in a quiet spot on the map.
+        </p>
+      </section>
+
+      <section class="as-text">
+        <h2>Where the rest comes from</h2>
+        <p>
+          Satellite orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, probe
+          positions from <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a>, and
+          the map from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. The
+          <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">code</a> is free to use under the MIT License.
+        </p>
+        <p>
+          Asteria is the Greek Titaness of the stars.
+        </p>
+        <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
+      </section>
+
+      <section class="as-text">
+        <p class="small">
+          No ads, no account, no cookies, no analytics. Pick a city, or tap to use your location. Your exact
+          location stays in your browser. The only outside service Asteria contacts is SondeHub, and only
+          when you open the balloons.
+          <a href="/asteria/privacy/">Read the privacy page</a>.
+          The balloon picture shows SondeHub readings from December 25, 2026, with each balloon where it was last heard, shared under
+          <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>.
+        </p>
+      </section>
+
+    </div>
+    <nav class="more" aria-label="Other projects">
+      <h2 class="section-label">More from awryLabs</h2>
+      <div class="more__list">
+        <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
+        <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
+        <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>
+        <a href="/tekmor.html"><img src="/assets/cards/tekmor-still.svg" alt="" width="56" height="56" loading="lazy">Tekmor</a>
+        <a href="/thallo.html"><img src="/assets/cards/thallo-still.svg" alt="" width="56" height="56" loading="lazy">Thallo</a>
+        <a href="/wopr.html"><img src="/assets/cards/wopr-still.svg" alt="" width="56" height="56" loading="lazy">WOPR</a>
+        <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
+        <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/asteria/privacy/">Asteria privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>
