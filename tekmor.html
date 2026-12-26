@@ -150,9 +150,11 @@
     /* the same store on day one and five people later */
     .tk-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .tk-win.tk-day { height: auto; }
+    .tk-days + .tk-small { margin: 0.75rem 0 1.3rem; } .tk-days + .tk-small:last-child { margin-bottom: 0; }
     .tk-pad { padding: 0.9rem 1rem 1rem; }
     .tk-win .tk-ranks { margin: 0; padding: 0; }
     .tk-win .tk-ranks + h4, .tk-pad .tk-line + h4 { margin-top: 0.95rem; }
+    .tk-ranks li + li { margin-top: 3px; }
     .tk-ranks li { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem; border-radius: 8px; font-weight: 600; }
     .tk-ranks svg { flex: none; width: 1.7rem; height: 1.7rem; }
     @media (max-width: 640px) { .tk-days { grid-template-columns: 1fr; } }
@@ -335,13 +337,11 @@
 
       <div class="tk">
         <!-- learns -->
-        <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div>
+        <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div><p class="card__desc tk-small">Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed “bag of sugar,” but it learned that too, because it goes by meaning.</p><div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Hat Boxes</li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pudding &amp; Gelatin Snacks</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Sixty people later</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cheese</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#B4653A"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pretzels</li></ol></div></div></div><p class="card__desc tk-small">Sometimes there isn't one right answer. Sixty people packed a lunch, and they split evenly between cereal bars, cheese, and pretzels. All three moved up, and the hat boxes went back to the closet.</p>
         <!-- /learns -->
       </div>
       <p class="card__desc tk-small">
-        Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed
-        “bag of sugar,” but it learned that too, because it goes by meaning. We made up the visits. The
-        results are what Tekmor returned.
+        We made up the visits. The results are what Tekmor returned.
       </p>
 
       <div class="grid" style="--cols: 3;">
@@ -406,7 +406,7 @@ draft.accept()</code></pre>
          DEFAULTS
          ==================================================== -->
     <article class="card card--section palette-amber">
-      <h2 class="card__title">Good on day one, with nothing to tune</h2>
+      <h2 class="card__title">Good on day one, before you change a thing</h2>
       <p class="card__desc">
         Hand it a list and you get a working menu and search back. It doesn't need clicks or a crowd's
         history to start. The defaults were chosen by testing them on real catalogs, so most of the
@@ -440,7 +440,8 @@ draft.accept()</code></pre>
         <div class="callout">
           <span class="callout__title">It knows how much to show</span>
           <p class="callout__text">
-            A search shows three to five results, and the fourth and fifth only if they're nearly as good. Then
+            A search shows three to five results, and the fourth and fifth only if they
+            stand a real chance of being what someone wants. Then
             it picks the menus that hold what the results don't.
           </p>
         </div>
@@ -459,6 +460,19 @@ draft.accept()</code></pre>
             Tekmor also tells you when enough has changed that a retrain is worth a look.
           </p>
         </div>
+      </div>
+
+      <p class="card__desc">
+        And if your app has a reason to be different, name only what should change. It works right away on a
+        running menu, with no rebuild, and it's saved with the menu. There's
+        <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#tune-it">a setting</a> for how much
+        clicks, exact words, or your recommender count, how a start screen is laid out, and how soon people's
+        habits change the menu.
+      </p>
+      <div>
+        <div class="code-label">Strong defaults, and yours to change</div>
+<pre class="code"><code>menu.tune(tekmor.Tuning(visits=12))    # what people opened counts for more
+menu.tune(tekmor.Tuning())             # back to the defaults</code></pre>
       </div>
 
       <details class="tk-whole">

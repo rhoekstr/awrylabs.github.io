@@ -141,24 +141,35 @@ with tempfile.TemporaryDirectory() as folder:
     for label, value in (("sugar", [e.label for e in shop.screen("sugar").results]), ("books", [e.label for e in found]), ("child", [e.label for e in young]), ("about", about)):
         print(label, value)
 
-    # ------------------------------------------------------------ what five visits and a retrain change
+    # ------------------------------------------------------------ what visits and a retrain change
     five = [sugar, sugar, named(shop, "Marshmallows"), sugar, sugar]  # one of them opens the wrong thing
     unseen = "bag of sugar"
-    row = lambda o: f'<li{" class=tk-hit" if o == sugar else ""}>{product(o.label)}{escape(o.label)}</li>'
+    lunch, packed = "kids lunch box", [named(shop, name) for name in ("Cereal Bars", "Cheese", "Pretzels")]
+    row = lambda o: f'<li{" class=tk-hit" if o in (sugar, *packed) else ""}>{product(o.label)}{escape(o.label)}</li>'
     rows = lambda typed: f'<h4>They type “{typed}”</h4><ol class="tk-ranks">{"".join(map(row, shop.screen(typed).results[:3]))}</ol>'
     signs = lambda: f'<h4>Shelves beside “sugar”</h4><p class="tk-line">{escape(" · ".join(o.label for o in shop.screen("sugar").menus))}</p>'
-    day = lambda title: f'<div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>{title}</b></div><div class="tk-pad">{rows("sugar")}{signs()}{rows(unseen)}</div></div>'
-    before = day("Day one")
+    day = lambda title, inside: f'<div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>{title}</b></div><div class="tk-pad">{inside}</div></div>'
+    before, lunch_before = day("Day one", rows("sugar") + signs() + rows(unseen)), day("Day one", rows(lunch))
     for opened in five:
         shop.record(tekmor.Visit(chosen=(), found=opened.id, context="sugar"))
-    after = day("Five people later")
+    after = day("Five people later", rows("sugar") + signs() + rows(unseen))
     assert shop.screen("sugar").results[0] == shop.screen(unseen).results[0] == sugar
+    for opened in packed * 20:  # 60 people, split evenly over three good answers
+        shop.record(tekmor.Visit(chosen=(), found=opened.id, context=lunch))
+    assert set(shop.screen(lunch).results[:3]) == set(packed)
+    lunch_after = day("Sixty people later", rows(lunch))
     pantry, sauces, honey = (next(o for o in home if o.label == "Pantry"), next(o for o in home if o.label == "Condiments & Toppings"), named(shop, "Honey"))
     assert honey in pantry.options and honey not in sauces.options
     visits = [tekmor.Visit((sauces.id, pantry.id), honey.id)] * 8 + [tekmor.Visit((pantry.id,), honey.id)] * 32
     earned = Habits(visits, EffortModel()).moves(shop.top)  # the rule that a retrain applies
     assert [(move.entry, move.to) for move in earned] == [(honey.id, (sauces.id,))]
-    learns = f'<div class="tk-days">{before}{after}</div>'
+    note = lambda text: f'<p class="card__desc tk-small">{text}</p>'
+    learns = (
+        f'<div class="tk-days">{before}{after}</div>'
+        + note("Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed “bag of sugar,” but it learned that too, because it goes by meaning.")
+        + f'<div class="tk-days">{lunch_before}{lunch_after}</div>'
+        + note("Sometimes there isn't one right answer. Sixty people packed a lunch, and they split evenly between cereal bars, cheese, and pretzels. All three moved up, and the hat boxes went back to the closet.")
+    )
     print("learns", [e.label for e in shop.screen("sugar").results])
 
     def branch(menu):
