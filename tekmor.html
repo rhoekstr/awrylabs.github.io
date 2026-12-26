@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tekmor: menus people can find things in · awryLabs</title>
-  <meta name="description" content="Tekmor is an open-source Python library that sorts any catalog into menus people can browse, then shows search results with the right menus beside them." />
+  <title>Tekmor: search and menus that learn from use · awryLabs</title>
+  <meta name="description" content="Tekmor is an open-source Python library for search and menus. It sorts any catalog into menus people can browse, works from day one, and gets better as people use it." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/tekmor.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,13 +14,13 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=15">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Tekmor: menus people can find things in · awryLabs">
-  <meta property="og:description" content="Part search, part recommender, and mostly about browsing. Tekmor sorts a catalog into menus people can find things in, and helps them notice what they didn't think to ask for.">
+  <meta property="og:title" content="Tekmor: search and menus that learn from use · awryLabs">
+  <meta property="og:description" content="Search and menus that work on day one and get better with use. Tekmor sorts a catalog into menus people can browse, then learns from what they open and where they look.">
   <meta property="og:url" content="https://awrylabs.com/tekmor.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/tekmor.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tekmor: menus people can find things in · awryLabs">
+  <meta property="og:image:alt" content="Tekmor: search and menus that learn from use · awryLabs">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -40,8 +40,8 @@
         "sameAs": ["https://github.com/rhoekstr/tekmor"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "softwareVersion": "1.0.0",
-        "keywords": "browsing, navigation, search, discovery, categories, taxonomy, information architecture, recommender, embeddings",
-        "description": "An open-source Python library that organizes any catalog of described items into menus people can browse. Search results come with the menus around them, and each item with similar ones beside it. Searching runs on your own machine without a language model.",
+        "keywords": "browsing, navigation, search, discovery, learning from use, categories, taxonomy, information architecture, recommender, embeddings",
+        "description": "An open-source Python library that organizes any catalog of described items into menus people can browse. Search results come with the menus around them, and each item with similar ones beside it. Both the search and the menus learn from what people open and where they look. Searching runs on your own machine without a language model.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -147,6 +147,15 @@
     }
     @media (max-width: 370px) { .tk-win { height: 39.5rem; } }
     @media (prefers-reduced-motion: reduce) { .tk-win *, .tk-cur { transition: none !important; } }
+    /* the same store on day one and five people later */
+    .tk-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .tk-win.tk-day { height: auto; }
+    .tk-pad { padding: 0.9rem 1rem 1rem; }
+    .tk-win .tk-ranks { margin: 0; padding: 0; }
+    .tk-win .tk-ranks + h4, .tk-pad .tk-line + h4 { margin-top: 0.95rem; }
+    .tk-ranks li { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem; border-radius: 8px; font-weight: 600; }
+    .tk-ranks svg { flex: none; width: 1.7rem; height: 1.7rem; }
+    @media (max-width: 640px) { .tk-days { grid-template-columns: 1fr; } }
     .tk-tree details { font-size: 0.92rem; color: var(--card-text); }
     .tk-tree summary, .tk-whole > summary { cursor: pointer; font-weight: 600; color: var(--card-text-strong); padding: 0.2rem 0; }
     .tk-tree summary span { font-weight: 500; font-size: 0.82rem; opacity: 0.8; margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
@@ -183,15 +192,17 @@
         <div class="hero-row__text">
           <p class="card__desc">
             People rarely look for things the way a catalog is organized. Tekmor takes a list of
-            things with descriptions and sorts it into menus a person can actually browse. When
-            someone searches, it shows a few good results with the right menus beside them, so they
-            can find what they asked for and notice what they didn't think to ask for. It's part
-            search, part recommender, and mostly about browsing.
+            things with descriptions and sorts it into menus a person can actually browse, with a few
+            good results and the right menus beside them when someone searches.
+          </p>
+          <p class="card__desc">
+            It works well on the first day, before anyone has clicked anything. Then <a href="#learns">it learns</a>. What
+            people open improves the search, and where they look improves the menus.
           </p>
           <div class="badges">
             <span class="badge" style="background: #8A641F; color: #fff;">Apache 2.0</span>
             <span class="badge" style="background: #0B6E66; color: #fff;">Python 3.11+</span>
-            <span class="badge" style="background: #6B46C1; color: #fff;">Searches stay local</span>
+            <span class="badge" style="background: #6B46C1; color: #fff;">Learns from use</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
             <a class="repo-link" href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">
@@ -312,21 +323,103 @@
     </article>
 
     <!-- ====================================================
-         KEEPING IT ORGANIZED
+         LEARNING FROM USE
+         ==================================================== -->
+    <article class="card card--section palette-violet" id="learns">
+      <h2 class="card__title">It gets better as people use it</h2>
+      <p class="card__desc">
+        Good shopkeepers watch. When enough people walk to the wrong aisle for the honey, they put some
+        honey there. Tekmor has that built in. Your app tells it what someone typed, which menus they
+        opened, and what they picked, and it learns from all three.
+      </p>
+
+      <div class="tk">
+        <!-- learns -->
+        <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div>
+        <!-- /learns -->
+      </div>
+      <p class="card__desc tk-small">
+        Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed
+        “bag of sugar,” but it learned that too, because it goes by meaning. We made up the visits. The
+        results are what Tekmor returned.
+      </p>
+
+      <div class="grid" style="--cols: 3;">
+        <div class="callout">
+          <span class="callout__title">Search learns right away</span>
+          <p class="callout__text">
+            What people open moves up for words like theirs, starting with the next search. In our tests,
+            just three earlier visits put the right thing first up to 10 points more often, even with
+            one visit in five opening the wrong thing.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Menus learn where people look</span>
+          <p class="callout__text">
+            Say 40 people go looking for honey and 8 of them try Condiments before the Pantry. That's
+            enough for honey to earn a place in both. When something earns a better spot, it gives up the
+            extra ones hardly anyone uses.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">So do the ways in</span>
+          <p class="callout__text">
+            If readers keep typing authors' names, "Authors" can earn its own branch. If nobody shops by use,
+            that branch counts for less. The catalog ends up arranged the way your people think.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">One fluke won't move the shelves</span>
+          <p class="callout__text">
+            A menu changes only when enough people agree, luck can't explain it, and the move saves more
+            effort than it costs everyone else.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">You approve the new menu</span>
+          <p class="callout__text">
+            Headings people know stay put until you ask for a retrain. You see what would move,
+            then accept it. If you change your mind, you can undo it.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">The learning stays with you</span>
+          <p class="callout__text">
+            It's all counted on your machine and saved in your own file. There's no tracking service, and
+            the lesson belongs to the catalog, not to a profile of a person.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-label">All your app has to report</div>
+<pre class="code"><code>menu.record(tekmor.Visit(context="sugar", chosen=(), found=item.id))    # searched, then opened
+menu.record(tekmor.Visit(chosen=(heading.id,), found=item.id))          # browsed there
+
+draft = menu.retrain()          # when you're ready
+print(draft.diff().learned)     # the new places people earned
+draft.accept()</code></pre>
+      </div>
+    </article>
+
+    <!-- ====================================================
+         DEFAULTS
          ==================================================== -->
     <article class="card card--section palette-amber">
-      <h2 class="card__title">Keeping a catalog organized</h2>
+      <h2 class="card__title">Good on day one, with nothing to tune</h2>
       <p class="card__desc">
-        A menu goes stale the day after someone finishes it. Tekmor does the sorting and re-sorting,
-        and leaves the decision to change anything with you.
+        Hand it a list and you get a working menu and search back. It doesn't need clicks or a crowd's
+        history to start. The defaults were chosen by testing them on real catalogs, so most of the
+        decisions are already made, and made well.
       </p>
 
       <div class="grid" style="--cols: 2;">
         <div class="callout">
           <span class="callout__title">Menus sized for people</span>
           <p class="callout__text">
-            Every menu is measured in effort: lines read, menus opened, steps back. Tekmor splits
-            only when that makes things easier to find. A short list stays a list.
+            Nobody has to pick how many categories there are. Every menu is measured in effort: lines read,
+            menus opened, steps back. Tekmor splits only when that makes things easier to find. A short
+            list stays a list.
           </p>
         </div>
         <div class="callout">
@@ -338,18 +431,17 @@
           </p>
         </div>
         <div class="callout">
-          <span class="callout__title">It learns where people look</span>
+          <span class="callout__title">Things go where people will look</span>
           <p class="callout__text">
-            When enough people look for something in the wrong place, maybe the place is wrong. That
-            thing earns a second home there. Searches learn too: what people opened moves up for
-            words like theirs.
+            With a language model, it plays visitors who see only the headings, and watches where they go
+            first. If a thing belongs in two places, it starts out in both.
           </p>
         </div>
         <div class="callout">
-          <span class="callout__title">Nothing moves without you</span>
+          <span class="callout__title">It knows how much to show</span>
           <p class="callout__text">
-            New things are filed under the headings that already exist. Categories change only when you
-            ask for a retrain, see what would move, and accept it. You can undo it.
+            A search shows three to five results, and the fourth and fifth only if they're nearly as good. Then
+            it picks the menus that hold what the results don't.
           </p>
         </div>
         <div class="callout">
@@ -361,26 +453,10 @@
           </p>
         </div>
         <div class="callout">
-          <span class="callout__title">Only what you're allowed to see</span>
+          <span class="callout__title">New things find their shelf</span>
           <p class="callout__text">
-            Give it the things one person has access to and they get a menu of just those. Hidden things
-            don't show up in results, menus, or counts. Headings are still written with everything in
-            view, so a <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md#showing-only-what-someone-may-see-seen_by">heading can hint</a> at what's missing.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">What you like comes first</span>
-          <p class="callout__text">
-            Plug in a recommender and Tekmor uses it to decide the order. When we tried it on
-            real grocery baskets, the next thing someone bought was near the top of its category more than
-            twice as often, and it beat just putting the bestsellers first.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Your language, your words</span>
-          <p class="callout__text">
-            Nothing in the engine needs English. It's only the default. You can swap in your own
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#other-languages">word rules, labels and models</a>.
+            Add a product and it's filed under the headings that already exist, with a note if the fit is weak.
+            Tekmor also tells you when enough has changed that a retrain is worth a look.
           </p>
         </div>
       </div>
@@ -397,6 +473,81 @@
         <!-- /menu -->
         </div>
       </details>
+    </article>
+
+    <!-- ====================================================
+         IN PRODUCTION
+         ==================================================== -->
+    <article class="card card--section palette-teal" id="production">
+      <h2 class="card__title">Ready to wire into a real app</h2>
+      <p class="card__desc">
+        It's version 1.0, and it's built to go straight into production. The core needs only NumPy, runs
+        inside your own app, and works with the search, models, and permissions you already have.
+      </p>
+
+      <div class="grid" style="--cols: 2;">
+        <div class="callout">
+          <span class="callout__title">Fast, and it stays fast</span>
+          <p class="callout__text">
+            With 4,687 products, a screen takes about 2 milliseconds. Remembering 20,000 visits made no
+            difference anyone would notice.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">No model between people and results</span>
+          <p class="callout__text">
+            A language model can help build the menu, but searching never calls one. There's no bill per search, no
+            waiting, and nothing breaks for your users if the model is down.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Fits what you already run</span>
+          <p class="callout__text">
+            Keep Elasticsearch, your database, or a web API, and Tekmor shows what it finds beside its own
+            results. Claude, a local model, or none at all can build the menu.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">What you like comes first</span>
+          <p class="callout__text">
+            Plug in a recommender and Tekmor uses it to decide the order. When we tried it on
+            real grocery baskets, the next thing someone bought was near the top of its category more than
+            twice as often, and it beat just putting the bestsellers first.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Only what you're allowed to see</span>
+          <p class="callout__text">
+            Give it the things one person has access to and they get a menu of just those. Hidden things
+            don't show up in results, menus, or counts. Headings are still written with everything in
+            view, so a <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md#showing-only-what-someone-may-see-seen_by">heading can hint</a> at what's missing.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Safe to run</span>
+          <p class="callout__text">
+            It can be read and changed from several threads, and readers never wait for a change. A menu is one readable
+            file, saved whole or not at all, so a crash can't leave you with half of one.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Prove it on your own catalog</span>
+          <p class="callout__text">
+            List some searches and what each should find, and Tekmor
+            <a href="#yours">scores it</a>. You can check a new menu against the old one before anyone sees it.
+          </p>
+        </div>
+        <div class="callout">
+          <span class="callout__title">Your language, your words</span>
+          <p class="callout__text">
+            Nothing in the engine needs English. It's only the default. You can swap in your own
+            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#other-languages">word rules, labels and models</a>.
+          </p>
+        </div>
+      </div>
+      <p class="card__desc tk-small">
+        Tekmor decides what to show. How it looks is up to your app.
+      </p>
     </article>
 
     <!-- ====================================================
@@ -434,10 +585,10 @@
           </p>
         </div>
         <div class="callout">
-          <span class="callout__title">Search doesn't wait</span>
+          <span class="callout__title">Use makes it better</span>
           <p class="callout__text">
-            It runs on your machine and never stops to ask a language model. Even with 4,687 products, a
-            screen takes about 2 milliseconds.
+            Once a few people have opened something, it comes first up to 10 points more often for the next
+            person who wants it.
           </p>
         </div>
       </div>
@@ -496,21 +647,13 @@ for group in menu.beside(screen.results[0].id):   # what to show next to one thi
 menu.save("catalog.tekmor.json")</code></pre>
       </div>
 
-      <div class="grid" style="--cols: 2;">
+      <div class="grid" style="--cols: 3;">
         <div class="callout">
           <span class="callout__title">With a language model, or without</span>
           <p class="callout__text">
             The code above uses no language model. It groups by meaning and names each group from
             shared words, so you get headings like "Choy &amp; Celery." Give it a model and the celery
             moves to "Stalks &amp; Shoots." Claude works, and so does a model on your own computer.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Searching stays on your machine</span>
-          <p class="callout__text">
-            A language model helps build the menu, and is asked again only when things are added or
-            changed, or you retrain. Searches don't need one. Already have a search engine? Plug it in, and
-            Tekmor adds the menus.
           </p>
         </div>
         <div class="callout">
@@ -528,23 +671,6 @@ menu.save("catalog.tekmor.json")</code></pre>
             things. It's a good way to compare two menus
             before anyone has to use them.
           </p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         NOT YET
-         ==================================================== -->
-    <article class="card card--section" data-theme="upcoming">
-      <h2 class="card__title">What it isn't</h2>
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Not everything yet</span>
-          <p class="callout__text">You can't lock a category, retrain a single branch, or see what a build will cost before you run it.</p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Not a widget</span>
-          <p class="callout__text">Tekmor decides what to show. Drawing it is up to your app. It's a Python library.</p>
         </div>
       </div>
     </article>

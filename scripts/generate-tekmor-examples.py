@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Fill in tekmor.html: the three small apps between the "examples" markers, and the whole grocery menu between "menu".
+"""Fill in tekmor.html: the three small apps between the "examples" markers, what a few visits change between "learns", and
+the whole grocery menu between "menu".
 
-The apps are made up. Every result, heading, count, order and "beside" list in them is what Tekmor returns: groceries and
+The apps and the visits are made up. Every result, heading, count, order and "beside" list in them is what Tekmor returns: groceries and
 census from the menus its benchmark built with Claude, the library from a menu built here with no language model.
 Run it from a copy of the Tekmor repository that has .cache/menus. The book catalog downloads itself:
 
@@ -15,6 +16,8 @@ from pathlib import Path
 
 import tekmor
 from tekmor import lab
+from tekmor.effort import EffortModel
+from tekmor.habits import Habits
 
 PAGE = Path(__file__).parent.parent / "tekmor.html"
 is_menu = lambda o: isinstance(o, tekmor.Category)
@@ -138,6 +141,26 @@ with tempfile.TemporaryDirectory() as folder:
     for label, value in (("sugar", [e.label for e in shop.screen("sugar").results]), ("books", [e.label for e in found]), ("child", [e.label for e in young]), ("about", about)):
         print(label, value)
 
+    # ------------------------------------------------------------ what five visits and a retrain change
+    five = [sugar, sugar, named(shop, "Marshmallows"), sugar, sugar]  # one of them opens the wrong thing
+    unseen = "bag of sugar"
+    row = lambda o: f'<li{" class=tk-hit" if o == sugar else ""}>{product(o.label)}{escape(o.label)}</li>'
+    rows = lambda typed: f'<h4>They type “{typed}”</h4><ol class="tk-ranks">{"".join(map(row, shop.screen(typed).results[:3]))}</ol>'
+    signs = lambda: f'<h4>Shelves beside “sugar”</h4><p class="tk-line">{escape(" · ".join(o.label for o in shop.screen("sugar").menus))}</p>'
+    day = lambda title: f'<div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>{title}</b></div><div class="tk-pad">{rows("sugar")}{signs()}{rows(unseen)}</div></div>'
+    before = day("Day one")
+    for opened in five:
+        shop.record(tekmor.Visit(chosen=(), found=opened.id, context="sugar"))
+    after = day("Five people later")
+    assert shop.screen("sugar").results[0] == shop.screen(unseen).results[0] == sugar
+    pantry, sauces, honey = (next(o for o in home if o.label == "Pantry"), next(o for o in home if o.label == "Condiments & Toppings"), named(shop, "Honey"))
+    assert honey in pantry.options and honey not in sauces.options
+    visits = [tekmor.Visit((sauces.id, pantry.id), honey.id)] * 8 + [tekmor.Visit((pantry.id,), honey.id)] * 32
+    earned = Habits(visits, EffortModel()).moves(shop.top)  # the rule that a retrain applies
+    assert [(move.entry, move.to) for move in earned] == [(honey.id, (sauces.id,))]
+    learns = f'<div class="tk-days">{before}{after}</div>'
+    print("learns", [e.label for e in shop.screen("sugar").results])
+
     def branch(menu):
         inside = "".join(f"<li>{branch(o)}</li>" if is_menu(o) else f"<li>{escape(o.label)}</li>" for o in menu.options)
         return f"<details><summary>{escape(menu.title)} <span>{size(menu)}</span></summary><ul>{inside}</ul></details>"
@@ -147,7 +170,7 @@ with tempfile.TemporaryDirectory() as folder:
 tabs = "".join(f'<button type="button" data-ex="{k}" aria-pressed="false">{n}</button>' for k, n in (("shop", "Grocery store"), ("library", "Library"), ("data", "Data finder")))
 tabs = f'<div class="tk-tabs" role="group" aria-label="Pick an app" hidden>{tabs}<button type="button" class="tk-play" data-play>Pause</button></div>'
 page = PAGE.read_text()
-for name, made in (("examples", tabs + store + books + data), ("menu", whole)):
+for name, made in (("examples", tabs + store + books + data), ("learns", learns), ("menu", whole)):
     page, n = re.subn(rf"(<!-- {name} -->).*?(<!-- /{name} -->)", lambda m: f"{m[1]}\n        {made}\n        {m[2]}", page, flags=re.S)
     assert n == 1, name
 PAGE.write_text(page)

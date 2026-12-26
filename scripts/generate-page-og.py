@@ -94,7 +94,7 @@ PROJECTS = [
     ("morass", "Game · iOS, iPadOS, macOS, watchOS", "Morass", "A calm strategy game about the complexity of power.", "#28b487", "morass"),
     ("gravel", "C++ / Python library", "Gravel", "Network-graph fragility: where is a place one closure from cut off?", "#5a9cd6", "gravel"),
     ("kindling", "Python + Rust library", "Kindling", "A recommender that catches fast and grows with your data. No training loop, no GPU.", "#e8743c", "kindling"),
-    ("tekmor", "Python library", "Tekmor", "Menus people can find things in. Part search, part recommender, mostly about browsing.", "#4fb8ac", "tekmor"),
+    ("tekmor", "Python library", "Tekmor", "Search and menus that work on day one and get better as people use them.", "#4fb8ac", "tekmor"),
     # asteria.png is drawn by Asteria itself: copy https://asteria.awrylabs.com/share.png
     ("thallo", "Web · Vanilla JS", "Thallo", "Draw a line and watch it grow into fractal art, then move.", "#a82bff", "thallo"),
     ("wopr", "Web · React", "WOPR", "Five strategy games, and a war sim whose best ending is not playing.", "#00ff41", "wopr"),
