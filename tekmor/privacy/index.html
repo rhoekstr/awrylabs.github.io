@@ -94,17 +94,23 @@
           Tekmor works without a language model. If you pass it one, it sends the text and fields of your items, and the menu headings, to that model when you build a menu, add or change items, or retrain. With Claude, that means <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic</a>, under the terms of your own account. With a model on your own computer, nothing leaves it.
         </p>
         <p>
-          <strong>Searches aren't sent to the model unless you ask for that.</strong> There are two ways to ask: calling <code>place</code> with <code>seconds</code> set sends the description you wrote of the person and the moment, and <code>retrain(show_searches=True)</code> sends up to 40 searches people typed. Both are off by default.
+          If you score a menu with simulated people, by passing a model to <code>lab.score</code>, that model also gets the searches and needs in your test cases, and the headings and items those people look at.
+        </p>
+        <p>
+          <strong>Searches aren't sent to the model unless you ask for that.</strong> In your app, there are two ways to ask: calling <code>place</code> with <code>seconds</code> set sends the description you wrote of the person and the moment, and <code>retrain(show_searches=True)</code> sends up to 40 searches people typed. Both are off by default.
         </p>
       </section>
 
       <section>
-        <h2>The one download <span class="chip chip--amber">First use</span></h2>
+        <h2>What it downloads <span class="chip chip--amber">First use</span></h2>
         <p>
           The built-in embedding models turn text into numbers on your machine. The first time you use one, it downloads: about 30 MB for the small one, 90 MB for the larger. They come from a public model host such as <a href="https://huggingface.co/privacy" target="_blank" rel="noopener">Hugging Face</a>, which sees that request the way any website would. Your items and searches aren't part of it.
         </p>
         <p>
-          You can pass your own embedder instead, and then Tekmor downloads nothing. <strong>If yours is an online service, it receives your items' text, what people search for, and anything your app passes in about them.</strong>
+          You can pass your own embedder instead, and then your app downloads nothing. <strong>If yours is an online service, it receives your items' text, what people search for, and anything your app passes in about them.</strong>
+        </p>
+        <p>
+          <strong>Sample catalogs are downloaded only if you ask for one</strong> with <code>tekmor.lab</code>. Each comes straight from its owner: Google, the US Census Bureau, Project Gutenberg, or Carnegie Mellon University. The sample searches come from GitHub. They're kept in a folder on your computer, normally <code>~/.cache/tekmor/samples</code>, and you can delete it any time.
         </p>
       </section>
 

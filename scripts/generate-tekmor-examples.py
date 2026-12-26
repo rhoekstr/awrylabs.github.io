@@ -3,7 +3,7 @@
 
 The apps are made up. Every result, heading, count, order and "beside" list in them is what Tekmor returns: groceries and
 census from the menus its benchmark built with Claude, the library from a menu built here with no language model.
-Run it from a copy of the Tekmor repository that has .cache/menus and data/gutenberg:
+Run it from a copy of the Tekmor repository that has .cache/menus. The book catalog downloads itself:
 
     cd ../Tekmor && PYTHONPATH=src python3 ../awrylabs.github.io/scripts/generate-tekmor-examples.py
 """
@@ -14,8 +14,7 @@ from html import escape
 from pathlib import Path
 
 import tekmor
-from tekmor_bench.catalogs import load_books
-from tekmor_bench.ready import items
+from tekmor import lab
 
 PAGE = Path(__file__).parent.parent / "tekmor.html"
 is_menu = lambda o: isinstance(o, tekmor.Category)
@@ -95,8 +94,8 @@ with tempfile.TemporaryDirectory() as folder:
         "One tap more and there's everything for baking, wherever else in the store it lives."])
 
     # ------------------------------------------------------------ the library, where a card decides what you may see
-    catalog = load_books()
-    library = tekmor.fit(items(catalog), embedder=embedder)
+    catalog = lab.catalog("books")
+    library = tekmor.fit(catalog.items, embedder=embedder)
     children = {e.id for s in catalog.human_menu.options if s.title == "Children & Young Adult Reading" for e in s.options}
     typed = "sea adventure"
     found, young = library.screen(typed).results, library.seen_by(children).screen(typed).results
