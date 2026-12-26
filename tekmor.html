@@ -307,9 +307,7 @@
 
       <p class="card__desc tk-small">
         The apps are made up, but the results, shelves, counts and order are what Tekmor really returned
-        for its test catalogs. The library was built with no language model at all. It doesn't always
-        work: type "poverty" into the data finder when you care about the gap between rich and poor, and
-        nothing on the screen points to the right tables.
+        for its test catalogs. The library was built with no language model at all.
       </p>
     </article>
 
@@ -382,7 +380,7 @@
           <span class="callout__title">Your language, your words</span>
           <p class="callout__text">
             Nothing in the engine needs English. It's only the default. You can swap in your own
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#other-languages">word rules, labels and models</a>. Nearly all our testing so far has been in English.
+            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#other-languages">word rules, labels and models</a>.
           </p>
         </div>
       </div>
@@ -390,7 +388,7 @@
       <details class="tk-whole">
         <summary>Browse a whole menu it built, from 300 groceries</summary>
         <p class="card__desc">
-          Nobody has tidied this. Some of it is odd, and "Uses" holds the same groceries again,
+          Nobody has tidied this. "Uses" holds the same groceries again,
           sorted by what they're for.
         </p>
         <div class="tk-tree">
@@ -503,8 +501,8 @@ menu.save("catalog.tekmor.json")</code></pre>
           <span class="callout__title">With a language model, or without</span>
           <p class="callout__text">
             The code above uses no language model. It groups by meaning and names each group from
-            shared words, so it's rough: "Choy &amp; Celery" also holds the donuts. Give it a model and
-            the celery moves to "Stalks &amp; Shoots." Claude works, and so does a model on your own computer.
+            shared words, so you get headings like "Choy &amp; Celery." Give it a model and the celery
+            moves to "Stalks &amp; Shoots." Claude works, and so does a model on your own computer.
           </p>
         </div>
         <div class="callout">
@@ -527,8 +525,8 @@ menu.save("catalog.tekmor.json")</code></pre>
           <span class="callout__title">Or send in the simulated people</span>
           <p class="callout__text">
             Pass a language model and it plays shoppers who search, browse, and give up after two wrong
-            things. Our benchmark works the same way. It's a good way to compare two menus before anyone
-            has to use them.
+            things. It's a good way to compare two menus
+            before anyone has to use them.
           </p>
         </div>
       </div>
