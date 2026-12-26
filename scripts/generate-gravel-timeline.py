@@ -3,7 +3,7 @@
 
 A real drive across Asheville, computed by Gravel, with one stop per release in Gravel's HIGHLIGHTS.md. The map changes
 when Gravel did: 2.5 floods it, 3.0 sends the drive around a closure, 3.2 catches the roads that only cross the water
-(4.0 made that the default).
+(4.0 made that the default), and 4.1 reopens the bridges.
 The dashed last stop is what is planned next (NEXT): it has no version yet, so it is not in HIGHLIGHTS.md.
 
     pip install "gravel-fragility[viz,interop]"
@@ -24,7 +24,7 @@ from gravel.datasets import nfhl, osm
 
 OUT = Path(__file__).parent.parent / "assets"
 PRIVATE, PUBLIC = ("1.0", "2.0", "2.1"), "2.2"  # nothing before 2.2 was published
-FLOODS, REROUTES, CROSSES = "2.5", "3.0", "3.2"
+FLOODS, REROUTES, CROSSES, BRIDGES = "2.5", "3.0", "3.2", "4.1"
 NEXT = ("Next", "access to services")  # planned, not released
 STEP, HOLD = 1.15, 6  # seconds per release, and at the end
 Q = 2  # grid steps per unit
@@ -40,9 +40,11 @@ END = STEP * (len(RELEASES) + 1) + .6
 T = END + HOLD
 when = {v: .6 + STEP * i for i, v in enumerate([*RELEASES, NEXT[0]])}
 
+roads, tags = osm.load_with_metadata(pbf)
 cfg = gravel.SimplificationConfig()
+cfg.elevated_edges = osm.elevated_edges(tags)
 cfg.emit_geometry, cfg.estimate_degradation = True, False
-made = gravel.simplify_graph(osm.load(pbf), None, None, cfg)
+made = gravel.simplify_graph(roads, None, None, cfg)
 graph, shapes = made.graph, made.edge_geometry
 place = np.asarray(graph.node_coordinates())
 source, target, seconds = (np.asarray(a) for a in graph.to_coo())
@@ -50,6 +52,7 @@ flood = gpd.read_file(zones)
 flood["FLD_ZONE"] = nfhl.zone_codes(flood)
 ends = nfhl.edge_probabilities(graph, flood, rule=gravel.HazardRule.BOTH_ENDPOINTS) > 0
 crossed = nfhl.edge_probabilities(graph, flood, rule=gravel.HazardRule.INTERSECTS, geometry=shapes) > 0
+reopens = crossed & (nfhl.edge_probabilities(graph, flood, geometry=shapes, elevated=shapes.elevated) == 0)
 
 
 def main_part(open_edges):
@@ -110,11 +113,12 @@ def draw(name):
     for i in range(len(source)):
         pts = line_of(i)
         if inside(pts):
-            kind = "ends" if ends[i] else "crossed" if crossed[i] else "stranded" if stranded[i] else "dry"
+            kind = "bridge" if reopens[i] else "ends" if ends[i] else "crossed" if crossed[i] else "stranded" if stranded[i] else "dry"
             kinds[kind].update(tuple(sorted(p)) for p in zip(pts, pts[1:]) if p[0] != p[1])
+    kinds["bridge"] -= kinds["ends"] | kinds["crossed"]
     kinds["crossed"] -= kinds["ends"]
-    kinds["stranded"] -= kinds["ends"] | kinds["crossed"]
-    kinds["dry"] -= kinds["ends"] | kinds["crossed"] | kinds["stranded"]
+    kinds["stranded"] -= kinds["ends"] | kinds["crossed"] | kinds["bridge"]
+    kinds["dry"] -= kinds["ends"] | kinds["crossed"] | kinds["stranded"] | kinds["bridge"]
 
     def join(pairs):
         """Join the stretches end to end, going as straight as possible."""
@@ -142,11 +146,14 @@ def draw(name):
                 pts = [b for a, b in zip([None] + pts, pts) if a != b]
                 if len(pts) > 3 and inside(pts, 0):
                     water += steps(pts) + "z"
-    red, amber, calm, soon = "#FF4B3E", "#FFC83D", "#2F608F", "#A9D2FF"
+    red, amber, calm, soon, clear = "#FF4B3E", "#FFC83D", "#2F608F", "#A9D2FF", "#7CF0C8"
     turn = lambda kind, t, color, w: f'<path d="{join(kinds[kind])}" stroke="{color}" stroke-width="{w}" ' + move((0, f"stroke:{calm};stroke-width:2"), (t, f"stroke:{calm};stroke-width:2"), (t + .7, f"stroke:{color};stroke-width:{w}"), (T - .7, f"stroke:{color};stroke-width:{w}"), (T, f"stroke:{calm};stroke-width:2")) + "/>"
     art = f'<path d="{water}" fill="#134A80" fill-rule="evenodd" {appear(when[FLOODS], 1)}/>'
     art += f'<g fill="none" stroke="{calm}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{join(kinds["dry"])}"/>'
-    art += turn("stranded", when[FLOODS] + .7, amber, 3.4) + turn("crossed", when[CROSSES], red, 4) + turn("ends", when[FLOODS] + .3, red, 4) + "</g>"
+    art += turn("stranded", when[FLOODS] + .7, amber, 3.4) + turn("crossed", when[CROSSES], red, 4) + turn("ends", when[FLOODS] + .3, red, 4)
+    look = lambda color, w: f"stroke:{color};stroke-width:{w}"
+    art += f'<path d="{join(kinds["bridge"])}" stroke="{clear}" stroke-width="7" ' + move((0, look(calm, 2)), (when[CROSSES], look(calm, 2)), (when[CROSSES] + .7, look(red, 4)), (when[BRIDGES], look(red, 4)), (when[BRIDGES] + .5, look(clear, 7)), (T - .7, look(clear, 7)), (T, look(calm, 2))) + "/></g>"
+    print(f"{name}: {len(kinds['bridge'])} stretches of bridge reopen")
 
     # the drive
     good = np.flatnonzero(whole)
