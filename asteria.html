@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asteria: what's above you right now · awryLabs</title>
-  <meta name="description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are." />
+  <meta name="description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/asteria.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=15">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asteria: what's above you right now · awryLabs">
-  <meta property="og:description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are.">
+  <meta property="og:description" content="A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are.">
   <meta property="og:url" content="https://awrylabs.com/asteria.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/asteria.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
         "installUrl": "https://asteria.awrylabs.com/",
-        "description": "A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites, planets, weather balloons and distant probes, for wherever you are.",
+        "description": "A free web page that answers two questions: what's above me right now, and what can I do with it? Satellites you can ride along with, planets, weather balloons and distant probes, for wherever you are.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -75,6 +75,7 @@
     .as-views { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.6rem; }
     .as-views img { display: block; width: 100%; height: auto; border-radius: 18px; }
     .as-views p { font-size: 1.02rem; }
+    .as-wide { grid-column: 1 / -1; } .as-wide p { max-width: 680px; }
     .as .small { font-size: 0.95rem; color: var(--page-text-mute); }
     @media (max-width: 760px) {
       .as { gap: 3rem; }
@@ -118,11 +119,13 @@
         <p>
           There are good satellite trackers already. Most of them open on a cloud of dots, and it's a
           wonderful cloud, but then what? Asteria asks two things instead: what's above me, and what can
-          I do with it? So it opens with about ten satellites, all with names, and most with something to do.
-          Watch one cross the sky. Open today's picture from another. Each one leads to others, so you can wander.
+          I do with it? So it opens with about ten satellites that have names and something to do, and a scatter of small
+          quiet dots around them, colored by what they're for. Watch one cross the sky. Open today's picture from
+          another. Each one leads to others, so you can wander.
         </p>
         <p>
-          The other fifteen thousand are there too, whenever you want to feel small.
+          Or go looking. Show only the ones that watch the weather, only what's in your sky this minute, or only
+          what one country runs. The other fifteen thousand are there too, whenever you want to feel small.
         </p>
       </section>
 
@@ -136,11 +139,23 @@
           </p>
         </div>
         <div>
-          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, and Saturn in the west.">
+          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
           <h3>Sky</h3>
           <p>
             The dome over your head, with the Moon and the planets where they are now. Turn it to match the
             way you're facing, and that bright thing by the Moon has a name.
+          </p>
+        </div>
+        <div class="as-wide">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/asteria/ride-phone.webp" width="1080" height="900">
+            <img src="assets/asteria/ride.webp" width="2000" height="1000" loading="lazy" alt="The view from the Space Station as it comes down over India by day. The Sun is ahead, Mumbai is on the coast below, and more than a dozen other satellites are around it, labeled with how far away they are.">
+          </picture>
+          <h3>Ride</h3>
+          <p>
+            Take a seat on a satellite and look around. Earth slides by below, and the 40 nearest others go past,
+            each with its distance, all as it's happening. You can hop to a neighbor and ride that one instead. Or start with
+            <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the Space Station</a>, at 17,100 miles an hour.
           </p>
         </div>
         <div>
@@ -166,7 +181,7 @@
         <h2>What it can't tell you</h2>
         <p>
           It's for looking up, not for steering by. Positions are close enough to find something in the
-          sky, and no closer than that. Asteria shows what's losing height, but it won't say when anything
+          sky, and no closer than that, so when two dots meet on a ride, it isn't a near miss. Asteria shows what's losing height, but it won't say when anything
           will fall, and it links to the people whose job that is. Balloons only show up where a volunteer
           with a radio can hear them, so an empty map doesn't mean an empty sky. When the live readings
           aren't available, Asteria says so and shows a real evening it saved instead.

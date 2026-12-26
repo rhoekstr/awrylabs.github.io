@@ -18,16 +18,18 @@ from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "asteria"
 SITE = "https://asteria.awrylabs.com/"
-SHOTS = {  # name: (when, what to click)
+SHOTS = {  # name: (when, what to click). The ride is a wide picture, taken as the Space Station comes down over India by day
     "globe": ("2026-12-26T18:40:00-05:00", ['[data-go="topic g"]']),
     "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]"]),
+    "ride": ("2026-12-26T22:31:00-05:00", ["[data-view=ride]"]),
     "balloons": ("2026-12-25T20:00:00-05:00", ["[data-view=balloons]"]),
     "probes": ("2026-12-26T18:40:00-05:00", ["[data-view=probes]"]),
 }
 
 
 async def shoot(browser, name, when, clicks):
-    context = await browser.new_context(viewport={"width": 1060, "height": 690}, device_scale_factor=2, timezone_id="America/New_York")
+    wide_one = name == "ride"
+    context = await browser.new_context(viewport={"width": 1500 if wide_one else 1060, "height": 690}, device_scale_factor=2, timezone_id="America/New_York")
     page = await context.new_page()
     await page.add_init_script(f"localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes');const gap={int(datetime.fromisoformat(when).timestamp() * 1000)}-Date.now(),now=Date.now.bind(Date);Date.now=()=>now()+gap;")
     await page.goto(SITE)
@@ -45,9 +47,11 @@ async def shoot(browser, name, when, clicks):
     shot = await page.screenshot(clip={"x": box["x"], "y": box["y"], "width": box["width"], "height": box["height"] - foot})
     picture = Image.open(io.BytesIO(shot)).convert("RGB")
     wide, high = picture.size
-    tall = min(high, round(wide * 5 / 6))
-    picture = picture.crop((0, (high - tall) // 2, wide, (high + tall) // 2)).resize((1080, 900), Image.LANCZOS)
-    picture.save(OUT / f"{name}.webp", quality=86, method=6)
+    for file, across, down in ([("ride", 2000, 1000), ("ride-phone", 1080, 900)] if wide_one else [(name, 1080, 900)]):
+        part = min(1, high * across / down / wide), min(1, wide * down / across / high)  # the middle, in the right shape
+        x, y = round(wide * part[0] / 2), round(high * part[1] / 2)
+        cut = picture.crop((wide // 2 - x, high // 2 - y, wide // 2 + x, high // 2 + y)).resize((across, down), Image.LANCZOS)
+        cut.save(OUT / f"{file}.webp", quality=86, method=6)
     print(f"  {name}.webp {wide}x{high} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB |", (await page.inner_text("#panel h2")).replace("\n", " "))
     await context.close()
 
