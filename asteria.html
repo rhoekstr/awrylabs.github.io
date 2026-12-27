@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asteria: satellites and planets above you now · awryLabs</title>
-  <meta name="description" content="Asteria is a free, live guide to the satellites, planets and moons above you right now. See what you can spot tonight, when to look and which way to face." />
+  <title>Asteria: satellites, planets and stars above you · awryLabs</title>
+  <meta name="description" content="Asteria is a free, live guide to the satellites, planets and stars above you right now. See what you can spot tonight, when to look and which way to face." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/asteria.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Asteria: satellites and planets above you now · awryLabs">
-  <meta property="og:description" content="Asteria is a free, live guide to the satellites, planets and moons above you right now. See what you can spot tonight, when to look and which way to face.">
+  <meta property="og:title" content="Asteria: satellites, planets and stars above you · awryLabs">
+  <meta property="og:description" content="Asteria is a free, live guide to the satellites, planets and stars above you right now. See what you can spot tonight, when to look and which way to face.">
   <meta property="og:url" content="https://awrylabs.com/asteria.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/asteria.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
         "installUrl": "https://asteria.awrylabs.com/",
-        "description": "Asteria is a free, live guide to the satellites, planets and moons above you right now. See what you can spot tonight, when to look and which way to face.",
+        "description": "Asteria is a free, live guide to the satellites, planets and stars above you right now. See what you can spot tonight, when to look and which way to face.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -78,6 +78,9 @@
     .as-faces a { color: inherit; text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; }
     .as-faces img { display: block; width: 100%; height: auto; border-radius: 50%; margin-bottom: 0.7rem; transition: transform 0.3s ease; }
     .as-faces a:hover img { transform: scale(1.05); }
+    .as-far { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 2rem 0 1.8rem; }
+    .as-far a { color: inherit; text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; } .as-far a:hover { text-decoration: underline; }
+    .as-far img { border-radius: 24px; margin-bottom: 0.7rem; }
     .as-near { grid-column: 1 / -1; margin-top: 0; text-align: center; } .as-faces.as-near img { border-radius: 0; }
     .as-solar { height: 30rem; object-fit: cover; margin-top: 1.2rem; }
     .as-end { border-top: 1px solid var(--line); padding-top: 2.4rem; display: grid; gap: 0.9rem; }
@@ -86,7 +89,7 @@
       .as { gap: 4.2rem; }
       .as-hero, .as-pair { grid-template-columns: 1fr; gap: 1.6rem; }
       .as-pair > img { order: -1; } .as-pair > h2 { margin-bottom: -0.8rem; }
-      .as-faces { grid-template-columns: 1fr 1fr; }
+      .as-faces { grid-template-columns: 1fr 1fr; } .as-far { grid-template-columns: 1fr; }
       .as-solar { height: auto; }
     }
   </style>
@@ -108,7 +111,7 @@
         <div>
           <h1>What's above you right now?</h1>
           <p>
-            Asteria is a free, live guide to the satellites and planets in your sky. It finds the next thing you can spot with your own
+            Asteria is a free, live guide to the satellites, planets and stars in your sky. It finds the next thing you can spot with your own
             eyes, and tells you when to look and which way to face.
           </p>
           <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
@@ -124,11 +127,11 @@
         <div>
           <h2>Start with your own sky</h2>
           <p>
-            The Moon, the planets and the satellites, where they are this minute. That bright thing by the
+            The Moon, the planets, the satellites and the bright stars, where they are this minute. That bright thing by the
             Moon has a name. On a phone, tap Point my phone and the sky turns with you.
           </p>
         </div>
-        <img class="as-pic as-round" src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
+        <img class="as-pic as-round" src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, a few bright stars by name, and small diamonds for the satellites overhead.">
       </section>
 
       <section class="as-pair">
@@ -152,7 +155,7 @@
       <section class="as-center">
         <h2>Keep going</h2>
         <p>
-          All the way out, the solar system sits in a bubble blown by the Sun. Only the two Voyagers have
+          The whole solar system sits in a bubble blown by the Sun. Only the two Voyagers have
           crossed its edge. Say hello to Voyager 1 today, at the speed of light, and it gets there tomorrow.
         </p>
         <picture>
@@ -168,6 +171,23 @@
         <p>
           Other planets' moons have phases too. Seen from Saturn, <a href="https://asteria.awrylabs.com/#solar//body:Titan" target="_blank" rel="noopener">Titan</a>
           goes from new to full and back in about 16 days, and Asteria shows how full it is tonight.
+        </p>
+      </section>
+
+      <section class="as-center">
+        <h2>Then keep going some more</h2>
+        <p>
+          Zoom out again and the whole solar system is one dot among the stars. The light from
+          <a href="https://asteria.awrylabs.com/#stars//star:Sirius" target="_blank" rel="noopener">Sirius</a> tonight left around 2018.
+          Voyager 1, at the speed it's going, would need about 160,000 years to cover the same ground.
+        </p>
+        <div class="as-far">
+          <a href="https://asteria.awrylabs.com/#stars" target="_blank" rel="noopener"><img class="as-pic" src="assets/asteria/stars.webp" width="1080" height="720" loading="lazy" alt="The Sun as a small gold dot among named stars, with Alpha Centauri close by and Betelgeuse, Rigel and Canopus much farther out.">The stars</a>
+          <a href="https://asteria.awrylabs.com/#galaxies" target="_blank" rel="noopener"><img class="as-pic" src="assets/asteria/galaxies.webp" width="1080" height="720" loading="lazy" alt="The Milky Way seen from outside, a pale blue spiral with a gold center. A small gold ring partway out is marked You are here.">The galaxies</a>
+        </div>
+        <p>
+          One more step and there's the Milky Way, with a ring that says You are here. It's a drawing made from measurements,
+          because nobody has been outside to take the photo. Past that are nine of the neighbors, Andromeda included.
         </p>
       </section>
 

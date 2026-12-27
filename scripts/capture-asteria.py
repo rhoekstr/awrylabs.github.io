@@ -15,19 +15,22 @@ from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "asteria"
 SITE = "https://asteria.awrylabs.com/"
+FAR = {"stars", "galaxies"}  # these sit side by side, so they are less tall
 WIDE = {"ride", "solar"}  # these get a wide picture, and another taken in a narrower window for phones
 SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station comes down over India by day
     "globe": ("2026-12-26T18:40:00-05:00", ['[data-go="topic g"]']),
     "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]"]),
     "ride": ("2026-12-26T22:31:00-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
+    "stars": ("2026-12-26T18:40:00-05:00", ["[data-view=stars]"]),
+    "galaxies": ("2026-12-26T18:40:00-05:00", ["[data-view=galaxies]"]),
 }
 NEAR = {"station": 25544, "hubble": 20580, "tiangong": 48274, "goes": 60133}  # satellites drawn as themselves on their cards
 FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
 
 async def shoot(browser, name, when, clicks, wide_one=False):
-    file, across, down = (name, 2000, 1000) if wide_one else (f"{name}-phone" if name in WIDE else name, 1080, 900)
+    file, across, down = (name, 2000, 1000) if wide_one else (f"{name}-phone" if name in WIDE else name, 1080, 720 if name in FAR else 900)
     context = await browser.new_context(viewport={"width": 1500 if wide_one else 1060, "height": 690}, device_scale_factor=2, timezone_id="America/New_York")
     page = await context.new_page()
     await page.add_init_script(f"localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes');const gap={int(datetime.fromisoformat(when).timestamp() * 1000)}-Date.now(),now=Date.now.bind(Date);Date.now=()=>now()+gap;")
