@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Take the pictures of Lumi on lumi.html from the live site, into assets/lumi/, copy its travel sticker, and make its share
+image, assets/og/lumi.png. Run it again when a
+place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
+
+Needs playwright and Pillow, and a computer with a graphics card:
+
+    python3 scripts/capture-lumi.py
+"""
+import asyncio
+import io
+from pathlib import Path
+
+from PIL import Image
+from playwright.async_api import async_playwright
+
+OUT = Path(__file__).parent.parent / "assets" / "lumi"
+SITE = "https://lumi.awrylabs.com/"
+STILL = """let s = 7, now = 0, id = 0, q = new Map(); Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; performance.now = () => now;
+window.requestAnimationFrame = f => (q.set(++id, f), id); window.cancelAnimationFrame = i => q.delete(i);
+window.__step = n => { for (let i = 0; i < n; i++) { now += 33; const c = [...q.values()]; q.clear(); c.forEach(f => f(now)); } };"""
+SNOWMAN = "{ const L = Lumi, V = L.view(), x = V.x + V.w * %s, a = L.mk(x, 330, 50), b = L.mk(x, 332, 36), c = L.mk(x, 334, 26); b.on = a; c.on = b; c.dress = 1; c.hat = 0; } __step(30);"
+SHOTS = {  # name: window size, what to do first, and the part to keep as left, top, right, bottom from 0 to 1
+    "village": ((1600, 900), SNOWMAN % ".44", (0, 0, 1, 1)),
+    "village-phone": ((390, 780), SNOWMAN % ".42", (0, 0.2, 1, 1)),
+    "sleigh": ((1600, 900), "Lumi.fire('sleigh'); __step(350);", (0.27, 0.42, 0.79, 0.84)),
+    "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
+    "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
+}
+
+
+async def shoot(browser, name, size, first, part):
+    page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=2 if "phone" in name else 1.5)
+    await page.add_init_script(STILL)
+    await page.goto(SITE)
+    await page.evaluate("document.fonts.ready")
+    await page.evaluate("code => { __step(3); new Function(code)(); __step(8); }", first)
+    await page.add_style_tag(content="header, nav, #hint { visibility: hidden !important }")
+    picture = Image.open(io.BytesIO(await page.screenshot(timeout=60000))).convert("RGB")
+    wide, high = picture.size
+    picture = picture.crop((round(wide * part[0]), round(high * part[1]), round(wide * part[2]), round(high * part[3])))
+    if picture.width > 2000:
+        picture = picture.resize((2000, round(picture.height * 2000 / picture.width)), Image.LANCZOS)
+    picture.save(OUT / f"{name}.webp", quality=84, method=6)
+    print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
+    if name == "village":
+        (OUT / "inari.svg").write_text(await page.evaluate("Lumi.scene().sticker()") + "\n")
+    await page.close()
+
+SHARE = """<body style="margin:0"><style>
+  @font-face { font-family: Fell; src: url(im-fell-english-400.woff2) }
+  div { position: relative; width: 1200px; height: 630px; overflow: hidden; background: url(village.webp) 50% 30% / 1200px auto; color: #f8efd9; font-family: Fell }
+  div::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#0f1b3800 45%, #0f1b38f2 88%) }
+  h1 { position: absolute; left: 56px; bottom: 36px; margin: 0; font-size: 92px; font-weight: 400; line-height: 1 } p { position: absolute; right: 56px; bottom: 50px; margin: 0; font-size: 32px }
+</style><div><h1>Go play in the snow</h1><p>awrylabs.com/lumi</p></div>"""
+
+
+async def share(browser):
+    page = await browser.new_page(viewport={"width": 1200, "height": 630})
+    draft = OUT / "share-draft.html"  # beside the picture and the font it uses
+    draft.write_text(SHARE)
+    try:
+        await page.goto(draft.as_uri())
+        await page.evaluate("document.fonts.ready")
+        await page.screenshot(path=OUT.parent / "og" / "lumi.png")
+    finally:
+        draft.unlink()
+    print("  og/lumi.png")
+
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(args=["--ignore-gpu-blocklist", "--use-angle=metal"])
+        for name, how in SHOTS.items():  # one at a time, because each one fills the graphics card
+            await shoot(browser, name, *how)
+        await share(browser)
+        await browser.close()
+
+
+asyncio.run(main())

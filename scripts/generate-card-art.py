@@ -9,6 +9,7 @@ who turn motion off, because browsers ignore that setting inside an image.
 """
 import json
 import math
+import random
 import re
 from pathlib import Path
 
@@ -417,5 +418,24 @@ def tekmor():
     a.save("tekmor", "#06231F", tree + dots + path)
 
 
+def lumi():
+    """Snow falling on the first place's travel sticker, which capture-lumi.py copies from the game."""
+    a, dice = Art(12), random.Random(4)
+    sticker = (OUT.parent / "lumi" / "inari.svg").read_text()
+    sticker = sticker[sticker.index(">") + 1:sticker.rindex("</svg>")]
+    snow, still = "", ""
+    for layer, (falls, size, count) in enumerate(((1, 1.3, 9), (2, .9, 11))):
+        flakes = "".join(f"M{dice.uniform(3, 93):.1f} {dice.uniform(0, 96):.1f}h0" for _ in range(count))
+        line = f'stroke="#fff" stroke-width="{size * 2}" stroke-linecap="round" opacity=".9"'
+        both = f'<path d="{flakes}" {line}/><path d="{flakes}" transform="translate(0 -96)" {line}/>'
+        keys = [(0, "transform:translateY(0)")]
+        for k in range(falls):  # each fall ends where it began
+            keys += [(12 * (k + 1) / falls - .001, "transform:translateY(96px)"), (12 * (k + 1) / falls, "transform:translateY(0)")]
+        snow += f"<g {a.move(*keys, ease='linear')}>{both}</g>"
+        still += both
+    place = f'<g transform="translate(3 3) scale(.09)">{sticker}</g>'
+    a.save("lumi", "#0f1b38", place + snow, still=place + still)
+
+
 if __name__ == "__main__":
-    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor()
+    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor(); lumi()

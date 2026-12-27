@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi: playing in the snow by lantern light · awryLabs</title>
+  <meta name="description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far." />
+  <meta name="author" content="Robert Hoekstra">
+  <link rel="canonical" href="https://awrylabs.com/lumi.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <!-- Lumi is an early draft that hides from search engines until it launches, so this page does too. At launch, put back "max-image-preview:large" here and on its privacy page, and run scripts/build-sitemap.py. -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/awry.css?v=18">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lumi: playing in the snow by lantern light · awryLabs">
+  <meta property="og:description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far.">
+  <meta property="og:url" content="https://awrylabs.com/lumi.html">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/lumi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lumi: playing in the snow by lantern light · awryLabs">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Lumi",
+        "url": "https://lumi.awrylabs.com/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript and WebGL 2",
+        "description": "A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://awrylabs.com/#robert",
+          "name": "Robert Hoekstra",
+          "url": "https://awrylabs.com/me/"
+        },
+        "publisher": {
+          "@id": "https://awrylabs.com/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "awryLabs",
+            "item": "https://awrylabs.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lumi",
+            "item": "https://awrylabs.com/lumi.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="assets/lumi/im-fell-english-400.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "IM Fell English"; font-display: swap; src: url("assets/lumi/im-fell-english-400.woff2") format("woff2"); } /* Lumi's own lettering, under the license beside it */
+    .lu { --night: #0f1b38; --snow: #f1f5fb; --dim: #bccbe6; --lamp: #ffcf6b; display: flex; flex-direction: column; gap: 4rem; }
+    .lu h1, .lu h2 { font-family: "IM Fell English", Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+    .lu h1 { font-size: clamp(2.9rem, 8vw, 5rem); margin: 0 0 0.9rem; }
+    .lu h2 { font-size: clamp(2rem, 5vw, 2.7rem); margin: 0 0 0.8rem; }
+    .lu p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
+    .lu p + p { margin-top: 0.9rem; }
+    .lu img { display: block; width: 100%; height: auto; }
+    .lu-night { background: var(--night); color: var(--snow); border-radius: 24px; overflow: hidden; }
+    .lu-night p { color: var(--dim); }
+    .lu-hero > a { display: block; position: relative; }
+    .lu-hero > a::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(#0f1b3800, var(--night)); }
+    .lu-in { max-width: 680px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .lu-hero .lu-in { position: relative; margin-top: -1.2rem; text-align: center; }
+    .lu-go { display: inline-block; margin-top: 1.6rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--lamp); color: #2b1a05; font-size: 1.08rem; font-weight: 700; text-decoration: none; box-shadow: 0 0 34px #ffb54a66; transition: box-shadow 0.3s ease; }
+    .lu-go:hover { box-shadow: 0 0 54px #ffb54ab0; }
+    .lu .lu-note { margin-top: 1.2rem; font-size: 0.92rem; }
+    .lu-text { max-width: 680px; margin: 0 auto; width: 100%; }
+    .lu-text a:not(.lu-go) { color: inherit; font-weight: 600; }
+    .lu-lamp { padding: 3rem 0 0; }
+    .lu-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 0.4rem; }
+    .lu .lu-pic { border-radius: 18px; margin-top: 1.4rem; }
+    .lu-sticker { display: grid; grid-template-columns: 300px 1fr; gap: 2.6rem; align-items: center; max-width: 860px; margin: 0 auto; }
+    .lu-sticker img { rotate: -4deg; filter: drop-shadow(0 5px 9px #0005); }
+    .lu-sticker a { color: inherit; font-weight: 600; }
+    .lu .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    @media (max-width: 760px) {
+      .lu { gap: 3rem; }
+      .lu-night { border-radius: 20px; }
+      .lu-in { padding: 0 1.2rem 2.2rem; }
+      .lu-lamp { padding-top: 2.2rem; }
+      .lu-pair { grid-template-columns: 1fr; }
+      .lu-sticker { grid-template-columns: 1fr; gap: 1.6rem; }
+      .lu-sticker img { width: 230px; margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .lu-go { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Lumi</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main">
+    <div class="lu">
+
+      <section class="lu-night lu-hero">
+        <a href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/lumi/village-phone.webp" width="780" height="1248">
+            <img src="assets/lumi/village.webp" width="2000" height="1125" fetchpriority="high" alt="A snowy village at night under green northern lights. Lamplight from cabins and a hanging lantern spills across the snow. In front are a snowman in a wool hat and a small pile of snowballs, lit from inside by a candle.">
+          </picture>
+        </a>
+        <div class="lu-in">
+          <h1>Go play in the snow</h1>
+          <p>
+            It's night, the lanterns are lit, and all this snow is yours. There's no score, no timer and no way
+            to lose. Lumi is a small web game with nothing to finish.
+          </p>
+          <a class="lu-go" href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Step outside</a>
+          <p class="lu-note">Free, in your browser. It's an early draft, with one place so far.</p>
+        </div>
+      </section>
+
+      <section class="lu-text">
+        <h2>Start with a snowball</h2>
+        <p>
+          Press the snow and drag. The ball grows as it rolls, and leaves a trail behind it. Set it on another one
+          and you've got a snowman, with a scarf and a hat. Tap its head if you'd like a different hat.
+        </p>
+        <p>
+          Or tap the box of candles, and pack snowballs around the one it gives you until the whole pile glows.
+          There's snow on the roofs and the trees too, and you can have that as well.
+        </p>
+        <p>
+          Whatever you build is still there when you come back.
+        </p>
+      </section>
+
+      <section class="lu-night lu-lamp">
+        <div class="lu-in">
+          <h2>Then touch everything</h2>
+          <p>
+            Tap the lantern and it goes out, and so does its light on the snow, the trees and the cabin wall. Give it
+            twenty seconds and it's back. Try the windows. Try a door, and somebody may come out to see who's there.
+          </p>
+        </div>
+        <div class="lu-pair">
+          <img src="assets/lumi/lit.webp" width="1152" height="729" loading="lazy" alt="The hanging lantern lit, with warm light all over the snow, the fence and the front of a red cabin.">
+          <img src="assets/lumi/out.webp" width="1152" height="729" loading="lazy" alt="The same corner with the lantern out. The snow has gone blue, and the only light left comes from the cabin's windows.">
+        </div>
+      </section>
+
+      <section class="lu-text">
+        <h2>Or don't touch anything</h2>
+        <p>
+          Every so often something happens on its own. A neighbor heads next door with a lantern. Snow slides off a roof. A fox trots
+          through, or a sleigh goes by behind a reindeer.
+        </p>
+        <img class="lu-pic" src="assets/lumi/sleigh.webp" width="1248" height="567" loading="lazy" alt="A reindeer pulling a red sleigh past the cabins, with a lantern at the front lighting the snow.">
+      </section>
+
+      <section class="lu-sticker">
+        <img src="assets/lumi/inari.svg" width="1000" height="1000" loading="lazy" alt="A round travel sticker for Inari, Finnish Lapland, with a red cabin, a reindeer, a snow lantern and the northern lights.">
+        <div>
+          <h2>First stop, Inari</h2>
+          <p>
+            Lumi's places are meant to be real ones. The first is Inari, in Finnish Lapland, about 69 degrees north. Check the mailbox
+            while you're there: it has a travel sticker you can keep.
+          </p>
+          <p>
+            Two more places come before the proper launch. The paper map in the game shows where it might go after that.
+          </p>
+          <p>
+            Lumi means snow in Finnish and Estonian. The <a href="https://github.com/rhoekstr/lumi" target="_blank" rel="noopener">code</a>
+            is free to use under the MIT License. The art isn't.
+          </p>
+        </div>
+      </section>
+
+      <section class="lu-text">
+        <p class="small">
+          No ads, no account, no cookies, no analytics. What you build is saved on your device, and nowhere else. Lumi needs a recent
+          browser, and it's still being tuned for phones. <a href="/lumi/privacy/">Read the privacy page</a>.
+        </p>
+      </section>
+
+    </div>
+    <nav class="more" aria-label="Other projects">
+      <h2 class="section-label">More from awryLabs</h2>
+      <div class="more__list">
+        <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
+        <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
+        <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>
+        <a href="/tekmor.html"><img src="/assets/cards/tekmor-still.svg" alt="" width="56" height="56" loading="lazy">Tekmor</a>
+        <a href="/timbrel.html"><img src="/assets/cards/timbrel-still.svg" alt="" width="56" height="56" loading="lazy">Timbrel</a>
+        <a href="/asteria.html"><img src="/assets/cards/asteria-still.svg" alt="" width="56" height="56" loading="lazy">Asteria</a>
+        <a href="/thallo.html"><img src="/assets/cards/thallo-still.svg" alt="" width="56" height="56" loading="lazy">Thallo</a>
+        <a href="/wopr.html"><img src="/assets/cards/wopr-still.svg" alt="" width="56" height="56" loading="lazy">WOPR</a>
+        <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
+        <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/lumi/privacy/">Lumi privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>

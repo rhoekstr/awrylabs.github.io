@@ -9,7 +9,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 
 ## Structure
 - `index.html` (home), `about.html`, `me/` — studio / personal.
-- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `timbrel.html`, `asteria.html`, `embeddings.html` (+ more as projects ship).
+- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `timbrel.html`, `asteria.html`, `lumi.html`, `embeddings.html` (+ more as projects ship).
 - **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
@@ -20,6 +20,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - The examples and grocery menu on `tekmor.html` are real output, filled in by `scripts/generate-tekmor-examples.py`; don't edit them by hand.
 - Asteria's pictures: `scripts/generate-asteria-art.py ../Asteria/web` draws the globe for its card and page from Asteria's own orbits, and `scripts/capture-asteria.py` retakes the four views from the live site after a design change.
 - Timbrel's pictures: `scripts/generate-timbrel-art.py ../Timbrel` draws its card and sound strips from its real sound (and copies its sticker sheet), and `scripts/capture-timbrel.py` retakes its mixing desk from the live site and makes the share image. Run both after each release: the desk's controls and look change, so the page doesn't list them.
+- Lumi's pictures: `scripts/capture-lumi.py` takes them from the live site, copies its travel sticker and makes the share image. Then `lumi()` in `scripts/generate-card-art.py` puts the sticker on the card. Its pages stay `noindex` until Lumi launches, because its early draft does too.
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
 - Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. The "runs on" tag has an icon (the `on-…` symbols at the top of `index.html`) and keeps its words, except a row of devices: "Apple", then device icons, with a text label for screen readers. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.
