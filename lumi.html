@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumi: playing in the snow by lantern light · awryLabs</title>
-  <meta name="description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far." />
+  <meta name="description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with two places so far." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/lumi.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lumi: playing in the snow by lantern light · awryLabs">
-  <meta property="og:description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far.">
+  <meta property="og:description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with two places so far.">
   <meta property="og:url" content="https://awrylabs.com/lumi.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/lumi.png">
   <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript and WebGL 2",
-        "description": "A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far.",
+        "description": "A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with two places so far.",
         "author": {
           "@type": "Person",
           "@id": "https://awrylabs.com/#robert",
@@ -100,12 +100,13 @@
     .lu-snow { color: #14233f; background: #f1f5fb; position: relative; margin-top: 3rem; padding: 2rem 1.5rem 4.5rem; }
     .lu-snow > svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 70px; }
     .lu-sticker { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: center; max-width: 880px; margin: 0 auto; }
+    .lu-two { display: grid; } .lu-two img + img { width: 86%; margin: 0.6rem 0 0 auto; } .lu .lu-two img + img { rotate: 5deg; }
     .lu-sticker img { rotate: -4deg; filter: drop-shadow(0 6px 9px #14233f55); }
     .lu-end { max-width: 880px; margin: 3rem auto 0; padding-top: 1.6rem; border-top: 1px solid #14233f33; } .lu-end p { font-size: 1rem; max-width: 46rem; }
     @media (max-width: 760px) {
       .lu { gap: 4rem; }
       .lu-pair { grid-template-columns: 1fr; }
-      .lu-sticker { grid-template-columns: 1fr; gap: 1.6rem; } .lu-sticker img { width: 230px; margin: 0 auto; }
+      .lu-sticker { grid-template-columns: 1fr; gap: 1.6rem; } .lu-two { grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 380px; margin: 0 auto; } .lu-two img + img { width: 100%; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .lu-go { transition: none; } }
   </style>
@@ -136,7 +137,7 @@
           game with nothing to finish.
         </p>
         <a class="lu-go" href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Step outside</a>
-        <p class="lu-note">Free, in your browser. It's an early draft, with one place so far. <a href="#specs">Tech specs</a></p>
+        <p class="lu-note">Free, in your browser. It's an early draft, with two places so far. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section class="lu-text">
@@ -178,13 +179,30 @@
         <img class="lu-pic" src="assets/lumi/sleigh.webp" width="1248" height="567" loading="lazy" alt="A reindeer pulling a wooden sleigh past the cabins, with a lantern at the front lighting the snow.">
       </section>
 
+      <section>
+        <div class="lu-text">
+          <h2>Then go somewhere else</h2>
+          <p>
+            Come back another night and you'll be in a different village. This one is Xuexiang, in northeast China, where about
+            two and a half meters of snow falls in a year and piles up on the posts like mushrooms. The map takes you back and
+            forth, and each place keeps its own snowmen.
+          </p>
+        </div>
+        <a href="https://lumi.awrylabs.com/?place=xuexiang" target="_blank" rel="noopener">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/lumi/xuexiang-phone.webp" width="780" height="1248">
+            <img class="lu-pic" src="assets/lumi/xuexiang.webp" width="2000" height="945" loading="lazy" alt="A village under a bright moon, with thick rounded snow on every roof. A tall string of red lanterns lights the snow pink. Around it are a long yellow house, a notice board, a green mailbox, a stall with skewers of red fruit, and candles glowing inside blocks of ice.">
+          </picture>
+        </a>
+      </section>
+
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">Web app in plain JavaScript</p>
         <dl>
           <div><dt>Runs in</dt><dd>A current browser with WebGL 2</dd></div>
           <div><dt>Built with</dt><dd>No framework and no build step</dd></div>
-          <div><dt>Saves</dt><dd>What you build, on your device</dd></div>
+          <div><dt>Saves</dt><dd>What you build and the last place you visited, on your device</dd></div>
           <div><dt>License</dt><dd>MIT for the code. The art is all rights reserved</dd></div>
         </dl>
         <p class="specs__links">
@@ -196,19 +214,22 @@
       <section class="lu-snow lu-wide">
         <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C160 14 330 10 520 44S870 88 1010 50 1150 20 1200 26V90H0Z" fill="#c9d8f0"/><path d="M0 76C190 40 380 34 590 64S960 92 1200 48V90H0Z" fill="#f1f5fb"/></svg>
         <div class="lu-sticker">
-          <img src="assets/lumi/inari.svg" width="1000" height="1000" loading="lazy" alt="A round travel sticker for Inari, Finnish Lapland, with a red cabin, a reindeer, a snow lantern and the northern lights.">
+          <div class="lu-two">
+            <img src="assets/lumi/inari.svg" width="1000" height="1000" loading="lazy" alt="A round travel sticker for Inari, Finnish Lapland, with a red cabin, a reindeer, a snow lantern and the northern lights.">
+            <img src="assets/lumi/xuexiang.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Xuexiang, Heilongjiang, China, shaped like a red lantern, with a yellow house under deep snow and a full moon.">
+          </div>
           <div>
-            <h2>First stop, Inari</h2>
+            <h2>Two stops so far</h2>
             <p>
-              Lumi's places are meant to be real ones. The first is Inari, in Finnish Lapland, about 69 degrees north. Check the mailbox while
-              you're there: it has a travel sticker you can keep.
+              Lumi's places are meant to be real ones. Inari is in Finnish Lapland, about 69 degrees north. Xuexiang is in the
+              forests of Heilongjiang. Check the mailbox while you're there: each has a travel sticker you can keep.
             </p>
-            <p>Two more places come before the proper launch. The paper map in the game shows where it might go after that.</p>
+            <p>One more place comes before the proper launch. The paper map in the game shows where it might go after that.</p>
           </div>
         </div>
         <div class="lu-end">
           <p>
-            Lumi means snow in Finnish and Estonian. No ads, no account, no cookies, no analytics, and what you build is saved on your device and nowhere else.
+            Lumi means snow in Finnish and Estonian. No ads, no account, no cookies, no analytics, and what Lumi saves stays on your device and nowhere else.
             Lumi needs a recent browser, and it's still being tuned for phones. <a href="/lumi/privacy/">Read the privacy page</a>.
           </p>
         </div>
