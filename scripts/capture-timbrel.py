@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take the picture of Timbrel's mixing desk on timbrel.html from the live site, into assets/timbrel/, and make its share image,
+"""Take the pictures of Timbrel's mixing desk and bedtime mixer on timbrel.html from the live site, into assets/timbrel/, and make its share image,
 assets/og/timbrel.png. Run it again after each release, because the desk gets new controls and a new look with them. It presses Play, but the browser is muted.
 
 Needs playwright and Pillow:
@@ -18,6 +18,9 @@ DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distanc
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
 SHOTS = {"desk": (1280, 1324, 1.5), "desk-phone": (390, 660, 2)}
+
+MIXER = "https://timbrel.awrylabs.com/mixer/"
+TONIGHT = ["Rain", "Wind", "Fire", "Chimes"]
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -41,6 +44,19 @@ async def shoot(browser, name, width, height, sharpness):
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 
 
+async def mixer(browser, name, width, height, sharpness):
+    """The bedtime mixer's tiles, with a few of them on."""
+    page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=sharpness)
+    await page.goto(MIXER)
+    for sound in TONIGHT:
+        await page.get_by_role("button", name=sound, exact=True).click()
+    await page.mouse.move(0, 0)
+    await page.wait_for_timeout(600)
+    picture = Image.open(io.BytesIO(await page.locator("#tiles").screenshot())).convert("RGB")
+    picture.save(OUT / f"{name}.webp", quality=80, method=6)
+    print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
+
+
 async def share(browser):
     page = await browser.new_page(viewport={"width": 1200, "height": 630})
     draft = OUT / "share-draft.html"  # beside the pictures it uses
@@ -56,7 +72,8 @@ async def share(browser):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--mute-audio"])
-        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), share(browser))
+        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()),
+                             mixer(browser, "mixer", 1100, 900, 1.5), mixer(browser, "mixer-phone", 390, 844, 2), share(browser))
         await browser.close()
 
 
