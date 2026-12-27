@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timbrel: rain and sleep sounds that never loop · awryLabs</title>
-  <meta name="description" content="Rain, surf, fire and brown noise made from code, so nothing loops. Mix sleep sounds in your browser, set a sleep timer, or keep the Python. Free." />
+  <title>Timbrel: rain and brown noise made from code · awryLabs</title>
+  <meta name="description" content="Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Timbrel: rain and sleep sounds that never loop · awryLabs">
-  <meta property="og:description" content="Rain, surf, fire and brown noise made from code, so nothing loops. Mix sleep sounds in your browser, set a sleep timer, or keep the Python. Free.">
+  <meta property="og:title" content="Timbrel: rain and brown noise made from code · awryLabs">
+  <meta property="og:description" content="Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
           "@type": "SoftwareSourceCode",
           "name": "Timbrel",
           "url": "https://awrylabs.com/timbrel.html",
-          "description": "Rain, surf, fire and brown noise made from code, so nothing loops. Mix sleep sounds in your browser, set a sleep timer, or keep the Python. Free.",
+          "description": "Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard.",
           "codeRepository": "https://github.com/rhoekstr/timbrel",
           "programmingLanguage": [
             "Rust",
@@ -61,29 +61,6 @@
           "operatingSystem": "Web browser",
           "browserRequirements": "Requires JavaScript",
           "description": "A punk mixing desk in your browser with a control for every Timbrel setting, and the Python for the sound you hear.",
-          "author": {
-            "@type": "Person",
-            "@id": "https://awrylabs.com/#robert",
-            "name": "Robert Hoekstra",
-            "url": "https://awrylabs.com/me/"
-          },
-          "publisher": {
-            "@id": "https://awrylabs.com/#organization"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        },
-        {
-          "@type": "WebApplication",
-          "name": "Timbrel mixer",
-          "url": "https://timbrel.awrylabs.com/mixer/",
-          "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "Web browser",
-          "browserRequirements": "Requires JavaScript",
-          "description": "Sleep sounds made from code, with a volume for each and a sleep timer. Works offline after the first visit.",
           "author": {
             "@type": "Person",
             "@id": "https://awrylabs.com/#robert",
@@ -144,8 +121,6 @@
     .ti-stick i:nth-child(2n) { rotate: 6deg; }
     .ti-hero .ti-stick { position: absolute; top: 2.6rem; right: 2.2rem; display: grid; grid-template-columns: auto auto; --size: 104px; }
     .ti-in > .ti-stick { position: absolute; top: 1.1rem; right: 1.6rem; --size: 74px; }
-    .ti-mixer { display: block; }
-    .ti-mixer img { margin-top: 1.8rem; }
     .ti-strips { display: grid; gap: 0.8rem; margin: 1.8rem 0 0; }
     .ti-strips a { background: #0b1a12; color: var(--cream); border: 4px solid #0f0d0b; border-radius: 14px; padding: 0.8rem 1.1rem 0.4rem; text-decoration: none; }
     .ti-strips a:hover .ti-hear { text-decoration: underline; text-underline-offset: 3px; }
@@ -276,22 +251,6 @@
         </p>
       </div></section>
 
-      <section class="ti-box" style="--paint: #100d13"><div class="ti-in">
-        <h2 style="--tape: var(--purple)">Then take it to bed</h2>
-        <p>
-          The desk is a lot of knobs for somebody who's half asleep. So there's also a plain mixer for sleep sounds: tap the ones you want, set each
-          one's volume, and pick a sleep timer that fades out over its last minute. After one visit it works without a connection.
-        </p>
-        <a class="ti-mixer" href="https://timbrel.awrylabs.com/mixer/" target="_blank" rel="noopener">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/timbrel/mixer-phone.webp" width="724" height="1000">
-            <img src="assets/timbrel/mixer.webp" width="1494" height="524" loading="lazy" alt="Ten dark tiles, one for each sound. Rain, wind, fire and chimes are switched on, so theirs are lit in color and show a volume slider. Surf, stream, crickets, drone, fan and brown noise are off.">
-          </picture>
-        </a>
-        <a class="ti-go" href="https://timbrel.awrylabs.com/mixer/" target="_blank" rel="noopener">Open the mixer</a>
-        <p class="small" style="margin-top: 1.2rem;">On an iPhone, locking the screen can stop the sound, so turn Auto-Lock off first.</p>
-      </div></section>
-
       <section class="ti-box" style="--paint: var(--yellow); color: var(--soot)"><div class="ti-in">
         <div class="ti-stick" aria-hidden="true"><i style="--r:7;--c:3"></i><i style="--r:5;--c:4"></i></div>
         <h2>Keep the code</h2>
@@ -322,7 +281,6 @@ sound.save("timbrel.wav")</code></pre>
         </dl>
         <p class="specs__links">
           <a href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Open the desk</a>
-          <a href="https://timbrel.awrylabs.com/mixer/" target="_blank" rel="noopener">Bedtime mixer</a>
           <a href="https://github.com/rhoekstr/timbrel" target="_blank" rel="noopener">GitHub</a>
         </p>
       </section>
@@ -334,7 +292,7 @@ sound.save("timbrel.wav")</code></pre>
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="small" style="margin-top: 2rem;">
-          No ads, no account, no cookies, no analytics. The sound is made on your device. The desk doesn't save anything, and the mixer keeps your last mix on your device. <a href="/timbrel/privacy/">Read the privacy page</a>.
+          No ads, no account, no cookies, no analytics. The sound is made on your device. The desk doesn't save anything. <a href="/timbrel/privacy/">Read the privacy page</a>.
         </p>
       </section>
 
