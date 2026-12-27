@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timbrel: rain and brown noise made from code · awryLabs</title>
-  <meta name="description" content="Timbrel makes rain, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for exactly what you heard." />
+  <meta name="description" content="Timbrel makes rain, surf, wind, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for what you heard." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: rain and brown noise made from code · awryLabs">
-  <meta property="og:description" content="Timbrel makes rain, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for exactly what you heard.">
+  <meta property="og:description" content="Timbrel makes rain, surf, wind, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for what you heard.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
         "@type": "SoftwareSourceCode",
         "name": "Timbrel",
         "url": "https://awrylabs.com/timbrel.html",
-        "description": "Timbrel makes rain, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for exactly what you heard.",
+        "description": "Timbrel makes rain, surf, wind, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for what you heard.",
         "codeRepository": "https://github.com/rhoekstr/timbrel",
         "programmingLanguage": [
           "Rust",
@@ -164,7 +164,7 @@
         <h1>Sound, made <span>from scratch</span></h1>
         <p>
           There's no recording here. A recording has to start over, and once you've noticed the spot, good luck not noticing it again. Timbrel
-          makes rain, crickets and brown noise out of code while you listen, so it never loops. Whatever you set, you can keep the code.
+          makes rain, wind, surf, crickets and more out of code while you listen, so it never loops. Whatever you set, you can keep the code.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
@@ -248,6 +248,9 @@
           from a room to a valley. <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.5&amp;rain.distance=0.3&amp;rain.level=0.8&amp;rain.pan=-0.8&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;crickets.pan=0.7&amp;crickets.echo=0.5" target="_blank" rel="noopener">Put the rain on your left</a> and
           the crickets off to the right, and wear headphones.
         </p>
+        <p style="margin-top: 0.9rem;">
+          There's wind now, and surf, a stream and a fire. Which means you can have <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes.
+        </p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--yellow); color: var(--soot)"><div class="ti-in">
@@ -259,11 +262,11 @@
 engine = Engine(seed=7)
 engine.start_rain(0, intensity=0.2, distance=0.1, level=0.6)
 engine.start_crickets(3, count=12, temperature=20, level=0.4)
-engine.start_brown_noise(4, brightness=0.3, swell=1, level=0.4)
+engine.start_surf(6, size=0.3, level=0.4)
 sound = engine.render(seconds=10)
 sound.save("timbrel.wav")</code></pre>
         <p>
-          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.2&amp;rain.distance=0.1&amp;rain.level=0.6&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;brown_noise.brightness=0.3&amp;brown_noise.swell=1&amp;brown_noise.level=0.4" target="_blank" rel="noopener">Open that night on the desk</a>.
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.2&amp;rain.distance=0.1&amp;rain.level=0.6&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4" target="_blank" rel="noopener">Open that night on the desk</a>.
           The same seed gives the same night, number for number, on Linux, Mac, Windows or the web.
         </p>
       </div></section>
