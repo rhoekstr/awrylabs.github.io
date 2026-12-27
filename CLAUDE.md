@@ -10,6 +10,7 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - `index.html` (home), `about.html`, `me/` — studio / personal.
 - Per-project pages: `gravel.html`, `kindling.html`, `tekmor.html`, `timbrel.html`, `asteria.html`, `lumi.html`, `thallo.html`, `wopr.html`, `tyche.html`, `embeddings.html`, and Morass at `morass/index.html` (`morass.html` only redirects there).
 - **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from the end of each project page and its footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
+- `<project>/index.html` only sends `/lumi/` and the like to `lumi.html`, for anyone who adds a slash. `/lumi` without one still serves `lumi.html`.
 - `stories/` — the stories and `feed.xml`. `blog/` only redirects there. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
 ## Project pages
@@ -45,5 +46,5 @@ publishes. **Don't delete `CNAME`** (it binds awrylabs.com). HTTPS enforced.
 ## Conventions
 - Static, dependency-light, **privacy-first** (no trackers — Awry brand rule; see the `me-values` skill).
 - Each shipped app needs a privacy page here, linked from the app / its App Store listing.
-- New project → add a project page and link it from `index.html`; mirror the project's real description (cross-check `proj-registry`).
+- New project → add a project page and its `<project>/index.html`, and link it from `index.html`; mirror the project's real description (cross-check `proj-registry`).
 - Writing for the site/blog: load the `write-voice` skill.
