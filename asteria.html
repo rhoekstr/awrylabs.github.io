@@ -79,6 +79,7 @@
     .as-faces a { color: inherit; text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; }
     .as-faces img { display: block; width: 100%; height: auto; border-radius: 50%; margin-bottom: 0.7rem; transition: transform 0.3s ease; }
     .as-faces a:hover img { transform: scale(1.05); }
+    .as-near { grid-column: 1 / -1; margin-top: 0; text-align: center; } .as-faces.as-near img { border-radius: 0; }
     .as-solar { height: 30rem; object-fit: cover; margin-top: 1.2rem; }
     .as-end { border-top: 1px solid var(--line); padding-top: 2.4rem; display: grid; gap: 0.9rem; }
     .as-end p { font-size: 0.98rem; max-width: 44rem; }
@@ -139,7 +140,14 @@
           <p>
             Fifteen thousand satellites are up there, but Asteria opens with about ten that have something to
             do. Which ones are finding your phone right now? Which would carry your message with no signal?
+            The famous ones look like themselves.
           </p>
+        </div>
+        <div class="as-faces as-near">
+          <a href="https://asteria.awrylabs.com/#globe//sat:25544" target="_blank" rel="noopener"><img src="assets/asteria/station.svg" width="128" height="88" loading="lazy" alt="">Space Station</a>
+          <a href="https://asteria.awrylabs.com/#globe//sat:20580" target="_blank" rel="noopener"><img src="assets/asteria/hubble.svg" width="128" height="88" loading="lazy" alt="">Hubble</a>
+          <a href="https://asteria.awrylabs.com/#globe//sat:48274" target="_blank" rel="noopener"><img src="assets/asteria/tiangong.svg" width="128" height="88" loading="lazy" alt="">Tiangong</a>
+          <a href="https://asteria.awrylabs.com/#globe//sat:60133" target="_blank" rel="noopener"><img src="assets/asteria/goes.svg" width="128" height="88" loading="lazy" alt="">GOES-19</a>
         </div>
       </section>
 
@@ -151,7 +159,7 @@
         </p>
         <picture>
           <source media="(max-width: 760px)" srcset="assets/asteria/solar-phone.webp" width="1080" height="900">
-          <img class="as-pic as-solar" src="assets/asteria/solar.webp" width="2000" height="1000" loading="lazy" alt="The solar system, tilted. The planets circle the Sun among the dots of the asteroid belt and the Kuiper Belt, inside the glowing edge of the heliosphere, with Halley's Comet on the left and Voyager 1 on its way out.">
+          <img class="as-pic as-solar" src="assets/asteria/solar.webp" width="2000" height="1000" loading="lazy" alt="The solar system, tilted. The planets circle the Sun among the dots of the asteroid belt and the Kuiper Belt, inside the glowing edge of the heliosphere, with Voyager 1 on its way out.">
         </picture>
         <div class="as-faces">
           <a href="https://asteria.awrylabs.com/#solar//body:Mars" target="_blank" rel="noopener"><img src="assets/asteria/mars.webp" width="480" height="480" loading="lazy" alt="">Mars</a>

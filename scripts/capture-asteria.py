@@ -22,6 +22,7 @@ SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station
     "ride": ("2026-12-26T22:31:00-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
 }
+NEAR = {"station": 25544, "hubble": 20580, "tiangong": 48274, "goes": 60133}  # satellites drawn as themselves on their cards
 FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
 
@@ -64,11 +65,23 @@ async def close_up(browser, name):
     await context.close()
 
 
+async def drawing(browser, name, number):
+    """A satellite's drawing from its card, as it is: an SVG."""
+    context = await browser.new_context(viewport={"width": 1300, "height": 820})
+    page = await context.new_page()
+    await page.add_init_script("localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes')")
+    await page.goto(f"{SITE}#globe//sat:{number}")
+    svg = await page.locator("#panel svg.craft").first.evaluate("e => e.outerHTML")
+    (OUT / f"{name}.svg").write_text(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' class="craft small"', "").replace(' aria-hidden="true"', "") + "\n")
+    print(f"  {name}.svg |", (await page.inner_text("#panel h2")).replace("\n", " "))
+    await context.close()
+
+
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--host-resolver-rules=MAP asteria.awrylabs.com 185.199.108.153"])
         await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()))
-        await asyncio.gather(*(close_up(browser, name) for name in FACES))
+        await asyncio.gather(*(close_up(browser, name) for name in FACES), *(drawing(browser, *one) for one in NEAR.items()))
         await browser.close()
 
 
