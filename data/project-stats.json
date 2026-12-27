@@ -7,16 +7,16 @@
   "kindling": {
     "version": "v1.0.4",
     "released": "June 2026",
-    "last-commit": "2026-07-17"
+    "last-commit": "2026-12-27"
   },
   "wopr": {
-    "last-commit": "2026-12-26"
+    "last-commit": "2026-12-27"
   },
   "tyche": {
-    "last-commit": "2026-12-25"
+    "last-commit": "2026-12-27"
   },
   "embeddings": {
-    "last-commit": "2026-12-25"
+    "last-commit": "2026-12-27"
   },
   "morass": {
     "version": "v1.1",
@@ -25,6 +25,6 @@
     "price": "Free"
   },
   "tekmor": {
-    "last-commit": "2026-12-26"
+    "last-commit": "2026-12-27"
   }
 }
