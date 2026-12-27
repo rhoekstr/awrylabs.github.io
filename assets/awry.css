@@ -234,19 +234,36 @@ p { text-wrap: pretty; }
   --card-status-dot:  #0E8A80;
 }
 
-/* Lumi's winter night: dark blue snow and lamplight, the same day and night. */
-.palette-night {
-  --card-bg:          #13224A;
-  --card-surface:     #1D3060;
-  --card-border:      #E0A44A;
-  --card-pill:        #2A4178;
-  --card-accent:      #FFCF6B;
-  --card-text:        #C6D4EE;
-  --card-text-strong: #F8EFD9;
+/* Lumi: fresh snow with a drift at the bottom and night-blue ink, the same day and night. */
+.palette-snow {
+  --card-bg:          radial-gradient(90% 34% at 22% 100%, #D3E0F5 0, #E3ECFA 60%, transparent 61%), radial-gradient(80% 26% at 88% 100%, #C6D6F0 0, #D9E5F8 60%, transparent 61%), linear-gradient(#FFFFFF, #F4F8FF);
+  --card-surface:     #E6EEFB;
+  --card-border:      #1C356E;
+  --card-pill:        #1C356E;
+  --card-accent:      #1C356E;
+  --card-text:        #2C3F66;
+  --card-text-strong: #12275A;
   --card-border-style: solid;
-  --card-status-bg:   #2A4178;
-  --card-status-text: #F8EFD9;
+  --card-status-bg:   #12275A;
+  --card-status-text: #FFFFFF;
   --card-status-dot:  #FFCF6B;
+  --ink-mix: #000;
+}
+.palette-snow .pill { color: #fff; }
+
+/* Kindling: a fire you can see from across the room, day and night. */
+.palette-ember {
+  --card-bg:          radial-gradient(120% 70% at 100% 100%, #7E0F14 0, transparent 70%), linear-gradient(160deg, #D92A1C, #B5161B);
+  --card-surface:     #9C1318;
+  --card-border:      #FF9A3D;
+  --card-pill:        #7A0E13;
+  --card-accent:      #FFC24B;
+  --card-text:        #FFF1E4;
+  --card-text-strong: #FFFFFF;
+  --card-border-style: solid;
+  --card-status-bg:   #7A0E13;
+  --card-status-text: #FFFFFF;
+  --card-status-dot:  #FFC24B;
   --ink-mix: #fff;
 }
 
