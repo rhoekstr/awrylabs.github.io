@@ -152,8 +152,8 @@
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play.</p>
         <a class="ti-radio" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
           <picture>
-            <source media="(max-width: 760px)" srcset="assets/timbrel/radio-phone.webp" width="742" height="1184">
-            <img src="assets/timbrel/radio.webp" width="1976" height="1372" alt="Timbrel's web page, built like an old green field radio. Two screens show the sound as a glowing line and as bars. Below them are Play and Stop, switches, and sliders for the rain.">
+            <source media="(max-width: 760px)" srcset="assets/timbrel/radio-phone.webp" width="780" height="1320">
+            <img src="assets/timbrel/radio.webp" width="2560" height="1600" alt="Timbrel's web page, built like an old green field radio. Two screens show the sound as a glowing line and as bars. Around them are Play and Stop, switches, sliders for the rain, and the Python for the same sound.">
           </picture>
         </a>
       </section>
@@ -170,7 +170,7 @@
       <section class="ti-text">
         <h2>You can see the drops</h2>
         <p>
-          In a drizzle, about 25 drops land every second. In a downpour it's about 1,600, and they run together
+          In a drizzle, about 25 drops land every second. In a downpour it's hundreds, and they run together
           into a wall. Each one gets its own pitch, its own loudness and its own place between your ears. Most
           just tick. A few ring, like a bubble in a puddle.
         </p>
@@ -203,7 +203,8 @@
 
 engine = Engine(seed=7)
 engine.start_rain(0, intensity=0.45, distance=0.1, level=0.8)
-engine.render(seconds=10).save("rain.wav")</code></pre>
+sound = engine.render(seconds=10)
+sound.save("rain.wav")</code></pre>
         <p>
           That file matches what you heard when you pressed Play, number for number. The seed decides all the
           little accidents, so the same seed gives the same rain on Linux, Mac and Windows, in Python or on a

@@ -15,19 +15,16 @@ from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "timbrel"
 RADIO = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.45&rain.distance=0.1&rain.level=0.8"
-SHOTS = {"radio": (1280, ".set > :first-child", "#modules > :first-child"), "radio-phone": (390, ".screens", ".transport")}  # name: (window width, first part shown, last part shown)
+SHOTS = {"radio": (1280, 800), "radio-phone": (390, 660)}  # name: window size. The picture is whatever fits, so a new layout cannot break it
 
 
-async def shoot(browser, name, width, first, last):
-    page = await browser.new_page(viewport={"width": width, "height": 1000}, device_scale_factor=2)
+async def shoot(browser, name, width, height):
+    page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
     await page.goto(RADIO)
     await page.click("#play")
     await page.wait_for_timeout(3500)
     await page.mouse.move(0, 0)
-    top, end = await page.locator(first).bounding_box(), await page.locator(last).bounding_box()
-    edge = 8
-    clip = {"x": top["x"] - edge, "y": top["y"] - edge, "width": top["width"] + 2 * edge, "height": end["y"] + end["height"] - top["y"] + 2 * edge}
-    picture = Image.open(io.BytesIO(await page.screenshot(clip=clip, full_page=True))).convert("RGB")
+    picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 

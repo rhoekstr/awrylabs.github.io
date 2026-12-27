@@ -4,8 +4,8 @@
 The card's trace is rain that builds from a drizzle to a downpour and eases off again, while the dial turns to match. Loud parts
 are pulled in a little so the drizzle still shows at card size. The strips on the page are all drawn to one true scale.
 
-Needs numpy and a built copy of Timbrel (./scripts/check.sh in its repository). Run it again when the rain changes, and check
-the drops per second on timbrel.html against crates/timbrel/src/rain.rs:
+Needs numpy and a built copy of Timbrel (./scripts/check.sh in its repository), at the version that is live. Run it again when the
+rain changes, and check the drops per second on timbrel.html against crates/timbrel/src/rain.rs:
 
     python3 scripts/generate-timbrel-art.py ../Timbrel
 """
