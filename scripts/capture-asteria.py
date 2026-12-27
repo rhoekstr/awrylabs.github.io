@@ -15,7 +15,7 @@ from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "asteria"
 SITE = "https://asteria.awrylabs.com/"
-WIDE = {"ride", "solar"}  # these also get a narrower picture for phones
+WIDE = {"ride", "solar"}  # these get a wide picture, and another taken in a narrower window for phones
 SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station comes down over India by day
     "globe": ("2026-12-26T18:40:00-05:00", ['[data-go="topic g"]']),
     "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]"]),
@@ -26,8 +26,8 @@ NEAR = {"station": 25544, "hubble": 20580, "tiangong": 48274, "goes": 60133}  # 
 FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
 
-async def shoot(browser, name, when, clicks):
-    wide_one = name in WIDE
+async def shoot(browser, name, when, clicks, wide_one=False):
+    file, across, down = (name, 2000, 1000) if wide_one else (f"{name}-phone" if name in WIDE else name, 1080, 900)
     context = await browser.new_context(viewport={"width": 1500 if wide_one else 1060, "height": 690}, device_scale_factor=2, timezone_id="America/New_York")
     page = await context.new_page()
     await page.add_init_script(f"localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes');const gap={int(datetime.fromisoformat(when).timestamp() * 1000)}-Date.now(),now=Date.now.bind(Date);Date.now=()=>now()+gap;")
@@ -41,12 +41,11 @@ async def shoot(browser, name, when, clicks):
     shot = await page.screenshot(clip={"x": box["x"], "y": box["y"], "width": box["width"], "height": box["height"] - 40})
     picture = Image.open(io.BytesIO(shot)).convert("RGB")
     wide, high = picture.size
-    for file, across, down in ([(name, 2000, 1000), (f"{name}-phone", 1080, 900)] if wide_one else [(name, 1080, 900)]):
-        part = min(1, high * across / down / wide), min(1, wide * down / across / high)  # the middle, in the right shape
-        x, y = round(wide * part[0] / 2), round(high * part[1] / 2)
-        cut = picture.crop((wide // 2 - x, high // 2 - y, wide // 2 + x, high // 2 + y)).resize((across, down), Image.LANCZOS)
-        cut.save(OUT / f"{file}.webp", quality=86, method=6)
-    print(f"  {name}.webp {wide}x{high} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB |", (await page.inner_text("#panel h2")).replace("\n", " "))
+    part = min(1, high * across / down / wide), min(1, wide * down / across / high)  # the middle, in the right shape
+    x, y = round(wide * part[0] / 2), round(high * part[1] / 2)
+    cut = picture.crop((wide // 2 - x, high // 2 - y, wide // 2 + x, high // 2 + y)).resize((across, down), Image.LANCZOS)
+    cut.save(OUT / f"{file}.webp", quality=86, method=6)
+    print(f"  {file}.webp {wide}x{high} {(OUT / f'{file}.webp').stat().st_size / 1024:.0f} KB |", (await page.inner_text("#panel h2")).replace("\n", " "))
     await context.close()
 
 
@@ -80,7 +79,7 @@ async def drawing(browser, name, number):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--host-resolver-rules=MAP asteria.awrylabs.com 185.199.108.153"])
-        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()))
+        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), *(shoot(browser, name, *SHOTS[name], True) for name in WIDE))
         await asyncio.gather(*(close_up(browser, name) for name in FACES), *(drawing(browser, *one) for one in NEAR.items()))
         await browser.close()
 
