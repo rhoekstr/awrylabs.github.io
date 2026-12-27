@@ -253,15 +253,15 @@ p { text-wrap: pretty; }
 
 /* Kindling: a fire you can see from across the room, day and night. */
 .palette-ember {
-  --card-bg:          radial-gradient(120% 70% at 100% 100%, #7E0F14 0, transparent 70%), linear-gradient(160deg, #D92A1C, #B5161B);
-  --card-surface:     #9C1318;
-  --card-border:      #FF9A3D;
-  --card-pill:        #7A0E13;
+  --card-bg:          radial-gradient(120% 70% at 100% 100%, #4A0709 0, transparent 70%), linear-gradient(160deg, #941313, #6E0C0F);
+  --card-surface:     #5C0A0D;
+  --card-border:      #FFB52E;
+  --card-pill:        #430608;
   --card-accent:      #FFC24B;
-  --card-text:        #FFF1E4;
+  --card-text:        #FFF6EE;
   --card-text-strong: #FFFFFF;
   --card-border-style: solid;
-  --card-status-bg:   #7A0E13;
+  --card-status-bg:   #430608;
   --card-status-text: #FFFFFF;
   --card-status-dot:  #FFC24B;
   --ink-mix: #fff;

@@ -9,10 +9,9 @@
   <link rel="canonical" href="https://awrylabs.com/tekmor.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf7ec">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=19">
+  <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tekmor: search and menus that learn from use · awryLabs">
   <meta property="og:description" content="Search and menus that work on day one and get better with use. Tekmor sorts a catalog into menus people can browse, then learns from what they open and where they look.">
@@ -64,6 +63,51 @@
   }
   </script>
   <style>
+    :root { --page-bg: #fbf7ec; --page-text: #12332e; --page-text-mute: #4d655f; --page-border: #0b4f4633; --page-rule: #0b4f4626; }
+    @media (prefers-color-scheme: dark) { :root { --page-bg: #07201d; --page-text: #eaf6f1; --page-text-mute: #a5c4bb; --page-border: #ffffff2b; --page-rule: #ffffff1c; } }
+    .tm { --green: #0b5d52; --red: #c8382b; --tag: #ffd84d; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --card-text: var(--page-text); --card-text-strong: var(--page-text); --card-border: #6fa79c; --card-accent: var(--green); --card-bg: var(--page-bg); --card-pill: #0b5d5222; display: flex; flex-direction: column; gap: 5.5rem; }
+    .tm p { font-size: 1.1rem; line-height: 1.6; margin: 0; max-width: 38rem; }
+    .tm p a, .tm-end a { color: inherit; font-weight: 600; }
+    .tm h1 { font-size: clamp(2.6rem, 7.6vw, 5rem); font-weight: 850; letter-spacing: -0.04em; line-height: 1; margin: 0 0 1.3rem; }
+    /* The shop front */
+    .tm-front { border-radius: 20px 20px 24px 24px; background: #fff; color: #12332e; box-shadow: 0 18px 40px #0b3d3520; }
+    .tm-awning { height: 74px; border-radius: 20px 20px 0 0; background: repeating-linear-gradient(90deg, var(--green) 0 56px, #f7e0b0 56px 112px); -webkit-mask: linear-gradient(#000 0 0) top / 100% 47px no-repeat, radial-gradient(circle at 28px 0, #000 27.5px, transparent 28px) 0 46px / 56px 28px repeat-x; mask: linear-gradient(#000 0 0) top / 100% 47px no-repeat, radial-gradient(circle at 28px 0, #000 27.5px, transparent 28px) 0 46px / 56px 28px repeat-x; box-shadow: inset 0 12px 18px #0003; }
+    .tm-in { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem; align-items: center; padding: 2rem 3rem 3rem; }
+    .tm-in img { display: block; width: 100%; height: auto; border-radius: 32px; }
+    .tm-get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.3rem; margin-top: 1.7rem; }
+    .tm-go { display: inline-block; background: var(--red); color: #fff; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 999px; text-decoration: none; transition: transform 0.2s ease; } .tm-go:hover { transform: scale(1.04); }
+    .tm-get a:not(.tm-go) { color: inherit; font-weight: 600; padding: 0.5rem 0; }
+    .tm-in .tm-note { font-size: 0.92rem; margin-top: 1rem; color: #4d655f; }
+    /* Aisle signs hang from the section above */
+    .tm-aisle { position: relative; display: inline-flex; align-items: center; gap: 1.1rem; background: var(--green); color: #fff; border-radius: 16px; padding: 0.9rem 1.8rem 0.9rem 0.9rem; margin: 38px 0 1.4rem; box-shadow: 0 10px 24px #0b3d3533; }
+    .tm-aisle::before, .tm-aisle::after { content: ""; position: absolute; bottom: 100%; width: 0; height: 38px; border-left: 3px dotted #7f9a93; } .tm-aisle::before { left: 2.6rem; } .tm-aisle::after { right: 2.6rem; }
+    .tm-aisle h2 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+    .tm-aisle b { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 12px; background: var(--tag); color: #2a2100; font-size: 2.1rem; font-weight: 850; line-height: 1; }
+    .tm .tk, .tm-tags { margin-top: 1.8rem; }
+    .tm .tk-small, .tm .small { font-size: 0.95rem; color: var(--page-text-mute); margin: 0.9rem 0 0; }
+    /* Shelf tags */
+    .tm-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0; list-style: none; }
+    .tm-tags li { background: var(--tag); color: #2a2100; border-radius: 8px; padding: 1rem 1.1rem 1.1rem; font-size: 1rem; line-height: 1.45; box-shadow: 0 -8px 0 #b9c7bf, 0 6px 16px #0b3d3522; }
+    .tm-tags b { display: block; font-size: 1.3rem; font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.35rem; }
+    .tm-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .tm-nums b { display: block; font-size: clamp(2.6rem, 6.8vw, 4.4rem); font-weight: 850; letter-spacing: -0.05em; line-height: 1; color: var(--red); margin-bottom: 0.5rem; }
+    @media (prefers-color-scheme: dark) { .tm-nums b { color: #ff8f7f; } }
+    /* A receipt */
+    .tm-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; } .tm-two > * { min-width: 0; }
+    .tm pre { min-width: 0; margin: 0; background: #fffef8; color: #222; padding: 2rem 1.6rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.65; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x; }
+    .tm-slip { filter: drop-shadow(0 8px 16px #0b3d3540); margin-top: 3rem; }
+    .tm pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .tm-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; }
+    .tm-end p { font-size: 0.98rem; color: var(--page-text-mute); max-width: 48rem; }
+    @media (max-width: 760px) {
+      .tm { gap: 4rem; }
+      .tm-in { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.3rem 1.8rem; } .tm-in picture { max-width: 18rem; }
+      .tm-tags { grid-template-columns: 1fr 1fr; gap: 1.2rem 0.7rem; } .tm-tags li { padding: 0.8rem; font-size: 0.92rem; } .tm-tags b { font-size: 1.08rem; }
+      .tm-nums, .tm-two { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .tm-slip { margin-top: 0; }
+      .tm-aisle { gap: 0.8rem; padding-right: 1.2rem; } .tm-aisle b { width: 2.7rem; height: 2.7rem; font-size: 1.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tm-go { transition: none; } }
     /* the examples and the whole menu */
     .tk-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
     .tk-tabs button { font: 600 0.9rem var(--sans, system-ui, sans-serif); color: var(--card-text-strong); background: transparent; border: 1.5px solid var(--card-border); border-radius: 999px; padding: 0.45rem 0.95rem; cursor: pointer; }
@@ -168,8 +212,6 @@
     .tk-tree > * { break-inside: avoid; }
     .tk-tree ul { padding: 0.1rem 0 0.4rem 0.9rem; }
     .tk-tree li, .tk-loose { font-size: 0.9rem; line-height: 1.6; color: var(--card-text); }
-    /* on phones the badge sits above the heading instead of on top of it */
-    @media (max-width: 560px) { .card--section > .status--corner { position: static; align-self: flex-start; } }
   </style>
 </head>
 <body>
@@ -183,101 +225,35 @@
   </nav>
 
   <main id="main" class="main">
+    <div class="tm">
 
-    <!-- ====================================================
-         HERO
-         ==================================================== -->
-    <article class="card card--large palette-teal">
-      <div class="status status--corner">On GitHub · v1.0.0</div>
-      <h1 class="card__title">Tekmor</h1>
-      <div class="hero-row">
-        <div class="hero-row__text">
-          <p class="card__desc">
-            People rarely look for things the way a catalog is organized. Tekmor takes a list of
-            things with descriptions and sorts it into menus a person can actually browse, with a few
-            good results and the right menus beside them when someone searches.
-          </p>
-          <p class="card__desc">
-            It works well on the first day, before anyone has clicked anything. Then <a href="#learns">it learns</a>. What
-            people open improves the search, and where they look improves the menus.
-          </p>
-          <div class="badges">
-            <span class="badge" style="background: #8A641F; color: #fff;">Apache 2.0</span>
-            <span class="badge" style="background: #0B6E66; color: #fff;">Python 3.11+</span>
-            <span class="badge" style="background: #6B46C1; color: #fff;">Learns from use</span>
+      <section class="tm-front">
+        <div class="tm-awning" aria-hidden="true"></div>
+        <div class="tm-in">
+          <div>
+            <h1>Nobody shops the way you shelved it</h1>
+            <p>
+              They type sugar. They're really here to bake. Tekmor takes a list of things and builds the search and the
+              menus together, so people find what they came for, and what they'd never have thought to ask for.
+            </p>
+            <div class="tm-get">
+              <a class="tm-go" href="#try">Come on in</a>
+              <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="tm-note">For Python. Free and open source. v1.0.0</p>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="repo-link" href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">
-            <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            View on GitHub
-            </a>
-            <a class="repo-link" href="#try" style="background: var(--card-pill); color: var(--card-text-strong); border: 1px solid var(--card-border);">See it work ↓</a>
-          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tekmor-still.svg"><img src="/assets/cards/tekmor.svg" alt="Scattered dots sort themselves into a menu, and a path lights up from the top to one of them." width="320" height="320" style="view-transition-name: art-tekmor"></picture>
         </div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tekmor-still.svg"><img class="hero-row__art" src="/assets/cards/tekmor.svg" alt="" width="200" height="200" style="view-transition-name: art-tekmor"></picture>
-      </div>
-      <footer class="card__footer">
-        v1.0.0
-        &middot; last commit <span data-stat="last-commit">2026-12-26</span>
-        &middot; <a href="https://github.com/rhoekstr/tekmor">rhoekstr/tekmor</a> &middot; <a href="/tekmor/privacy/">Privacy</a>
-      </footer>
-    </article>
+      </section>
 
-    <!-- ====================================================
-         THE IDEA
-         ==================================================== -->
-    <article class="card card--section palette-teal">
-      <h2 class="card__title">How people really look for things</h2>
-      <p class="card__desc">
-        Think about a grocery store. Sometimes you know exactly what you want and which aisle it's
-        in. Sometimes you know what it's for but not what it's called. And sometimes you came in for
-        asparagus and the artichokes were sitting right there. A store handles all three without
-        asking you a single question. Most software only handles the first.
-      </p>
-
-      <div class="grid" style="--cols: 3;">
-        <div class="callout">
-          <span class="callout__title">Search</span>
-          <p class="callout__text">
-            Hard to beat when you know the word. But it can only answer the question you typed,
-            and people often type the wrong one.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Menus</span>
-          <p class="callout__text">
-            They show you what exists, including things you'd never think to type. But somebody
-            has to build one, keep it tidy, and guess where you'd look.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Recommenders</span>
-          <p class="callout__text">
-            They bring you things you didn't ask for. But most need a crowd's history first, and
-            they don't show you where you are or what else is nearby.
-          </p>
-        </div>
-      </div>
-
-      <p class="card__desc">
-        Each is right about part of it. Tekmor puts the three on one screen and builds them from one
-        understanding of the catalog: a few results, the shelves they came from, and what sits next
-        to them. The name is Greek. A <em>tekmor</em> is a fixed sign, something you steer by.
-      </p>
-    </article>
-
-    <!-- ====================================================
-         EXAMPLES, filled in by scripts/generate-tekmor-examples.py
-         ==================================================== -->
-    <article class="card card--section palette-teal" id="try">
-      <h2 class="card__title">They type one thing and need another</h2>
-      <p class="card__desc">
-        A store, a library, and a pile of government tables shouldn't look alike. But underneath,
-        people need the same things from each: the closest match, the shelf it sits on, and what's
-        next to it.
-      </p>
-
-      <div class="tk" id="tk">
+      <!-- Filled in by scripts/generate-tekmor-examples.py -->
+      <section>
+        <div class="tm-aisle" id="try"><b aria-hidden="true">1</b><h2>They type one thing and need another</h2></div>
+        <p>
+          The closest matches, the shelf they sit on, and what's next to them. A store, a library and a pile of
+          government tables all work the same way underneath.
+        </p>
+        <div class="tk" id="tk">
         <!-- examples -->
         <div class="tk-tabs" role="group" aria-label="Pick an app" hidden><button type="button" data-ex="shop" aria-pressed="false">Grocery store</button><button type="button" data-ex="library" aria-pressed="false">Library</button><button type="button" data-ex="data" aria-pressed="false">Data finder</button><button type="button" class="tk-play" data-play>Pause</button></div>
         <section class="tk-ex" id="ex-shop" aria-label="Grocery store">
@@ -316,421 +292,124 @@
           <ol class="tk-steps"><li><button type="button" data-go="1"><span>They type <b>homework</b>. What they want to know is which kids can't get online at night.</span></button></li><li><button type="button" data-go="2"><span>None of the five tables is about that. But one of the headings is.</span></button></li><li><button type="button" data-go="3"><span>Under Internet &amp; Computers, there it is, twice.</span></button></li><li><button type="button" data-go="4"><span>And the next useful tables are already beside it.</span></button></li></ol>
         </section>
         <!-- /examples -->
-      </div>
+        </div>
+        <p class="small">The apps are made up. The results, shelves, counts and order are what Tekmor really returned.</p>
+      </section>
 
-      <p class="card__desc tk-small">
-        The apps are made up, but the results, shelves, counts and order are what Tekmor really returned
-        for its test catalogs. The library was built with no language model at all.
-      </p>
-    </article>
-
-    <!-- ====================================================
-         LEARNING FROM USE
-         ==================================================== -->
-    <article class="card card--section palette-violet" id="learns">
-      <h2 class="card__title">It gets better as people use it</h2>
-      <p class="card__desc">
-        Good shopkeepers watch. When enough people walk to the wrong aisle for the honey, they put some
-        honey there. Tekmor has that built in. Your app tells it what someone typed, which menus they
-        opened, and what they picked, and it learns from all three.
-      </p>
-
-      <div class="tk">
+      <section>
+        <div class="tm-aisle" id="learns"><b aria-hidden="true">2</b><h2>It learns the way people walk</h2></div>
+        <p>
+          When enough people walk to the wrong aisle for the honey, a good shopkeeper puts some honey there. Tekmor
+          does the same. What people open improves the search. Where they look improves the menus.
+        </p>
+        <div class="tk">
         <!-- learns -->
         <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div><p class="card__desc tk-small">Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed “bag of sugar,” but it learned that too, because it goes by meaning.</p><div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Hat Boxes</li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pudding &amp; Gelatin Snacks</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Sixty people later</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cheese</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#B4653A"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pretzels</li></ol></div></div></div><p class="card__desc tk-small">Sometimes there isn't one right answer. Sixty people packed a lunch, and they split evenly between cereal bars, cheese, and pretzels. All three moved up, and the hat boxes went back to the closet.</p>
         <!-- /learns -->
-      </div>
-      <p class="card__desc tk-small">
-        We made up the visits. The results are what Tekmor returned.
-      </p>
+        </div>
+        <p class="small">We made up the visits. The results are what Tekmor returned.</p>
+        <ul class="tm-tags">
+          <li><b>Right away</b>What people open moves up, starting with the next search.</li>
+          <li><b>One fluke won't do it</b>A menu moves only when enough people agree.</li>
+          <li><b>You get the last word</b>See what would change, accept it, or undo it.</li>
+        </ul>
+      </section>
 
-      <div class="grid" style="--cols: 3;">
-        <div class="callout">
-          <span class="callout__title">Search learns right away</span>
-          <p class="callout__text">
-            What people open moves up for words like theirs, starting with the next search. In our tests,
-            just three earlier visits put the right thing first up to 10 points more often, even with
-            one visit in five opening the wrong thing.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Menus learn where people look</span>
-          <p class="callout__text">
-            Say 40 people go looking for honey and 8 of them try Condiments before the Pantry. That's
-            enough for honey to earn a place in both. When something earns a better spot, it gives up the
-            extra ones hardly anyone uses.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">So do the ways in</span>
-          <p class="callout__text">
-            If readers keep typing authors' names, "Authors" can earn its own branch. If nobody shops by use,
-            that branch counts for less. The catalog ends up arranged the way your people think.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">One fluke won't move the shelves</span>
-          <p class="callout__text">
-            A menu changes only when enough people agree, luck can't explain it, and the move saves more
-            effort than it costs everyone else.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">You approve the new menu</span>
-          <p class="callout__text">
-            Headings people know stay put until you ask for a retrain. You see what would move,
-            then accept it. If you change your mind, you can undo it.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">The learning stays with you</span>
-          <p class="callout__text">
-            It's all counted on your machine and saved in your own file. There's no tracking service, and
-            the lesson belongs to the catalog, not to a profile of a person.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div class="code-label">All your app has to report</div>
-<pre class="code"><code>menu.record(tekmor.Visit(context="sugar", chosen=(), found=item.id))    # searched, then opened
-menu.record(tekmor.Visit(chosen=(heading.id,), found=item.id))          # browsed there
-
-draft = menu.retrain()          # when you're ready
-print(draft.diff().learned)     # the new places people earned
-draft.accept()</code></pre>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         DEFAULTS
-         ==================================================== -->
-    <article class="card card--section palette-amber">
-      <h2 class="card__title">Good on day one, before you change a thing</h2>
-      <p class="card__desc">
-        Hand it a list and you get a working menu and search back. It doesn't need clicks or a crowd's
-        history to start. The defaults were chosen by testing them on real catalogs, so most of the
-        decisions are already made, and made well.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Menus sized for people</span>
-          <p class="callout__text">
-            Nobody has to pick how many categories there are. Every menu is measured in effort: lines read,
-            menus opened, steps back. Tekmor splits only when that makes things easier to find. A short
-            list stays a list.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">More than one way in</span>
-          <p class="callout__text">
-            One person wants a book about whales, another wants whatever Jane Austen wrote. Tekmor
-            works out which ways of looking suit a catalog and adds a branch for each, such as
-            "Authors" or "Uses."
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Things go where people will look</span>
-          <p class="callout__text">
-            With a language model, it plays visitors who see only the headings, and watches where they go
-            first. If a thing belongs in two places, it starts out in both.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">It knows how much to show</span>
-          <p class="callout__text">
-            A search shows three to five results, and the fourth and fifth only if they
-            stand a real chance of being what someone wants. Then
-            it picks the menus that hold what the results don't.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">A head start before they type</span>
-          <p class="callout__text">
-            An empty search box is a missed chance. Your app can pass in what it already knows, like
-            the page someone is on, and Tekmor fills the first screen from that. When they start
-            typing, their words take over.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">New things find their shelf</span>
-          <p class="callout__text">
-            Add a product and it's filed under the headings that already exist, with a note if the fit is weak.
-            Tekmor also tells you when enough has changed that a retrain is worth a look.
-          </p>
-        </div>
-      </div>
-
-      <p class="card__desc">
-        And if your app has a reason to be different, name only what should change. It works right away on a
-        running menu, with no rebuild, and it's saved with the menu. There's
-        <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#tune-it">a setting</a> for how much
-        clicks, exact words, or your recommender count, how a start screen is laid out, and how soon people's
-        habits change the menu.
-      </p>
-      <div>
-        <div class="code-label">Strong defaults, and yours to change</div>
-<pre class="code"><code>menu.tune(tekmor.Tuning(visits=12))    # what people opened counts for more
-menu.tune(tekmor.Tuning())             # back to the defaults</code></pre>
-      </div>
-
-      <details class="tk-whole">
-        <summary>Browse a whole menu it built, from 300 groceries</summary>
-        <p class="card__desc">
-          Nobody has tidied this. "Uses" holds the same groceries again,
-          sorted by what they're for.
+      <section>
+        <div class="tm-aisle"><b aria-hidden="true">3</b><h2>Good on day one</h2></div>
+        <p>
+          Hand it a list and get a working store back. It doesn't need clicks or a crowd to start, and the
+          defaults were tested on real catalogs, so most decisions are already made well.
         </p>
-        <div class="tk-tree">
+        <ul class="tm-tags">
+          <li><b>Menus sized for people</b>It splits a shelf only when that makes things easier to find.</li>
+          <li><b>More than one way in</b>Some want a book about whales. Some want Jane Austen.</li>
+          <li><b>In both places</b>If something belongs on two shelves, it goes on both.</li>
+          <li><b>Just enough results</b>Three to five, and the menus that hold the rest.</li>
+          <li><b>A head start</b>It can fill the first screen before anyone types.</li>
+          <li><b>New stock finds its shelf</b>Add a product and it's filed where it fits.</li>
+        </ul>
+        <details class="tk-whole" style="margin-top: 1.8rem;">
+          <summary>Walk through a whole menu it built, from 300 groceries</summary>
+          <p style="margin: 0.5rem 0 1rem;">Nobody has tidied this. "Uses" holds the same groceries again, sorted by what they're for.</p>
+          <div class="tk-tree">
         <!-- menu -->
         <details><summary>Alcohol <span>12</span></summary><ul><li>Beer</li><li>Bitters</li><li>Frozen Cocktail Mixes</li><li>Flavored Alcoholic Beverages</li><li>Hard Cider</li><li>Gin</li><li>Liqueurs</li><li>Rum</li><li>Vodka</li><li>Whiskey</li><li>Wine</li><li>Cooking Wine</li></ul></details><details><summary>Bakery <span>28</span></summary><ul><li>Bagels</li><li>Bakery Assortments</li><li>Breads &amp; Buns</li><li>Cakes &amp; Dessert Bars</li><li>Coffee Cakes</li><li>Cupcakes</li><li>Donuts</li><li>Muffins</li><li>Pastries &amp; Scones</li><li>Pies &amp; Tarts</li><li>Bread &amp; Pastry Dough</li><li>Cookie &amp; Brownie Dough</li><li>Pie Crusts</li><li>Edible Baking Decorations</li><li>Food Coloring</li><li>Baking Chips</li><li>Baking Soda</li><li>Waffle &amp; Pancake Mixes</li><li>Yeast</li><li>Wheat</li><li>Ice Cream Cones</li><li>Baking Flavors &amp; Extracts</li><li>Baking Powder</li><li>Shortening &amp; Lard</li><li>Unflavored Gelatin</li><li>Cookies</li><li>Floss Sugar</li><li>Bread Crumbs</li></ul></details><details><summary>Beverages <span>22</span></summary><ul><li>Coffee</li><li>Fruit Flavored Drinks</li><li>Hot Chocolate</li><li>Juice</li><li>Powdered Beverage Mixes</li><li>Sports &amp; Energy Drinks</li><li>Tea &amp; Infusions</li><li>Vinegar Drinks</li><li>Flavored Carbonated Water</li><li>Flat Mineral Water</li><li>Spring Water</li><li>Frozen Cocktail Mixes</li><li>Wheatgrass</li><li>Flavored Alcoholic Beverages</li><li>Hard Cider</li><li>Liqueurs</li><li>Eggnog</li><li>Milk</li><li>Non-Dairy Milk</li><li>Cream</li><li>Coffee Cakes</li><li>Rum</li></ul></details><details><summary>Cleaning &amp; Paper <span>36</span></summary><ul><li>Broom &amp; Mop Handles</li><li>Brooms</li><li>Buckets</li><li>Carpet Sweepers</li><li>Cleaning Gloves</li><li>Duster Refills</li><li>Dusters</li><li>Dustpans</li><li>Fabric &amp; Upholstery Protectors</li><li>All-Purpose Cleaners</li><li>Descalers &amp; Decalcifiers</li><li>Dish Detergent &amp; Soap</li><li>Dishwasher Cleaners</li><li>Fabric &amp; Upholstery Cleaners</li><li>Floor Cleaners</li><li>Furniture Cleaners &amp; Polish</li><li>Muti-surface Cleaners</li><li>Household Disinfectants</li><li>Oven &amp; Grill Cleaners</li><li>Stainless Steel Cleaners &amp; Polishes</li><li>Toilet Bowl Cleaners</li><li>Mop Heads &amp; Refills</li><li>Mops</li><li>Scrub Brush Heads &amp; Refills</li><li>Scrub Brushes</li><li>Shop Towels</li><li>Sponges &amp; Scouring Pads</li><li>Facial Tissues</li><li>Paper Towels</li><li>Toilet Paper</li><li>Bleach</li><li>Household Storage Caddies</li><li>Pet Odor &amp; Stain Removers</li><li>Fabric Refreshers</li><li>Laundry Detergent</li><li>Garbage Bags</li></ul></details><details><summary>Dairy &amp; Eggs <span>19</span></summary><ul><li>Buttermilk</li><li>Eggnog</li><li>Milk</li><li>Non-Dairy Milk</li><li>Butter &amp; Margarine</li><li>Cheese</li><li>Cottage Cheese</li><li>Cream</li><li>Sour Cream</li><li>Yogurt</li><li>Egg Whites</li><li>Liquid &amp; Frozen Eggs</li><li>Whole Eggs</li><li>Whipped Cream</li><li>Ice Cream &amp; Frozen Yogurt</li><li>Pudding &amp; Gelatin Snacks</li><li>White &amp; Cream Sauces</li><li>Vegetable Dip</li><li>Cheese Dips &amp; Spreads</li></ul></details><details><summary>Produce <span>85</span></summary><ul><li><details><summary>Berries &amp; Grapes <span>8</span></summary><ul><li>Berries</li><li>Grapes</li><li>Madroño</li><li>Physalis</li><li>Passion Fruit</li><li>Rhubarb</li><li>Pears</li><li>Apples</li></ul></details></li><li><details><summary>Citrus <span>5</span></summary><ul><li>Grapefruits</li><li>Kumquats</li><li>Lemons</li><li>Limes</li><li>Tangelos</li></ul></details></li><li><details><summary>Figs &amp; Dates <span>4</span></summary><ul><li>Dates</li><li>Figs</li><li>Persimmons</li><li>Tamarindo</li></ul></details></li><li><details><summary>Fruiting Vegetables <span>17</span></summary><ul><li>Beans</li><li>Cucumbers</li><li>Okra</li><li>Peas</li><li>Peppers</li><li>Squashes &amp; Gourds</li><li>Mushrooms</li><li>Tamarillos</li><li>Cactus Leaves</li><li>Cabbage</li><li>Vegetable Dip</li><li>Sweet Potatoes</li><li>Onions</li><li>Choy Sum</li><li>Arracachas</li><li>Breadfruit</li><li>Salsa</li></ul></details></li><li><details><summary>Leafy Greens <span>19</span></summary><ul><li>Cabbage</li><li>Cactus Leaves</li><li>Gai Choy</li><li>Gai Lan</li><li>Beet Greens</li><li>Bok Choy</li><li>Chicory</li><li>Choy Sum</li><li>Spinach</li><li>Yu Choy</li><li>Sprouts</li><li>Watercress</li><li>Wheatgrass</li><li>Peas</li><li>Cucumbers</li><li>Artichokes</li><li>Parsley Roots</li><li>Okra</li><li>Fennel Bulbs</li></ul></details></li><li><details><summary>Onions &amp; Garlic <span>8</span></summary><ul><li>Garlic</li><li>Onions</li><li>Shallots</li><li>Jicama</li><li>Yams</li><li>Malangas</li><li>Gobo Root</li><li>Fennel Bulbs</li></ul></details></li><li><details><summary>Orchard Fruit <span>19</span></summary><ul><li>Apples</li><li>Homely Fruits</li><li>Pears</li><li>Quince</li><li>Persimmons</li><li>Plumcots</li><li>Sugar Apples</li><li>Peaches &amp; Nectarines</li><li>Tangelos</li><li>Canned &amp; Jarred Fruits</li><li>Taro Root</li><li>Rhubarb</li><li>Plums</li><li>Mamey</li><li>Madroño</li><li>Kiwis</li><li>Feijoas</li><li>Kumquats</li><li>Cherimoyas</li></ul></details></li><li><details><summary>Root Vegetables <span>20</span></summary><ul><li>Arracachas</li><li>Carrots</li><li>Celery Roots</li><li>Gobo Root</li><li>Horseradish Root</li><li>Jicama</li><li>Kohlrabi</li><li>Lotus Roots</li><li>Malangas</li><li>Parsley Roots</li><li>Parsnips</li><li>Potatoes</li><li>Sweet Potatoes</li><li>Taro Root</li><li>Water Chestnuts</li><li>Yams</li><li>Yuca Root</li><li>Garlic</li><li>Beet Greens</li><li>Dried Vegetables</li></ul></details></li><li><details><summary>Stalks &amp; Shoots <span>19</span></summary><ul><li>Artichokes</li><li>Asparagus</li><li>Celery</li><li>Fennel Bulbs</li><li>Rhubarb</li><li>Wheatgrass</li><li>Cactus Leaves</li><li>Water Chestnuts</li><li>Sprouts</li><li>Kohlrabi</li><li>Gai Lan</li><li>Bok Choy</li><li>Celery Roots</li><li>Watercress</li><li>Shallots</li><li>Lotus Roots</li><li>Yu Choy</li><li>Choy Sum</li><li>Chicory</li></ul></details></li><li><details><summary>Stone Fruit <span>13</span></summary><ul><li>Peaches &amp; Nectarines</li><li>Plumcots</li><li>Plums</li><li>Tamarillos</li><li>Mangoes</li><li>Pears</li><li>Papayas</li><li>Mamey</li><li>Lychees</li><li>Homely Fruits</li><li>Coconuts</li><li>Kumquats</li><li>Babacos</li></ul></details></li><li><details><summary>Tropical Fruit <span>19</span></summary><ul><li>Atemoyas</li><li>Babacos</li><li>Breadfruit</li><li>Cherimoyas</li><li>Coconuts</li><li>Feijoas</li><li>Guavas</li><li>Kiwis</li><li>Lychees</li><li>Mamey</li><li>Papayas</li><li>Passion Fruit</li><li>Rambutans</li><li>Mangoes</li><li>Sugar Apples</li><li>Tamarindo</li><li>Tamarillos</li><li>Figs</li><li>Physalis</li></ul></details></li><li>Mushrooms</li></ul></details><details><summary>Storage <span>23</span></summary><ul><li>Shoe Bags</li><li>Charging Valets</li><li>Closet Organizers &amp; Garment Racks</li><li>Clothes Valets</li><li>Hangers</li><li>Hat Boxes</li><li>Shoe Racks &amp; Organizers</li><li>Flatware Chests</li><li>Household Drawer Organizer Inserts</li><li>Household Storage Bags</li><li>Household Storage Caddies</li><li>Household Storage Containers</li><li>Household Storage Drawers</li><li>Umbrella Stands &amp; Racks</li><li>Utility Hooks</li><li>Dried Vegetables</li><li>Recycling Containers</li><li>Waste Container Wheels</li><li>Dumpsters</li><li>Shoe Horns &amp; Dressing Aids</li><li>Laundry Baskets</li><li>Ironing Board Pads &amp; Covers</li><li>Garage Floor Mats</li></ul></details><details><summary>Laundry <span>24</span></summary><ul><li>Pet Odor &amp; Stain Removers</li><li>Clothespins</li><li>Dry Cleaning Kits</li><li>Fabric Refreshers</li><li>Fabric Shavers</li><li>Fabric Stain Removers</li><li>Fabric Starch</li><li>Garment Shields</li><li>Iron Rests</li><li>Ironing Board Pads &amp; Covers</li><li>Ironing Board Replacement Parts</li><li>Ironing Boards</li><li>Laundry Balls</li><li>Laundry Baskets</li><li>Laundry Detergent</li><li>Laundry Wash Bags &amp; Frames</li><li>Lint Rollers</li><li>Wrinkle Releasers</li><li>Ironing Board Hooks &amp; Racks</li><li>Bleach</li><li>Hangers</li><li>Closet Organizers &amp; Garment Racks</li><li>Household Storage Drawers</li><li>Scrub Brush Heads &amp; Refills</li></ul></details><details><summary>Pantry <span>44</span></summary><ul><li>Food Coloring</li><li>Baking Chocolate</li><li>Baking Flavors &amp; Extracts</li><li>Baking Powder</li><li>Honey</li><li>Pickled Fruits &amp; Vegetables</li><li>White &amp; Cream Sauces</li><li>Baking Chips</li><li>Baking Soda</li><li>Batter &amp; Coating Mixes</li><li>Bean Paste</li><li>Bread Crumbs</li><li>Cooking Oils</li><li>Cooking Starch</li><li>Corn Syrup</li><li>Floss Sugar</li><li>Meal</li><li>Shortening &amp; Lard</li><li>Sugar &amp; Sweeteners</li><li>Unflavored Gelatin</li><li>Waffle &amp; Pancake Mixes</li><li>Yeast</li><li>Nut Butters</li><li>Canned &amp; Jarred Fruits</li><li>Canned &amp; Prepared Beans</li><li>Dried Vegetables</li><li>Amaranth</li><li>Barley</li><li>Couscous</li><li>Millet</li><li>Quinoa</li><li>Rice</li><li>Wheat</li><li>Canned Meats</li><li>Canned Seafood</li><li>Sticky Rice Cakes</li><li>Seitan</li><li>Tofu</li><li>Household Thermometers</li><li>Soups &amp; Broths</li><li>Pasta Sauce</li><li>Lemon &amp; Lime Juice</li><li>Vinegar</li><li>Edible Baking Decorations</li></ul></details><details><summary>Deli &amp; Seafood <span>19</span></summary><ul><li>Hummus</li><li>Food Gift Baskets</li><li>Fresh &amp; Frozen Seafood</li><li>Prepared Appetizers &amp; Side Dishes</li><li>Prepared Meals &amp; Entrées</li><li>Soups &amp; Broths</li><li>Whipped Cream</li><li>Seitan</li><li>Canned Seafood</li><li>Tofu</li><li>Cocktail Sauce</li><li>Canned Meats</li><li>Cheese</li><li>Batter &amp; Coating Mixes</li><li>Guacamole</li><li>Relish &amp; Chutney</li><li>Pork Rinds</li><li>Jerky</li><li>Couscous</li></ul></details><details><summary>Condiments &amp; Toppings <span>29</span></summary><ul><li>Cocktail Sauce</li><li>Curry Sauce</li><li>Fruit Toppings</li><li>Horseradish Sauce</li><li>Ketchup</li><li>Mustard</li><li>Pasta Sauce</li><li>Pizza Sauce</li><li>Relish &amp; Chutney</li><li>Satay Sauce</li><li>Soy Sauce</li><li>Sweet and Sour Sauces</li><li>Tahini</li><li>Worcestershire Sauce</li><li>Lemon &amp; Lime Juice</li><li>Vinegar</li><li>Cheese Dips &amp; Spreads</li><li>Guacamole</li><li>Salsa</li><li>Vegetable Dip</li><li>Salad Toppings</li><li>Ice Cream Syrup</li><li>Cooking Wine</li><li>Horseradish Root</li><li>White &amp; Cream Sauces</li><li>Edible Baking Decorations</li><li>Hummus</li><li>Sour Cream</li><li>Nut Butters</li></ul></details><details><summary>Shoe Care <span>9</span></summary><ul><li>Boot Pulls</li><li>Shoe Care Kits</li><li>Shoe Horns &amp; Dressing Aids</li><li>Shoe Polishers</li><li>Shoe Scrapers</li><li>Shoe Treatments &amp; Dyes</li><li>Shoe Bags</li><li>Shoe Racks &amp; Organizers</li><li>Ironing Boards</li></ul></details><details><summary>Snacks <span>28</span></summary><ul><li>Cookies</li><li>Ice Cream Cones</li><li>Candied &amp; Chocolate Covered Fruit</li><li>Marshmallows</li><li>Ice Cream &amp; Frozen Yogurt</li><li>Ice Pops</li><li>Cereal Bars</li><li>Granola Bars</li><li>Cheese Puffs</li><li>Jerky</li><li>Pork Rinds</li><li>Pretzels</li><li>Pudding &amp; Gelatin Snacks</li><li>Puffed Rice Cakes</li><li>Sesame Sticks</li><li>Floss Sugar</li><li>Food Gift Baskets</li><li>Dates</li><li>Prepared Appetizers &amp; Side Dishes</li><li>Cheese Dips &amp; Spreads</li><li>Salsa</li><li>Vegetable Dip</li><li>Salad Toppings</li><li>Donuts</li><li>Hummus</li><li>Unflavored Gelatin</li><li>Ice Cream Syrup</li><li>Cupcakes</li></ul></details><details><summary>Waste Disposal <span>14</span></summary><ul><li>Garbage Bags</li><li>Dumpsters</li><li>Hazardous Waste Containers</li><li>Recycling Containers</li><li>Waste Container Carts</li><li>Waste Container Enclosures</li><li>Waste Container Wheels</li><li>Paper Towels</li><li>Facial Tissues</li><li>Stainless Steel Cleaners &amp; Polishes</li><li>Dishwasher Cleaners</li><li>Dish Detergent &amp; Soap</li><li>Descalers &amp; Decalcifiers</li><li>All-Purpose Cleaners</li></ul></details><details><summary>Pest Control <span>8</span></summary><ul><li>Household Insect Repellents</li><li>Fly Swatters</li><li>Pest Control Traps</li><li>Pesticides</li><li>Waste Container Wheels</li><li>Waste Container Enclosures</li><li>Household Disinfectants</li><li>Toilet Bowl Cleaners</li></ul></details><details><summary>Floor Protection <span>19</span></summary><ul><li>Floor Protection Films &amp; Runners</li><li>Furniture Floor Protectors</li><li>Garage Floor Mats</li><li>Rug Pads</li><li>Fabric &amp; Upholstery Protectors</li><li>Umbrella Stands &amp; Racks</li><li>Shoe Scrapers</li><li>Charging Valets</li><li>Ironing Board Replacement Parts</li><li>Iron Rests</li><li>Scrub Brushes</li><li>Furniture Cleaners &amp; Polish</li><li>Floor Cleaners</li><li>Carpet Sweepers</li><li>Brooms</li><li>Lint Rollers</li><li>Mop Heads &amp; Refills</li><li>Dustpans</li><li>Duster Refills</li></ul></details><div class="tk-loose">Household Thermometers</div><details><summary>Uses <span>300</span></summary><ul><li><details><summary>Baking <span>18</span></summary><ul><li>Bread &amp; Pastry Dough</li><li>Cookie &amp; Brownie Dough</li><li>Pie Crusts</li><li>Food Coloring</li><li>Baking Chips</li><li>Baking Soda</li><li>Yeast</li><li>Baking Flavors &amp; Extracts</li><li>Baking Powder</li><li>Shortening &amp; Lard</li><li>Buttermilk</li><li>Egg Whites</li><li>Liquid &amp; Frozen Eggs</li><li>Quince</li><li>Baking Chocolate</li><li>Corn Syrup</li><li>Meal</li><li>Sugar &amp; Sweeteners</li></ul></details></li><li><details><summary>Breakfast <span>6</span></summary><ul><li>Bagels</li><li>Coffee Cakes</li><li>Donuts</li><li>Muffins</li><li>Pastries &amp; Scones</li><li>Waffle &amp; Pancake Mixes</li></ul></details></li><li><details><summary>Cleaning <span>33</span></summary><ul><li><details><summary>Cleaning &amp; Paper <span>30</span></summary><ul><li>Broom &amp; Mop Handles</li><li>Buckets</li><li>Cleaning Gloves</li><li>Duster Refills</li><li>Dusters</li><li>Fabric &amp; Upholstery Protectors</li><li>All-Purpose Cleaners</li><li>Descalers &amp; Decalcifiers</li><li>Dish Detergent &amp; Soap</li><li>Dishwasher Cleaners</li><li>Fabric &amp; Upholstery Cleaners</li><li>Floor Cleaners</li><li>Furniture Cleaners &amp; Polish</li><li>Muti-surface Cleaners</li><li>Household Disinfectants</li><li>Oven &amp; Grill Cleaners</li><li>Stainless Steel Cleaners &amp; Polishes</li><li>Toilet Bowl Cleaners</li><li>Mop Heads &amp; Refills</li><li>Mops</li><li>Scrub Brush Heads &amp; Refills</li><li>Scrub Brushes</li><li>Shop Towels</li><li>Sponges &amp; Scouring Pads</li><li>Facial Tissues</li><li>Paper Towels</li><li>Toilet Paper</li><li>Bleach</li><li>Pet Odor &amp; Stain Removers</li><li>Laundry Detergent</li></ul></details></li><li><details><summary>Laundry <span>7</span></summary><ul><li>Pet Odor &amp; Stain Removers</li><li>Fabric Stain Removers</li><li>Laundry Balls</li><li>Laundry Detergent</li><li>Laundry Wash Bags &amp; Frames</li><li>Bleach</li><li>Scrub Brush Heads &amp; Refills</li></ul></details></li><li><details><summary>Waste Disposal <span>7</span></summary><ul><li>Paper Towels</li><li>Facial Tissues</li><li>Stainless Steel Cleaners &amp; Polishes</li><li>Dishwasher Cleaners</li><li>Dish Detergent &amp; Soap</li><li>Descalers &amp; Decalcifiers</li><li>All-Purpose Cleaners</li></ul></details></li><li><details><summary>Floor Protection <span>6</span></summary><ul><li>Fabric &amp; Upholstery Protectors</li><li>Scrub Brushes</li><li>Furniture Cleaners &amp; Polish</li><li>Floor Cleaners</li><li>Mop Heads &amp; Refills</li><li>Duster Refills</li></ul></details></li><li>Household Disinfectants</li><li>Toilet Bowl Cleaners</li></ul></details></li><li><details><summary>Cooking <span>87</span></summary><ul><li><details><summary>Dairy &amp; Eggs <span>6</span></summary><ul><li>Butter &amp; Margarine</li><li>Cheese</li><li>Cream</li><li>Sour Cream</li><li>Whole Eggs</li><li>White &amp; Cream Sauces</li></ul></details></li><li><details><summary>Produce <span>51</span></summary><ul><li><details><summary>Fruiting Vegetables <span>15</span></summary><ul><li>Beans</li><li>Cucumbers</li><li>Okra</li><li>Peas</li><li>Peppers</li><li>Squashes &amp; Gourds</li><li>Mushrooms</li><li>Tamarillos</li><li>Cactus Leaves</li><li>Cabbage</li><li>Sweet Potatoes</li><li>Onions</li><li>Choy Sum</li><li>Arracachas</li><li>Breadfruit</li></ul></details></li><li><details><summary>Leafy Greens <span>18</span></summary><ul><li>Cabbage</li><li>Cactus Leaves</li><li>Gai Choy</li><li>Gai Lan</li><li>Beet Greens</li><li>Bok Choy</li><li>Chicory</li><li>Choy Sum</li><li>Spinach</li><li>Yu Choy</li><li>Sprouts</li><li>Watercress</li><li>Peas</li><li>Cucumbers</li><li>Artichokes</li><li>Parsley Roots</li><li>Okra</li><li>Fennel Bulbs</li></ul></details></li><li><details><summary>Onions &amp; Garlic <span>8</span></summary><ul><li>Garlic</li><li>Onions</li><li>Shallots</li><li>Jicama</li><li>Yams</li><li>Malangas</li><li>Gobo Root</li><li>Fennel Bulbs</li></ul></details></li><li><details><summary>Root Vegetables <span>20</span></summary><ul><li>Arracachas</li><li>Carrots</li><li>Celery Roots</li><li>Gobo Root</li><li>Horseradish Root</li><li>Jicama</li><li>Kohlrabi</li><li>Lotus Roots</li><li>Malangas</li><li>Parsley Roots</li><li>Parsnips</li><li>Potatoes</li><li>Sweet Potatoes</li><li>Taro Root</li><li>Water Chestnuts</li><li>Yams</li><li>Yuca Root</li><li>Garlic</li><li>Beet Greens</li><li>Dried Vegetables</li></ul></details></li><li><details><summary>Stalks &amp; Shoots <span>18</span></summary><ul><li>Artichokes</li><li>Asparagus</li><li>Celery</li><li>Fennel Bulbs</li><li>Rhubarb</li><li>Cactus Leaves</li><li>Water Chestnuts</li><li>Sprouts</li><li>Kohlrabi</li><li>Gai Lan</li><li>Bok Choy</li><li>Celery Roots</li><li>Watercress</li><li>Shallots</li><li>Lotus Roots</li><li>Yu Choy</li><li>Choy Sum</li><li>Chicory</li></ul></details></li><li><details><summary>Tropical Fruit <span>4</span></summary><ul><li>Breadfruit</li><li>Coconuts</li><li>Tamarindo</li><li>Tamarillos</li></ul></details></li><li>Rhubarb</li><li>Lemons</li><li>Limes</li><li>Tamarindo</li><li>Taro Root</li><li>Tamarillos</li><li>Coconuts</li><li>Mushrooms</li></ul></details></li><li><details><summary>Pantry <span>25</span></summary><ul><li>Honey</li><li>White &amp; Cream Sauces</li><li>Batter &amp; Coating Mixes</li><li>Bean Paste</li><li>Bread Crumbs</li><li>Cooking Oils</li><li>Cooking Starch</li><li>Canned &amp; Prepared Beans</li><li>Dried Vegetables</li><li>Amaranth</li><li>Barley</li><li>Couscous</li><li>Millet</li><li>Quinoa</li><li>Rice</li><li>Wheat</li><li>Canned Meats</li><li>Canned Seafood</li><li>Sticky Rice Cakes</li><li>Seitan</li><li>Tofu</li><li>Household Thermometers</li><li>Pasta Sauce</li><li>Lemon &amp; Lime Juice</li><li>Vinegar</li></ul></details></li><li><details><summary>Deli &amp; Seafood <span>8</span></summary><ul><li>Fresh &amp; Frozen Seafood</li><li>Seitan</li><li>Canned Seafood</li><li>Tofu</li><li>Canned Meats</li><li>Cheese</li><li>Batter &amp; Coating Mixes</li><li>Couscous</li></ul></details></li><li><details><summary>Condiments &amp; Toppings <span>12</span></summary><ul><li>Curry Sauce</li><li>Pasta Sauce</li><li>Pizza Sauce</li><li>Satay Sauce</li><li>Sweet and Sour Sauces</li><li>Tahini</li><li>Lemon &amp; Lime Juice</li><li>Vinegar</li><li>Cooking Wine</li><li>Horseradish Root</li><li>White &amp; Cream Sauces</li><li>Sour Cream</li></ul></details></li><li>Cooking Wine</li><li>Wheat</li><li>Bread Crumbs</li><li>Cream</li><li>Dried Vegetables</li><li>Household Thermometers</li></ul></details></li><li><details><summary>Dessert Making <span>11</span></summary><ul><li>Cakes &amp; Dessert Bars</li><li>Cupcakes</li><li>Pies &amp; Tarts</li><li>Edible Baking Decorations</li><li>Ice Cream Cones</li><li>Unflavored Gelatin</li><li>Floss Sugar</li><li>Whipped Cream</li><li>Fruit Toppings</li><li>Ice Cream Syrup</li><li>Marshmallows</li></ul></details></li><li><details><summary>Dinner Prep <span>3</span></summary><ul><li>Soups &amp; Broths</li><li>Prepared Meals &amp; Entrées</li><li>Salad Toppings</li></ul></details></li><li><details><summary>Drinking <span>21</span></summary><ul><li><details><summary>Alcohol <span>6</span></summary><ul><li>Beer</li><li>Flavored Alcoholic Beverages</li><li>Hard Cider</li><li>Liqueurs</li><li>Whiskey</li><li>Wine</li></ul></details></li><li><details><summary>Beverages <span>18</span></summary><ul><li>Coffee</li><li>Fruit Flavored Drinks</li><li>Hot Chocolate</li><li>Juice</li><li>Powdered Beverage Mixes</li><li>Sports &amp; Energy Drinks</li><li>Tea &amp; Infusions</li><li>Vinegar Drinks</li><li>Flavored Carbonated Water</li><li>Flat Mineral Water</li><li>Spring Water</li><li>Wheatgrass</li><li>Flavored Alcoholic Beverages</li><li>Hard Cider</li><li>Liqueurs</li><li>Eggnog</li><li>Milk</li><li>Non-Dairy Milk</li></ul></details></li><li><details><summary>Dairy &amp; Eggs <span>3</span></summary><ul><li>Eggnog</li><li>Milk</li><li>Non-Dairy Milk</li></ul></details></li><li>Wheatgrass</li></ul></details></li><li><details><summary>Floor Protection <span>4</span></summary><ul><li>Garage Floor Mats</li><li>Floor Protection Films &amp; Runners</li><li>Furniture Floor Protectors</li><li>Rug Pads</li></ul></details></li><li><details><summary>Garment Care <span>7</span></summary><ul><li>Fabric Refreshers</li><li>Clothes Valets</li><li>Clothespins</li><li>Dry Cleaning Kits</li><li>Fabric Shavers</li><li>Garment Shields</li><li>Lint Rollers</li></ul></details></li><li><details><summary>Gift-Giving <span>3</span></summary><ul><li>Bakery Assortments</li><li>Food Gift Baskets</li><li>Candied &amp; Chocolate Covered Fruit</li></ul></details></li><li><details><summary>Ironing <span>9</span></summary><ul><li>Ironing Board Pads &amp; Covers</li><li>Fabric Starch</li><li>Iron Rests</li><li>Ironing Board Replacement Parts</li><li>Ironing Boards</li><li>Wrinkle Releasers</li><li>Ironing Board Hooks &amp; Racks</li><li>Soy Sauce</li><li>Worcestershire Sauce</li></ul></details></li><li><details><summary>Mixing Cocktails <span>5</span></summary><ul><li>Bitters</li><li>Frozen Cocktail Mixes</li><li>Gin</li><li>Rum</li><li>Vodka</li></ul></details></li><li><details><summary>Organizing <span>8</span></summary><ul><li>Household Storage Caddies</li><li>Charging Valets</li><li>Closet Organizers &amp; Garment Racks</li><li>Hangers</li><li>Shoe Racks &amp; Organizers</li><li>Household Drawer Organizer Inserts</li><li>Umbrella Stands &amp; Racks</li><li>Utility Hooks</li></ul></details></li><li><details><summary>Pest Control <span>4</span></summary><ul><li>Household Insect Repellents</li><li>Fly Swatters</li><li>Pest Control Traps</li><li>Pesticides</li></ul></details></li><li><details><summary>Serving <span>8</span></summary><ul><li>Breads &amp; Buns</li><li>Canned &amp; Jarred Fruits</li><li>Prepared Appetizers &amp; Side Dishes</li><li>Cocktail Sauce</li><li>Relish &amp; Chutney</li><li>Horseradish Sauce</li><li>Ketchup</li><li>Mustard</li></ul></details></li><li><details><summary>Shoe Care <span>6</span></summary><ul><li>Shoe Horns &amp; Dressing Aids</li><li>Boot Pulls</li><li>Shoe Care Kits</li><li>Shoe Polishers</li><li>Shoe Scrapers</li><li>Shoe Treatments &amp; Dyes</li></ul></details></li><li><details><summary>Snacking <span>49</span></summary><ul><li><details><summary>Dairy &amp; Eggs <span>6</span></summary><ul><li>Cottage Cheese</li><li>Yogurt</li><li>Ice Cream &amp; Frozen Yogurt</li><li>Pudding &amp; Gelatin Snacks</li><li>Vegetable Dip</li><li>Cheese Dips &amp; Spreads</li></ul></details></li><li><details><summary>Produce <span>31</span></summary><ul><li><details><summary>Berries &amp; Grapes <span>7</span></summary><ul><li>Berries</li><li>Grapes</li><li>Madroño</li><li>Physalis</li><li>Passion Fruit</li><li>Pears</li><li>Apples</li></ul></details></li><li><details><summary>Citrus <span>3</span></summary><ul><li>Grapefruits</li><li>Kumquats</li><li>Tangelos</li></ul></details></li><li><details><summary>Figs &amp; Dates <span>3</span></summary><ul><li>Dates</li><li>Figs</li><li>Persimmons</li></ul></details></li><li><details><summary>Orchard Fruit <span>15</span></summary><ul><li>Apples</li><li>Homely Fruits</li><li>Pears</li><li>Persimmons</li><li>Plumcots</li><li>Sugar Apples</li><li>Peaches &amp; Nectarines</li><li>Tangelos</li><li>Plums</li><li>Mamey</li><li>Madroño</li><li>Kiwis</li><li>Feijoas</li><li>Kumquats</li><li>Cherimoyas</li></ul></details></li><li><details><summary>Stone Fruit <span>11</span></summary><ul><li>Peaches &amp; Nectarines</li><li>Plumcots</li><li>Plums</li><li>Mangoes</li><li>Pears</li><li>Papayas</li><li>Mamey</li><li>Lychees</li><li>Homely Fruits</li><li>Kumquats</li><li>Babacos</li></ul></details></li><li><details><summary>Tropical Fruit <span>15</span></summary><ul><li>Atemoyas</li><li>Babacos</li><li>Cherimoyas</li><li>Feijoas</li><li>Guavas</li><li>Kiwis</li><li>Lychees</li><li>Mamey</li><li>Papayas</li><li>Passion Fruit</li><li>Rambutans</li><li>Mangoes</li><li>Sugar Apples</li><li>Figs</li><li>Physalis</li></ul></details></li><li>Vegetable Dip</li><li>Salsa</li></ul></details></li><li><details><summary>Deli &amp; Seafood <span>4</span></summary><ul><li>Hummus</li><li>Guacamole</li><li>Pork Rinds</li><li>Jerky</li></ul></details></li><li><details><summary>Condiments &amp; Toppings <span>6</span></summary><ul><li>Cheese Dips &amp; Spreads</li><li>Guacamole</li><li>Salsa</li><li>Vegetable Dip</li><li>Hummus</li><li>Nut Butters</li></ul></details></li><li><details><summary>Snacks <span>17</span></summary><ul><li>Cookies</li><li>Ice Cream &amp; Frozen Yogurt</li><li>Ice Pops</li><li>Cereal Bars</li><li>Granola Bars</li><li>Cheese Puffs</li><li>Jerky</li><li>Pork Rinds</li><li>Pretzels</li><li>Pudding &amp; Gelatin Snacks</li><li>Puffed Rice Cakes</li><li>Sesame Sticks</li><li>Dates</li><li>Cheese Dips &amp; Spreads</li><li>Salsa</li><li>Vegetable Dip</li><li>Hummus</li></ul></details></li><li>Cookies</li><li>Nut Butters</li></ul></details></li><li><details><summary>Storing <span>8</span></summary><ul><li>Shoe Bags</li><li>Hat Boxes</li><li>Flatware Chests</li><li>Household Storage Bags</li><li>Household Storage Containers</li><li>Household Storage Drawers</li><li>Laundry Baskets</li><li>Pickled Fruits &amp; Vegetables</li></ul></details></li><li><details><summary>Sweeping <span>3</span></summary><ul><li>Brooms</li><li>Carpet Sweepers</li><li>Dustpans</li></ul></details></li><li><details><summary>Trash Disposal <span>7</span></summary><ul><li>Garbage Bags</li><li>Recycling Containers</li><li>Waste Container Wheels</li><li>Dumpsters</li><li>Hazardous Waste Containers</li><li>Waste Container Carts</li><li>Waste Container Enclosures</li></ul></details></li></ul></details>
         <!-- /menu -->
-        </div>
-      </details>
-    </article>
+          </div>
+        </details>
+      </section>
 
-    <!-- ====================================================
-         IN PRODUCTION
-         ==================================================== -->
-    <article class="card card--section palette-teal" id="production">
-      <h2 class="card__title">Ready to wire into a real app</h2>
-      <p class="card__desc">
-        It's version 1.0, and it's built to go straight into production. The core needs only NumPy, runs
-        inside your own app, and works with the search, models, and permissions you already have.
-      </p>
+      <section class="tm-nums">
+        <div><b>9 in 10</b><p>times, the right thing is on the first screen or one click away.</p></div>
+        <div><b>+10 to 20</b><p>points more often, people find the better thing they didn't type.</p></div>
+        <div><b>2 ms</b><p>a screen, with 4,687 products. After 20,000 visits it's just as quick.</p></div>
+        <p class="small" style="grid-column: 1 / -1; margin: 0;">
+          From our own <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener">benchmark</a>. Every
+          catalog is different, so Tekmor can <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#try-it-and-score-it" target="_blank" rel="noopener">score yours</a>.
+        </p>
+      </section>
 
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Fast, and it stays fast</span>
-          <p class="callout__text">
-            With 4,687 products, a screen takes about 2 milliseconds. Remembering 20,000 visits made no
-            difference anyone would notice.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">No model between people and results</span>
-          <p class="callout__text">
-            A language model can help build the menu, but searching never calls one. There's no bill per search, no
-            waiting, and nothing breaks for your users if the model is down.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Fits what you already run</span>
-          <p class="callout__text">
-            Keep Elasticsearch, your database, or a web API, and Tekmor shows what it finds beside its own
-            results. Claude, a local model, or none at all can build the menu.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">What you like comes first</span>
-          <p class="callout__text">
-            Plug in a recommender and Tekmor uses it to decide the order. When we tried it on
-            real grocery baskets, the next thing someone bought was near the top of its category more than
-            twice as often, and it beat just putting the bestsellers first.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Only what you're allowed to see</span>
-          <p class="callout__text">
-            Give it the things one person has access to and they get a menu of just those. Hidden things
-            don't show up in results, menus, or counts. Headings are still written with everything in
-            view, so a <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md#showing-only-what-someone-may-see-seen_by">heading can hint</a> at what's missing.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Safe to run</span>
-          <p class="callout__text">
-            It can be read and changed from several threads, and readers never wait for a change. A menu is one readable
-            file, saved whole or not at all, so a crash can't leave you with half of one.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Prove it on your own catalog</span>
-          <p class="callout__text">
-            List some searches and what each should find, and Tekmor
-            <a href="#yours">scores it</a>. You can check a new menu against the old one before anyone sees it.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Your language, your words</span>
-          <p class="callout__text">
-            Nothing in the engine needs English. It's only the default. You can swap in your own
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#other-languages">word rules, labels and models</a>.
-          </p>
-        </div>
-      </div>
-      <p class="card__desc tk-small">
-        Tekmor decides what to show. How it looks is up to your app.
-      </p>
-    </article>
+      <section id="production">
+        <div class="tm-aisle"><b aria-hidden="true">4</b><h2>Open for business</h2></div>
+        <p>
+          It's ready to wire into a real app. The core needs only NumPy and runs inside yours, next to the search, models and
+          permissions you already have.
+        </p>
+        <ul class="tm-tags">
+          <li><b>Bring your search</b>Keep Elasticsearch, a database or a web API. Tekmor adds the shelves.</li>
+          <li><b>Bring a recommender</b>It decides the order, so what you like comes first.</li>
+          <li><b>Staff only</b>People see only what they're allowed to, in results, menus and counts.</li>
+          <li><b>No model in the aisle</b>A language model can help build the menu. Searching never calls one.</li>
+          <li><b>Any language</b>The engine doesn't need English. That's just the default.</li>
+          <li><b>It stays with you</b>What it learns is saved in your own file. Nothing is sent anywhere.</li>
+        </ul>
+        <p class="small">Headings are written with the whole catalog in view, so one <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md#showing-only-what-someone-may-see-seen_by" target="_blank" rel="noopener">can hint</a> at something a person can't see.</p>
+      </section>
 
-    <!-- ====================================================
-         SCORES
-         ==================================================== -->
-    <article class="card card--section palette-teal" id="scores">
-      <h2 class="card__title">What it does well</h2>
-      <p class="card__desc">
-        This is what we see in our own benchmark, on groceries, Census tables, books, and a whole store.
-        Every catalog is different, so the best number is the one you get by <a href="#yours">scoring
-        your own</a>.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">More gets discovered</span>
-          <p class="callout__text">
-            Someone types one thing, and something else in the catalog would serve them better. A few
-            results with menus beside them bring that better thing up roughly 10 to 20 points more often
-            than a longer list of results.
+      <section class="tm-two" id="yours">
+        <div>
+        <div class="tm-aisle"><b aria-hidden="true">5</b><h2>Take it home</h2></div>
+          <p>
+            It isn't on PyPI yet, so install it from GitHub. Then look around 300 groceries in your terminal. You
+            don't need a key or an account. For your own list, each thing needs an ID and some text.
           </p>
+          <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">guide</a> covers the rest, from permissions to changing the defaults.</p>
         </div>
-        <div class="callout">
-          <span class="callout__title">The right thing is close</span>
-          <p class="callout__text">
-            About nine times in ten, it's on the first screen or one click away.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">There's less to read</span>
-          <p class="callout__text">
-            Browsing finds about as much as the menus these catalogs came with, for up to 40% less
-            reading. Next to a menu that a language model drafts, files, and revises twice over, it's up
-            to a third less.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Use makes it better</span>
-          <p class="callout__text">
-            Once a few people have opened something, it comes first up to 10 points more often for the next
-            person who wants it.
-          </p>
-        </div>
-      </div>
-      <p class="card__desc">
-        <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md">How the benchmark works</a> and
-        <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/VERSIONS.md">all the numbers</a>, including the ideas that didn't make it, are public.
-      </p>
-    </article>
+        <div class="tm-slip"><pre><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"
+python -m tekmor.lab groceries
 
-    <!-- ====================================================
-         INSTALL AND USE
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">Try it yourself</h2>
-      <p class="card__desc">
-        Tekmor isn't on PyPI yet. Until it is, install it from GitHub. Then look around a sample
-        catalog in your terminal: type a search, or a number to open a heading. You don't need a key or
-        an account.
-      </p>
-
-      <div>
-        <div class="code-label">Install from GitHub</div>
-<pre class="code"><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"</code></pre>
-      </div>
-      <div>
-        <div class="code-label">Look around 300 groceries, then see how often the right thing is on the screen</div>
-<pre class="code"><code>python -m tekmor.lab groceries
-python -m tekmor.lab groceries --score</code></pre>
-      </div>
-      <p class="card__desc">
-        There are four more samples: <code>census</code>, <code>books</code>, <code>movies</code> and
-        <code>store</code>. For your own list, each thing needs an ID and some text, and you want about 50
-        things before menus are worth having.
-      </p>
-
-      <div>
-        <div class="code-label">Build a menu, search it, and look around one thing</div>
-<pre class="code"><code>import csv
 import tekmor
 
-items = [
-    {"id": row["id"], "name": row["name"], "text": row["description"]}
-    for row in csv.DictReader(open("catalog.csv"))
-]
 menu = tekmor.fit(items)
-
 screen = menu.screen("asparagus")
-for item in screen.results:       # the closest things
-    print(item.label)
-for heading in screen.menus:      # where the rest of what fits is kept
-    print(heading.label, len(heading.options))
 
-for group in menu.beside(screen.results[0].id):   # what to show next to one thing
-    print(group.label, [item.label for item in group.options])
+screen.results      # the closest things
+screen.menus        # the shelves to look on
+menu.beside("42")   # what's next to one of them
 
-menu.save("catalog.tekmor.json")</code></pre>
-      </div>
+# tell it what people do, and it learns
+menu.record(tekmor.Visit(context="asparagus", chosen=(), found="42"))
+draft = menu.retrain()
+draft.accept()</code></pre></div>
+      </section>
 
-      <div class="grid" style="--cols: 3;">
-        <div class="callout">
-          <span class="callout__title">With a language model, or without</span>
-          <p class="callout__text">
-            The code above uses no language model. It groups by meaning and names each group from
-            shared words, so you get headings like "Choy &amp; Celery." Give it a model and the celery
-            moves to "Stalks &amp; Shoots." Claude works, and so does a model on your own computer.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title" id="yours">Score your own menu</span>
-          <p class="callout__text">
-            List some searches and what each should find, and Tekmor
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md#try-it-and-score-it">scores any menu</a> on them: how
-            often the right thing comes first, and how often it's on the screen or one click away.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Or send in the simulated people</span>
-          <p class="callout__text">
-            Pass a language model and it plays shoppers who search, browse, and give up after two wrong
-            things. It's a good way to compare two menus
-            before anyone has to use them.
-          </p>
-        </div>
-      </div>
-    </article>
+      <section class="tm-end">
+        <p>
+          A <em>tekmor</em>, in Greek, is a fixed sign, something you steer by. It gets along well with <a href="/kindling.html">Kindling</a>, which learns what
+          people like, and the <a href="/embeddings.html">Embedding Playground</a> shows how a computer can tell that two words are close.
+        </p>
+        <p>
+          Python 3.11 or later, Apache 2.0 license, last changed <span data-stat="last-commit">2026-12-26</span>. It runs on your machine and collects nothing.
+          <a href="/tekmor/privacy/">Read the privacy page</a>.
+        </p>
+        <p>
+          The examples use grocery names from Google's public product taxonomy, table names from the Census Bureau's 2024 American
+          Community Survey, and book titles from Project Gutenberg. None of them endorses Tekmor.
+        </p>
+      </section>
 
-    <!-- ====================================================
-         DOCUMENTATION
-         ==================================================== -->
-    <article class="card card--section palette-rose">
-      <h2 class="card__title">Documentation</h2>
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Read more</span>
-          <p class="callout__text">
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/README.md">README</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md">Guide</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/examples/quickstart.py">Example</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md">How it works</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md">How it's tested</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/VERSIONS.md">Scores</a> ·
-            <a href="https://github.com/rhoekstr/tekmor/blob/main/CHANGELOG.md">Changelog</a>
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">License and data</span>
-          <p class="callout__text">
-            Tekmor is Apache 2.0. The examples use grocery names from Google's public product taxonomy,
-            table names from the Census Bureau's 2024 American Community Survey, and book titles from Project
-            Gutenberg. None of them endorses it.
-          </p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         RELATED PROJECT
-         ==================================================== -->
-    <article class="card card--section">
-      <h2 class="card__title">Also from Awry Labs</h2>
-      <p class="card__desc">
-        <a href="/kindling.html">Kindling</a> starts from the other end. It learns from what people did, and
-        Tekmor starts from what things are. They fit together: Kindling's scores can decide what Tekmor
-        shows first. If you want to see how a computer can tell that two words are
-        close in meaning, the <a href="/embeddings.html">Embedding Playground</a> lets you poke at it.
-      </p>
-    </article>
-
+    </div>
     <nav class="more" aria-label="Other projects">
       <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
