@@ -37,7 +37,7 @@ async def shoot(browser, name, width, height, sharpness):
     await page.wait_for_timeout(3500)
     await page.mouse.move(0, 0)
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
-    picture.save(OUT / f"{name}.webp", quality=84, method=6)
+    picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 
 

@@ -102,6 +102,8 @@
     .gv-exits li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.3rem 0; }
     .gv-exits i { font-style: normal; }
     .gv iframe { display: block; width: 100%; aspect-ratio: 975 / 672; border: 0; border-radius: 18px; background: #0c2238; }
+    .gv-county { display: none; border-radius: 18px; overflow: hidden; }
+    @media (max-width: 620px) { .gv-county { display: block; } .gv .gv-county + div { display: none; } } /* a picture on phones, because the live map is heavy */
     .gv-log { list-style: none; margin: 1.6rem 0 0; padding: 0; columns: 2; column-gap: 3rem; }
     .gv-log li { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline; break-inside: avoid; padding: 0.4rem 0; border-bottom: 1px solid #ffffff1c; font-size: 0.98rem; }
     .gv-log b { color: var(--yellow); font-variant-numeric: tabular-nums; } .gv-log time { color: var(--page-text-mute); font-size: 0.86rem; white-space: nowrap; }
@@ -187,7 +189,7 @@
           </p>
         </div>
         <a class="gv-play" href="/gravel/asheville/">
-          <img src="/gravel/asheville/preview.jpg" width="1280" height="800" loading="lazy" alt="The dense Asheville road grid with flooded roads in red along the rivers and stranded roads in yellow.">
+          <img src="/gravel/asheville/preview.webp" width="1000" height="625" loading="lazy" alt="The dense Asheville road grid with flooded roads in red along the rivers and stranded roads in yellow.">
           <span>See the flood, step by step</span>
         </a>
       </section>
@@ -205,6 +207,7 @@
 
       <section>
         <h2 class="gv-sign">Every county in America</h2>
+        <a class="gv-county" href="/assets/gravel-fragility-map.html"><img src="/assets/gravel-counties.webp" width="1000" height="690" loading="lazy" alt="A map of US counties from green, hard to cut off, to red, easy to cut off. The Plains are green. The Appalachians and New England are red."></a>
         <div><iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, all 3,221 counties" loading="lazy"></iframe></div>
         <p style="margin-top: 1rem;">
           How easily the roads in all 3,221 counties get cut off. Green has plenty of other ways around. Red doesn't.

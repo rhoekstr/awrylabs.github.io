@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Make each project's share picture, assets/og/<name>.jpg (1200x630), from the top of its own page. Run it again when a page's first screen changes.
 
+It also takes the still of the county map that gravel.html shows on phones, assets/gravel-counties.webp.
+
 Asteria's is a copy of https://asteria.awrylabs.com/share.png. capture-timbrel.py and capture-lumi.py make theirs. Stories use generate-page-og.py.
 Needs playwright and Pillow:
 
@@ -52,6 +54,15 @@ async def shoot(browser, base, name, path, part):
     await page.close()
 
 
+async def counties(browser, base):
+    page = await browser.new_page(viewport={"width": 390, "height": 269}, device_scale_factor=1000 / 390, color_scheme="dark")
+    await page.goto(f"{base}/assets/gravel-fragility-map.html")
+    await page.add_style_tag(content="html, body { background: #0c2238 !important }")
+    picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB").resize((1000, 690), Image.LANCZOS)
+    picture.save(ROOT / "assets/gravel-counties.webp", quality=70, method=6)
+    await page.close()
+
+
 async def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -59,6 +70,8 @@ async def main():
         browser = await p.chromium.launch()
         names = sys.argv[1:] or PAGES
         await asyncio.gather(*(shoot(browser, f"http://127.0.0.1:{server.server_port}", name, *PAGES[name]) for name in names))
+        if "gravel" in names:
+            await counties(browser, f"http://127.0.0.1:{server.server_port}")
         await browser.close()
 
 
