@@ -27,7 +27,7 @@ SHOTS = {  # name: window size, what to do first, and the part to keep as left, 
     "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
 }
-PLACES = ["xuexiang", "york"]  # the other places, each with a smaller picture and its sticker
+PLACES = ["xuexiang", "york", "woodstock"]  # the other places, each with a smaller picture and its sticker
 SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
 
 
