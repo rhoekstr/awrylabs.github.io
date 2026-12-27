@@ -17,7 +17,7 @@ OUT = Path(__file__).parent.parent / "assets" / "timbrel"
 DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&surf.size=0.3&surf.level=0.4"  # the same mix as the code on timbrel.html
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1324, 1.5), "desk-phone": (390, 660, 2)}
+SHOTS = {"desk": (1280, 1344, 1.5), "desk-phone": (390, 686, 2)}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -38,7 +38,7 @@ async def shoot(browser, name, width, height, sharpness):
     await page.mouse.move(0, 0)
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
     if name == "desk":
-        picture.resize((960, 993), Image.LANCZOS).save(OUT / "desk-960.webp", quality=74, method=6)  # for ordinary screens
+        picture.resize((960, 1008), Image.LANCZOS).save(OUT / "desk-960.webp", quality=74, method=6)  # for ordinary screens
     picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 74, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timbrel: rain and brown noise made from code · awryLabs</title>
-  <meta name="description" content="Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard." />
+  <meta name="description" content="Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Mix it in your browser, then keep the Python for what you heard." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: rain and brown noise made from code · awryLabs">
-  <meta property="og:description" content="Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard.">
+  <meta property="og:description" content="Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Mix it in your browser, then keep the Python for what you heard.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
           "@type": "SoftwareSourceCode",
           "name": "Timbrel",
           "url": "https://awrylabs.com/timbrel.html",
-          "description": "Rain, surf, wind, crickets and brown noise made from code, so the sound never loops. Mix it in your browser, then keep the Python for what you heard.",
+          "description": "Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Mix it in your browser, then keep the Python for what you heard.",
           "codeRepository": "https://github.com/rhoekstr/timbrel",
           "programmingLanguage": [
             "Rust",
@@ -162,14 +162,14 @@
         <h1>Sound, made <span>from scratch</span></h1>
         <p>
           Timbrel is a sound library you can play with in your browser. There's no recording in it. A recording has to start over, and once you've noticed the spot, good luck not noticing it again. Timbrel
-          makes rain, wind, surf, crickets and more out of code while you listen, so it never loops. Whatever you set, you can keep the code.
+          makes rain, wind, surf, crickets and more out of code while you listen, so it never repeats unless you ask it to. Whatever you set, you can keep the code.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
         <a class="ti-desk" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
           <picture>
-            <source media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.webp" width="780" height="1320">
-            <img src="assets/timbrel/desk.webp" srcset="assets/timbrel/desk-960.webp 960w, assets/timbrel/desk.webp 1920w" sizes="(max-width: 1080px) 88vw, 923px" width="1920" height="1986" alt="Timbrel's web page, built like the mixing desk of a punk studio: scratched panels in teal, red, yellow, purple and orange, covered in stickers. Four screens show the sound: a glowing line, bars, a colored history of the last ten seconds and a needle for each ear. Around them are Play and Stop, a switch, faders and small knobs for each sound, and the Python for what's playing.">
+            <source media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.webp" width="780" height="1372">
+            <img src="assets/timbrel/desk.webp" srcset="assets/timbrel/desk-960.webp 960w, assets/timbrel/desk.webp 1920w" sizes="(max-width: 1080px) 88vw, 923px" width="1920" height="2016" alt="Timbrel's web page, built like the mixing desk of a punk studio: scratched panels in teal, red, yellow, purple and orange, covered in stickers. Four screens show the sound: a glowing line, bars, a colored history of the last ten seconds and a needle for each ear. Around them are Play and Stop, a switch, faders and small knobs for each sound, and the Python for what's playing.">
           </picture>
         </a>
       </section>
@@ -238,6 +238,29 @@
         <p class="small" style="margin-top: 0.9rem;">Forty seconds of each.</p>
       </div></section>
 
+      <section class="ti-box" style="--paint: var(--teal)"><div class="ti-in">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:15;--c:2"></i><i style="--r:15;--c:5"></i></div>
+        <h2>The strings know four tunes</h2>
+        <p>
+          They can play one exactly as written, the same every time round. Or give them some slack, and the notes wander, the
+          timing slips, and it sounds more like somebody on a porch.
+        </p>
+        <div class="ti-strips">
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;strings.tune=0&amp;strings.tempo=96&amp;strings.melody=0&amp;strings.touch=0&amp;strings.timing=0&amp;strings.level=0.7" target="_blank" rel="noopener">
+            <span>As written <span class="ti-hear">Hear it</span></span>
+            <img src="assets/timbrel/written.svg" width="1080" height="160" loading="lazy" alt="A row of plucked notes, each a spike that fades. The second half is an exact copy of the first.">
+          </a>
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;strings.tune=0&amp;strings.tempo=96&amp;strings.melody=0.7&amp;strings.touch=0.7&amp;strings.timing=1&amp;strings.level=0.7" target="_blank" rel="noopener">
+            <span>With some slack <span class="ti-hear">Hear it</span></span>
+            <img src="assets/timbrel/loose.svg" width="1080" height="160" loading="lazy" alt="The same tune, but the notes differ in height from one time round to the next.">
+          </a>
+        </div>
+        <p class="small" style="margin-top: 0.9rem;">Ten seconds of each, so the tune comes round twice.</p>
+        <p style="margin-top: 0.9rem;">
+          If you miss tape, every sound but the plain tone has a Loop knob.
+        </p>
+      </div></section>
+
       <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
         <div class="ti-stick" aria-hidden="true"><i style="--r:3;--c:4"></i><i style="--r:7;--c:5"></i></div>
         <h2>Now put them somewhere</h2>
@@ -247,7 +270,7 @@
           the crickets off to the right, and wear headphones.
         </p>
         <p style="margin-top: 0.9rem;">
-          There's also white noise, wind, surf, a stream, a fire, a fan, a drone and wind chimes. Which means you can have <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes, or <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;drone.key=2&amp;chimes.pace=0.3&amp;chimes.echo=0.5" target="_blank" rel="noopener">chimes over a slow drone</a> without any neighbors.
+          There's also white noise, wind, surf, a stream, a fire, a fan, a drone and wind chimes. Which means you can have <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes, or <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;key=2&amp;drone.level=0.6&amp;chimes.pace=0.3&amp;chimes.size=0.2&amp;chimes.level=0.6&amp;chimes.echo=0.5" target="_blank" rel="noopener">chimes over a slow drone</a> without any neighbors. The drone, the chimes and the strings share one key, so they get along.
         </p>
       </div></section>
 

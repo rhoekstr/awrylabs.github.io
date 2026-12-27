@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Draw Timbrel's pictures from its real sound: assets/cards/timbrel.svg for the cards, and strips of rain, crickets and brown noise for its page.
+"""Draw Timbrel's pictures from its real sound: assets/cards/timbrel.svg for the cards, and strips of rain, crickets, brown noise and strings for its page.
 
 The card's trace is rain that builds from a drizzle to a downpour and eases off again, while the fader slides to match. Loud parts
 are pulled in a little so the drizzle still shows at card size. Each set of strips on the page is drawn to one true scale. The stickers are Timbrel's own,
 copied from its web page.
 
 Needs numpy and a built copy of Timbrel (./scripts/check.sh in its repository), at the version that is live. Run it again when a
-sound changes, and check the numbers on timbrel.html against rain.rs, crickets.rs and brown_noise.rs in crates/timbrel/src:
+sound changes, and check the numbers on timbrel.html against rain.rs, crickets.rs, brown_noise.rs and strings.rs in crates/timbrel/src:
 
     python3 scripts/generate-timbrel-art.py ../Timbrel
 """
@@ -31,6 +31,8 @@ STRIPS = [
     (1, 3, {name: f"rain(0, intensity={value}, distance=0.0, level=0.8)" for name, value in (("drizzle", 0.0), ("steady", 0.45), ("downpour", 1.0))}),
     (3, 6, {name: f"crickets(3, count=1, temperature={value}, level=0.8)" for name, value in (("cool", 10), ("hot", 30))}),
     (1, 40, {name: f"brown_noise(4, brightness=0.3, swell={value}, level=0.6)" for name, value in (("roar", 0), ("waves", 1))}),
+    # At this tempo a tune takes five seconds, so each strip shows it twice, once the first notes have rung out
+    (10, 10, {name: f"strings(12, tune=0, tempo=96, melody={melody}, touch={melody}, timing={timing}, level=0.7)" for name, melody, timing in (("written", 0, 0), ("loose", 0.7, 1))}),
 ]
 SCREEN, GREEN, TEAL, SOOT, CREAM, ORANGE = "#0b1a12", "#93ffae", "#13545d", "#15110e", "#f4ead2", "#f07a2e"
 
