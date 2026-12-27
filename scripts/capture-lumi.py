@@ -15,7 +15,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "lumi"
-SITE = "https://lumi.awrylabs.com/"
+SITE = "https://lumi.awrylabs.com/?place=inari&still"
 STILL = """let s = 7, now = 0, id = 0, q = new Map(); Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; performance.now = () => now;
 window.requestAnimationFrame = f => (q.set(++id, f), id); window.cancelAnimationFrame = i => q.delete(i);
 window.__step = n => { for (let i = 0; i < n; i++) { now += 33; const c = [...q.values()]; q.clear(); c.forEach(f => f(now)); } };"""
@@ -23,7 +23,7 @@ SNOWMAN = "{ const L = Lumi, V = L.view(), x = V.x + V.w * %s, a = L.mk(x, 330, 
 SHOTS = {  # name: window size, what to do first, and the part to keep as left, top, right, bottom from 0 to 1
     "village": ((1600, 900), SNOWMAN % ".44", (0, 0, 1, 1)),
     "village-phone": ((390, 780), SNOWMAN % ".42", (0, 0.2, 1, 1)),
-    "sleigh": ((1600, 900), "Lumi.fire('sleigh'); __step(350);", (0.27, 0.42, 0.79, 0.84)),
+    "sleigh": ((1600, 900), "Lumi.fire('sleigh'); __step(325);", (0.24, 0.42, 0.76, 0.84)),
     "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gravel: network graph fragility analysis · awryLabs</title>
-  <meta name="description" content="Gravel: C++/Python network graph fragility analysis. Built for roads, works on any network. See which roads fail in a flood, and who can no longer reach a hospital." />
+  <title>Gravel: road network fragility analysis in Python · awryLabs</title>
+  <meta name="description" content="Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/gravel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gravel: network graph fragility analysis · awryLabs">
-  <meta property="og:description" content="A C++/Python library for network graph fragility analysis. Built for roads, works on any network. See which roads fail in a flood, and who can no longer reach a hospital.">
+  <meta property="og:title" content="Gravel: road network fragility analysis in Python · awryLabs">
+  <meta property="og:description" content="Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.">
   <meta property="og:url" content="https://awrylabs.com/gravel.html">
-  <meta property="og:image" content="https://awrylabs.com/assets/og/gravel.png">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/gravel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Gravel: network graph fragility analysis · awryLabs">
+  <meta property="og:image:alt" content="Gravel: a green highway sign asks “When the roads close, who gets cut off?” above a map of mountain counties.">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -39,7 +39,7 @@
         "sameAs": ["https://github.com/rhoekstr/gravel", "https://pypi.org/project/gravel-fragility/"],
         "softwareVersion": "5.0.1",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "description": "A C++/Python library for network graph fragility analysis. Built-in OpenStreetMap support for road networks; the same engine operates on any directed weighted graph (electrical grids, telecom, water) for disaster and national-security planning.",
+        "description": "Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -49,7 +49,7 @@
           "logo": "https://awrylabs.com/assets/logo.png"
         },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "image": "https://awrylabs.com/assets/og/gravel.png"
+        "image": "https://awrylabs.com/assets/og/gravel.jpg"
       },
       {
         "@type": "BreadcrumbList",
@@ -137,7 +137,7 @@
       <section class="gv-hero">
         <div class="gv-sign">
           <h1>When the roads close, who gets cut off?</h1>
-          <p>Your map app finds the way there. Gravel asks what happens when that way is gone.</p>
+          <p>Your map app finds the way there. Gravel is a free Python and C++ library that finds who's stranded when that way is gone.</p>
         </div>
         <div class="gv-posts" aria-hidden="true"></div>
         <div class="gv-map">
@@ -156,7 +156,7 @@
           <code>pip install gravel-fragility</code>
           <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
-          <a href="/stories/the-question-routing-doesnt-ask/">The story</a>
+          <a href="/stories/the-question-routing-doesnt-ask/">The story: the question routing libraries don't ask</a>
         </div>
       </section>
 
@@ -171,19 +171,22 @@
           That's the map above: 236,000 people in eight mountain counties, if every mapped flood zone filled at once and the bridges
           stayed open. It isn't a forecast. It shows who's counting on a road that floods.
         </p>
+        <p>
+          Hurricane Helene cut off whole communities in these mountains. Watching that is part of why Gravel exists.
+        </p>
       </section>
 
       <section class="gv-two">
         <div>
-          <div class="gv-closed"><h2>Watch it come apart</h2></div>
+          <div class="gv-closed"><h2>Three percent of the roads</h2></div>
           <p>
-            Asheville in a severe flood. Red roads are blocked. Yellow ones are fine, and you still can't get out
-            on them. The water alone ends 70% of all trips, and then come the fallen trees.
+            Asheville in a simulated severe flood. The water closes about 3% of the roads, and that alone ends 70% of all trips. Storm debris
+            takes it to 93%. Red roads are blocked. Yellow ones are fine, and you still can't get out on them.
           </p>
         </div>
         <a class="gv-play" href="/gravel/asheville/">
           <img src="/gravel/asheville/preview.jpg" width="1280" height="800" loading="lazy" alt="The dense Asheville road grid with flooded roads in red along the rivers and stranded roads in yellow.">
-          <span>Play the flood</span>
+          <span>See the flood, step by step</span>
         </a>
       </section>
 
@@ -191,7 +194,7 @@
         <div class="gv-diamond"><h2>Bridge<br>may<br>flood</h2></div>
         <div>
           <p>
-            Or it may not, and that changes everything. In five simulated floods in central Asheville, about 80% of trips were
+            Or it may not, and that changes everything. In five simulated floods, milder than the one above, about 80% of trips in central Asheville were
             cut off when the bridges closed, and under half when they stayed open. Gravel lets you say
             which it is. The rest is realistic without being asked: a flood closes every road it crosses, in both directions.
           </p>
@@ -261,8 +264,8 @@
         <div>
           <h2 style="margin-bottom: 0.9rem;">Close a road yourself</h2>
           <p>
-            Pick a place, close a street, and see who's farther from a hospital. It's Python on top and C++ underneath, so
-            scoring a whole county takes a second or two. The
+            Which street would hurt most to lose? Close it and see who ends up farther from a hospital. Gravel finds the weak points in a road network, or
+            any other kind. It's Python on top and C++ underneath, so scoring a whole county takes a second or two. The
             <a href="https://github.com/rhoekstr/gravel/blob/main/docs/ACCESS_GUIDE.md" target="_blank" rel="noopener">guide</a>
             walks you through your own area.
           </p>

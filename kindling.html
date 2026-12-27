@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kindling: a hybrid recommender · awryLabs</title>
-  <meta name="description" content="Kindling is an open-source hybrid recommender for Python with a Rust core. Closed-form, no training loop, no GPU, and it sharpens as your data grows." />
+  <title>Kindling: a recommender system for Python · awryLabs</title>
+  <meta name="description" content="Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/kindling.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kindling: a hybrid recommender · awryLabs">
-  <meta property="og:description" content="An open-source hybrid recommender that catches fast and grows with your data. Closed-form, no training loop, no GPU. Python API over a Rust core.">
+  <meta property="og:title" content="Kindling: a recommender system for Python · awryLabs">
+  <meta property="og:description" content="Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks.">
   <meta property="og:url" content="https://awrylabs.com/kindling.html">
-  <meta property="og:image" content="https://awrylabs.com/assets/og/kindling.png">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/kindling.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kindling: a hybrid recommender · awryLabs">
+  <meta property="og:image:alt" content="Kindling: “It catches fast”, beside a grid of glowing dots with one on fire.">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -39,7 +39,7 @@
         "sameAs": ["https://github.com/rhoekstr/kindling", "https://pypi.org/project/kindling-rec/"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "softwareVersion": "1.0.4",
-        "description": "An open-source hybrid recommender system: a fused closed-form base (EASE / Wilson-normalized cooccurrence) plus auto-gated channels (trend, last-item, transitions, user-CF), with a Rust core for the numerics. No training loop, no GPU. Channels activate by the measured shape of the data at fit time.",
+        "description": "Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -49,7 +49,7 @@
           "logo": "https://awrylabs.com/assets/logo.png"
         },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "image": "https://awrylabs.com/assets/og/kindling.png"
+        "image": "https://awrylabs.com/assets/og/kindling.jpg"
       },
       {
         "@type": "BreadcrumbList",
@@ -149,14 +149,14 @@
         <div>
           <h1>It catches <em>fast</em></h1>
           <p>
-            Kindling is a recommender for Python. Give it a handful of clicks and it's already useful. Give it more
-            and it gets sharper. There's no training loop, no GPU, and nothing to tune.
+            Kindling is an open-source recommender system for Python. Show it who chose what, and it works out what each person will want next. Somebody
+            new needs only a handful of clicks. There's no training loop, no GPU, and nothing to tune.
           </p>
           <div class="ki-get">
             <code>pip install kindling-rec</code>
             <a href="https://github.com/rhoekstr/kindling" target="_blank" rel="noopener">GitHub</a>
             <a href="https://pypi.org/project/kindling-rec/" target="_blank" rel="noopener">PyPI</a>
-            <a href="/stories/the-problem-that-wouldnt-let-go/">The story</a>
+            <a href="/stories/the-problem-that-wouldnt-let-go/">The story: the problem that wouldn't let go</a>
           </div>
           <p class="ki-note">Free and open source. <span data-stat="version">v1.0.4</span></p>
         </div>
@@ -166,8 +166,8 @@
       <section>
         <h2>Watch it <em>grow</em></h2>
         <p>
-          From 1% of the history to all of it, on 11 real datasets. Kindling is the orange line with the dots. Early on, just
-          showing what's popular is hard to beat, and the chart doesn't hide that.
+          From 1% of the history to all of it, on 11 real datasets. Kindling is the orange line with the dots. Early on, just showing everyone what's popular beats it.
+          With all the data, Kindling finishes first on nine of the 11.
         </p>
         <div class="ki-chart">
       <div class="kg" id="kg">
@@ -184,7 +184,7 @@
         <svg id="kg-svg" viewBox="0 0 740 340" role="img" aria-label="Interactive growth-curve chart of recommendation accuracy versus amount of training history, per dataset."></svg>
         <div id="kg-legend" class="kg__legend" aria-label="Series, click to toggle"></div>
         <noscript>
-          <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md">RESULTS.md</a>.</p>
+          <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md</a>.</p>
         </noscript>
       </div>
       <script>
@@ -282,7 +282,7 @@
       <section class="ki-nums">
         <div><b>0.17 ms</b><p>to recommend, on MovieLens. The math runs in Rust.</p></div>
         <div><b>4 of 4</b><p>headline benchmarks where it's the strongest personalized model.</p></div>
-        <div><b>~10×</b><p>the best baseline on a grocery store's data, where people buy the same things again.</p></div>
+        <div><b>9×</b><p>the best baseline on a grocery store's data, where people buy the same things again.</p></div>
       </section>
 
       <section class="ki-code">

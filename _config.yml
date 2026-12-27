@@ -1,0 +1,2 @@
+# GitHub Pages runs this folder through Jekyll. These files are for working on the site, not for visitors.
+exclude: [CLAUDE.md, README.md, scripts, data]

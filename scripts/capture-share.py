@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Make each project's share picture, assets/og/<name>.jpg (1200x630), from the top of its own page. Run it again when a page's first screen changes.
+
+Asteria, Timbrel and Lumi have their own: see capture-asteria.py, capture-timbrel.py and capture-lumi.py. Stories use generate-page-og.py.
+Needs playwright and Pillow:
+
+    python3 scripts/capture-share.py            # all of them
+    python3 scripts/capture-share.py tyche wopr
+"""
+import asyncio
+import io
+import sys
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from PIL import Image
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).parent.parent
+PAGES = {  # name: (page, the part to fit into the picture)
+    "morass": ("morass/index.html", ".mo-hero"),
+    "gravel": ("gravel.html", ".gv > :first-child"),
+    "kindling": ("kindling.html", ".ki-hero"),
+    "tekmor": ("tekmor.html", ".tm-front"),
+    "thallo": ("thallo.html", ".th-hero"),
+    "wopr": ("wopr.html", ".wp-term"),
+    "tyche": ("tyche.html", ".ty-hero"),
+    "embeddings": ("embeddings.html", ".em > :first-child"),
+}
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+async def shoot(browser, base, name, path, part):
+    page = await browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2, reduced_motion="reduce")
+    await page.goto(f"{base}/{path}")
+    await page.evaluate("document.fonts.ready")
+    await page.add_style_tag(content=".top nav, .nav nav, .top a:not(:first-child) { visibility: hidden } html { scrollbar-width: none }")
+    # shrink the page until the first screen fits, but never enlarge it
+    await page.evaluate("""part => { const e = document.querySelector(part); let z = 1;
+      while (z > .5 && e.getBoundingClientRect().bottom > 612) { z -= .02; document.body.style.zoom = z; } }""", part)
+    await page.wait_for_timeout(500)
+    picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB").resize((1200, 630), Image.LANCZOS)
+    out = ROOT / "assets/og" / f"{name}.jpg"
+    picture.save(out, quality=86, optimize=True, progressive=True)
+    print(f"  {out.name} {out.stat().st_size / 1024:.0f} KB")
+    await page.close()
+
+
+async def main():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        names = sys.argv[1:] or PAGES
+        await asyncio.gather(*(shoot(browser, f"http://127.0.0.1:{server.server_port}", name, *PAGES[name]) for name in names))
+        await browser.close()
+
+
+asyncio.run(main())

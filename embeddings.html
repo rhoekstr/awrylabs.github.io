@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Embedding Playground: word vector math · awryLabs</title>
-  <meta name="description" content="Meaning is geometry: measure word distances, do analogy math (king − man + woman ≈ queen), and see bias, live in your browser on real GloVe embeddings." />
+  <title>Embedding Playground: explore word embeddings · awryLabs</title>
+  <meta name="description" content="Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/embeddings.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Embedding Playground: word vector math · awryLabs">
-  <meta property="og:description" content="Words have positions. Measure their distances, do arithmetic on meaning (king − man + woman ≈ queen), walk a word's neighborhood, and watch a word's competing senses fight over a single vector. Live in your browser on real GloVe embeddings.">
+  <meta property="og:title" content="Embedding Playground: explore word embeddings · awryLabs">
+  <meta property="og:description" content="Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.">
   <meta property="og:url" content="https://awrylabs.com/embeddings.html">
-  <meta property="og:image" content="https://awrylabs.com/assets/og/embeddings.png">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/embeddings.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Embedding Playground: word vector math · awryLabs">
+  <meta property="og:image:alt" content="Embedding Playground: “Meaning has a map”, on graph paper.">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -33,9 +33,9 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
-        "codeRepository": "https://github.com/rhoekstr/embedding-playground",
+        "sameAs": ["https://embeddings.awrylabs.com/", "https://github.com/rhoekstr/embedding-playground"],
         "installUrl": "https://embeddings.awrylabs.com/",
-        "description": "An interactive demonstration that meaning is geometry: measure the distance between words, do arithmetic on meaning (king − man + woman ≈ queen), walk a word's neighborhood, and watch a polysemous word's senses compete over one vector, live in your browser on real GloVe word embeddings.",
+        "description": "Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -45,7 +45,7 @@
           "logo": "https://awrylabs.com/assets/logo.png"
         },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "image": "https://awrylabs.com/assets/og/embeddings.png"
+        "image": "https://awrylabs.com/assets/og/embeddings.jpg"
       },
       {
         "@type": "BreadcrumbList",
@@ -96,16 +96,16 @@
       <section class="em-sheet em-hero">
         <h1>Meaning has a map</h1>
         <p>
-          A language model doesn't look words up. It puts them in a space, where words that are used alike sit close together. The Embedding
+          A language model doesn't look words up. It gives each one a place in a space, called a word embedding, so words that are used alike sit close together. The Embedding
           Playground lets you walk around in it.
         </p>
-        <a class="em-go" href="https://embeddings.awrylabs.com">Open the playground</a>
+        <a class="em-go" href="https://embeddings.awrylabs.com" target="_blank" rel="noopener">Open the playground</a>
         <p class="small">Free, in your browser. Best on a big screen.</p>
       </section>
 
       <section>
         <div class="em-sheet em-math">
-          <p class="em-sum">king <span>−</span> man <span>+</span> woman <span>=</span> queen</p>
+          <p class="em-sum">king <span>−</span> man <span>+</span> woman <span>≈</span> queen</p>
           <svg class="em-fig" viewBox="48 62 560 220" role="img"
            aria-label="Four words plotted as points forming a parallelogram: man and woman along the bottom, king and queen above them. The vector from man to king equals the vector from woman to queen, illustrating king minus man plus woman approximately equals queen.">
         <defs>
@@ -152,7 +152,7 @@
       <section class="em-two">
         <div>
           <h2>How close are these?</h2>
-          <p>Pick some words and see. The darker the square, the closer the pair. Paris is close to France, and Tokyo is even closer to Japan.</p>
+          <p>Pick some words and see. The darker the square, the closer the pair. That's called cosine similarity. Paris is close to France, and Tokyo is even closer to Japan.</p>
         </div>
         <img src="/assets/embeddings/grid.webp" width="1364" height="1270" loading="lazy" alt="A grid comparing France, Paris, Japan, Tokyo, Germany, Berlin, Italy and Rome. Each country's darkest square is its own capital: Paris and France score 0.66, Tokyo and Japan 0.68, Berlin and Germany 0.65, Rome and Italy 0.59.">
       </section>
@@ -191,7 +191,7 @@
         <h2>It tells you when it's fudging</h2>
         <p>
           The real space has 300 dimensions and your screen has two, so every map here is a little wrong. The tool says so, and shows the real
-          numbers next to the picture. It also shows how people's bias ends up in the words. <a href="/stories/meaning-is-geometry/">The story behind it</a>.
+          numbers next to the picture. It also shows how people's bias ends up in the words. <a href="/stories/meaning-is-geometry/">The story behind it: meaning is geometry</a>.
         </p>
       </section>
 
@@ -200,8 +200,8 @@
           There are 755 words to play with, picked from GloVe's 400,000. Everything runs in your browser and nothing is sent anywhere. <a href="/embeddings/privacy/">Read the privacy page</a>.
         </p>
         <p>
-          Teaching with it? There's <a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">one file</a> you can download and open with no
-          internet at all. The code is <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>.
+          Teaching with it? There's <a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">one file you can download</a> and open with no
+          internet at all. <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">The code is on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>.
         </p>
         <details>
           <summary>Put it in your own page</summary>
