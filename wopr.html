@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#050a06">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: Global Thermonuclear War and 4 board games · awryLabs">
   <meta property="og:description" content="Play Global Thermonuclear War on a 1983 globe, plus Tic-Tac-Toe, Connect Four, Dots &amp; Boxes and Go. Free in your browser, inspired by the film WarGames.">
@@ -59,8 +59,9 @@
   }
   </script>
   <style>
-    :root { color-scheme: dark; --page-bg: #050a06; --page-text: #8dfca4; --page-text-mute: #55b86c; --page-border: #00aa3066; --page-rule: #00aa3040; --ink-mix: #fff; }
+    :root { color-scheme: dark; --page-bg: #050a06; --page-text: #8dfca4; --page-text-mute: #7fdc96; --page-border: #00aa3066; --page-rule: #00aa3040; --ink-mix: #fff; }
     .wp { --hot: #00ff41; display: flex; flex-direction: column; gap: 5.5rem; font-family: "Courier New", Courier, ui-monospace, monospace; }
+    .wp p, .wp-games, .wp figcaption { -webkit-text-stroke: 0.35px currentColor; }
     .wp p { font-size: 1.08rem; line-height: 1.6; margin: 0; max-width: 38rem; }
     .wp a { color: var(--hot); }
     .wp h1, .wp h2 { color: var(--hot); text-shadow: 0 0 14px #00ff4166; text-transform: uppercase; margin: 0; line-height: 1.1; }
@@ -91,6 +92,7 @@
       .wp-bars div { grid-template-columns: 5rem 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { .wp-cur { animation: none; } }
+    @media print { .wp-term::after { display: none; } }
   </style>
 </head>
 <body>
@@ -117,7 +119,7 @@
           <li><b>Global Thermonuclear War</b><i aria-hidden="true"></i><span>1983</span></li>
         </ol>
         <a class="wp-go" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">Play a game</a>
-        <p class="small">Five free turn-based strategy games in your browser, on any screen. No accounts and no tracking.</p>
+        <p class="small">Five free turn-based strategy games in your browser, on any screen. No accounts and no tracking. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section>
@@ -172,17 +174,34 @@
         <div>
           <h2>A strange game</h2>
           <p>
-            Every launch pulls DEFCON down toward 1. Every quiet round lets it climb. Get back to 5 with nobody firing, and
-            the war is over with all 20 cities still there.
+            Every round with a launch pulls DEFCON down toward 1. Every quiet round lets it climb. Get back to 5 and the war is over. If
+            nobody ever fired, all 20 cities are still there.
           </p>
           <p><a href="/stories/the-only-winning-move/">The story behind it: the only winning move</a></p>
         </div>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Web app in React</p>
+        <dl>
+          <div><dt>Runs in</dt><dd>Any current browser</dd></div>
+          <div><dt>Built with</dt><dd>React 18 and Vite</dd></div>
+          <div><dt>Opponents</dt><dd>Ordinary code in your browser, no AI service</dd></div>
+          <div><dt>Saves</dt><dd>Nothing</dd></div>
+          <div><dt>Code</dt><dd>Open to read, no license for reuse</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-26</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">Play</a>
+          <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/rhoekstr/wopr/blob/main/REFERENCE.md" target="_blank" rel="noopener">Reference</a>
+        </p>
+      </section>
+
       <section class="wp-end">
         <p>
-          <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">The code is open to read on GitHub</a>, last changed
-          <span data-stat="last-commit">2026-12-26</span>. It's React, and everything on the screen is drawn from scratch, globe included. The coastlines come from
+          Everything on the screen is drawn from scratch, globe included. The coastlines come from
           Natural Earth, which is public domain.
         </p>
         <p>The four board games also work from a keyboard and with a screen reader. Nothing you do is saved or sent. <a href="/wopr/privacy/">Read the privacy page</a>.</p>

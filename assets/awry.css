@@ -16,8 +16,6 @@
   --page-rule:      rgba(0, 0, 0, 0.08);
 
   /* Shared semantic colors */
-  --color-success:  #2E7D32;
-  --color-warning:  #F9A825;
   --color-danger:   #C62828;
 
   /* Coloured text is its accent mixed toward this, so small labels stay readable. */
@@ -33,9 +31,7 @@
     --page-text-mute: #9a9a9a;
     --page-border:    rgba(255, 255, 255, 0.12);
     --page-rule:      rgba(255, 255, 255, 0.07);
-    --color-success:  #4CAF50;
-    --color-warning:  #FFD54F;
-    --color-danger:   #EF5350;
+        --color-danger:   #EF5350;
     --ink-mix:  #fff;
     --ink-keep: 52%;
     --button-keep: 58%;
@@ -53,12 +49,6 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
-}
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
 a { color: inherit; }
@@ -89,8 +79,7 @@ p { text-wrap: pretty; }
    THEME TOKENS — per data-theme
    ============================================================ */
 
-[data-theme="published"],
-[data-theme="established"] {
+[data-theme="published"] {
   --card-bg:          #E6F1FB;
   --card-surface:     #D4E8F9;
   --card-border:      #85B7EB;
@@ -133,8 +122,7 @@ p { text-wrap: pretty; }
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-theme="published"],
-  [data-theme="established"] {
+  [data-theme="published"] {
     --card-bg:          #0A2C4A;
     --card-surface:     #0C3454;
     --card-border:      #3F7BB3;
@@ -204,20 +192,6 @@ p { text-wrap: pretty; }
   --card-status-bg:   #E9D9BB;
   --card-status-text: #6E4A2C;
   --card-status-dot:  #B5532A;
-}
-
-.palette-rose {
-  --card-bg:          #FDEDED;
-  --card-surface:     #FAD4D4;
-  --card-border:      #DC8B8B;
-  --card-pill:        #F4BCBC;
-  --card-accent:      #B84545;
-  --card-text:        #7A2020;
-  --card-text-strong: #4A0D0D;
-  --card-border-style: solid;
-  --card-status-bg:   #FAD4D4;
-  --card-status-text: #7A2020;
-  --card-status-dot:  #B84545;
 }
 
 .palette-teal {
@@ -404,59 +378,6 @@ p { text-wrap: pretty; }
   --card-status-dot:  #00ff41;
 }
 
-/* ============================================================
-   TINT CLASSES — translucent accent overrides for kpi/callout/obj
-   that respect light/dark mode. Apply to a single child element
-   inside any palette to give it its own accent without breaking
-   contrast in either mode.
-   ============================================================ */
-
-.tint-amber {
-  --card-accent:      #B8862B;
-  --card-surface:     rgba(184, 134, 43, 0.16);
-  --card-pill:        rgba(184, 134, 43, 0.28);
-}
-.tint-rose {
-  --card-accent:      #B84545;
-  --card-surface:     rgba(184, 69, 69, 0.16);
-  --card-pill:        rgba(184, 69, 69, 0.26);
-}
-.tint-teal {
-  --card-accent:      #0E8A80;
-  --card-surface:     rgba(14, 138, 128, 0.16);
-  --card-pill:        rgba(14, 138, 128, 0.26);
-}
-.tint-violet {
-  --card-accent:      #6B46C1;
-  --card-surface:     rgba(107, 70, 193, 0.16);
-  --card-pill:        rgba(107, 70, 193, 0.26);
-}
-.tint-green {
-  --card-accent:      #1E9E70;
-  --card-surface:     rgba(30, 158, 112, 0.16);
-  --card-pill:        rgba(30, 158, 112, 0.26);
-}
-.tint-success {
-  --card-accent:      var(--color-success);
-  --card-surface:     rgba(46, 125, 50, 0.14);
-  --card-pill:        rgba(46, 125, 50, 0.22);
-}
-.tint-danger {
-  --card-accent:      var(--color-danger);
-  --card-surface:     rgba(198, 40, 40, 0.14);
-  --card-pill:        rgba(198, 40, 40, 0.22);
-}
-
-[class*="tint-"] { --card-text-strong: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix)); }
-
-@media (prefers-color-scheme: dark) {
-  .tint-amber  { --card-accent: #E0B35C; }
-  .tint-rose   { --card-accent: #E07070; }
-  .tint-teal   { --card-accent: #4FB8AC; }
-  .tint-violet { --card-accent: #9E80E8; }
-  .tint-green  { --card-accent: #4FBE9A; }
-}
-
 @media (prefers-color-scheme: dark) {
   .palette-amber {
     --card-bg:          #2B1F0B;
@@ -481,18 +402,6 @@ p { text-wrap: pretty; }
     --card-status-bg:   #31281A;
     --card-status-text: #D7C7A8;
     --card-status-dot:  #D08A5E;
-  }
-  .palette-rose {
-    --card-bg:          #2B0F0F;
-    --card-surface:     #3A1515;
-    --card-border:      #7A3030;
-    --card-pill:        #4D1A1A;
-    --card-accent:      #E07070;
-    --card-text:        #E5B5B5;
-    --card-text-strong: #F4D0D0;
-    --card-status-bg:   #3A1515;
-    --card-status-text: #E5B5B5;
-    --card-status-dot:  #E07070;
   }
   .palette-teal {
     --card-bg:          #08302B;
@@ -538,6 +447,7 @@ p { text-wrap: pretty; }
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   padding: 1.75rem 2rem 0;
@@ -581,7 +491,7 @@ p { text-wrap: pretty; }
   white-space: nowrap;
 }
 
-.nav-links { display: flex; gap: 1.25rem; margin-left: auto; padding-left: 0.5rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; padding-left: 0.5rem; }
 .nav-links a { font-size: 0.92rem; color: var(--page-text-mute); text-decoration: none; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--page-text); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -612,6 +522,22 @@ p { text-wrap: pretty; }
 
 .footer a { color: var(--page-text-mute); text-decoration: none; }
 .footer a:hover { color: var(--page-text); }
+
+/* ============================================================
+   TECH SPECS: the technical card near the end of every project page. It takes its colors from the page.
+   ============================================================ */
+.specs { width: 100%; text-align: left; padding: clamp(1.25rem, 3.5vw, 2rem); background: color-mix(in srgb, var(--page-text) 7%, var(--page-bg)); border: 1px solid var(--page-border); border-radius: 16px; color: var(--page-text); font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; scroll-margin-top: 1.5rem; }
+.specs .specs__title { margin: 0; font: 600 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--page-text-mute); text-align: left; }
+.specs .specs__what { margin: 0.35rem 0 0; font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 700; line-height: 1.3; max-width: none; color: inherit; font-family: inherit; text-align: left; }
+.specs .specs__install { margin: 1rem 0 0; padding: 0.75rem 1rem; overflow-x: auto; border-radius: 8px; background: color-mix(in srgb, var(--page-text) 9%, var(--page-bg)); color: inherit; font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-mask: none; mask: none; }
+.specs dl { text-align: left; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: 1rem 2rem; margin: 1.4rem 0 0; }
+.specs dt { font-size: 0.85rem; color: var(--page-text-mute); }
+.specs dd { margin: 0; font-size: 1rem; }
+.specs dd code { padding: 0; background: none; color: inherit; font-size: 0.9em; }
+.specs a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.specs .specs__links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 1.3rem 0 0; font: inherit; max-width: none; }
+.specs__links a { padding: 0.35rem 0; }
+@media (max-width: 560px) { .specs dl { gap: 0.55rem; } .specs dl > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; } }
 
 /* ============================================================
    PAGE HERO (landing)
@@ -652,10 +578,12 @@ p { text-wrap: pretty; }
 .latest__all { font-size: 0.9rem; font-weight: 600; width: fit-content; text-underline-offset: 3px; }
 
 /* The other projects, at the foot of each project page. */
-.more__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.more__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem 0.4rem; margin-top: 0.75rem; }
 .more__list a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; font-size: 0.82rem; line-height: 1.3; color: var(--page-text-mute); text-decoration: none; }
 .more__list a:hover { color: var(--page-text); text-decoration: underline; text-underline-offset: 3px; }
-.more__list img { border-radius: 14px; }
+.more__list img { border-radius: 14px; max-width: 100%; height: auto; }
+@media (min-width: 900px) { .more__list { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .more__list a { font-size: 0.72rem; } }
 
 .section-label {
   font-size: 0.65rem;
@@ -728,9 +656,6 @@ p { text-wrap: pretty; }
   letter-spacing: -0.015em;
 }
 
-.card__title a { color: inherit; text-decoration: none; }
-.card__title a:hover { text-decoration: underline; }
-
 .card__desc {
   font-size: 0.92rem;
   color: var(--card-text);
@@ -750,12 +675,8 @@ p { text-wrap: pretty; }
   opacity: 0.92;
 }
 
-/* Project page introduction: words on the left, the project's picture on the right. */
-.hero-row { display: flex; align-items: center; gap: 2rem; }
-.hero-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
-.hero-row picture, .card__row picture { display: contents; }
-.hero-row source, .card__row source { display: none; }
-.hero-row__art { flex: none; width: 200px; height: 200px; border-radius: 42px; }
+.card__row picture { display: contents; }
+.card__row source { display: none; }
 
 /* Tags on the left, project picture on the right, footer below both. */
 .card__row {
@@ -850,8 +771,6 @@ p { text-wrap: pretty; }
   color: var(--card-text);
 }
 
-.callout a { color: var(--card-text-strong); font-weight: 600; text-decoration: underline; }
-
 /* ============================================================
    GRID
    ============================================================ */
@@ -925,49 +844,6 @@ p { text-wrap: pretty; }
 }
 
 /* ============================================================
-   KPI
-   ============================================================ */
-
-.kpi-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 0.85rem;
-}
-
-.kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.85rem 1rem;
-  background: var(--card-surface);
-  border-radius: 8px;
-}
-
-.kpi__value {
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: var(--card-text-strong);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.kpi__label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix));
-}
-
-.kpi__caption {
-  font-size: 0.78rem;
-  color: var(--card-text);
-  opacity: 0.95;
-  line-height: 1.45;
-}
-
-/* ============================================================
    ALERT
    ============================================================ */
 
@@ -985,8 +861,6 @@ p { text-wrap: pretty; }
 }
 
 .alert--info    { border-left-color: #378ADD; background: rgba(55, 138, 221, 0.08); }
-.alert--success { border-left-color: var(--color-success); background: rgba(46, 125, 50, 0.08); }
-.alert--warning { border-left-color: var(--color-warning); background: rgba(249, 168, 37, 0.1); }
 
 /* ============================================================
    PROSE (privacy / policy pages)
@@ -1092,108 +966,7 @@ code {
   border-radius: 3px;
   overflow-wrap: anywhere;
 }
-
-pre.code {
-  display: block;
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  padding: 0.85rem 1rem;
-  background: var(--card-surface);
-  border-radius: 6px;
-  overflow-x: auto;
-  color: var(--card-text-strong);
-  border: 1px solid var(--card-border);
-}
-
-pre.code code {
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  overflow-wrap: normal;
-  color: inherit;
-  border-radius: 0;
-}
-
-.code-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--card-accent) var(--ink-keep), var(--ink-mix));
-  margin-bottom: 0.3rem;
-}
-
-/* ============================================================
-   DATA TABLE
-   ============================================================ */
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-  background: var(--card-surface);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.table thead th {
-  background: var(--card-pill);
-  text-align: left;
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--card-text-strong);
-  padding: 0.65rem 0.9rem;
-  border-bottom: 2px solid var(--card-accent);
-  white-space: nowrap;
-}
-
-.table tbody td {
-  padding: 0.55rem 0.9rem;
-  border-bottom: 1px solid var(--card-border);
-  color: var(--card-text);
-  vertical-align: middle;
-  line-height: 1.45;
-}
-
-.table tbody tr:last-child td { border-bottom: none; }
-
-.table tbody tr:nth-child(even) td {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-@media (prefers-color-scheme: dark) {
-  .table tbody tr:nth-child(even) td {
-    background: rgba(255, 255, 255, 0.03);
-  }
-}
-
-.table tbody tr.table__row--emphasis td {
-  background: var(--card-pill);
-  color: var(--card-text-strong);
-  font-weight: 600;
-}
-
-.table td.num,
-.table th.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.table code { overflow-wrap: normal; }
-.table td strong { color: var(--card-text-strong); font-weight: 600; }
-
-.table caption {
-  caption-side: bottom;
-  padding: 0.6rem 0.9rem 0;
-  font-size: 0.78rem;
-  color: var(--card-text);
-  opacity: 0.95;
-  text-align: left;
-  font-style: italic;
-}
+pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
 
 /* ============================================================
    REPO / ACTION LINK
@@ -1216,13 +989,6 @@ pre.code code {
 }
 
 .repo-link:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-.repo-link__icon {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
-  flex-shrink: 0;
-}
 
 /* ============================================================
    CHIP — tiny verdict/stance label, used in prose
@@ -1283,69 +1049,6 @@ pre.code code {
 }
 
 /* ============================================================
-   BADGES (license, version chips in hero)
-   ============================================================ */
-
-.badges {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 0.22rem 0.5rem;
-  border-radius: 4px;
-  background: var(--card-pill);
-  color: var(--card-text-strong);
-  letter-spacing: 0.02em;
-}
-
-/* ============================================================
-   HORIZONTAL BAR ROW (for ranked-list visuals)
-   ============================================================ */
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 140px 1fr 70px;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.88rem;
-  padding: 0.35rem 0;
-}
-
-.bar-row + .bar-row { border-top: 1px solid var(--card-border); }
-
-.bar-row__label {
-  color: var(--card-text-strong);
-  font-weight: 500;
-}
-
-.bar-row__track {
-  height: 10px;
-  background: var(--card-pill);
-  border-radius: 5px;
-  overflow: hidden;
-  position: relative;
-}
-
-.bar-row__fill {
-  height: 100%;
-  background: var(--card-accent);
-  width: calc(var(--bar-value, 0) * 1%);
-  border-radius: 5px;
-}
-
-.bar-row__value {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--card-text-strong);
-  font-weight: 600;
-}
-
-/* ============================================================
    RESPONSIVE
    ============================================================ */
 
@@ -1361,14 +1064,9 @@ pre.code code {
   .footer { padding: 1.25rem 1.25rem; }
   .grid { grid-template-columns: 1fr; }
   .latest { grid-column: auto; padding: 1.25rem 0.25rem; }
-  .hero-row { flex-direction: column-reverse; align-items: flex-start; gap: 1.1rem; }
-  .hero-row__art { width: 112px; height: 112px; border-radius: 24px; }
   .nav { gap: 0.55rem; }
   .nav-links { gap: 0.9rem; }
   .nav:has(.nav-crumb) :is(.nav-current, .nav-crumb + .nav-sep) { display: none; }  /* long story titles */
   .card--large { padding: 1.25rem 1.25rem; }
-  .bar-row { grid-template-columns: 110px 1fr 56px; gap: 0.5rem; font-size: 0.82rem; }
-  .table { font-size: 0.82rem; display: block; overflow-x: auto; }
   .main div { min-width: 0; }
-  pre.code { font-size: 0.76rem; padding: 0.7rem 0.85rem; }
 }

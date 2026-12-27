@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1a0a06">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kindling: a recommender system for Python · awryLabs">
   <meta property="og:description" content="Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks.">
@@ -64,7 +64,7 @@
   <style>
     :root { color-scheme: dark; --page-bg: #1a0a06; --page-text: #fff1e4; --page-text-mute: #dcb9a4; --page-border: #ffffff2b; --page-rule: #ffffff1c; --ink-mix: #fff; }
     body { background: radial-gradient(90rem 46rem at 78% 8rem, #8e130f 0, #450d08 45%, transparent 75%) no-repeat, var(--page-bg); }
-    .ki { --fire: #ff7a1a; --gold: #ffc445; --dim: #f3d3bf; display: flex; flex-direction: column; gap: 6rem; }
+    .ki { --gold: #ffc445; --dim: #f3d3bf; display: flex; flex-direction: column; gap: 6rem; }
     .ki h1, .ki h2 { font-weight: 850; letter-spacing: -0.04em; line-height: 0.98; margin: 0; }
     .ki h1 { font-size: clamp(3.4rem, 10vw, 6.6rem); margin-bottom: 1.4rem; }
     .ki h2 { font-size: clamp(2.1rem, 5.6vw, 3.5rem); margin-bottom: 1rem; }
@@ -73,13 +73,13 @@
     .ki p a { color: #fff; font-weight: 600; }
     .ki-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2.5rem; }
     .ki-hero img { display: block; width: 100%; height: auto; border-radius: 40px; box-shadow: 0 0 90px #ff5a1f66; }
-    .ki-get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.8rem; }
-    .ki-get code { background: var(--gold); color: #3a0c05; border-radius: 12px; padding: 0.85rem 1.3rem; font-size: 1.05rem; font-weight: 700; }
-    .ki-get a { color: #fff; font-weight: 600; padding: 0.6rem 0.3rem; }
+    .ki-get { margin-top: 1.8rem; }
+    .ki-get code { display: table; margin-bottom: 0.5rem; white-space: nowrap; background: var(--gold); color: #3a0c05; border-radius: 12px; padding: 0.85rem 1.3rem; font-size: clamp(0.85rem, 4.2vw, 1.05rem); font-weight: 700; }
+    .ki-get a { display: inline-block; color: #fff; font-weight: 600; padding: 0.6rem 0; margin-right: 1.2rem; }
     .ki .ki-note { font-size: 0.92rem; margin-top: 1.1rem; }
     .ki-chart { --card-border: #a5583c; --card-text: #f3d3bf; --card-text-strong: #fff; --card-pill: #4a1710; --card-bg: #250e08; background: #250e08; border: 1px solid #6b2a1a; border-radius: 24px; padding: 1.6rem; margin-top: 1.8rem; }
     .ki-matches { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-    .ki-matches li { display: grid; justify-items: center; text-align: center; gap: 0.15rem; }
+    .ki-matches li { display: grid; align-content: start; justify-items: center; text-align: center; gap: 0.15rem; }
     .ki-matches b { font-size: 1.15rem; margin-top: 0.9rem; }
     .ki-matches li > span:last-child { color: var(--dim); font-size: 0.98rem; line-height: 1.4; }
     .ki-match { display: grid; justify-items: center; }
@@ -93,13 +93,16 @@
     .ki-code { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem; align-items: center; }
     .ki pre { min-width: 0; background: #0f0503; color: #ffe3c9; border: 1px solid #6b2a1a; border-radius: 18px; padding: 1.4rem 1.5rem; margin: 0; overflow-x: auto; font-size: 0.92rem; line-height: 1.65; }
     .ki-code > * { min-width: 0; }
-    .ki pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .ki-end > * { min-width: 0; }
     .ki-end { border-top: 1px solid #ffffff2b; padding-top: 2.2rem; display: grid; gap: 0.9rem; }
     .ki-end p, .ki-end summary { font-size: 0.98rem; color: var(--dim); max-width: 46rem; }
     .ki-end summary { cursor: pointer; font-weight: 600; } .ki-end pre { margin-top: 0.8rem; font-size: 0.82rem; }
     @media (max-width: 820px) {
       .ki { gap: 4.4rem; }
-      .ki-hero, .ki-code { grid-template-columns: minmax(0, 1fr); }
+      .ki-code { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .ki-hero { grid-template-columns: minmax(0, 1fr); }
       .ki-hero picture { max-width: 24rem; }
       .ki-chart { padding: 1rem; border-radius: 18px; }
       .ki-nums { grid-template-columns: 1fr; gap: 1.8rem; }
@@ -129,8 +132,10 @@
     #kg .kg-dot circle { stroke:var(--card-bg, var(--page-bg)); stroke-width:1; }
     #kg .kg-txt { fill:var(--card-text); font:600 11px -apple-system,system-ui,sans-serif; }
     #kg .kg-cap { fill:var(--card-text); opacity:0.6; font:700 10px -apple-system,system-ui,sans-serif; letter-spacing:0.12em; }
-    @media (max-width: 600px) { #kg .kg-txt, #kg .kg-cap { font-size: 22px; } }
+    #kg .kg__btn { padding: 0.6rem 0.9rem; } #kg select { padding: 0.55rem 0.5rem; } #kg .kg__leg { padding: 0.5rem 0; } #kg .kg__legend { gap: 0 0.9rem; }
+    @media (forced-colors: active) { #kg .kg-txt, #kg .kg-cap { fill: CanvasText; } #kg .kg__sw { forced-color-adjust: none; } #kg .kg__btn.is-on { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
   </style>
+  <noscript><style>.kg__controls, #kg-svg { display: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -158,7 +163,7 @@
             <a href="https://pypi.org/project/kindling-rec/" target="_blank" rel="noopener">PyPI</a>
             <a href="/stories/the-problem-that-wouldnt-let-go/">The story: the problem that wouldn't let go</a>
           </div>
-          <p class="ki-note">Free and open source. <span data-stat="version">v1.0.4</span></p>
+          <p class="ki-note">Free and open source. <span data-stat="version">v1.0.4</span>. <a href="#specs">Tech specs</a></p>
         </div>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/kindling-still.svg"><img src="/assets/cards/kindling.svg" alt="A grid of people and the things they like. Heat spreads from your row to people like you, then to one thing you haven't tried, which catches fire and lights the rest." width="420" height="420" style="view-transition-name: art-kindling"></picture>
       </section>
@@ -176,13 +181,13 @@
             <select id="kg-dataset" aria-label="Dataset"></select>
           </label>
           <div class="kg__metric" role="group" aria-label="Metric">
-            <button type="button" class="kg__btn is-on" data-metric="1">NDCG@10</button>
-            <button type="button" class="kg__btn" data-metric="2">Recall@10</button>
+            <button type="button" class="kg__btn is-on" data-metric="1" aria-pressed="true">NDCG@10</button>
+            <button type="button" class="kg__btn" data-metric="2" aria-pressed="false">Recall@10</button>
           </div>
           <span id="kg-meta" class="kg__meta"></span>
         </div>
         <svg id="kg-svg" viewBox="0 0 740 340" role="img" aria-label="Interactive growth-curve chart of recommendation accuracy versus amount of training history, per dataset."></svg>
-        <div id="kg-legend" class="kg__legend" aria-label="Series, click to toggle"></div>
+        <div id="kg-legend" class="kg__legend" role="group" aria-label="Lines on the chart"></div>
         <noscript>
           <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md</a>.</p>
         </noscript>
@@ -198,7 +203,10 @@
             leg = document.getElementById("kg-legend"),
             meta = document.getElementById("kg-meta");
         if(!sel) return;
-        var L=64,R=712,T=24,B=276,W=R-L,H=B-T,LXMIN=-2,LXMAX=0;
+        var L,R,T=24,B,W,H,LXMIN=-2,LXMAX=0;
+        var phone=matchMedia("(max-width: 600px)");
+        function size(){ var p=phone.matches; L=p?42:64; R=p?302:712; B=p?204:276; W=R-L; H=B-T; svg.setAttribute("viewBox",p?"0 0 320 246":"0 0 740 340"); }
+        size(); phone.addEventListener("change",function(){ size(); render(); });
         var metric=1, hidden={};
         Object.keys(DATA).forEach(function(k){
           var o=document.createElement("option"); o.value=k; o.textContent=DATA[k].l; sel.appendChild(o);
@@ -246,18 +254,18 @@
           // legend
           var lg="";
           DRAW.forEach(function(m){ if(!s[m]) return;
-            lg+='<button type="button" class="kg__leg'+(hidden[m]?" off":"")+'" data-m="'+m+'"><span class="kg__sw" style="background:'+COL[m]+'"></span>'+esc(NAME[m])+'</button>';
+            lg+='<button type="button" class="kg__leg'+(hidden[m]?" off":"")+'" data-m="'+m+'" aria-pressed="'+!hidden[m]+'"><span class="kg__sw" style="background:'+COL[m]+'"></span>'+esc(NAME[m])+'</button>';
           });
           leg.innerHTML=lg;
         }
         sel.addEventListener("change",function(){ cur=sel.value; render(); });
         document.querySelectorAll("#kg .kg__btn").forEach(function(b){
           b.addEventListener("click",function(){
-            document.querySelectorAll("#kg .kg__btn").forEach(function(x){ x.classList.remove("is-on"); });
-            b.classList.add("is-on"); metric=+b.getAttribute("data-metric"); render();
+            document.querySelectorAll("#kg .kg__btn").forEach(function(x){ x.classList.remove("is-on"); x.setAttribute("aria-pressed","false"); });
+            b.classList.add("is-on"); b.setAttribute("aria-pressed","true"); metric=+b.getAttribute("data-metric"); render();
           });
         });
-        leg.addEventListener("click",function(e){ var t=e.target.closest(".kg__leg"); if(!t) return; var m=t.getAttribute("data-m"); hidden[m]=!hidden[m]; render(); });
+        leg.addEventListener("click",function(e){ var t=e.target.closest(".kg__leg"); if(!t) return; var m=t.getAttribute("data-m"); hidden[m]=!hidden[m]; render(); leg.querySelector('[data-m="'+m+'"]').focus(); });
         render();
       })();
       </script>
@@ -297,13 +305,33 @@
 from kindling.loaders import movielens
 
 # columns: entity_id, item_id, timestamp[, rating]
-interactions = movielens.load_1m()
+interactions = movielens.load_1m().train
 
 engine = Engine()
 engine.fit(interactions)  # looks at your data
 
 for rec in engine.recommend(entity_id=42, n=10):
     print(rec.item_id, rec.score, rec.base_kind)</code></pre>
+      </section>
+
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Python package with a Rust core</p>
+        <pre class="specs__install"><code>pip install kindling-rec</code></pre>
+        <dl>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.0.4</span></dd></div>
+          <div><dt>Python</dt><dd>3.11 or later</dd></div>
+          <div><dt>Needs</dt><dd>NumPy, pandas and SciPy</dd></div>
+          <div><dt>Builds for</dt><dd>Linux, Windows and Apple silicon Macs</dd></div>
+          <div><dt>License</dt><dd>Apache 2.0</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-07-17</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://github.com/rhoekstr/kindling" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://pypi.org/project/kindling-rec/" target="_blank" rel="noopener">PyPI</a>
+          <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/REFERENCE.md" target="_blank" rel="noopener">Reference</a>
+          <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md" target="_blank" rel="noopener">Results</a>
+        </p>
       </section>
 
       <section class="ki-end">
@@ -313,8 +341,7 @@ for rec in engine.recommend(entity_id=42, n=10):
           has the ideas that didn't work beside the ones that did. The <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/REFERENCE.md" target="_blank" rel="noopener">reference</a> says exactly what switches on, and when.
         </p>
         <p>
-          Python 3.11 or later, Apache 2.0 license. First released <span data-stat="released">June 2026</span>, last changed
-          <span data-stat="last-commit">2026-07-17</span>. It runs on your machine and collects nothing. <a href="/kindling/privacy/">Read the privacy page</a>.
+          First released <span data-stat="released">June 2026</span>. It runs on your machine and collects nothing. <a href="/kindling/privacy/">Read the privacy page</a>.
         </p>
         <details><summary>Cite it</summary><pre><code>@software{kindling2026,
   author  = {Hoekstra, Robert},

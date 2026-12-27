@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#071a2c">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravel: road network fragility analysis in Python · awryLabs">
   <meta property="og:description" content="Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.">
@@ -70,20 +70,20 @@
     .gv h1, .gv h2 { font-family: var(--road); font-weight: 700; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
     /* Highway signs: a coloured board, a thin line just inside its edge, and round corners. */
     .gv-sign { display: inline-block; position: relative; background: var(--board, var(--green)); color: var(--ink, #fff); border-radius: 18px; padding: 1.5rem 2rem; box-shadow: inset 0 0 0 6px var(--board, var(--green)), inset 0 0 0 10px var(--ink, #fff), 0 12px 30px #0006; }
-    .gv h1.gv-sign, .gv-hero .gv-sign h1 { font-size: clamp(2.2rem, 6.6vw, 4.3rem); }
+    .gv-hero .gv-sign h1 { font-size: clamp(2.2rem, 6.6vw, 4.3rem); }
     .gv h2 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); }
     .gv h2.gv-sign { margin-bottom: 1.4rem; }
     .gv-hero { display: grid; justify-items: center; text-align: center; }
     .gv-hero .gv-sign { padding: 2.2rem 3rem 2rem; max-width: 52rem; }
-    .gv-hero .gv-sign p { color: #fff; margin: 0.9rem auto 0; font-size: 1.15rem; }
+    .gv-hero .gv-sign p { text-wrap: balance; color: #fff; margin: 0.9rem auto 0; font-size: 1.15rem; }
     .gv-posts { width: min(60%, 30rem); height: 58px; border-inline: 16px solid #8d9aa5; }
     .gv-map { width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid #1d4468; }
-    .gv-get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem 1.2rem; margin-top: 1.8rem; }
-    .gv-get code { background: var(--yellow); color: #14110a; border-radius: 10px; padding: 0.8rem 1.2rem; font-size: 1.05rem; font-weight: 700; }
+    .gv-get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem 1.2rem; margin-top: 1.3rem; }
+    .gv-get code { white-space: nowrap; background: var(--yellow); color: #14110a; border-radius: 10px; padding: 0.8rem 1.2rem; font-size: clamp(0.85rem, 4.2vw, 1.05rem); font-weight: 700; }
     .gv-get a { color: #fff; font-weight: 600; padding: 0.5rem 0.2rem; }
     .gv-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin-top: 1rem; font-size: 0.95rem; color: var(--dim); }
     .gv-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
-    .gv-key i { width: 0.9rem; height: 0.9rem; border-radius: 50%; }
+    .gv-key i { forced-color-adjust: none; width: 0.9rem; height: 0.9rem; border-radius: 50%; }
     .gv-key b { width: 1.15rem; height: 1.15rem; border-radius: 4px; background: #f2f8ff; color: #134a80; font-size: 0.75rem; line-height: 1.15rem; text-align: center; }
     .gv-limits { display: grid; grid-template-columns: repeat(3, minmax(0, 14rem)); gap: 2rem; margin: 0 0 1.8rem; }
     .gv-limits div { background: #fbfbf8; color: #111; border-radius: 14px; box-shadow: inset 0 0 0 5px #fbfbf8, inset 0 0 0 9px #111, 0 12px 30px #0006; padding: 1.5rem 1rem 1.4rem; text-align: center; font-family: var(--road); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2; }
@@ -94,6 +94,7 @@
     .gv-closed::before, .gv-closed::after { content: ""; display: block; height: 18px; background: repeating-linear-gradient(-45deg, var(--orange) 0 22px, #fff 22px 44px); }
     .gv-play { position: relative; display: block; border-radius: 18px; overflow: hidden; }
     .gv-play span { position: absolute; left: 50%; bottom: 1.2rem; translate: -50%; white-space: nowrap; background: #111; color: #fff; font-weight: 700; padding: 0.75rem 1.4rem; border-radius: 999px; transition: background 0.2s; }
+    .gv-play img { aspect-ratio: 2.1; object-fit: cover; object-position: top; }
     .gv-play:hover span { background: #a33f00; }
     .gv-diamond { display: grid; place-items: center; width: 15rem; height: 15rem; margin: 2.6rem auto; rotate: 45deg; background: var(--yellow); color: #111; border-radius: 20px; box-shadow: inset 0 0 0 6px var(--yellow), inset 0 0 0 10px #111, 0 12px 30px #0006; }
     .gv-diamond h2 { rotate: -45deg; text-align: center; font-size: 1.75rem; text-transform: uppercase; line-height: 1.1; }
@@ -102,10 +103,10 @@
     .gv-exits i { font-style: normal; }
     .gv iframe { display: block; width: 100%; aspect-ratio: 975 / 672; border: 0; border-radius: 18px; background: #0c2238; }
     .gv-log { list-style: none; margin: 1.6rem 0 0; padding: 0; columns: 2; column-gap: 3rem; }
-    .gv-log li { display: grid; grid-template-columns: 2.7rem 1fr auto; gap: 0.4rem; align-items: baseline; break-inside: avoid; padding: 0.4rem 0; border-bottom: 1px solid #ffffff1c; font-size: 0.98rem; }
+    .gv-log li { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline; break-inside: avoid; padding: 0.4rem 0; border-bottom: 1px solid #ffffff1c; font-size: 0.98rem; }
     .gv-log b { color: var(--yellow); font-variant-numeric: tabular-nums; } .gv-log time { color: var(--page-text-mute); font-size: 0.86rem; white-space: nowrap; }
     .gv pre { min-width: 0; background: #03101d; color: #d9e8f5; border: 1px solid #1d4468; border-radius: 16px; padding: 1.3rem 1.4rem; margin: 0; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
-    .gv pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .gv-end > * { min-width: 0; }
     .gv-end { border-top: 1px solid #ffffff2b; padding-top: 2.2rem; display: grid; gap: 0.9rem; }
     .gv-end p, .gv-end summary { font-size: 0.98rem; color: var(--dim); max-width: 48rem; }
     .gv-end summary { cursor: pointer; font-weight: 600; } .gv-end pre { margin-top: 0.8rem; }
@@ -115,9 +116,9 @@
       .gv-two { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
       .gv-limits { gap: 0.6rem; } .gv-limits div { padding: 1.1rem 0.5rem 1rem; font-size: 0.72rem; box-shadow: inset 0 0 0 3px #fbfbf8, inset 0 0 0 5px #111; } .gv-limits b { font-size: 2.2rem; }
       .gv-log { columns: 1; }
-      .gv-diamond { width: 12rem; height: 12rem; } .gv-diamond h2 { font-size: 1.4rem; }
+      .gv-diamond { width: min(12rem, 58vw); height: min(12rem, 58vw); } .gv-diamond h2 { font-size: min(1.4rem, 7vw); }
+      .gv-log li { grid-template-columns: 2.7rem minmax(0, 1fr); gap: 0 0.4rem; } .gv-log time { grid-column: 2; white-space: normal; }
     }
-    @media (prefers-reduced-motion: reduce) { .gv-play span { transition: none; } }
   </style>
 </head>
 <body>
@@ -138,12 +139,19 @@
         <div class="gv-sign">
           <h1>When the roads close, who gets cut off?</h1>
           <p>Your map app finds the way there. Gravel is a free Python and C++ library that finds who's stranded when that way is gone.</p>
+          <div class="gv-get">
+            <code>pip install gravel-fragility</code>
+            <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
+            <a href="/stories/the-question-routing-doesnt-ask/">The story: the question routing libraries don't ask</a>
+            <a href="#specs">Tech specs</a>
+          </div>
         </div>
         <div class="gv-posts" aria-hidden="true"></div>
         <div class="gv-map">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-access-still.svg">
-          <img class="gv-drive" src="/assets/gravel-access.svg" width="1000" height="544"
+          <img src="/assets/gravel-access.svg" width="1000" height="544"
                alt="A map of the eight westernmost counties of North Carolina with 195 neighborhoods drawn as circles. In the flood, 90 of them turn yellow because they are cut off from every listed hospital, including several right beside one.">
         </picture>
         </div>
@@ -151,12 +159,6 @@
           <span><i style="background: #ffc83d"></i>Cut off in more than half of 200 runs</span>
           <span><i style="border: 2px solid #fff"></i>Can usually get to a hospital</span>
           <span><b>H</b>Hospital</span>
-        </div>
-        <div class="gv-get">
-          <code>pip install gravel-fragility</code>
-          <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
-          <a href="/stories/the-question-routing-doesnt-ask/">The story: the question routing libraries don't ask</a>
         </div>
       </section>
 
@@ -237,7 +239,7 @@
         <source media="(max-width: 620px) and (prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-tall-still.svg" width="400" height="680">
         <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
         <source media="(prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-wide-still.svg">
-        <img class="gv-drive" src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
+        <img src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
              alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 5.0. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. At 4.1 the roads that cross the water on bridges turn green. At 5.0 hospitals appear, and the neighborhoods cut off from them turn yellow.">
       </picture>
         </div>
@@ -270,7 +272,9 @@
             walks you through your own area.
           </p>
         </div>
-        <pre><code>import numpy as np
+        <pre tabindex="0" role="region" aria-label="Example code"><code># needs: pip install "gravel-fragility[datasets]"
+# and an OpenStreetMap extract of your area
+import numpy as np
 from gravel import services
 from gravel.datasets import osm
 from gravel.services import us
@@ -285,11 +289,29 @@ result = services.access(graph, hospitals, people, closed=closed, time_limits=[5
 print(result.summary())</code></pre>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Python package with a C++20 core</p>
+        <pre class="specs__install"><code>pip install "gravel-fragility[datasets]"</code></pre>
+        <dl>
+          <div><dt>Version</dt><dd><span data-stat="version">v5.0.1</span></dd></div>
+          <div><dt>Python</dt><dd>3.10 or later</dd></div>
+          <div><dt>Needs</dt><dd>NumPy. <code>[datasets]</code> adds pandas and GeoPandas for hospitals and census data</dd></div>
+          <div><dt>Builds for</dt><dd>Linux, Windows and Apple silicon Macs</dd></div>
+          <div><dt>License</dt><dd>Apache 2.0</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-26</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
+          <a href="https://rhoekstr.github.io/gravel/" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+        </p>
+      </section>
+
       <section class="gv-end">
         <p>
-          <span data-stat="version">v5.0.1</span>, first released <span data-stat="released">April 2026</span>, last changed
-          <span data-stat="last-commit">2026-12-26</span>. Python 3.10 or later, on Linux, Mac and Windows, under the Apache 2.0 license.
-          Coming from an older version? Read the <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>
+          First released <span data-stat="released">April 2026</span>. Coming from an older version? Read the <a href="https://github.com/rhoekstr/gravel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>
           first, because 4.0 changed some answers. The
           <a href="https://rhoekstr.github.io/gravel/api/python.html" target="_blank" rel="noopener">documentation</a> covers every function.
         </p>

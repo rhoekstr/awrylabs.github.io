@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Generate per-page OpenGraph / Twitter share cards (1200x630 PNG).
+"""Make each story's share picture, assets/og/<slug>.png (1200x630). Run it when a story is added or renamed.
 
-One branded card per project page and per Stories backstory, so social shares
-get a relevant image instead of the generic site card. Output: assets/og/<slug>.png.
-
-Run manually when titles, taglines, or the project/story list change:
+Project pages use capture-share.py. Uses macOS fonts, or a plain one where they are missing.
 
     python3 scripts/generate-page-og.py
-
-macOS system fonts; falls back to PIL default if a path is missing.
 """
 from __future__ import annotations
 from pathlib import Path
@@ -90,19 +85,6 @@ def card(slug, eyebrow, title, subtitle, accent, path):
     img.save(out, "PNG", optimize=True)
     print(f"  {out.name:42} ({tsize}px title, {len(tlines)} line{'s' if len(tlines)!=1 else ''})")
 
-PROJECTS = [
-    ("morass", "Game · iOS, iPadOS, macOS, watchOS", "Morass", "A calm strategy game about the complexity of power.", "#28b487", "morass"),
-    ("gravel", "C++ / Python library", "Gravel", "Network-graph fragility: where is a place one closure from cut off?", "#5a9cd6", "gravel"),
-    ("kindling", "Python + Rust library", "Kindling", "A recommender that catches fast and grows with your data. No training loop, no GPU.", "#e8743c", "kindling"),
-    ("tekmor", "Python library", "Tekmor", "Search and menus that work on day one and get better as people use them.", "#4fb8ac", "tekmor"),
-    # timbrel.png is made by capture-timbrel.py
-    # asteria.png is drawn by Asteria itself: copy https://asteria.awrylabs.com/share.png
-    ("thallo", "Web · Vanilla JS", "Thallo", "Draw a line and watch it grow into fractal art, then move.", "#a82bff", "thallo"),
-    ("wopr", "Web · React", "WOPR", "Five strategy games, and a war sim whose best ending is not playing.", "#00ff41", "wopr"),
-    ("tyche", "Web · React + TypeScript", "Tyche", "A psychedelic randomizer for the small decisions you can't make.", "#ff3df0", "tyche"),
-    ("embeddings", "Web · Vanilla JS", "Embedding Playground", "Meaning is geometry. Play with real word vectors in your browser.", "#e4c46a", "embeddings"),
-]
-
 STORIES = [
     ("the-art-i-couldnt-draw", "Backstory · Thallo", "The art I couldn't draw", "", "#a82bff", "stories/the-art-i-couldnt-draw"),
     ("the-line-you-cant-draw", "Backstory · Morass", "The line you can't quite draw", "", "#d08a5e", "stories/the-line-you-cant-draw"),
@@ -114,10 +96,6 @@ STORIES = [
 ]
 
 def main():
-    print("projects:")
-    for slug, eb, ti, sub, acc, path in PROJECTS:
-        card(slug, eb, ti, sub, acc, path)
-    print("stories:")
     for slug, eb, ti, sub, acc, path in STORIES:
         card(slug, eb, ti, sub, acc, path)
 

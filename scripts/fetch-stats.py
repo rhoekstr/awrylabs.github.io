@@ -19,7 +19,6 @@ import argparse
 import json
 import os
 import sys
-import urllib.error
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -29,8 +28,7 @@ STORE = ROOT / "data" / "project-stats.json"
 
 # repo: the public GitHub repo, sourced for the last-commit date when present.
 # version: how to source a version + release date, if the project is
-#   versioned. "github-release" reads the latest GitHub Release; "pypi:NAME"
-#   reads PyPI. Omit for unversioned web apps (last-commit only).
+#   versioned. "pypi:NAME" reads PyPI. Omit for unversioned web apps (last-commit only).
 # appstore: an App Store numeric app id, sourced for version / release date /
 #   price via Apple's public iTunes Lookup API. No repo or last-commit needed.
 PROJECTS: dict[str, dict[str, str]] = {
@@ -67,19 +65,6 @@ def last_commit(repo: str) -> str:
     return _iso(info["commit"]["commit"]["committer"]["date"]).strftime("%Y-%m-%d")
 
 
-def github_release(repo: str) -> dict[str, str]:
-    try:
-        rel = _get(f"https://api.github.com/repos/{repo}/releases/latest", github=True)
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            return {"version": "Unreleased"}
-        raise
-    out = {"version": rel["tag_name"]}
-    if rel.get("published_at"):
-        out["released"] = _iso(rel["published_at"]).strftime("%B %Y")
-    return out
-
-
 def pypi(pkg: str) -> dict[str, str]:
     data = _get(f"https://pypi.org/pypi/{pkg}/json")
     out = {"version": f"v{data['info']['version']}"}
@@ -113,9 +98,7 @@ def app_store(app_id: str, country: str = "us") -> dict[str, str]:
 def fetch(name: str, spec: dict[str, str]) -> dict[str, str]:
     stats: dict[str, str] = {}
     source = spec.get("version")
-    if source == "github-release":
-        stats.update(github_release(spec["repo"]))
-    elif source and source.startswith("pypi:"):
+    if source and source.startswith("pypi:"):
         stats.update(pypi(source.split(":", 1)[1]))
     if "appstore" in spec:
         stats.update(app_store(spec["appstore"]))

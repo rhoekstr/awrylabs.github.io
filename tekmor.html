@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#fbf7ec">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tekmor: search and menus that learn from use · awryLabs">
   <meta property="og:description" content="Search and menus that work on day one and get better with use. Tekmor sorts a catalog into menus people can browse, then learns from what they open and where they look.">
@@ -67,7 +67,7 @@
     @media (prefers-color-scheme: dark) { :root { --page-bg: #07201d; --page-text: #eaf6f1; --page-text-mute: #a5c4bb; --page-border: #ffffff2b; --page-rule: #ffffff1c; } }
     .tm { --green: #0b5d52; --red: #c8382b; --tag: #ffd84d; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --card-text: var(--page-text); --card-text-strong: var(--page-text); --card-border: #6fa79c; --card-accent: var(--green); --card-bg: var(--page-bg); --card-pill: #0b5d5222; display: flex; flex-direction: column; gap: 5.5rem; }
-    .tm p { font-size: 1.1rem; line-height: 1.6; margin: 0; max-width: 38rem; }
+    :where(.tm) p { font-size: 1.1rem; line-height: 1.6; margin: 0; max-width: 38rem; } :where(.tk-win) p { font-size: inherit; line-height: inherit; max-width: none; }
     .tm p a, .tm-end a { color: inherit; font-weight: 600; }
     .tm h1 { font-size: clamp(2.6rem, 7.6vw, 5rem); font-weight: 850; letter-spacing: -0.04em; line-height: 1; margin: 0 0 1.3rem; }
     /* The shop front */
@@ -91,23 +91,21 @@
     .tm-tags li { background: var(--tag); color: #2a2100; border-radius: 8px; padding: 1rem 1.1rem 1.1rem; font-size: 1rem; line-height: 1.45; box-shadow: 0 -8px 0 #b9c7bf, 0 6px 16px #0b3d3522; }
     .tm-tags b { display: block; font-size: 1.3rem; font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.35rem; }
     .tm-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .tm-nums b { display: block; font-size: clamp(2.6rem, 6.8vw, 4.4rem); font-weight: 850; letter-spacing: -0.05em; line-height: 1; color: var(--red); margin-bottom: 0.5rem; }
+    .tm-nums b { display: block; white-space: nowrap; font-size: clamp(2.6rem, 5.6vw, 4.4rem); font-weight: 850; letter-spacing: -0.05em; line-height: 1; color: var(--red); margin-bottom: 0.5rem; }
     @media (prefers-color-scheme: dark) { .tm-nums b { color: #ff8f7f; } }
     /* A receipt */
     .tm-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; } .tm-two > * { min-width: 0; }
     .tm pre { min-width: 0; margin: 0; background: #fffef8; color: #222; padding: 2rem 1.6rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.65; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 18px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 18px 51% repeat-x; }
     .tm-slip { filter: drop-shadow(0 8px 16px #0b3d3540); margin-top: 3rem; }
-    .tm pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
     .tm-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; }
     .tm-end p { font-size: 0.98rem; color: var(--page-text-mute); max-width: 48rem; }
     @media (max-width: 760px) {
       .tm { gap: 4rem; }
       .tm-in { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.3rem 1.8rem; } .tm-in picture { max-width: 18rem; }
-      .tm-tags { grid-template-columns: 1fr 1fr; gap: 1.2rem 0.7rem; } .tm-tags li { padding: 0.8rem; font-size: 0.92rem; } .tm-tags b { font-size: 1.08rem; }
+      .tm-tags { grid-template-columns: 1fr 1fr; gap: 1.2rem 0.7rem; } .tm-tags li { padding: 0.8rem; font-size: 0.92rem; } .tm-tags b { font-size: 1.08rem; } .tm-tags li:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .tm-nums, .tm-two { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .tm-slip { margin-top: 0; }
       .tm-aisle { gap: 0.8rem; padding-right: 1.2rem; } .tm-aisle b { width: 2.7rem; height: 2.7rem; font-size: 1.6rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .tm-go { transition: none; } }
     /* the examples and the whole menu */
     .tk-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
     .tk-tabs button { font: 600 0.9rem var(--sans, system-ui, sans-serif); color: var(--card-text-strong); background: transparent; border: 1.5px solid var(--card-border); border-radius: 999px; padding: 0.45rem 0.95rem; cursor: pointer; }
@@ -135,7 +133,7 @@
     .tk-view > .tk-s { position: absolute; inset: 0; padding: 0.9rem 1rem; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
     .tk-view > .tk-s.on { opacity: 1; visibility: visible; transform: none; }
     .tk-side .tk-s:not(.on) { display: none; }
-    .tk-win h4 { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--mute); }
+    .tk-win h4, .tk-day h3 { margin: 0 0 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--mute); }
     .tk-win ul + h4, .tk-win .tk-item + h4, .tk-win .tk-book + h4 { margin-top: 0.85rem; }
     .tk-win h3 { margin: 0 0 0.3rem; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
     .tk-win small { font: inherit; font-size: 0.86em; color: var(--mute); margin-left: 0.4em; font-variant-numeric: tabular-nums; }
@@ -190,14 +188,13 @@
       .tk .tk-steps { grid-template-columns: 1fr; gap: 0; } .tk-steps button { border-top: 0; border-left: 3px solid var(--card-border); padding: 0.4rem 0.7rem; } .tk-steps [aria-current] { border-left-color: var(--card-accent); }
     }
     @media (max-width: 370px) { .tk-win { height: 39.5rem; } }
-    @media (prefers-reduced-motion: reduce) { .tk-win *, .tk-cur { transition: none !important; } }
     /* the same store on day one and five people later */
     .tk-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .tk-win.tk-day { height: auto; }
     .tk-days + .tk-small { margin: 0.75rem 0 1.3rem; } .tk-days + .tk-small:last-child { margin-bottom: 0; }
     .tk-pad { padding: 0.9rem 1rem 1rem; }
     .tk-win .tk-ranks { margin: 0; padding: 0; }
-    .tk-win .tk-ranks + h4, .tk-pad .tk-line + h4 { margin-top: 0.95rem; }
+    .tk-day .tk-ranks + h3, .tk-day .tk-line + h3 { margin-top: 0.95rem; }
     .tk-ranks li + li { margin-top: 3px; }
     .tk-ranks li { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem; border-radius: 8px; font-weight: 600; }
     .tk-ranks svg { flex: none; width: 1.7rem; height: 1.7rem; }
@@ -207,7 +204,6 @@
     .tk-tree summary span { font-weight: 500; font-size: 0.82rem; opacity: 0.8; margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
     .card__desc.tk-small { font-size: 0.88rem; }
     .tk-whole > summary { font-size: 1rem; }
-    .tk-whole > .card__desc { margin: 0.3rem 0 0.7rem; }
     .tk-tree { columns: 3 13rem; column-gap: 1.6rem; }
     .tk-tree > * { break-inside: avoid; }
     .tk-tree ul { padding: 0.1rem 0 0.4rem 0.9rem; }
@@ -240,7 +236,7 @@
               <a class="tm-go" href="#try">Come on in</a>
               <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="tm-note">Ready for production. Free and open source. v1.0.0</p>
+            <p class="tm-note">Ready for production. Free and open source. v1.0.0. <a href="#specs">Tech specs</a></p>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tekmor-still.svg"><img src="/assets/cards/tekmor.svg" alt="Scattered dots sort themselves into a menu, and a path lights up from the top to one of them." width="320" height="320" style="view-transition-name: art-tekmor"></picture>
         </div>
@@ -305,7 +301,7 @@
         </p>
         <div class="tk">
         <!-- learns -->
-        <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h4>They type “sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h4>Shelves beside “sugar”</h4><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h4>They type “bag of sugar”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div><p class="card__desc tk-small">Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed “bag of sugar,” but it learned that too, because it goes by meaning.</p><div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Hat Boxes</li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pudding &amp; Gelatin Snacks</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Sixty people later</b></div><div class="tk-pad"><h4>They type “kids lunch box”</h4><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cheese</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#B4653A"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pretzels</li></ol></div></div></div><p class="card__desc tk-small">Sometimes there isn't one right answer. Sixty people packed a lunch, and they split evenly between cereal bars, cheese, and pretzels. All three moved up, and the hat boxes went back to the closet.</p>
+        <div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h3>They type “sugar”</h3><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li></ol><h3>Shelves beside “sugar”</h3><p class="tk-line">Beverages · Snacks · Produce › Tropical Fruit</p><h3>They type “bag of sugar”</h3><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li><li><svg viewBox="0 0 40 40" fill="#C8553D"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Candied &amp; Chocolate Covered Fruit</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Five people later</b></div><div class="tk-pad"><h3>They type “sugar”</h3><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Floss Sugar</li></ol><h3>Shelves beside “sugar”</h3><p class="tk-line">Pantry · Uses › Baking · Snacks</p><h3>They type “bag of sugar”</h3><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#D99A2B"><path d="M13 6h14v5H13z" opacity=".55"/><path d="M11 11h18q3 0 3 4v16q0 3-3 3H11q-3 0-3-3V15q0-4 3-4z"/><path class="l" d="M8 18h24v9H8z"/></svg>Sugar &amp; Sweeteners</li><li><svg viewBox="0 0 40 40" fill="#5E9A3E"><circle cx="20" cy="23" r="12"/><path d="M20 12q1-7 8-7-1 7-8 7z" opacity=".55"/></svg>Sugar Apples</li><li><svg viewBox="0 0 40 40" fill="#8A5A9E"><path d="M11 9h18l3 24H8z"/><path class="l" d="M12 17h16v9H12z"/></svg>Marshmallows</li></ol></div></div></div><p class="card__desc tk-small">Five people typed “sugar.” Four opened the sugar and one opened the marshmallows. Nobody typed “bag of sugar,” but it learned that too, because it goes by meaning.</p><div class="tk-days"><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Day one</b></div><div class="tk-pad"><h3>They type “kids lunch box”</h3><ol class="tk-ranks"><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Hat Boxes</li><li><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pudding &amp; Gelatin Snacks</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li></ol></div></div><div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>Sixty people later</b></div><div class="tk-pad"><h3>They type “kids lunch box”</h3><ol class="tk-ranks"><li class=tk-hit><svg viewBox="0 0 40 40" fill="#2F7D5B"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cereal Bars</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#3E6FA8"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Cheese</li><li class=tk-hit><svg viewBox="0 0 40 40" fill="#B4653A"><path d="M9 7h22v27H9z"/><path class="l" d="M9 14h22v9H9z"/></svg>Pretzels</li></ol></div></div></div><p class="card__desc tk-small">Sometimes there isn't one right answer. Sixty people packed a lunch, and they split evenly between cereal bars, cheese, and pretzels. All three moved up, and the hat boxes went back to the closet.</p>
         <!-- /learns -->
         </div>
         <p class="small">We made up the visits. The results are what Tekmor returned.</p>
@@ -343,7 +339,7 @@
 
       <section class="tm-nums">
         <div><b>9 in 10</b><p>times, the right thing is on the first screen or one click away.</p></div>
-        <div><b>+10 to 20</b><p>points more often, people find the better thing they didn't type, compared with a longer list of results.</p></div>
+        <div><b>+10 to 20</b><p>points more often, the better thing they didn't type shows up, compared with a longer list of results.</p></div>
         <div><b>2 ms</b><p>a screen, with 4,687 products. After 20,000 visits it's just as quick.</p></div>
         <p class="small" style="grid-column: 1 / -1; margin: 0;">
           From our own <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener">benchmark</a>. Every
@@ -364,7 +360,7 @@
           <li><b>Staff only</b>People see only what they're allowed to, in results, menus and counts.</li>
           <li><b>No model in the aisle</b>A language model can help build the menu. Searching never calls one.</li>
           <li><b>Any language</b>The engine doesn't need English. That's just the default.</li>
-          <li><b>It stays with you</b>What it learns is saved in your own file. Nothing is sent anywhere.</li>
+          <li><b>It stays with you</b>What it learns is saved in your own file. None of it comes to us.</li>
         </ul>
         <p class="small">Headings are written with the whole catalog in view, so <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md#showing-only-what-someone-may-see-seen_by" target="_blank" rel="noopener">one can hint at something a person can't see</a>.</p>
       </section>
@@ -378,7 +374,7 @@
           </p>
           <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">guide</a> covers the rest, from permissions to changing the defaults.</p>
         </div>
-        <div class="tm-slip"><pre><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"
+        <div class="tm-slip"><pre tabindex="0" role="region" aria-label="Example code"><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"
 python -m tekmor.lab groceries
 
 import tekmor
@@ -396,13 +392,33 @@ draft = menu.retrain()
 draft.accept()</code></pre></div>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Python library, nothing to compile</p>
+        <pre class="specs__install"><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"</code></pre>
+        <dl>
+          <div><dt>Version</dt><dd>v1.0.0</dd></div>
+          <div><dt>Python</dt><dd>3.11 or later, on any system</dd></div>
+          <div><dt>Needs</dt><dd>NumPy. <code>[embed]</code> adds a small word model</dd></div>
+          <div><dt>Language model</dt><dd>Optional, and you choose it</dd></div>
+          <div><dt>License</dt><dd>Apache 2.0</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-26</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Guide</a>
+          <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md" target="_blank" rel="noopener">How it works</a>
+          <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener">Benchmark</a>
+        </p>
+      </section>
+
       <section class="tm-end">
         <p>
           A <em>tekmor</em>, in Greek, is a fixed sign, something you steer by. It gets along well with <a href="/kindling.html">Kindling</a>, which learns what
           people like, and the <a href="/embeddings.html">Embedding Playground</a> shows how a computer can tell that two words are close.
         </p>
         <p>
-          Python 3.11 or later, Apache 2.0 license, last changed <span data-stat="last-commit">2026-12-26</span>. It runs on your machine and collects nothing.
+          It runs on your machine and collects nothing.
           <a href="/tekmor/privacy/">Read the privacy page</a>.
         </p>
         <p>
@@ -470,13 +486,14 @@ draft.accept()</code></pre></div>
     }
     function run(on) { playing = on; play.textContent = on ? "Pause" : "Play"; go(step); }
     tabs.hidden = false; root.classList.add("tk-live");
+    root.addEventListener("focusin", function (e) { if (playing && e.target.closest("[data-go]") && e.target.matches(":focus-visible")) run(false); });
     run(playing); pick(0);
     tabs.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b === play) run(!playing); else pick([].indexOf.call(tabs.querySelectorAll("[data-ex]"), b));
     });
     root.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { run(false); show(+b.dataset.go); } });
-    new IntersectionObserver(function (es) { var now = es[es.length - 1].isIntersecting; if (now !== seen) { seen = now; if (playing) go(step); } }, { threshold: 0.35 }).observe(root);
+    new IntersectionObserver(function (es) { var now = es[es.length - 1].isIntersecting; if (now !== seen) { seen = now; if (playing) go(step); } }, { rootMargin: "-35% 0px" }).observe(root);
   })();
   </script>
 

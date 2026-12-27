@@ -1,7 +1,6 @@
 # CLAUDE.md
 
-Canonical, in-repo guide for **awrylabs.com** — the Awry Labs studio site. (The `README.md` is a stub;
-this is the real orientation.)
+Canonical, in-repo guide for **awrylabs.com** — the Awry Labs studio site. (The `README.md` only points here.)
 
 ## What it is
 A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages** at the custom domain
@@ -9,14 +8,16 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 
 ## Structure
 - `index.html` (home), `about.html`, `me/` — studio / personal.
-- Per-project pages: `morass.html`, `gravel.html`, `kindling.html`, `tekmor.html`, `timbrel.html`, `asteria.html`, `lumi.html`, `embeddings.html` (+ more as projects ship).
-- **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
-- `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
+- Per-project pages: `gravel.html`, `kindling.html`, `tekmor.html`, `timbrel.html`, `asteria.html`, `lumi.html`, `thallo.html`, `wopr.html`, `tyche.html`, `embeddings.html`, and Morass at `morass/index.html` (`morass.html` only redirects there).
+- **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from the end of each project page and its footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
+- `stories/` — the stories and `feed.xml`. `blog/` only redirects there. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
 ## Project pages
 Each project page looks like its own project (Kindling is on fire, Gravel is highway signs, WOPR is a green terminal…) and stays short, about 300 to 550 words. The details live in the project's own docs.
 - The page's own `<style>` sets `:root` colors (`--page-bg`, `--page-text`, `--page-text-mute`, `--page-border`, `--page-rule`, `--ink-mix`), so the shared top bar and footer match. Dark-only pages also set `color-scheme: dark`.
 - Pictures come from the real product. Fonts a project uses are self-hosted beside its pictures, with their license.
+- Every page has one **tech specs card** (`<section class="specs" id="specs">`, shared style in `awry.css`) just before its last section, with a "Tech specs" link near the top: what it is, install command, version, what it needs, license, links. Check each row against the project's repo when it changes, and don't repeat those facts elsewhere on the page.
+- The first paragraph says plainly what the thing is ("a Python library that…"), because the headline usually doesn't.
 - After a big change, run a review of each of these: robustness, documentation, code efficiency, links, performance, layout, narrative and SEO.
 
 ## Shared pieces
@@ -28,15 +29,17 @@ Each project page looks like its own project (Kindling is on fire, Gravel is hig
 - Timbrel's pictures: `scripts/generate-timbrel-art.py ../Timbrel` draws its card and sound strips from its real sound (and copies its sticker sheet), and `scripts/capture-timbrel.py` retakes its mixing desk from the live site and makes the share image. Run both after each release: the desk's controls and look change, so the page doesn't list them.
 - Lumi's pictures: `scripts/capture-lumi.py` takes them from the live site, copies its travel sticker and makes the share image. Then `lumi()` in `scripts/generate-card-art.py` puts the sticker on the card. Its pages stay `noindex` until Lumi launches, because its early draft does too.
 - Embeddings' pictures: `scripts/capture-embeddings.py` takes them from the live tool.
-- Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
+- Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`. Share pictures: `scripts/capture-share.py` takes most project pages' own first screen (rerun it when one changes), and `scripts/generate-page-og.py` makes the stories'.
+- Gravel's pictures: `scripts/build-fragility-map.mjs` (county map), `scripts/generate-gravel-access.py` (hospital map) and `scripts/generate-gravel-timeline.py` (releases).
 - Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. The "runs on" tag has an icon (the `on-…` symbols at the top of `index.html`) and keeps its words, except a row of devices: "Apple", then device icons, with a text label for screen readers. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
+- `_config.yml` keeps this file, `scripts/` and `data/` off the public site.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.
 - A story's title, date and read time also live in `stories/index.html`, `stories/feed.xml`, and (newest four) the home page's "The stories behind them".
 - Story figures use shared classes in `assets/blog.css`: `article__figure--wide`, `article__figure--panel`, `fig-row` (side by side, stacks on phones), `fig-bars` (bars as a real table), `article__stats`. Prefer HTML text over small SVG labels, which become unreadable on a phone.
 - Versions and dates in `data-stat` spans are filled in daily by the "Refresh project stats" workflow; GitHub switches it off after a long quiet spell, so check it's enabled.
 
 ## Run / deploy
-No build — open any `.html` locally, or serve the folder. **Deploy = push to `main`** → GitHub Pages
+No build. Run `python3 -m http.server` in this folder and open http://localhost:8000 (opening a file directly loses its styles). **Deploy = push to `main`** → GitHub Pages
 publishes. **Don't delete `CNAME`** (it binds awrylabs.com). HTTPS enforced.
 
 ## Conventions

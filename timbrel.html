@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#15110e">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: rain and brown noise made from code · awryLabs">
   <meta property="og:description" content="Timbrel makes rain, crickets and brown noise from code, so the sound never loops. Mix it in your browser, then take the Python for exactly what you heard.">
@@ -98,7 +98,7 @@
   </script>
   <style>
     :root { color-scheme: dark; --page-bg: #15110e; --page-text: #f4ead2; --page-text-mute: #c9bd9f; --page-border: #ffffff2b; --page-rule: #ffffff1c; --ink-mix: #fff; }
-    .ti { --soot: #15110e; --cream: #f4ead2; --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --pink: #a32a5f; --blue: #1f5f8b; --purple: #5b3f7d; --orange: #ea8650;
+    .ti { --soot: #15110e; --cream: #f4ead2; --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --blue: #1f5f8b; --purple: #5b3f7d; --orange: #ea8650;
       --punched: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Bahnschrift, sans-serif; display: flex; flex-direction: column; gap: 1.4rem; }
     .ti-box { position: relative; border-radius: 14px; border: 4px solid #0a0706; padding: 2.6rem 3rem; color: var(--cream); background: var(--paint) linear-gradient(170deg, #ffffff24, #0000 30% 70%, #00000030); }
     .ti-box .ti-in { max-width: 680px; margin: 0 auto; }
@@ -110,9 +110,8 @@
     .ti h2 { display: table; font-family: var(--punched); font-size: clamp(1.3rem, 3.6vw, 1.7rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.2; margin: 0 0 1.3rem; padding: 0.4rem 0.9rem;
       color: var(--cream); background: var(--tape, #17120f) linear-gradient(#ffffff2e, #0000 35% 80%, #00000060); box-shadow: 0 1px 3px #00000080; rotate: -0.7deg; }
     .ti p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
-    .ti p + p { margin-top: 0.9rem; }
     .ti-hero p { color: var(--dim); max-width: 600px; }
-    .ti-go { display: inline-block; margin-top: 1.7rem; padding: 0.85rem 1.7rem; border-radius: 8px; border: 3px solid #0d0a08; background: var(--yellow); color: var(--soot); font-family: var(--punched); font-size: 1.3rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-shadow: 5px 5px 0 var(--crimson); transition: translate 0.15s ease, box-shadow 0.15s ease; }
+    .ti-go { white-space: nowrap; display: inline-block; margin-top: 1.7rem; padding: 0.85rem 1.7rem; border-radius: 8px; border: 3px solid #0d0a08; background: var(--yellow); color: var(--soot); font-family: var(--punched); font-size: clamp(1.05rem, 5.4vw, 1.3rem); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-shadow: 5px 5px 0 var(--crimson); transition: translate 0.15s ease, box-shadow 0.15s ease; }
     .ti-go:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--crimson); }
     .ti-hero .ti-note { margin-top: 1.2rem; font-size: 0.92rem; }
     .ti-text { max-width: 680px; margin: 1.6rem auto; width: 100%; }
@@ -122,7 +121,6 @@
     .ti-stick i:nth-child(2n) { rotate: 6deg; }
     .ti-hero .ti-stick { position: absolute; top: 2.6rem; right: 2.2rem; display: grid; grid-template-columns: auto auto; --size: 104px; }
     .ti-in > .ti-stick { position: absolute; top: 1.1rem; right: 1.6rem; --size: 74px; }
-    .ti-side { display: flex; align-items: center; gap: 2.2rem; }
     .ti-strips { display: grid; gap: 0.8rem; margin: 1.8rem 0 0; }
     .ti-strips a { display: block; background: #0b1a12; color: var(--cream); border: 4px solid #0f0d0b; border-radius: 14px; padding: 0.8rem 1.1rem 0.4rem; text-decoration: none; }
     .ti-strips a:hover .ti-hear { text-decoration: underline; text-underline-offset: 3px; }
@@ -130,8 +128,6 @@
     .ti-strips span { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--punched); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     .ti-strips .ti-hear { color: #ffb43c; white-space: nowrap; }
     .ti pre { background: #eae3d3; color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
-    .ti pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
-    .ti-box p code { background: #00000026; color: inherit; }
     .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
     .ti-box .small { color: inherit; }
     @media (max-width: 1080px) {
@@ -143,11 +139,11 @@
       .ti-hero { padding-bottom: 0; }
       .ti-hero a.ti-desk { margin: 2.2rem -0.5rem 0; }
       .ti-hero .ti-stick { --size: min(62px, 15vw); }
-      .ti-side { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
       .ti-stick { --size: 72px; }
       .ti pre { font-size: 0.85rem; padding: 1rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .ti-go { transition: none; } }
+    .ti :focus-visible { outline-color: var(--cream); } .ti-box[style*="--soot"] :focus-visible { outline-color: var(--soot); }
+    .ti-strips span { flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -171,7 +167,7 @@
           makes rain, crickets and brown noise out of code while you listen, so it never loops. Whatever you set, you can keep the code.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
-        <p class="ti-note">Free, in your browser. It stays quiet until you press Play.</p>
+        <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
         <a class="ti-desk" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
           <picture>
             <source media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.webp" width="780" height="1320">
@@ -272,13 +268,26 @@ sound.save("timbrel.wav")</code></pre>
         </p>
       </div></section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Rust library, with Python and web versions</p>
+        <dl>
+          <div><dt>Version</dt><dd>v0.0.1, still early</dd></div>
+          <div><dt>Install</dt><dd>Build it from GitHub. It isn't on PyPI yet</dd></div>
+          <div><dt>Python</dt><dd>3.11 or later</dd></div>
+          <div><dt>On the web</dt><dd>WebAssembly</dd></div>
+          <div><dt>License</dt><dd>Apache 2.0, free to use in your own work</dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Open the desk</a>
+          <a href="https://github.com/rhoekstr/timbrel" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+
       <section class="ti-text">
         <h2 style="--tape: var(--blue)">Still early</h2>
         <p>
-          More sounds are on the way, and the desk grows with them. Timbrel is a procedural audio library in Rust, with Python and web
-          versions, free to use in your own work under the Apache 2.0 license. It isn't on PyPI yet, so for now you build it from
-          <a href="https://github.com/rhoekstr/timbrel" target="_blank" rel="noopener">GitHub</a>.
-          A timbrel is an old name for a tambourine.
+          More sounds are on the way, and the desk grows with them. Timbrel is a procedural audio library, free to use in your own work. A timbrel is an old name for a tambourine.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="small" style="margin-top: 2rem;">

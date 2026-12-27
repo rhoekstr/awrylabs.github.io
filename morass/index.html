@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#ece3d0">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=20">
+  <link rel="stylesheet" href="/assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Morass: a calm strategy game for iPhone and Mac · awryLabs">
   <meta property="og:description" content="Morass is a calm, turn-based strategy game about territory for iPhone, iPad, Mac and Apple Watch. Free, with no ads and no tracking.">
@@ -91,11 +91,11 @@
     .mo-cups { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.3rem 0 0; padding: 0; list-style: none; } .mo-cups li { border: 2px solid var(--page-border); background: var(--page-bg); border-radius: 14px; padding: 0.55rem 1rem; } .mo-cups b { color: var(--rust); }
     .mo-end { border-top: 2px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .mo-end p { font-size: 1rem; max-width: 46rem; }
     @media (max-width: 760px) {
-      .mo { gap: 4.4rem; } .mo-hero, .mo-two { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; } .mo-hero picture { order: -1; max-width: 19rem; } .mo-hero img { border-radius: 32px; }
+      .mo { gap: 4.4rem; } .mo-hero, .mo-two { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; } .mo-hero picture { max-width: 19rem; } .mo-hero img { border-radius: 32px; }
       .mo-land { grid-template-columns: 1fr 1fr; gap: 1.6rem 0.8rem; }
       .mo-claims { grid-template-columns: minmax(0, 1fr); border-radius: 30px; } .mo-claims > div { padding: 1.8rem 1.5rem; } .mo-claims > div + div { border-left: 0; border-top: 3px solid var(--line); }
     }
-    @media (prefers-reduced-motion: reduce) { .mo .mo-go { transition: none; } }
+    .mo :focus-visible { outline-color: var(--rust); }
   </style>
 </head>
 <body class="ms">
@@ -116,7 +116,7 @@
           <h1>Claim the shifting ground</h1>
           <p>Morass is a calm, turn-based strategy game about territory. Drop a pin on living land and the border moves. Then it's their turn, and it moves again.</p>
           <a class="mo-go" href="https://apps.apple.com/app/id6782670807">Get it on the App Store</a>
-          <p class="small">Free on iPhone, iPad, Mac and Apple Watch. <span data-stat="version">v1.1</span></p>
+          <p class="small">Free on iPhone, iPad, Mac and Apple Watch. <span data-stat="version">v1.1</span>. <a href="#specs">Tech specs</a></p>
         </div>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/morass-still.svg"><img src="/assets/cards/morass.svg" width="560" height="560" alt="A real game of Morass playing itself. Two sides take turns placing pins, and their sand and slate territories push against each other after every move." style="view-transition-name: art-morass"></picture>
       </section>
@@ -152,7 +152,7 @@
       <section class="mo-mac">
         <h2>More room to think</h2>
         <p>On the Mac, your games sit beside the board.</p>
-        <img src="/morass/screenshots/mac-01-hero.webp" width="1280" height="800" loading="lazy" alt="Morass on the Mac in dark mode, with the list of games beside a live board.">
+        <img src="/morass/screenshots/mac-01-hero.webp" width="1274" height="794" loading="lazy" alt="Morass on the Mac in dark mode, with the list of games beside a live board.">
       </section>
 
       <section class="mo-name">
@@ -180,10 +180,27 @@
         </div>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Native Apple app in Swift</p>
+        <dl>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.1</span></dd></div>
+          <div><dt>Needs</dt><dd>iOS, iPadOS, macOS or watchOS 26</dd></div>
+          <div><dt>Built with</dt><dd>SwiftUI and SpriteKit</dd></div>
+          <div><dt>Price</dt><dd>Free</dd></div>
+          <div><dt>Rated</dt><dd>4+</dd></div>
+          <div><dt>Collects</dt><dd>Nothing</dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://apps.apple.com/app/id6782670807" target="_blank" rel="noopener">App Store</a>
+          <a href="/morass/privacy/">Privacy</a>
+        </p>
+      </section>
+
       <section class="mo-end">
         <p><a href="/stories/the-line-you-cant-draw/">The story behind Morass</a> is about drawing that line. <a href="https://apps.apple.com/app/id6782670807">Get Morass on the App Store</a>.</p>
         <p>
-          It's rated 4+, there's no account, and it collects nothing. <a href="/morass/privacy/">Read the privacy page</a>, or the one <a href="/morass/children/">for parents</a>.
+          There's no account, and it collects nothing. <a href="/morass/privacy/">Read the privacy page</a>, or the one <a href="/morass/children/">for parents</a>.
         </p>
       </section>
 

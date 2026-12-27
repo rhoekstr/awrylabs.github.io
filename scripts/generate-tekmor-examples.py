@@ -146,8 +146,8 @@ with tempfile.TemporaryDirectory() as folder:
     unseen = "bag of sugar"
     lunch, packed = "kids lunch box", [named(shop, name) for name in ("Cereal Bars", "Cheese", "Pretzels")]
     row = lambda o: f'<li{" class=tk-hit" if o in (sugar, *packed) else ""}>{product(o.label)}{escape(o.label)}</li>'
-    rows = lambda typed: f'<h4>They type “{typed}”</h4><ol class="tk-ranks">{"".join(map(row, shop.screen(typed).results[:3]))}</ol>'
-    signs = lambda: f'<h4>Shelves beside “sugar”</h4><p class="tk-line">{escape(" · ".join(o.label for o in shop.screen("sugar").menus))}</p>'
+    rows = lambda typed: f'<h3>They type “{typed}”</h3><ol class="tk-ranks">{"".join(map(row, shop.screen(typed).results[:3]))}</ol>'
+    signs = lambda: f'<h3>Shelves beside “sugar”</h3><p class="tk-line">{escape(" · ".join(o.label for o in shop.screen("sugar").menus))}</p>'
     day = lambda title, inside: f'<div class="tk-win tk-shop tk-day"><div class="tk-bar"><b>{title}</b></div><div class="tk-pad">{inside}</div></div>'
     before, lunch_before = day("Day one", rows("sugar") + signs() + rows(unseen)), day("Day one", rows(lunch))
     for opened in five:

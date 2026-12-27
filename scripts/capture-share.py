@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make each project's share picture, assets/og/<name>.jpg (1200x630), from the top of its own page. Run it again when a page's first screen changes.
 
-Asteria, Timbrel and Lumi have their own: see capture-asteria.py, capture-timbrel.py and capture-lumi.py. Stories use generate-page-og.py.
+Asteria's is a copy of https://asteria.awrylabs.com/share.png. capture-timbrel.py and capture-lumi.py make theirs. Stories use generate-page-og.py.
 Needs playwright and Pillow:
 
     python3 scripts/capture-share.py            # all of them

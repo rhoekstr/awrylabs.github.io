@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0014">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tyche: a random picker for small decisions · awryLabs">
   <meta property="og:description" content="Can't decide what's for dinner? Tyche is a free random picker with 28 ready-made lists, or your own. Spin a slot machine, coin, dice, card or prism.">
@@ -83,8 +83,9 @@
     .ty-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
     .ty-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .ty-end p { font-size: 1rem; color: var(--page-text-mute); max-width: 46rem; }
     @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
-    @media (prefers-reduced-motion: reduce) { .ty-spin, .ty-go { transition: none; } }
+    @media print { .ty h1 { background: none; color: #000; } .ty-reel::after { display: none; } }
   </style>
+  <noscript><style>.ty-spin { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -105,7 +106,7 @@
         <div class="ty-reel" aria-hidden="true"><ol id="ty-reel"><li>🍣 Japanese</li><li>🌮 Mexican</li><li>🍜 Thai</li></ol></div>
         <button class="ty-spin" id="ty-spin" type="button">Spin</button>
         <p class="ty-say" id="ty-say" role="status"></p>
-        <p>Tyche is a free random picker for the small decisions you can't make. Pick a list, spin it, and do what it says.</p>
+        <p>Tyche is a free random picker for the small decisions you can't make. Pick a list, spin it, and do what it says. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section style="--c:#38e8ff">
@@ -198,13 +199,29 @@
         <a class="ty-go" href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">Open Tyche</a>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Web app in TypeScript</p>
+        <dl>
+          <div><dt>Runs in</dt><dd>Any current browser</dd></div>
+          <div><dt>Built with</dt><dd>Preact, Tailwind CSS and Vite</dd></div>
+          <div><dt>Saves</dt><dd>Your own lists, on your device</dd></div>
+          <div><dt>Code</dt><dd>Open to read, no license for reuse</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-25</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">Open Tyche</a>
+          <a href="https://github.com/rhoekstr/tyche" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+
       <section class="ty-end">
         <p>
           Tyche (Τύχη) was the Greek goddess of fortune. She carried a rudder for steering fates and a wheel that turned without warning.
           <a href="/stories/outsourcing-the-small-decisions/">The story behind it: outsourcing the small decisions</a>.
         </p>
         <p>
-          <a href="https://github.com/rhoekstr/tyche" target="_blank" rel="noopener">The code is open to read on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>. No accounts and no tracking.
+          No accounts and no tracking.
           <a href="/tyche/privacy/">Read the privacy page</a>. It used to be called So Random!
         </p>
       </section>
@@ -217,16 +234,17 @@
       var reel = document.getElementById("ty-reel"), say = document.getElementById("ty-say"), button = document.getElementById("ty-spin"), last = -1;
       var still = matchMedia("(prefers-reduced-motion: reduce)"), pick = function () { return Math.floor(Math.random() * food.length); };
       button.addEventListener("click", function () {
+        if (button.getAttribute("aria-disabled")) return;
         var answer; do { answer = pick(); } while (answer === last); last = answer;
         var rows = [].map.call(reel.children, function (r) { return r.textContent; }).slice(-3), long = still.matches ? 0 : 26;
         for (var i = 0; i < long; i++) rows.push(food[pick()]);
         rows.push(food[(answer + 18) % 19], food[answer], food[(answer + 1) % 19]);
         reel.textContent = ""; rows.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; reel.appendChild(li); });
         var end = "translateY(-" + (rows.length - 3) * 3.8 + "rem)", done = function () {
-          reel.style.transform = end; say.textContent = food[answer].replace(/^\S+ /, "") + ". It has been decided."; button.disabled = false; button.textContent = "Not that. Again."; button.focus({ preventScroll: true });
+          reel.style.transform = end; say.textContent = food[answer].replace(/^\S+ /, "") + ". It has been decided."; button.removeAttribute("aria-disabled"); button.textContent = "Not that. Again.";
         };
         if (!long) return done();
-        say.textContent = ""; button.disabled = true;
+        say.textContent = ""; button.setAttribute("aria-disabled", "true");
         reel.animate([{ transform: "none" }, { transform: end }], { duration: 2600, easing: "cubic-bezier(0.12, 0.7, 0.1, 1)" }).onfinish = done;
       });
     })();

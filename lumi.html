@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0f1b38">
   <!-- Lumi is an early draft that hides from search engines until it launches, so this page does too. At launch, put back "max-image-preview:large" here and on its privacy page, and run scripts/build-sitemap.py. -->
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lumi: playing in the snow by lantern light · awryLabs">
   <meta property="og:description" content="A small, free web game about playing in the snow by lantern light. Roll snowballs, build a snowman, put out the lantern and see who comes by. An early draft, with one place so far.">
@@ -136,7 +136,7 @@
           game with nothing to finish.
         </p>
         <a class="lu-go" href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Step outside</a>
-        <p class="lu-note">Free, in your browser. It's an early draft, with one place so far.</p>
+        <p class="lu-note">Free, in your browser. It's an early draft, with one place so far. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section class="lu-text">
@@ -171,7 +171,22 @@
             A neighbor heads next door with a lantern. Snow slides off a roof. A fox trots through, or a sleigh goes by behind a reindeer.
           </p>
         </div>
-        <img class="lu-pic" src="assets/lumi/sleigh.webp" width="1248" height="567" loading="lazy" alt="A reindeer pulling a red sleigh past the cabins, with a lantern at the front lighting the snow.">
+        <img class="lu-pic" src="assets/lumi/sleigh.webp" width="1248" height="567" loading="lazy" alt="A reindeer pulling a wooden sleigh past the cabins, with a lantern at the front lighting the snow.">
+      </section>
+
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Web app in plain JavaScript</p>
+        <dl>
+          <div><dt>Runs in</dt><dd>A current browser with WebGL 2</dd></div>
+          <div><dt>Built with</dt><dd>No framework and no build step</dd></div>
+          <div><dt>Saves</dt><dd>What you build, on your device</dd></div>
+          <div><dt>License</dt><dd>MIT for the code. The art is all rights reserved</dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Open Lumi</a>
+          <a href="https://github.com/rhoekstr/lumi" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </section>
 
       <section class="lu-snow lu-wide">
@@ -189,8 +204,7 @@
         </div>
         <div class="lu-end">
           <p>
-            Lumi means snow in Finnish and Estonian. The <a href="https://github.com/rhoekstr/lumi" target="_blank" rel="noopener">code</a> is free to use
-            under the MIT License. The art isn't. No ads, no account, no cookies, no analytics, and what you build is saved on your device and nowhere else.
+            Lumi means snow in Finnish and Estonian. No ads, no account, no cookies, no analytics, and what you build is saved on your device and nowhere else.
             Lumi needs a recent browser, and it's still being tuned for phones. <a href="/lumi/privacy/">Read the privacy page</a>.
           </p>
         </div>

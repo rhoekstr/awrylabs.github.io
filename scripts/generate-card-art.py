@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor,lumi}.svg.
+It also draws the contour lines behind the Morass page, morass/contours.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
 The plain attributes are the still picture. It is saved as <name>-still.svg, and index.html shows it to people

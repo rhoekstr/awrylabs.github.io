@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f1e7">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Embedding Playground: explore word embeddings · awryLabs">
   <meta property="og:description" content="Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.">
@@ -66,17 +66,19 @@
     .em-sheet { border: 1px solid #cfc3a9; border-radius: 6px; background: linear-gradient(#1f5e8c1c 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, #1f5e8c1c 1px, transparent 1px) 0 0 / 22px 100%, #fdfaf3; box-shadow: 0 14px 34px #4a3a1a1f; }
     .em-hero { padding: 3rem; }
     .em-go { display: inline-block; font-family: system-ui, sans-serif; background: var(--navy); color: #fff !important; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin-top: 1.7rem; } .em-go:hover { background: #1f5e8c; }
-    .em .em-sum { text-align: center; font-size: clamp(1.5rem, 5.4vw, 3.2rem); font-weight: 700; color: var(--navy); margin: 0 0 0.6rem !important; max-width: none !important; } .em-sum span { color: var(--clay); }
+    .em .em-sum { text-align: center; font-size: clamp(0.95rem, 5vw, 3.2rem); white-space: nowrap; font-weight: 700; color: var(--navy); margin: 0 0 0.6rem !important; max-width: none !important; } .em-sum span { color: var(--clay); }
     .em-fig { display: block; width: 100%; height: auto; }
-    .em-fig .grid { stroke: none; } .em-fig .thin { stroke: #102a4c; stroke-width: 1.5; opacity: 0.35; stroke-dasharray: 3 4; } .em-fig .vec, .em-fig .vecd { stroke: #1f5e8c; stroke-width: 3; fill: none; } .em-fig .vecd { stroke-dasharray: 7 5; }
+    .em-fig .thin { stroke: #102a4c; stroke-width: 1.5; opacity: 0.35; stroke-dasharray: 3 4; } .em-fig .vec, .em-fig .vecd { stroke: #1f5e8c; stroke-width: 3; fill: none; } .em-fig .vecd { stroke-dasharray: 7 5; }
     .em-fig .pt { fill: #102a4c; } .em-fig .res { fill: none; stroke: #b5482a; stroke-width: 2.5; } .em-fig .wl { fill: #102a4c; font: 700 17px Georgia, serif; } .em-fig .vl { fill: #1f5e8c; font: italic 13px Georgia, serif; }
     .em-math { padding: 2.4rem 2rem 1.4rem; margin-bottom: 1.8rem; }
     .em-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; } .em-two > * { min-width: 0; } .em-flip > :first-child { order: 2; } .em-flip { grid-template-columns: 1.25fr 1fr; }
     .em-two img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #cfc3a9; box-shadow: 0 14px 34px #4a3a1a1f; }
+    .em-two img[src*="grid.webp"] { background: #fbf8f2; padding-bottom: 1.1rem; }
     .em-senses { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1.8rem; } .em-senses > div { padding: 1.6rem 1.7rem 1.8rem; } .em-senses h3 { font-size: 1.7rem; margin: 0 0 1rem; color: var(--navy); } .em-senses h3 span { color: var(--clay); }
     .em-senses dl { margin: 0; display: grid; gap: 0.8rem; } .em-senses dl div { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem; } .em-senses dd { margin: 0; font-weight: 700; } .em-senses i { grid-column: 1 / -1; height: 0.8rem; width: calc(var(--n) * 2%); background: var(--c); border-radius: 0 3px 3px 0; }
     .em .small { font-size: 1rem; color: var(--page-text-mute); margin-top: 1rem; }
-    .em-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .em-end p, .em-end summary { font-size: 1.02rem; max-width: 46rem; } .em-end pre { overflow-x: auto; background: #fdfaf3; color: #1c2536; border: 1px solid #cfc3a9; border-radius: 6px; padding: 1rem; font-size: 0.86rem; } .em-end pre code { background: none; color: inherit; padding: 0; } .em-end summary { cursor: pointer; font-weight: 700; }
+    .em-end > * { min-width: 0; }
+    .em-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .em-end p, .em-end summary { font-size: 1.02rem; max-width: 46rem; } .em-end pre { overflow-x: auto; background: #fdfaf3; color: #1c2536; border: 1px solid #cfc3a9; border-radius: 6px; padding: 1rem; font-size: 0.7568rem; } .em-end summary { cursor: pointer; font-weight: 700; }
     @media (max-width: 760px) { .em { gap: 4.2rem; } .em-hero { padding: 1.8rem 1.3rem; } .em-math { padding: 1.4rem 0.6rem 0.6rem; } .em-two, .em-flip, .em-senses { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .em-flip > :first-child { order: 0; } }
   </style>
 </head>
@@ -86,7 +88,7 @@
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
-    <span class="nav-current">Embedding Playground</span>
+    <span class="nav-current">Embeddings</span>
     <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
   </nav>
 
@@ -100,7 +102,7 @@
           Playground lets you walk around in it.
         </p>
         <a class="em-go" href="https://embeddings.awrylabs.com" target="_blank" rel="noopener">Open the playground</a>
-        <p class="small">Free, in your browser. Best on a big screen.</p>
+        <p class="small">Free, in your browser. Best on a big screen. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section>
@@ -113,10 +115,6 @@
             <path d="M0 0 L10 5 L0 10 z" fill="#1f5e8c"/>
           </marker>
         </defs>
-
-        <!-- faint axes -->
-        <line class="grid" x1="60" y1="262" x2="600" y2="262"/>
-        <line class="grid" x1="60" y1="262" x2="60" y2="70"/>
 
         <!-- gender direction (faint, completes the parallelogram) -->
         <line class="thin" x1="150" y1="228" x2="415" y2="243"/>
@@ -167,7 +165,7 @@
 
       <section>
         <h2>Which meaning wins?</h2>
-        <p>On its own, <em>court</em> is mostly about judges. Add <em>wedding</em> and romance takes over. That's why saying it another way can get you another answer from an AI.</p>
+        <p>On its own, <em>court</em> leans toward judges. Add <em>wedding</em> and romance takes over. That's why saying it another way can get you another answer from an AI.</p>
         <div class="em-senses">
           <div class="em-sheet"><h3>court</h3>
           <dl>
@@ -195,14 +193,28 @@
         </p>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Web app in plain JavaScript</p>
+        <dl>
+          <div><dt>Runs in</dt><dd>Any current browser, best on a big screen</dd></div>
+          <div><dt>Built with</dt><dd>No framework and no math library</dd></div>
+          <div><dt>Data</dt><dd>755 words from GloVe 6B, 300 dimensions each</dd></div>
+          <div><dt>Offline</dt><dd><a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">One file you can download</a>, handy for teaching</dd></div>
+          <div><dt>Code</dt><dd>Open to read, no license for reuse</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-25</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://embeddings.awrylabs.com/" target="_blank" rel="noopener">Open the playground</a>
+          <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+
       <section class="em-end">
         <p>
-          There are 755 words to play with, picked from GloVe's 400,000. Everything runs in your browser and nothing is sent anywhere. <a href="/embeddings/privacy/">Read the privacy page</a>.
+          The 755 words are picked from GloVe's 400,000. Everything runs in your browser and nothing is sent anywhere. <a href="/embeddings/privacy/">Read the privacy page</a>.
         </p>
-        <p>
-          Teaching with it? There's <a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">one file you can download</a> and open with no
-          internet at all. <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">The code is on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>.
-        </p>
+        
         <details>
           <summary>Put it in your own page</summary>
 <pre><code>&lt;iframe src="https://embeddings.awrylabs.com" width="1100" height="700"

@@ -21,6 +21,7 @@
   .tip strong { font-weight:700; }
   .tip .v { font-variant-numeric:tabular-nums; }
   .legend .lk { fill:var(--ink); font:700 13px -apple-system,system-ui,sans-serif; letter-spacing:.04em; }
+  @media (max-width:600px){ .legend .lk{ font-size:30px !important; letter-spacing:0; } .legend .lk2{ display:none; } .legend rect, .legend rect + .lk{ transform:translateX(74px); } }
   .legend .lk2 { fill:var(--mute); font:600 12px -apple-system,system-ui,sans-serif; }
 </style>
 </head>
@@ -41,7 +42,7 @@
       <text class="lk" x="0" y="11">Resilient</text>
       <rect x="78" y="2" width="220" height="11" rx="5.5" fill="url(#lg)"/>
       <text class="lk" x="306" y="11">fragile, cut off</text>
-      <text class="lk2" x="967" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties (Puerto Rico not drawn)</text>
+      <text class="lk2" x="955" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties (Puerto Rico not drawn)</text>
     </g>
   </svg>
   <div class="tip" hidden></div>

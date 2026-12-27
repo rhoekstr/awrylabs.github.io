@@ -81,7 +81,7 @@ const html = `<!DOCTYPE html>
 <title>US County Road Network Isolation Risk &mdash; Gravel</title>
 <style>
   :root { color-scheme: light dark; --ink:#1a1a1a; --mute:#666; --rule:rgba(0,0,0,.12); --panel:rgba(255,255,255,.92); --cstroke:rgba(255,255,255,.35); --sstroke:rgba(40,40,40,.45); }
-  @media (prefers-color-scheme: dark){ :root{ --ink:#e5e5e5; --mute:#9a9a9a; --rule:rgba(255,255,255,.14); --panel:rgba(28,28,30,.94); --cstroke:rgba(0,0,0,.28); --sstroke:rgba(255,255,255,.4);} }
+  @media (prefers-color-scheme: dark){ :root{ color-scheme:light dark; --ink:#e5e5e5; --mute:#9a9a9a; --rule:rgba(255,255,255,.14); --panel:rgba(28,28,30,.94); --cstroke:rgba(0,0,0,.28); --sstroke:rgba(255,255,255,.4);} }
   * { box-sizing:border-box; margin:0; }
   html,body { background:transparent; }
   body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; color:var(--ink); }
@@ -96,6 +96,7 @@ const html = `<!DOCTYPE html>
   .tip .v { font-variant-numeric:tabular-nums; }
   .legend .lk { fill:var(--ink); font:700 13px -apple-system,system-ui,sans-serif; letter-spacing:.04em; }
   .legend .lk2 { fill:var(--mute); font:600 12px -apple-system,system-ui,sans-serif; }
+  @media (max-width:600px){ .legend .lk{ font-size:30px !important; letter-spacing:0; } .legend .lk2{ display:none; } .legend rect, .legend rect + .lk{ transform:translateX(74px); } }
 </style>
 </head>
 <body>
@@ -115,7 +116,7 @@ const html = `<!DOCTYPE html>
       <text class="lk" x="0" y="11">Resilient</text>
       <rect x="78" y="2" width="220" height="11" rx="5.5" fill="url(#lg)"/>
       <text class="lk" x="306" y="11">fragile, cut off</text>
-      <text class="lk2" x="967" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties (Puerto Rico not drawn)</text>
+      <text class="lk2" x="955" y="11" text-anchor="end">isolation risk &#183; 3,221 US counties (Puerto Rico not drawn)</text>
     </g>
   </svg>
   <div class="tip" hidden></div>

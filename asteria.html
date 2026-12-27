@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1b1636">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=20">
+  <link rel="stylesheet" href="assets/awry.css?v=21">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asteria: satellites and planets above you now · awryLabs">
   <meta property="og:description" content="Asteria is a free, live guide to the satellites, planets and moons above you right now. See what you can spot tonight, when to look and which way to face.">
@@ -62,10 +62,9 @@
     .as { --gold: #ffd36b; --dim: #c3bae3; --line: #3a3266; display: flex; flex-direction: column; gap: 6rem; }
     .as-hero { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 1rem; }
     .as-hero img { display: block; width: 100%; height: auto; }
-    .as h1, .as h2, .as h3 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; }
+    .as h1, .as h2 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; }
     .as h1 { font-size: clamp(2.8rem, 6.6vw, 4.7rem); margin-bottom: 1.3rem; }
     .as h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
-    .as h3 { font-size: 1.6rem; }
     .as p { font-size: 1.1rem; line-height: 1.6; margin: 0; color: var(--dim); max-width: 34rem; }
     .as-go { display: inline-block; margin-top: 1.7rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--gold); color: #1b1636; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
     .as-go:hover { transform: scale(1.04); }
@@ -86,11 +85,10 @@
     @media (max-width: 760px) {
       .as { gap: 4.2rem; }
       .as-hero, .as-pair { grid-template-columns: 1fr; gap: 1.6rem; }
-      .as-pair > img { order: -1; }
+      .as-pair > img { order: -1; } .as-pair > h2 { margin-bottom: -0.8rem; }
       .as-faces { grid-template-columns: 1fr 1fr; }
       .as-solar { height: auto; }
     }
-    @media (prefers-reduced-motion: reduce) { .as-go, .as-faces img { transition: none; } }
   </style>
 </head>
 <body>
@@ -114,7 +112,7 @@
             eyes, and tells you when to look and which way to face.
           </p>
           <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
-          <p class="as-note">In any browser, wherever you are.</p>
+          <p class="as-note">In any browser, wherever you are. <a href="#specs">Tech specs</a></p>
         </div>
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/asteria/globe-still.svg">
@@ -138,7 +136,7 @@
         <div>
           <h2>Zoom out</h2>
           <p>
-            Fifteen thousand satellites are up there, but Asteria opens with about ten that have something to
+            More than sixteen thousand satellites are up there, but Asteria opens with about ten that have something to
             do. Which ones are finding your phone right now? Which would carry your message with no signal?
             The famous ones look like themselves.
           </p>
@@ -184,6 +182,21 @@
         </div>
       </section>
 
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Web app in plain JavaScript</p>
+        <dl>
+          <div><dt>Runs in</dt><dd>Any current browser</dd></div>
+          <div><dt>Built with</dt><dd>No framework and no build step</dd></div>
+          <div><dt>Orbits</dt><dd>Worked out on your device, from CelesTrak and NASA/JPL data</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">Open Asteria</a>
+          <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+
       <section class="as-end">
         <p>
           Asteria is for looking up, not for steering by. When two dots meet on a ride, it isn't a near miss.
@@ -191,8 +204,7 @@
         <p>
           Satellite orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, probes, moons
           and asteroids from <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a>, and
-          the map from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">Asteria's code</a> is free to use under the MIT
-          License. Asteria is the Greek Titaness of the stars.
+          the map from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Asteria is the Greek Titaness of the stars.
         </p>
         <p>
           No ads, no account, no cookies, no analytics, and your exact location stays in your browser.
