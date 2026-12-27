@@ -45,6 +45,8 @@ async def shoot(browser, name, when, clicks, wide_one=False):
     picture = Image.open(io.BytesIO(shot)).convert("RGB")
     wide, high = picture.size
     part = min(1, high * across / down / wide), min(1, wide * down / across / high)  # the middle, in the right shape
+    if name in FAR:  # the drawing sits in the middle of a lot of night
+        part, down = (part[0] * 0.8, part[1] * 0.75), 675
     x, y = round(wide * part[0] / 2), round(high * part[1] / 2)
     cut = picture.crop((wide // 2 - x, high // 2 - y, wide // 2 + x, high // 2 + y)).resize((across, down), Image.LANCZOS)
     cut.save(OUT / f"{file}.webp", quality=86, method=6)
@@ -53,11 +55,11 @@ async def shoot(browser, name, when, clicks, wide_one=False):
 
 
 async def close_up(browser, name):
-    """A planet's face, cut just inside the gold ring around it, or a spacecraft's drawing from its card."""
+    """A planet's face, cut just inside the gold ring around it."""
     context = await browser.new_context(viewport={"width": 1300, "height": 820}, device_scale_factor=3, timezone_id="America/New_York")
     page = await context.new_page()
     await page.add_init_script("localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes')")
-    await page.goto(f"{SITE}#solar//body:{name.replace(' ', '%20')}")
+    await page.goto(f"{SITE}#solar//body:{name}")
     await page.wait_for_selector("#panel h2")
     await page.wait_for_timeout(2500)
     x, y, r = 464, 435, 88
@@ -81,7 +83,7 @@ async def drawing(browser, name, number):
 
 async def main():
     async with async_playwright() as p:
-        browser = await p.chromium.launch(args=["--host-resolver-rules=MAP asteria.awrylabs.com 185.199.108.153"])
+        browser = await p.chromium.launch()
         await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), *(shoot(browser, name, *SHOTS[name], True) for name in WIDE))
         await asyncio.gather(*(close_up(browser, name) for name in FACES), *(drawing(browser, *one) for one in NEAR.items()))
         await browser.close()

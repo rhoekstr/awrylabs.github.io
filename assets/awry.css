@@ -538,6 +538,8 @@ p { text-wrap: pretty; }
 .specs .specs__links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 1.3rem 0 0; font: inherit; max-width: none; }
 .specs__links a { padding: 0.35rem 0; }
 @media (max-width: 560px) { .specs dl { gap: 0.55rem; } .specs dl > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; } }
+@media (min-width: 561px) { .specs dl:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 18rem) { .specs dl > div { display: block; } } /* very large text */
 
 /* ============================================================
    PAGE HERO (landing)
@@ -929,6 +931,7 @@ p { text-wrap: pretty; }
   color: var(--page-text-mute);
   line-height: 1.75;
   margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .policy section p:last-child { margin-bottom: 0; }

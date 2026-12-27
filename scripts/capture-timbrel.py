@@ -40,6 +40,8 @@ async def shoot(browser, name, width, height, sharpness):
     await page.wait_for_timeout(11500)  # the history screen shows the last ten seconds
     await page.mouse.move(0, 0)
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
+    if name == "desk":
+        picture.resize((960, 993), Image.LANCZOS).save(OUT / "desk-960.webp", quality=74, method=6)  # for ordinary screens
     picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 74, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 

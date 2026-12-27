@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Take the pictures of Lumi on lumi.html from the live site, into assets/lumi/, copy its travel sticker, and make its share
-image, assets/og/lumi.png. Run it again when a
-place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
+"""Take the pictures of Lumi on lumi.html from the live site, into assets/lumi/, copy each place's travel sticker,
+and make its share image, assets/og/lumi.png. Run it again when a place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
 
 Needs playwright and Pillow, and a computer with a graphics card:
 
@@ -45,12 +44,12 @@ async def shoot(browser, name, size, first, part):
     picture = Image.open(io.BytesIO(await page.screenshot(timeout=60000))).convert("RGB")
     wide, high = picture.size
     picture = picture.crop((round(wide * part[0]), round(high * part[1]), round(wide * part[2]), round(high * part[3])))
-    most = 1200 if name in PLACES else 2000
+    most = 800 if name in PLACES else 2000
     if picture.width > most:
         picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
-    if name in ("village", *PLACES):
+    if name in PLACES:
         (OUT / f"{place}.svg").write_text(await page.evaluate("Lumi.scene().sticker()") + "\n")
     await page.close()
 
