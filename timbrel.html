@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timbrel: sound made from code · awryLabs</title>
+  <meta name="description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound." />
+  <meta name="author" content="Robert Hoekstra">
+  <link rel="canonical" href="https://awrylabs.com/timbrel.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="stylesheet" href="assets/awry.css?v=16">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Timbrel: sound made from code · awryLabs">
+  <meta property="og:description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound.">
+  <meta property="og:url" content="https://awrylabs.com/timbrel.html">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Timbrel: sound made from code · awryLabs">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Timbrel",
+        "url": "https://awrylabs.com/timbrel.html",
+        "description": "Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound.",
+        "codeRepository": "https://github.com/rhoekstr/timbrel",
+        "programmingLanguage": [
+          "Rust",
+          "Python",
+          "JavaScript"
+        ],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": {
+          "@type": "Person",
+          "@id": "https://awrylabs.com/#robert",
+          "name": "Robert Hoekstra",
+          "url": "https://awrylabs.com/me/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "image": "https://awrylabs.com/assets/og/timbrel.png"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Timbrel console",
+        "url": "https://timbrel.awrylabs.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript",
+        "description": "A field radio in your browser with a control for every Timbrel setting, and the Python for the sound you hear.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://awrylabs.com/#robert",
+          "name": "Robert Hoekstra",
+          "url": "https://awrylabs.com/me/"
+        },
+        "publisher": {
+          "@id": "https://awrylabs.com/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "awryLabs",
+            "item": "https://awrylabs.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Timbrel",
+            "item": "https://awrylabs.com/timbrel.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .ti { --deep: #1d1f17; --panel: #4d5434; --ink: #ece3bd; --dim: #c9c3a0; --amber: #ffb545; display: flex; flex-direction: column; gap: 4rem; }
+    .ti-hero { background: var(--deep); color: var(--ink); border-radius: 24px; padding: 3rem 3rem 0; overflow: hidden; }
+    .ti-hero img { display: block; width: 100%; height: auto; }
+    .ti-hero a.ti-radio { display: block; margin-top: 2.4rem; }
+    .ti h1 { font-size: clamp(2.3rem, 5.8vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 1.1rem; }
+    .ti h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.8rem; }
+    .ti p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
+    .ti p + p { margin-top: 0.9rem; }
+    .ti-hero p { color: var(--dim); max-width: 620px; }
+    .ti-go { display: inline-block; margin-top: 1.6rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--amber); color: #1d1f17; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
+    .ti-go:hover { transform: scale(1.04); }
+    .ti-hero .ti-note { margin-top: 1rem; font-size: 0.92rem; }
+    .ti-text { max-width: 680px; margin: 0 auto; width: 100%; }
+    .ti-text p a { color: inherit; font-weight: 600; }
+    .ti-rain { display: grid; gap: 0.8rem; margin: 1.8rem 0 0; }
+    .ti-rain a { display: block; background: #0e1b15; color: var(--ink); border-radius: 16px; padding: 0.9rem 1.2rem 0.5rem; text-decoration: none; }
+    .ti-rain a:hover .ti-hear { text-decoration: underline; text-underline-offset: 3px; }
+    .ti-rain img { display: block; width: 100%; height: auto; }
+    .ti-rain span { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+    .ti-rain .ti-hear { color: var(--amber); white-space: nowrap; }
+    .ti pre { background: #ded5ad; color: #23251a; border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
+    .ti pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    @media (max-width: 760px) {
+      .ti { gap: 3rem; }
+      .ti-hero { padding: 1.9rem 1.1rem 0; border-radius: 20px; }
+      .ti pre { font-size: 0.85rem; padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ti-go { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Timbrel</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main">
+    <div class="ti">
+
+      <section class="ti-hero">
+        <h1>Sound, made from scratch</h1>
+        <p>
+          There's no recording here. Timbrel makes rain out of code while you listen, so it never comes back
+          around to the beginning. Turn a dial, hear it change, and take the code for that exact sound with you.
+        </p>
+        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Turn on the radio</a>
+        <p class="ti-note">Free, in your browser. It stays quiet until you press Play.</p>
+        <a class="ti-radio" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/timbrel/radio-phone.webp" width="742" height="1184">
+            <img src="assets/timbrel/radio.webp" width="1976" height="1372" alt="Timbrel's web page, built like an old green field radio. Two screens show the sound as a glowing line and as bars. Below them are Play and Stop, switches, and sliders for the rain.">
+          </picture>
+        </a>
+      </section>
+
+      <section class="ti-text">
+        <h2>A recording always ends</h2>
+        <p>
+          So a rain sound has to start over, and once you've noticed the spot where it does, good luck not
+          noticing it again. Timbrel has nothing to run out of. It works out each moment as it plays, and the
+          rain wanders a little on its own, heavier for a while, then lighter.
+        </p>
+      </section>
+
+      <section class="ti-text">
+        <h2>You can see the drops</h2>
+        <p>
+          In a drizzle, about 25 drops land every second. In a downpour it's about 1,600, and they run together
+          into a wall. Each one gets its own pitch, its own loudness and its own place between your ears. Most
+          just tick. A few ring, like a bubble in a puddle.
+        </p>
+        <div class="ti-rain">
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0&amp;rain.distance=0&amp;rain.level=0.8" target="_blank" rel="noopener">
+            <span>Drizzle <span class="ti-hear">Hear it</span></span>
+            <img src="assets/timbrel/drizzle.svg" width="1080" height="160" loading="lazy" alt="A thin line with a few dozen separate spikes, each one a drop landing.">
+          </a>
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.45&amp;rain.distance=0&amp;rain.level=0.8" target="_blank" rel="noopener">
+            <span>Steady rain <span class="ti-hear">Hear it</span></span>
+            <img src="assets/timbrel/steady.svg" width="1080" height="160" loading="lazy" alt="A thicker line, crowded with small spikes.">
+          </a>
+          <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=1&amp;rain.distance=0&amp;rain.level=0.8" target="_blank" rel="noopener">
+            <span>Downpour <span class="ti-hear">Hear it</span></span>
+            <img src="assets/timbrel/downpour.svg" width="1080" height="160" loading="lazy" alt="A solid band several times taller, with the drops too close together to tell apart.">
+          </a>
+        </div>
+        <p class="small" style="margin-top: 0.9rem;">
+          Three seconds of each, drawn from Timbrel's own sound to the same scale.
+        </p>
+      </section>
+
+      <section class="ti-text">
+        <h2>Find a sound, keep the code</h2>
+        <p>
+          The radio has a control for everything Timbrel can do so far. Whatever you set, it writes the
+          Python for it:
+        </p>
+        <pre><code>from timbrel import Engine
+
+engine = Engine(seed=7)
+engine.start_rain(0, intensity=0.45, distance=0.1, level=0.8)
+engine.render(seconds=10).save("rain.wav")</code></pre>
+        <p>
+          That file matches what you heard when you pressed Play, number for number. The seed decides all the
+          little accidents, so the same seed gives the same rain on Linux, Mac and Windows, in Python or on a
+          web page. Every change to Timbrel is tested against that.
+        </p>
+        <p>
+          You can also copy a link to your sound and send it to someone. A later version of Timbrel may play it
+          a little differently.
+        </p>
+      </section>
+
+      <section class="ti-text">
+        <h2>Put it in something of yours</h2>
+        <p>
+          Timbrel is a small Rust library that needs no other libraries to make sound, with a Python package and
+          a web version on top. It isn't on PyPI, crates.io or npm yet, so for now you build it from
+          <a href="https://github.com/rhoekstr/timbrel" target="_blank" rel="noopener">GitHub</a>. You'll need
+          Rust, Node 22 and Python 3.11 or later:
+        </p>
+        <pre><code>git clone https://github.com/rhoekstr/timbrel
+cd timbrel
+./scripts/check.sh</code></pre>
+        <p>
+          That builds everything, runs the tests, and puts the Python package in <code>.venv</code>. It's free to
+          use, in your own products too, under the Apache 2.0 license.
+        </p>
+      </section>
+
+      <section class="ti-text">
+        <h2>Rain first</h2>
+        <p>
+          It's early. Rain is the first sound from nature, and it's still being tuned. Crickets and brown noise
+          are next, and the radio gets new dials as they arrive.
+        </p>
+        <p>
+          A timbrel is an old name for a tambourine.
+        </p>
+        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Turn on the radio</a>
+      </section>
+
+      <section class="ti-text">
+        <p class="small">
+          No ads, no account, no cookies, no analytics. The sound is made on your device, and the radio doesn't
+          save anything. <a href="/timbrel/privacy/">Read the privacy page</a>.
+        </p>
+      </section>
+
+    </div>
+    <nav class="more" aria-label="Other projects">
+      <h2 class="section-label">More from awryLabs</h2>
+      <div class="more__list">
+        <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
+        <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
+        <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>
+        <a href="/tekmor.html"><img src="/assets/cards/tekmor-still.svg" alt="" width="56" height="56" loading="lazy">Tekmor</a>
+        <a href="/asteria.html"><img src="/assets/cards/asteria-still.svg" alt="" width="56" height="56" loading="lazy">Asteria</a>
+        <a href="/thallo.html"><img src="/assets/cards/thallo-still.svg" alt="" width="56" height="56" loading="lazy">Thallo</a>
+        <a href="/wopr.html"><img src="/assets/cards/wopr-still.svg" alt="" width="56" height="56" loading="lazy">WOPR</a>
+        <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
+        <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/timbrel/privacy/">Timbrel privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+</body>
+</html>
