@@ -17,7 +17,7 @@ OUT = Path(__file__).parent.parent / "assets" / "timbrel"
 DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&brown_noise.brightness=0.3&brown_noise.swell=1&brown_noise.level=0.4"
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1170, 1.6), "desk-phone": (390, 660, 2)}
+SHOTS = {"desk": (1280, 1143, 1.6), "desk-phone": (390, 660, 2)}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
