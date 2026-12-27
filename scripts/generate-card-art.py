@@ -192,6 +192,13 @@ def morass():
     show = a.move((0, "opacity:0"), (.3, "opacity:1"), (end, "opacity:1"), (T - .1, "opacity:0"), (T, "opacity:0"), ease="linear")
     draw = lambda ground: f'<g {show}><g stroke="#15120D" stroke-width="1" stroke-linejoin="round">{ground}</g></g><path d="{game["hills"]}" fill="none" stroke="#4A3B28" stroke-opacity=".28" stroke-width=".7"/><g {show}>{pins}</g>'
     a.save("morass", "#5A5243", draw(land), f"<defs>{clips}</defs>", still=draw(board))  # the still needs only the last board
+    # the same hills, smoothed, are the background of Morass's page
+    smooth = ""
+    for part in game["hills"].split("M")[1:]:
+        q = [tuple(map(float, xy.split())) for xy in part.replace("Z", "").split("L")]
+        mid = [((ax + bx) / 2, (ay + by) / 2) for (ax, ay), (bx, by) in zip(q, q[1:])]
+        smooth += f"M{q[0][0]:g} {q[0][1]:g}L{mid[0][0]:.1f} {mid[0][1]:.1f}" + "".join(f"Q{x:g} {y:g} {mx:.1f} {my:.1f}" for (x, y), (mx, my) in zip(q[1:], mid[1:])) + f"L{q[-1][0]:g} {q[-1][1]:g}"
+    (OUT.parent.parent / "morass/contours.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><path d="{smooth}" fill="none" stroke="#8a6a45" stroke-opacity=".2" stroke-width=".14"/></svg>\n')
 
 
 def gravel():

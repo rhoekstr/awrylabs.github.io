@@ -13,14 +13,21 @@ A static site — plain HTML/CSS/JS, **no build** — hosted on **GitHub Pages**
 - **Privacy pages**: `privacy.html` (the website, and the list of all project policies) plus `<project>/privacy/` for every project. Linked from each project page's intro line and footer. Keep them accurate when a project's data behavior changes; `morass-privacy.html` and `mire-privacy.html` only redirect.
 - `blog/` — posts. `assets/` — images/CSS/JS. `404.html`, `robots.txt`, `favicon.svg`.
 
+## Project pages
+Each project page looks like its own project (Kindling is on fire, Gravel is highway signs, WOPR is a green terminal…) and stays short, about 300 to 550 words. The details live in the project's own docs.
+- The page's own `<style>` sets `:root` colors (`--page-bg`, `--page-text`, `--page-text-mute`, `--page-border`, `--page-rule`, `--ink-mix`), so the shared top bar and footer match. Dark-only pages also set `color-scheme: dark`.
+- Pictures come from the real product. Fonts a project uses are self-hosted beside its pictures, with their license.
+- After a big change, run a review of each of these: robustness, documentation, code efficiency, links, performance, layout, narrative and SEO.
+
 ## Shared pieces
 - One stylesheet, `assets/awry.css` (plus `assets/blog.css` for stories). **Bump the `?v=` on every page when it changes.** Coloured label text comes from `--ink-mix` / `--ink-keep`, which keep it readable in light and dark; don't set label colours by hand.
 - Every page repeats the same top bar, skip link and footer by hand; change one, change all.
 - Card pictures: `scripts/generate-card-art.py` writes `assets/cards/<name>.svg` (animated) and `<name>-still.svg` (reduced motion, small thumbnails).
 - The examples and grocery menu on `tekmor.html` are real output, filled in by `scripts/generate-tekmor-examples.py`; don't edit them by hand.
-- Asteria's pictures: `scripts/generate-asteria-art.py ../Asteria/web` draws the globe for its card and page from Asteria's own orbits, and `scripts/capture-asteria.py` retakes the four views from the live site after a design change.
+- Asteria's pictures: `scripts/generate-asteria-art.py ../Asteria/web` draws the globe for its card and page from Asteria's own orbits, and `scripts/capture-asteria.py` retakes the four views, the planet close-ups and the satellite drawings from the live site after a design change.
 - Timbrel's pictures: `scripts/generate-timbrel-art.py ../Timbrel` draws its card and sound strips from its real sound (and copies its sticker sheet), and `scripts/capture-timbrel.py` retakes its mixing desk from the live site and makes the share image. Run both after each release: the desk's controls and look change, so the page doesn't list them.
 - Lumi's pictures: `scripts/capture-lumi.py` takes them from the live site, copies its travel sticker and makes the share image. Then `lumi()` in `scripts/generate-card-art.py` puts the sticker on the card. Its pages stay `noindex` until Lumi launches, because its early draft does too.
+- Embeddings' pictures: `scripts/capture-embeddings.py` takes them from the live tool.
 - Morass screenshots: `scripts/optimize-screenshots.py` (PNG sources to WebP). Icons and share images: `scripts/generate-og-image.py`, `scripts/generate-page-og.py`.
 - Home page cards all fill the same spots. Badge: status, and version if it has one. Three tags: what it is, what it runs on, one thing that sets it apart. The "runs on" tag has an icon (the `on-…` symbols at the top of `index.html`) and keeps its words, except a row of devices: "Apple", then device icons, with a text label for screen readers. Footer: where to get it, and what it costs. Languages, licenses and install commands belong on the project's page.
 - `python3 scripts/build-sitemap.py` after adding or removing a page.

@@ -67,7 +67,7 @@
   <style>
     :root { --page-bg: #ece3d0; --page-text: #33291d; --page-text-mute: #6a5a46; --page-border: #b8a582; --page-rule: #cdbd9e; --rust: #9a4220; --button: #9a4524; --sand: #dccba3; --slate: #8c9fa9; --line: #2a2218; }
     @media (prefers-color-scheme: dark) { :root { --page-bg: #1d1812; --page-text: #efe4cf; --page-text-mute: #b8a88d; --page-border: #5a4b38; --page-rule: #40352a; --rust: #eaa67f; --sand: #51452f; --slate: #35434b; --line: #0f0c08; } }
-    body { background: url(/morass/contours.svg) center top / 170vmax auto, var(--page-bg); }
+    body { background: url(/morass/contours.svg) center top / 1900px auto, var(--page-bg); }
     .mo { display: flex; flex-direction: column; gap: 6rem; }
     .mo p { font-size: 1.14rem; line-height: 1.6; margin: 0; max-width: 36rem; } .mo a { color: var(--rust); font-weight: 600; }
     .mo h1 { font-size: clamp(2.8rem, 8.4vw, 5.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; margin: 0 0 1.4rem; }
@@ -78,7 +78,7 @@
     .mo .mo-go { display: inline-block; background: var(--button); color: #fff; font-weight: 700; font-size: 1.1rem; padding: 0.9rem 1.7rem; border-radius: 14px; text-decoration: none; margin-top: 1.7rem; transition: transform 0.2s ease; } .mo .mo-go:hover { transform: scale(1.03); }
     /* The land, as the game draws it */
     .mo-land { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-    .mo-land img { display: block; width: 100%; height: auto; aspect-ratio: 700 / 1130; object-fit: cover; object-position: 50% 31%; border-radius: 26px; border: 2px solid var(--line); margin-bottom: 0.8rem; }
+    .mo-land span { display: block; aspect-ratio: 690 / 1110; overflow: hidden; border-radius: 26px; border: 2px solid var(--line); margin-bottom: 0.8rem; } .mo-land img { display: block; width: 110.2%; max-width: none; height: auto; margin: -31% 0 0 -5.1%; }
     .mo-land b { display: block; font-size: 1.15rem; letter-spacing: -0.01em; } .mo-land li { font-size: 1rem; line-height: 1.45; }
     /* Two claims with a border between them */
     .mo-claims { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--line); border-radius: 40px; overflow: hidden; } .mo-claims > div { padding: 2.6rem; background: var(--sand); } .mo-claims > div + div { background: var(--slate); border-left: 3px solid var(--line); }
@@ -125,10 +125,10 @@
         <h2>The land gets a say</h2>
         <p>Three taps to understand it, and a long time to run out of it. When the borders stop moving, whoever holds more ground wins.</p>
         <ul class="mo-land">
-          <li><img src="/morass/screenshots/02-game.webp" width="760" height="1648" loading="lazy" alt="A board of sand and slate territory around round and diamond pins."><b>Open ground</b>Every pin stakes a claim. Pins close together make a stronghold.</li>
-          <li><img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648" loading="lazy" alt="A cliff ridge running across the board, with the borders bent along it."><b>A cliff</b>The border has to bend around it. High ground reaches further.</li>
-          <li><img src="/morass/screenshots/07-game-lake.webp" width="760" height="1648" loading="lazy" alt="Open water covering one side of the board."><b>A lake</b>Nobody can claim open water.</li>
-          <li><img src="/morass/screenshots/08-game-river.webp" width="760" height="1648" loading="lazy" alt="A river running across the lower half of the board."><b>A river</b>It cuts the map in two.</li>
+          <li><span><img src="/morass/screenshots/02-game.webp" width="760" height="1648" loading="lazy" alt="A board of sand and slate territory around round and diamond pins."></span><b>Open ground</b>Every pin stakes a claim. Pins close together make a stronghold.</li>
+          <li><span><img src="/morass/screenshots/09-game-cliff.webp" width="760" height="1648" loading="lazy" alt="A cliff ridge running across the board, with the borders bent along it."></span><b>A cliff</b>The border has to bend around it. High ground reaches further.</li>
+          <li><span><img src="/morass/screenshots/07-game-lake.webp" width="760" height="1648" loading="lazy" alt="Open water covering one side of the board."></span><b>A lake</b>Nobody can claim open water.</li>
+          <li><span><img src="/morass/screenshots/08-game-river.webp" width="760" height="1648" loading="lazy" alt="A river running across the lower half of the board."></span><b>A river</b>It cuts the map in two.</li>
         </ul>
       </section>
 
