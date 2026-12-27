@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timbrel: sound made from code · awryLabs</title>
-  <meta name="description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound." />
+  <meta name="description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Push the faders in your browser, then take the Python for the same sound." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,10 +12,10 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=16">
+  <link rel="stylesheet" href="assets/awry.css?v=17">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: sound made from code · awryLabs">
-  <meta property="og:description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound.">
+  <meta property="og:description" content="Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Push the faders in your browser, then take the Python for the same sound.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@type": "SoftwareSourceCode",
         "name": "Timbrel",
         "url": "https://awrylabs.com/timbrel.html",
-        "description": "Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Turn the dials in your browser, then take the Python for the same sound.",
+        "description": "Rain with no recording behind it. Timbrel makes sound from code as you listen, so it never loops. Push the faders in your browser, then take the Python for the same sound.",
         "codeRepository": "https://github.com/rhoekstr/timbrel",
         "programmingLanguage": [
           "Rust",
@@ -61,7 +61,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
-        "description": "A field radio in your browser with a control for every Timbrel setting, and the Python for the sound you hear.",
+        "description": "A punk mixing desk in your browser with a control for every Timbrel setting, and the Python for the sound you hear.",
         "author": {
           "@type": "Person",
           "@id": "https://awrylabs.com/#robert",
@@ -98,32 +98,54 @@
   }
   </script>
   <style>
-    .ti { --deep: #1d1f17; --panel: #4d5434; --ink: #ece3bd; --dim: #c9c3a0; --amber: #ffb545; display: flex; flex-direction: column; gap: 4rem; }
-    .ti-hero { background: var(--deep); color: var(--ink); border-radius: 24px; padding: 3rem 3rem 0; overflow: hidden; }
+    .ti { --soot: #15110e; --cream: #f4ead2; --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --pink: #a32a5f; --blue: #1f5f8b;
+      --punched: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Bahnschrift, sans-serif; display: flex; flex-direction: column; gap: 4rem; }
+    .ti-box { position: relative; border-radius: 14px; border: 4px solid #0d0a08; padding: 2.4rem 3rem; color: var(--cream); background: var(--paint) linear-gradient(170deg, #ffffff24, #0000 30% 70%, #00000030); }
+    .ti-box .ti-in { max-width: 680px; margin: 0 auto; }
+    .ti-hero { --paint: #221c18; padding: 3rem 3rem 0; overflow: hidden; }
     .ti-hero img { display: block; width: 100%; height: auto; }
-    .ti-hero a.ti-radio { display: block; margin-top: 2.4rem; }
-    .ti h1 { font-size: clamp(2.3rem, 5.8vw, 4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 1.1rem; }
-    .ti h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.8rem; }
+    .ti-hero a.ti-desk { display: block; margin: 2.6rem -1.6rem 0; }
+    .ti h1 { font-family: var(--punched); font-size: clamp(3rem, 9.4vw, 5.9rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92; margin: 0 0 1.4rem; text-wrap: balance; }
+    .ti h1 span { color: var(--yellow); }
+    .ti h2 { display: table; font-family: var(--punched); font-size: clamp(1.3rem, 3.6vw, 1.7rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.2; margin: 0 0 1.3rem; padding: 0.4rem 0.9rem;
+      color: var(--cream); background: var(--tape, #17120f) linear-gradient(#ffffff2e, #0000 35% 80%, #00000060); box-shadow: 0 1px 3px #00000080; rotate: -0.7deg; }
     .ti p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
     .ti p + p { margin-top: 0.9rem; }
-    .ti-hero p { color: var(--dim); max-width: 620px; }
-    .ti-go { display: inline-block; margin-top: 1.6rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--amber); color: #1d1f17; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
-    .ti-go:hover { transform: scale(1.04); }
-    .ti-hero .ti-note { margin-top: 1rem; font-size: 0.92rem; }
+    .ti-hero p { color: var(--dim); max-width: 600px; }
+    .ti-go { display: inline-block; margin-top: 1.7rem; padding: 0.85rem 1.7rem; border-radius: 8px; border: 3px solid #0d0a08; background: var(--yellow); color: var(--soot); font-family: var(--punched); font-size: 1.3rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-shadow: 5px 5px 0 var(--crimson); transition: translate 0.15s ease, box-shadow 0.15s ease; }
+    .ti-go:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--crimson); }
+    .ti-hero .ti-note { margin-top: 1.2rem; font-size: 0.92rem; }
     .ti-text { max-width: 680px; margin: 0 auto; width: 100%; }
-    .ti-text p a { color: inherit; font-weight: 600; }
+    .ti p a:not(.ti-go) { color: inherit; font-weight: 600; }
+    .ti-stick { display: flex; gap: 0.9rem; }
+    .ti-stick i { flex: none; width: var(--size, 84px); aspect-ratio: 1; rotate: -7deg; filter: drop-shadow(0 1px 2px #00000090); background: url("assets/timbrel/stickers.svg") calc(var(--c) * -1 * var(--size, 84px)) calc(var(--r) * -1 * var(--size, 84px)) / calc(6 * var(--size, 84px)) auto no-repeat; }
+    .ti-stick i:nth-child(2n) { rotate: 6deg; }
+    .ti-hero .ti-stick { position: absolute; top: 2.6rem; right: 2.2rem; display: grid; grid-template-columns: auto auto; --size: 104px; }
+    .ti-in > .ti-stick { position: absolute; top: 1.1rem; right: 1.6rem; --size: 74px; }
+    .ti-side { display: flex; align-items: center; gap: 2.2rem; }
     .ti-rain { display: grid; gap: 0.8rem; margin: 1.8rem 0 0; }
-    .ti-rain a { display: block; background: #0e1b15; color: var(--ink); border-radius: 16px; padding: 0.9rem 1.2rem 0.5rem; text-decoration: none; }
+    .ti-rain a { display: block; background: #0b1a12; color: var(--cream); border: 4px solid #0f0d0b; border-radius: 14px; padding: 0.8rem 1.1rem 0.4rem; text-decoration: none; }
     .ti-rain a:hover .ti-hear { text-decoration: underline; text-underline-offset: 3px; }
     .ti-rain img { display: block; width: 100%; height: auto; }
-    .ti-rain span { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
-    .ti-rain .ti-hear { color: var(--amber); white-space: nowrap; }
-    .ti pre { background: #ded5ad; color: #23251a; border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
+    .ti-rain span { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--punched); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ti-rain .ti-hear { color: #ffb43c; white-space: nowrap; }
+    .ti pre { background: #eae3d3; color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
     .ti pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .ti-box p code { background: #00000026; color: inherit; }
     .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    .ti-box .small { color: inherit; }
+    @media (max-width: 1080px) {
+      .ti-hero .ti-stick { position: static; display: flex; margin-bottom: 1.3rem; --size: 72px; }
+      .ti-in > .ti-stick { position: static; margin-bottom: 1rem; --size: 66px; }
+    }
     @media (max-width: 760px) {
       .ti { gap: 3rem; }
-      .ti-hero { padding: 1.9rem 1.1rem 0; border-radius: 20px; }
+      .ti-box { padding: 1.7rem 1.1rem; }
+      .ti-hero { padding-bottom: 0; }
+      .ti-hero a.ti-desk { margin: 2.2rem -0.5rem 0; }
+      .ti-hero .ti-stick { --size: min(62px, 15vw); }
+      .ti-side { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+      .ti-stick { --size: 72px; }
       .ti pre { font-size: 0.85rem; padding: 1rem; }
     }
     @media (prefers-reduced-motion: reduce) { .ti-go { transition: none; } }
@@ -142,32 +164,37 @@
   <main id="main" class="main">
     <div class="ti">
 
-      <section class="ti-hero">
-        <h1>Sound, made from scratch</h1>
+      <section class="ti-box ti-hero">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:0;--c:4"></i><i style="--r:0;--c:5"></i><i style="--r:2;--c:3"></i><i style="--r:5;--c:5"></i></div>
+        <h1>Sound, made <span>from scratch</span></h1>
         <p>
           There's no recording here. Timbrel makes rain out of code while you listen, so it never comes back
-          around to the beginning. Turn a dial, hear it change, and take the code for that exact sound with you.
+          around to the beginning. Push a fader, hear it change, and take the code for that exact sound with you.
         </p>
-        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Turn on the radio</a>
+        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play.</p>
-        <a class="ti-radio" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
+        <a class="ti-desk" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
           <picture>
-            <source media="(max-width: 760px)" srcset="assets/timbrel/radio-phone.webp" width="780" height="1320">
-            <img src="assets/timbrel/radio.webp" width="2560" height="1600" alt="Timbrel's web page, built like an old green field radio. Two screens show the sound as a glowing line and as bars. Around them are Play and Stop, switches, sliders for the rain, and the Python for the same sound.">
+            <source media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.webp" width="780" height="1320">
+            <img src="assets/timbrel/desk.webp" width="2560" height="1600" alt="Timbrel's web page, built like the mixing desk of a punk studio: scratched panels in teal, red and yellow, covered in stickers. Two screens show the sound as a glowing line and as bars. Around them are Play and Stop, a switch and faders for each sound, and the Python for what's playing.">
           </picture>
         </a>
       </section>
 
       <section class="ti-text">
-        <h2>A recording always ends</h2>
+        <h2 style="--tape: #a3271f">A recording always ends</h2>
+        <div class="ti-side">
         <p>
           So a rain sound has to start over, and once you've noticed the spot where it does, good luck not
           noticing it again. Timbrel has nothing to run out of. It works out each moment as it plays, and the
           rain wanders a little on its own, heavier for a while, then lighter.
         </p>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:2;--c:1"></i><i style="--r:2;--c:4"></i></div>
+        </div>
       </section>
 
-      <section class="ti-text">
+      <section class="ti-box" style="--paint: var(--teal)"><div class="ti-in">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:3;--c:3"></i><i style="--r:3;--c:5"></i></div>
         <h2>You can see the drops</h2>
         <p>
           In a drizzle, about 25 drops land every second. In a downpour it's hundreds, and they run together
@@ -191,12 +218,12 @@
         <p class="small" style="margin-top: 0.9rem;">
           Three seconds of each, drawn from Timbrel's own sound to the same scale.
         </p>
-      </section>
+      </div></section>
 
       <section class="ti-text">
-        <h2>Find a sound, keep the code</h2>
+        <h2 style="--tape: var(--pink)">Find a sound, keep the code</h2>
         <p>
-          The radio has a control for everything Timbrel can do so far. Whatever you set, it writes the
+          The desk has a control for everything Timbrel can do so far. Whatever you set, it writes the
           Python for it:
         </p>
         <pre><code>from timbrel import Engine
@@ -216,7 +243,8 @@ sound.save("rain.wav")</code></pre>
         </p>
       </section>
 
-      <section class="ti-text">
+      <section class="ti-box" style="--paint: var(--yellow); color: var(--soot)"><div class="ti-in">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:2;--c:0"></i></div>
         <h2>Put it in something of yours</h2>
         <p>
           Timbrel is a small Rust library that needs no other libraries to make sound, with a Python package and
@@ -231,23 +259,24 @@ cd timbrel
           That builds everything, runs the tests, and puts the Python package in <code>.venv</code>. It's free to
           use, in your own products too, under the Apache 2.0 license.
         </p>
-      </section>
+      </div></section>
 
       <section class="ti-text">
-        <h2>Rain first</h2>
+        <h2 style="--tape: var(--blue)">Rain first</h2>
         <p>
           It's early. Rain is the first sound from nature, and it's still being tuned. Crickets and brown noise
-          are next, and the radio gets new dials as they arrive.
+          are next, and the desk gets new controls as they arrive.
         </p>
         <p>
           A timbrel is an old name for a tambourine.
         </p>
-        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Turn on the radio</a>
+        <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
       </section>
 
-      <section class="ti-text">
+      <section class="ti-text ti-side">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:2;--c:2"></i></div>
         <p class="small">
-          No ads, no account, no cookies, no analytics. The sound is made on your device, and the radio doesn't
+          No ads, no account, no cookies, no analytics. The sound is made on your device, and the desk doesn't
           save anything. <a href="/timbrel/privacy/">Read the privacy page</a>.
         </p>
       </section>

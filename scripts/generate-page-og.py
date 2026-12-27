@@ -95,7 +95,7 @@ PROJECTS = [
     ("gravel", "C++ / Python library", "Gravel", "Network-graph fragility: where is a place one closure from cut off?", "#5a9cd6", "gravel"),
     ("kindling", "Python + Rust library", "Kindling", "A recommender that catches fast and grows with your data. No training loop, no GPU.", "#e8743c", "kindling"),
     ("tekmor", "Python library", "Tekmor", "Search and menus that work on day one and get better as people use them.", "#4fb8ac", "tekmor"),
-    ("timbrel", "Rust library · Web and Python", "Timbrel", "Sound made from code as you listen. No recordings, no loops. Rain first.", "#b4be78", "timbrel"),
+    # timbrel.png is made by capture-timbrel.py
     # asteria.png is drawn by Asteria itself: copy https://asteria.awrylabs.com/share.png
     ("thallo", "Web · Vanilla JS", "Thallo", "Draw a line and watch it grow into fractal art, then move.", "#a82bff", "thallo"),
     ("wopr", "Web · React", "WOPR", "Five strategy games, and a war sim whose best ending is not playing.", "#00ff41", "wopr"),

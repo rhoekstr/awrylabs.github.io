@@ -234,19 +234,24 @@ p { text-wrap: pretty; }
   --card-status-dot:  #0E8A80;
 }
 
-.palette-olive {
-  --card-bg:          #F0F2E0;
-  --card-surface:     #E0E5C4;
-  --card-border:      #9AA468;
-  --card-pill:        #CCD3A4;
-  --card-accent:      #6B7434;
-  --card-text:        #454C1E;
-  --card-text-strong: #282C10;
+/* Timbrel's punk mixing desk: yellow enamel and black label tape, the same day and night. */
+.palette-punk {
+  --card-bg:          #F2B92F;
+  --card-surface:     #FFD564;
+  --card-border:      #15110E;
+  --card-pill:        #17120F;
+  --card-accent:      #A3271F;
+  --card-text:        #2A1F12;
+  --card-text-strong: #15110E;
   --card-border-style: solid;
-  --card-status-bg:   #E0E5C4;
-  --card-status-text: #454C1E;
-  --card-status-dot:  #6B7434;
+  --card-status-bg:   #A3271F;
+  --card-status-text: #FFF3D6;
+  --card-status-dot:  #FFD75E;
+  --ink-mix: #000;
 }
+.palette-punk .pill { color: #F4EAD2; border-radius: 2px; }
+.palette-punk .pill:nth-child(2) { background: #1F5F8B; }
+.palette-punk .pill:nth-child(3) { background: #A32A5F; }
 
 .palette-slate {
   --card-bg:          #EBEEF3;
@@ -467,18 +472,6 @@ p { text-wrap: pretty; }
     --card-status-bg:   #0A3C36;
     --card-status-text: #9DD4CE;
     --card-status-dot:  #4FB8AC;
-  }
-  .palette-olive {
-    --card-bg:          #1F2214;
-    --card-surface:     #292D1A;
-    --card-border:      #626A3A;
-    --card-pill:        #363B20;
-    --card-accent:      #B4BE78;
-    --card-text:        #CBD2A0;
-    --card-text-strong: #E6EACB;
-    --card-status-bg:   #292D1A;
-    --card-status-text: #CBD2A0;
-    --card-status-dot:  #B4BE78;
   }
   .palette-slate {
     --card-bg:          #171B22;

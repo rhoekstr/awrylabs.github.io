@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Draw Timbrel's pictures from its real sound: assets/cards/timbrel.svg for the cards, and three kinds of rain for its page.
 
-The card's trace is rain that builds from a drizzle to a downpour and eases off again, while the dial turns to match. Loud parts
-are pulled in a little so the drizzle still shows at card size. The strips on the page are all drawn to one true scale.
+The card's trace is rain that builds from a drizzle to a downpour and eases off again, while the fader slides to match. Loud parts
+are pulled in a little so the drizzle still shows at card size. The strips on the page are all drawn to one true scale. The stickers are Timbrel's own,
+copied from its web page.
 
 Needs numpy and a built copy of Timbrel (./scripts/check.sh in its repository), at the version that is live. Run it again when the
 rain changes, and check the drops per second on timbrel.html against crates/timbrel/src/rain.rs:
@@ -11,6 +12,8 @@ rain changes, and check the drops per second on timbrel.html against crates/timb
 """
 import importlib.util
 import math
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -22,8 +25,8 @@ spec = importlib.util.spec_from_file_location("cards", HERE / "generate-card-art
 cards = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cards)
 
-RAINS = {"drizzle": 0.0, "steady": 0.45, "downpour": 1.0}  # the page's links to the radio use the same settings
-SCREEN, GREEN, OLIVE, DARK, CREAM = "#0e1b15", "#7dffa0", "#565d38", "#191b13", "#e9dfb5"
+RAINS = {"drizzle": 0.0, "steady": 0.45, "downpour": 1.0}  # the page's links to the desk use the same settings
+SCREEN, GREEN, TEAL, SOOT, CREAM, ORANGE = "#0b1a12", "#93ffae", "#13545d", "#15110e", "#f4ead2", "#f07a2e"
 
 PLAY = """
 import sys
@@ -74,21 +77,23 @@ def card():
     path = bars(columns + columns[:shown], step, 34, lambda v: max((max(v, 0) / top) ** 0.7 * 20, 0.8))
     still = count // 8  # the still picture shows it building
     slide = art.move((0, "transform:translateX(0)"), (seconds, f"transform:translateX({-count * step:g}px)"), ease="linear")
-    turn = lambda column: -130 + 260 * (1 - math.cos((column % count) / count * 2 * math.pi)) / 2
-    dial = art.move(*((seconds * k / 24, f"transform:rotate({turn(shown + count * k / 24):.0f}deg)") for k in range(25)), ease="linear")
-    lamp = art.move((0, "opacity:1"), (seconds / 2, "opacity:.55"), (seconds, "opacity:1"))
-    ticks = "".join(f"M{30 + 12.5 * math.sin(a):.1f} {77 - 12.5 * math.cos(a):.1f}L{30 + 15 * math.sin(a):.1f} {77 - 15 * math.cos(a):.1f}" for a in (math.radians(d) for d in range(-130, 131, 52)))
-    around = f'<rect x="5" y="9" width="86" height="50" rx="7" fill="{DARK}"/><rect x="8" y="12" width="80" height="44" rx="4.5" fill="{SCREEN}"/>'
-    below = (f'<path d="{ticks}" stroke="{CREAM}" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="77" r="10" fill="{DARK}"/>'
-             f'<g transform="translate(30 77)"><path d="M0 -3V-7.5" stroke="{CREAM}" stroke-width="3" stroke-linecap="round" %s/></g>'
-             f'<path d="M56 70H72M56 76H72M56 82H72" stroke="{DARK}" stroke-width="3" stroke-linecap="round"/><circle cx="83" cy="76" r="4.2" fill="#ff6a3d" %s/>')
-    defs = '<defs><clipPath id="s"><rect x="8" y="12" width="80" height="44" rx="4.5"/></clipPath></defs>'
-    trace = f'<g clip-path="url(#s)"><g transform="translate(9)"><g %s><path d="{path}" stroke="{GREEN}" stroke-width="1.3" stroke-linecap="round"/></g></g></g>'
-    body = around + trace % slide + below % (dial, lamp)
-    calm = around + trace % f'transform="translate({-still * step:g})"' + below % (f'transform="rotate({turn(still + shown):.0f})"', "")
-    art.save("timbrel", OLIVE, defs + body, still=defs + calm)
+    place = lambda column: 14 + 42 * (1 - math.cos((column % count) / count * 2 * math.pi)) / 2
+    push = art.move(*((seconds * k / 24, f"transform:translateX({place(shown + count * k / 24):.1f}px)") for k in range(25)), ease="linear")
+    sheet = (Path(sys.argv[1]) / "web" / "stickers.svg").read_text()
+    drop = re.search(r"<!-- A raindrop with a mohawk -->\s*(<g.*?</g>)\s*<!--", sheet, re.S)[1]
+    around = f'<rect x="4" y="7" width="88" height="48" rx="7" fill="{SOOT}"/><rect x="7" y="10" width="82" height="42" rx="4.5" fill="{SCREEN}"/>'
+    ticks = "".join(f"M{x} 64V68M{x} 82V86" for x in range(14, 57, 7))
+    below = (f'<path d="{ticks}" stroke="{CREAM}" stroke-width="1.6"/><path d="M11 75H59" stroke="{SOOT}" stroke-width="4.5" stroke-linecap="round"/>'
+             f'<g %s><rect x="-5" y="66" width="10" height="18" rx="2" fill="{ORANGE}" stroke="{SOOT}" stroke-width="1.6"/><path d="M0 67V83" stroke="#fff" stroke-width="1.8"/></g>'
+             f'<g transform="rotate(8 78 75) translate(59.5 55.5) scale(.38)" stroke-linejoin="round" stroke-linecap="round">{drop}</g>')
+    defs = '<defs><clipPath id="s"><rect x="7" y="10" width="82" height="42" rx="4.5"/></clipPath></defs>'
+    trace = f'<g clip-path="url(#s)"><g transform="translate(8 -3)"><g %s><path d="{path}" stroke="{GREEN}" stroke-width="1.3" stroke-linecap="round"/></g></g></g>'
+    body = around + trace % slide + below % push
+    calm = around + trace % f'transform="translate({-still * step:g})"' + below % f'transform="translate({place(still + shown):.1f})"'
+    art.save("timbrel", TEAL, defs + body, still=defs + calm)
 
 
 if __name__ == "__main__":
     strips()
     card()
+    shutil.copy(Path(sys.argv[1]) / "web" / "stickers.svg", HERE.parent / "assets" / "timbrel")
