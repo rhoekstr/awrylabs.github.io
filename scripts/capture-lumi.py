@@ -26,15 +26,15 @@ SHOTS = {  # name: window size, what to do first, and the part to keep as left, 
     "sleigh": ((1600, 900), "Lumi.fire('sleigh'); __step(325);", (0.24, 0.42, 0.76, 0.84)),
     "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
-    "xuexiang": ((1600, 900), "", (0, 0.08, 1, 0.92)),
-    "xuexiang-phone": ((390, 780), "", (0, 0.2, 1, 1)),
 }
+PLACES = ["xuexiang", "york"]  # the other places, each with a smaller picture and its sticker
+SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
 
 
 async def shoot(browser, name, size, first, part):
     page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=2 if "phone" in name else 1.5)
     await page.add_init_script(STILL)
-    place = "xuexiang" if name.startswith("xuexiang") else "inari"
+    place = name if name in PLACES else "inari"
     await page.goto(SITE + place)
     await page.wait_for_function("window.Lumi", polling=50)  # the clock is stopped, so the usual way of waiting never looks
     await page.evaluate("document.fonts.ready")
@@ -43,11 +43,12 @@ async def shoot(browser, name, size, first, part):
     picture = Image.open(io.BytesIO(await page.screenshot(timeout=60000))).convert("RGB")
     wide, high = picture.size
     picture = picture.crop((round(wide * part[0]), round(high * part[1]), round(wide * part[2]), round(high * part[3])))
-    if picture.width > 2000:
-        picture = picture.resize((2000, round(picture.height * 2000 / picture.width)), Image.LANCZOS)
+    most = 1200 if name in PLACES else 2000
+    if picture.width > most:
+        picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
-    if name in ("village", "xuexiang"):
+    if name in ("village", *PLACES):
         (OUT / f"{place}.svg").write_text(await page.evaluate("Lumi.scene().sticker()") + "\n")
     await page.close()
 
