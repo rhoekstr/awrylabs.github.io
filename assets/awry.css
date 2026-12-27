@@ -690,6 +690,7 @@ p { text-wrap: pretty; }
 }
 .card__row .pills { flex: 1; margin-top: 0; }
 .card__art { flex: none; width: 84px; height: 84px; border-radius: 18px; }
+@media (max-width: 19rem) { .card { min-width: 0; } .card__row { flex-wrap: wrap; } } /* very large text */
 .card__row + .card__footer { margin-top: 0; overflow-wrap: anywhere; }
 .grid > .card--large .card__title { padding-right: 7rem; }  /* clears the status badge */
 

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#fbf7ec">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=22">
+  <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tekmor: search and menus that learn from use · awryLabs">
   <meta property="og:description" content="Search and menus that work on day one and get better with use. Tekmor sorts a catalog into menus people can browse, then learns from what they open and where they look.">
@@ -208,6 +208,7 @@
     .tk-tree > * { break-inside: avoid; }
     .tk-tree ul { padding: 0.1rem 0 0.4rem 0.9rem; }
     .tk-tree li, .tk-loose { font-size: 0.9rem; line-height: 1.6; color: var(--card-text); }
+    @media (max-width: 19rem) { .tm-tags { grid-template-columns: 1fr; } .tm-aisle { max-width: 100%; box-sizing: border-box; } .tm-aisle h2 { min-width: 0; overflow-wrap: anywhere; } } /* very large text */
   </style>
 </head>
 <body>

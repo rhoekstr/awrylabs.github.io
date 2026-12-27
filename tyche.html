@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0a0014">
   <meta name="robots" content="max-image-preview:large">
   <link rel="preload" href="/assets/tyche/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/awry.css?v=22">
+  <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tyche: a random picker for small decisions · awryLabs">
   <meta property="og:description" content="Can't decide what's for dinner? Tyche is a free random picker with 28 ready-made lists, or your own. Spin a slot machine, coin, dice, card or prism.">
@@ -85,6 +85,7 @@
     .ty-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .ty-end p { font-size: 1rem; color: var(--page-text-mute); max-width: 46rem; }
     @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
     @media print { .ty h1 { background: none; color: #000; } .ty-reel::after { display: none; } }
+    @media (max-width: 19rem) { .ty .ty-hero h1 { font-size: 11vw; } .ty-ways { grid-template-columns: 1fr; } .ty-ways li, .ty-ways li:nth-child(n+4) { grid-column: auto; } } /* very large text */
   </style>
   <noscript><style>.ty-spin { display: none; }</style></noscript>
 </head>
