@@ -9,8 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/tyche.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a0014">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
@@ -58,6 +57,34 @@
     ]
   }
   </script>
+  <style>
+    @font-face { font-family: "Bungee"; src: url(/assets/tyche/bungee.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url(/assets/tyche/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+    :root { color-scheme: dark; --page-bg: #0a0014; --page-text: #f3e9ff; --page-text-mute: #c3afd9; --page-border: #b45cff55; --page-rule: #b45cff40; --ink-mix: #fff; }
+    body { background: radial-gradient(70% 38rem at 8% 6%, #6a1fb566, transparent 70%), radial-gradient(60% 34rem at 95% 0, #ff2bd640, transparent 70%), radial-gradient(70% 50rem at 90% 62%, #0088ff30, transparent 70%), radial-gradient(60% 46rem at 0 82%, #ff2bd62b, transparent 70%), #0a0014; }
+    .ty { display: flex; flex-direction: column; gap: 6rem; font-family: "Space Grotesk", system-ui, sans-serif; }
+    .ty p { font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 36rem; } .ty a { color: #38e8ff; }
+    .ty h1, .ty h2, .ty b, .ty-reel, .ty-spin, .ty-go { font-family: "Bungee", "Space Grotesk", system-ui, sans-serif; font-weight: 400; }
+    .ty h1 { font-size: clamp(2.2rem, 7.2vw, 4.6rem); line-height: 1.02; margin: 0 0 1.4rem; background: linear-gradient(95deg, #ff5cf4, #ffb03a 38%, #ffe600 52%, #5dff3c 72%, #38e8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ty h2 { font-size: clamp(1.6rem, 5vw, 2.9rem); line-height: 1.05; margin: 0 0 0.9rem; color: var(--c, #ffe600); text-shadow: 0 0 26px color-mix(in srgb, var(--c, #ffe600) 55%, transparent); }
+    .ty-hero { text-align: center; padding-top: 1.5rem; } .ty-hero p { margin: 0 auto; }
+    /* The spinner */
+    .ty-reel { position: relative; height: 11.4rem; margin: 2.2rem auto 1.4rem; max-width: 40rem; overflow: hidden; border-radius: 26px; border: 3px solid #ff5cf4; background: #16002b; box-shadow: 0 0 34px #ff2bd680, inset 0 0 40px #000; font-size: clamp(1.5rem, 6vw, 2.5rem); }
+    .ty-reel::before { content: ""; position: absolute; inset: 3.8rem 0.8rem; border-radius: 14px; border: 2px solid #ffe600; box-shadow: 0 0 20px #ffe60066; z-index: 1; }
+    .ty-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#16002bf2, transparent 36% 64%, #16002bf2); }
+    .ty-reel ol { list-style: none; margin: 0; padding: 0; will-change: transform; } .ty-reel li { height: 3.8rem; display: flex; align-items: center; justify-content: center; gap: 0.7rem; white-space: nowrap; color: #fff; }
+    .ty-spin, .ty-go { display: inline-block; border: 0; cursor: pointer; font-size: 1.25rem; padding: 0.9rem 2.2rem; border-radius: 999px; background: linear-gradient(95deg, #ff5cf4, #ffe600); color: #1a0030 !important; text-decoration: none; box-shadow: 0 0 30px #ff2bd680; transition: transform 0.15s; } .ty-spin:hover, .ty-go:hover { transform: scale(1.05); } .ty-spin:active { transform: scale(0.96); }
+    .ty .ty-say { min-height: 1.8rem; margin: 1.1rem auto; color: #ffe600; }
+    /* Five ways to spin */
+    .ty-ways { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; text-align: center; font-size: 0.98rem; line-height: 1.35; color: var(--page-text-mute); }
+    .ty-ways svg { display: block; width: 100%; max-width: 9rem; margin: 0 auto 0.6rem; overflow: visible; } .ty-ways b { display: block; font-size: 1.2rem; color: var(--c); }
+    .ty-ways .gl { filter: drop-shadow(0 0 5px currentColor); } .ty-ways .st { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; } .ty-ways .fl { fill: currentColor; stroke: none; } .ty-ways .gt { fill: currentColor; font: 800 22px system-ui, sans-serif; text-anchor: middle; }
+    .ty-lists { list-style: none; margin: 1.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; } .ty-lists li { border: 2px solid var(--c); color: var(--c); background: #16002b; border-radius: 999px; padding: 0.45rem 1.05rem; font-weight: 600; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); }
+    .ty-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .ty-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .ty-end p { font-size: 1rem; color: var(--page-text-mute); max-width: 46rem; }
+    @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
+    @media (prefers-reduced-motion: reduce) { .ty-spin, .ty-go { transition: none; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -70,85 +97,35 @@
   </nav>
 
   <main id="main" class="main">
+    <div class="ty">
 
-    <!-- ====================================================
-         HERO
-         ==================================================== -->
-    <article class="card card--large palette-neon">
-      <div class="status status--corner">Live · Spin now</div>
-      <h1 class="card__title">Tyche</h1>
-      <div class="hero-row">
-        <div class="hero-row__text">
-          <p class="card__desc">
-            A psychedelic randomizer for the small decisions you can't make. Pick
-            a list, hit spin, get an answer. 28 official lists ship with the app;
-            five animation styles wrap the same randomizer logic so the visual
-            matches the metaphor of the choice. Build your own lists, combine
-            them into multi-slot rolls, or just use the standalone coin / dice /
-            cards / RPS utilities. Named for <strong>Τύχη</strong>, the Greek
-            goddess of fortune, chance, and providence.
-          </p>
-          <div class="badges">
-            <span class="badge" style="background: #FF10F0; color: #1A0A33;">React 19</span>
-            <span class="badge" style="background: #00E5FF; color: #001F2E;">TypeScript 6</span>
-            <span class="badge" style="background: #39FF14; color: #001A00;">Tailwind 4</span>
-            <span class="badge" style="background: #FFFF00; color: #2E1F00;">Mobile-first</span>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="repo-link" href="https://tyche.awrylabs.com/" target="_blank" rel="noopener" style="background: #FF10F0; color: #1A0A33; box-shadow: 0 0 14px rgba(255, 16, 240, 0.55);">
-              🎲 Spin at tyche.awrylabs.com
-            </a>
-            <a class="repo-link" href="https://github.com/rhoekstr/tyche" target="_blank" rel="noopener" style="background: rgba(255, 255, 255, 0.08); color: #F0E6FF; border: 1px solid rgba(255, 255, 255, 0.25);">
-              <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              rhoekstr/tyche
-            </a>
-            <a class="repo-link" href="/stories/outsourcing-the-small-decisions/" style="background: rgba(255, 255, 255, 0.08); color: #F0E6FF; border: 1px solid rgba(255, 255, 255, 0.25);">Read the story →</a>
-          </div>
-        </div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tyche-still.svg"><img class="hero-row__art" src="/assets/cards/tyche.svg" alt="" width="200" height="200" style="view-transition-name: art-tyche"></picture>
-      </div>
-      <footer class="card__footer">tyche.awrylabs.com &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; previously <em>So Random!</em> at sorandom.awrylabs.com &middot; <a href="/tyche/privacy/">Privacy</a></footer>
-    </article>
+      <section class="ty-hero">
+        <h1>What do you want for dinner?</h1>
+        <p>I don't know. What do <em>you</em> want?</p>
+        <div class="ty-reel" aria-hidden="true"><ol id="ty-reel"><li>🍣 Japanese</li><li>🌮 Mexican</li><li>🍜 Thai</li></ol></div>
+        <button class="ty-spin" id="ty-spin" type="button">Spin</button>
+        <p class="ty-say" id="ty-say" role="status"></p>
+        <p>Tyche makes the small decisions you can't. Pick a list, spin it, and do what it says.</p>
+      </section>
 
-    <!-- ====================================================
-         VISUAL: the five animation styles
-         ==================================================== -->
-    <article class="card card--section palette-neon">
-      <h2 class="card__title">Five spins, one randomizer</h2>
-      <p class="card__desc">
-        Every list runs through the same engine; only the animation changes. Pick the
-        one whose metaphor fits the choice.
-      </p>
-
-      <svg class="ty-fig" viewBox="0 0 720 152" role="img"
-           aria-label="The five Tyche animation styles, left to right: slot machine, coin flip, tumbling die, card flip, and a triangular rock-paper-scissors prism.">
-        <style>
-          .ty-fig { width: 100%; height: auto; display: block; }
-          .ty-fig .gl   { filter: drop-shadow(0 0 5px currentColor); }
-          .ty-fig .st   { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
-          .ty-fig .fl   { fill: currentColor; stroke: none; }
-          .ty-fig .gt   { fill: currentColor; font: 800 22px -apple-system, system-ui, sans-serif; text-anchor: middle; }
-          .ty-fig .lab  { fill: #F0E6FF; font: 700 12px -apple-system, system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.12em; }
-        </style>
-
-        <!-- slot -->
+      <section style="--c:#38e8ff">
+        <h2>Five ways to be told</h2>
+        <p>Every list picks the one that suits it. You can overrule it. It's your fate.</p>
+        <ul class="ty-ways">
+          <li style="--c:#ff5cf4"><svg viewBox="32 20 80 90" aria-hidden="true"><!-- slot -->
         <g class="gl" style="color:#FF10F0">
           <rect class="st" x="36" y="34" width="72" height="60" rx="10"/>
           <text class="gt" x="54"  y="78">7</text>
           <text class="gt" x="72"  y="78">7</text>
           <text class="gt" x="90"  y="78">7</text>
-        </g>
-        <text class="lab" x="72" y="128">SLOT</text>
-
-        <!-- coin -->
+        </g></svg><b>Slot</b>for a long list</li>
+          <li style="--c:#38e8ff"><svg viewBox="176 20 80 90" aria-hidden="true"><!-- coin -->
         <g class="gl" style="color:#00E5FF">
           <circle class="st" cx="216" cy="64" r="32"/>
           <circle class="st" cx="216" cy="64" r="22" style="stroke-width:2.2"/>
           <text class="gt" x="216" y="74" style="font-size:28px">★</text>
-        </g>
-        <text class="lab" x="216" y="128">COIN</text>
-
-        <!-- dice -->
+        </g></svg><b>Coin</b>for this or that</li>
+          <li style="--c:#ffe600"><svg viewBox="320 20 80 90" aria-hidden="true"><!-- dice -->
         <g class="gl" style="color:#FFE600">
           <rect class="st" x="328" y="32" width="64" height="64" rx="13"/>
           <circle class="fl" cx="360" cy="64" r="4.5"/>
@@ -156,258 +133,104 @@
           <circle class="fl" cx="377" cy="47" r="4.5"/>
           <circle class="fl" cx="343" cy="81" r="4.5"/>
           <circle class="fl" cx="377" cy="81" r="4.5"/>
-        </g>
-        <text class="lab" x="360" y="128">DICE</text>
-
-        <!-- card -->
+        </g></svg><b>Dice</b>for something rolled</li>
+          <li style="--c:#c58bff"><svg viewBox="464 20 80 90" aria-hidden="true"><!-- card -->
         <g class="gl" style="color:#B45CFF">
           <rect class="st" x="476" y="28" width="56" height="74" rx="8"/>
           <text class="fl" x="487" y="46" style="font:700 13px -apple-system,system-ui,sans-serif; text-anchor:middle;">A</text>
           <text class="gt" x="504" y="80" style="font-size:28px">♥</text>
-        </g>
-        <text class="lab" x="504" y="128">CARD</text>
-
-        <!-- RPS prism -->
+        </g></svg><b>Card</b>for a short list</li>
+          <li style="--c:#5dff3c"><svg viewBox="608 20 80 90" aria-hidden="true"><!-- RPS prism -->
         <g class="gl" style="color:#39FF14">
           <path class="st" d="M648 32 L682 94 L614 94 Z"/>
           <line class="st" x1="648" y1="32" x2="648" y2="94" style="stroke-width:2.2; opacity:0.85"/>
-        </g>
-        <text class="lab" x="648" y="128">RPS</text>
-      </svg>
-    </article>
+        </g></svg><b>Prism</b>rock, paper, scissors</li>
+        </ul>
+      </section>
 
-    <!-- ====================================================
-         AT-A-GLANCE KPIs
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">At a glance</h2>
+      <section style="--c:#ff5cf4">
+        <h2>28 lists, ready to go</h2>
+        <ul class="ty-lists">
+          <li style="--c:#ff5cf4">World Cuisines</li>
+          <li style="--c:#38e8ff">Dish Types</li>
+          <li style="--c:#ffe600">Dining Mode</li>
+          <li style="--c:#c58bff">Breakfast Options</li>
+          <li style="--c:#5dff3c">Cocktails &amp; Mocktails</li>
+          <li style="--c:#ff5cf4">Walt Disney World Dining</li>
+          <li style="--c:#38e8ff">Walt Disney World Rides</li>
+          <li style="--c:#ffe600">Walt Disney World Activities</li>
+          <li style="--c:#c58bff">Disney Ride Adjectives</li>
+          <li style="--c:#5dff3c">Disneyland Rides</li>
+          <li style="--c:#ff5cf4">Disneyland Dining</li>
+          <li style="--c:#38e8ff">Disneyland Paris Rides</li>
+          <li style="--c:#ffe600">Board Games</li>
+          <li style="--c:#c58bff">Card Games</li>
+          <li style="--c:#5dff3c">Party Games</li>
+          <li style="--c:#ff5cf4">Workouts</li>
+          <li style="--c:#38e8ff">Yoga Poses</li>
+          <li style="--c:#ffe600">Stretches</li>
+          <li style="--c:#c58bff">Adjectives</li>
+          <li style="--c:#5dff3c">Nouns</li>
+          <li style="--c:#ff5cf4">Action Verbs</li>
+          <li style="--c:#38e8ff">Random Themes &amp; Scenarios</li>
+          <li style="--c:#ffe600">US National Parks</li>
+          <li style="--c:#c58bff">World Cities</li>
+          <li style="--c:#5dff3c">Weekend Trip Types</li>
+          <li style="--c:#ff5cf4">Summer Activities</li>
+          <li style="--c:#38e8ff">Rainy Day Activities</li>
+          <li style="--c:#ffe600">Snack Ideas</li>
+        </ul>
+      </section>
 
-      <div class="kpi-row">
-        <div class="kpi tint-violet">
-          <span class="kpi__label">Official lists</span>
-          <span class="kpi__value">28</span>
-          <span class="kpi__caption">Cuisines, dishes, Disney rides, workouts, party games, scenarios, and more, fetched from a manifest at app load.</span>
+      <section class="ty-two">
+        <div style="--c:#5dff3c">
+          <h2>Bring your own</h2>
+          <p>Make a list of whatever you keep arguing about. Paste it in, add filters if you're fussy, and it sits right beside the others.</p>
         </div>
-        <div class="kpi tint-amber">
-          <span class="kpi__label">Animations</span>
-          <span class="kpi__value">5</span>
-          <span class="kpi__caption">Slot · coin · dice · card · RPS prism. Each conforms to the same animation interface so any list can use any of them.</span>
+        <div style="--c:#ffe600">
+          <h2>Decide it all at once</h2>
+          <p>Custom Roll spins up to eight things together. What to cook, who's cooking, and what's on while you eat. Save it and use it again tomorrow.</p>
         </div>
-        <div class="kpi tint-rose">
-          <span class="kpi__label">Custom Roll slots</span>
-          <span class="kpi__value">8</span>
-          <span class="kpi__caption">Combine up to eight lists or utility randomizers into one decision; save and share configurations as JSON.</span>
-        </div>
-        <div class="kpi tint-success">
-          <span class="kpi__label">Tracking</span>
-          <span class="kpi__value">0</span>
-          <span class="kpi__caption">No accounts, no analytics. All state (preferences, custom lists, configs) lives in browser localStorage.</span>
-        </div>
-      </div>
-    </article>
+      </section>
 
-    <!-- ====================================================
-         THE FIVE ANIMATIONS
-         ==================================================== -->
-    <article class="card card--section" data-theme="published">
-      <h2 class="card__title">Five ways to land an answer</h2>
-      <p class="card__desc">
-        Five animation components implementing the same
-        <code>{ pool, result, isSpinning, onComplete }</code> interface. Each
-        list declares a default animation, and the user can override it from
-        the picker on any pack page.
-      </p>
+      <section class="ty-hero">
+        <p style="margin-bottom: 1.4rem;">Free, in your browser, with no account. Your lists stay on your device.</p>
+        <a class="ty-go" href="https://tyche.awrylabs.com/">Open Tyche</a>
+      </section>
 
-      <div class="grid" style="--cols: 3;">
-
-        <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
-          <div class="obj__num">Slot</div>
-          <div class="obj__title">Slot machine</div>
-          <div class="obj__desc">
-            Vertical reel of 24 padding items + the result. Cubic-bezier
-            easing, confetti burst on completion, flash reveal. The default
-            for any pack with more than 52 items.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #4A5A75; --card-pill: rgba(74, 90, 117, 0.32);">
-          <div class="obj__num">Coin</div>
-          <div class="obj__title">Two-sided 3D flip</div>
-          <div class="obj__desc">
-            Real <code>preserve-3d</code> disc, four full Y-rotations, randomizes
-            the front face on every back-visible pass and locks to the result
-            on the final pre-completion phase so there's no swap-pop.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #B84545; --card-pill: rgba(184, 69, 69, 0.32);">
-          <div class="obj__num">Dice</div>
-          <div class="obj__title">Tumbling cube</div>
-          <div class="obj__desc">
-            Six positioned faces, X+Y rotation with different easings per
-            axis. Per-frame back-face content swap, last-frame lock so the
-            settled face is always the result. Defaults for d4–d20 lists.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #6B46C1; --card-pill: rgba(107, 70, 193, 0.32);">
-          <div class="obj__num">Card</div>
-          <div class="obj__title">Card flip</div>
-          <div class="obj__desc">
-            Coin's pattern, rectangular. Renders a real card layout (rank
-            corners, big suit, red ♥/♦) when items have suit icons; otherwise
-            centered text. Defaults for any pack of 52 or fewer items.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #1D9E75; --card-pill: rgba(29, 158, 117, 0.32);">
-          <div class="obj__num">RPS</div>
-          <div class="obj__title">Triangular prism</div>
-          <div class="obj__desc">
-            Three faces at 120° intervals. Result face is chosen at spin
-            start; content swap happens when that face goes back-facing.
-            Works on any pool size: original 3-item RPS or a 36-item
-            adjective list both land cleanly.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #0E8A80; --card-pill: rgba(14, 138, 128, 0.32);">
-          <div class="obj__num">Result</div>
-          <div class="obj__title">Label below</div>
-          <div class="obj__desc">
-            Small faces (coin, die, card) can't always fit "Star Wars: Rise
-            of the Resistance." A separate result label component renders
-            the full text + icon below every non-slot animation.
-          </div>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- ====================================================
-         BUILD YOUR OWN
-         ==================================================== -->
-    <article class="card card--section palette-amber">
-      <h2 class="card__title">Build your own</h2>
-      <p class="card__desc">
-        The 28 official lists are a starting point, not a ceiling. Tyche has
-        a full custom-list editor and a multi-slot composer for harder
-        decisions.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-
-        <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
-          <div class="obj__num">/custom</div>
-          <div class="obj__title">List editor</div>
-          <div class="obj__desc">
-            Form builder for title, icon, optional filter dimensions, and
-            per-item rows, or paste a Pack JSON object directly. Bulk-add
-            textarea for fast value-only entry. Lists save to localStorage
-            and hot-inject into the same pack cache the official lists use,
-            so they show up everywhere immediately.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
-          <div class="obj__num">/multi</div>
-          <div class="obj__title">Custom Roll</div>
-          <div class="obj__desc">
-            Combine up to eight lists or utility randomizers (coin / dice /
-            cards / RPS) into one composite decision. Each slot has its own
-            pack picker, animation override, and filter editor. Save named
-            configs, export and import as JSON.
-          </div>
-        </div>
-
-      </div>
-
-      <div class="callout">
-        <span class="callout__title">Filters, formally</span>
-        <p class="callout__text">
-          Lists can declare optional filter dimensions (e.g. <em>course</em>,
-          <em>cuisine</em>, <em>dietary</em>) and items declare which values
-          they belong to. The runtime treats empty arrays as "no filter on
-          this dimension: accept anything," so the default state of every
-          list is "all chips deselected, full pool." Users opt in by
-          selecting chips. AND across dimensions, OR within.
+      <section class="ty-end">
+        <p>
+          Tyche (Τύχη) was the Greek goddess of fortune. She carried a rudder for steering fates and a wheel that turned without warning.
+          <a href="/stories/outsourcing-the-small-decisions/">The story behind it</a>.
         </p>
-      </div>
-    </article>
+        <p>
+          The code is open to read <a href="https://github.com/rhoekstr/tyche" target="_blank" rel="noopener">on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>. No accounts and no tracking.
+          <a href="/tyche/privacy/">Read the privacy page</a>. It used to be called So Random!, and old bookmarks still work.
+        </p>
+      </section>
 
-    <!-- ====================================================
-         PRIVACY & DATA
-         ==================================================== -->
-    <article class="card card--section" data-theme="launching">
-      <h2 class="card__title">All state stays on your device</h2>
-      <p class="card__desc">
-        Tyche is a static site served from GitHub Pages. There is no origin
-        runtime, no account system, no telemetry, and no analytics calls.
-        Everything you create or set is yours alone, in your browser. Even
-        the fonts come with the app.
-        <a href="/tyche/privacy/">Read the privacy page &rarr;</a>
-      </p>
-
-      <div class="grid" style="--cols: 3;">
-        <div class="callout tint-success">
-          <span class="callout__title">tyche:preferences</span>
-          <p class="callout__text">Sound, animation speed, reduced motion. Synced across tabs via the <code>storage</code> event.</p>
-        </div>
-        <div class="callout tint-success">
-          <span class="callout__title">tyche:custom-packs</span>
-          <p class="callout__text">Lists you've built. Stored as an array of <code>Pack</code> objects under the <code>tyche:</code> prefix.</p>
-        </div>
-        <div class="callout tint-success">
-          <span class="callout__title">tyche:multi-configs</span>
-          <p class="callout__text">Named Custom Roll configurations. Settings → Export All Data writes the whole bundle as JSON; Import reads it back.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         NAMING / GODDESS
-         ==================================================== -->
-    <article class="card card--section palette-rose">
-      <h2 class="card__title">Why "Tyche"</h2>
-      <p class="card__desc">
-        <strong>Τύχη</strong>, Tyche, was the Greek goddess of fortune,
-        chance, and providence. Romans called her Fortuna. She's typically
-        depicted with a rudder (steering fates), a cornucopia (abundance),
-        and a wheel that turns up and down without warning. Cities adopted
-        her as a patron, hoping she'd tilt outcomes their way. Naming a
-        randomizer after her is on-the-nose in the best way.
-      </p>
-      <p class="card__desc">
-        The app shipped originally as <em>So Random!</em> at
-        <code>sorandom.awrylabs.com</code> and was renamed to Tyche in
-        mid-2026 along with the move to its current domain. Old bookmarks
-        redirect.
-      </p>
-    </article>
-
-    <!-- ====================================================
-         RUN IT LOCALLY
-         ==================================================== -->
-    <article class="card card--section palette-teal">
-      <h2 class="card__title">Run it locally</h2>
-
-      <div>
-        <div class="code-label">Clone &amp; serve</div>
-<pre class="code"><code>git clone https://github.com/rhoekstr/tyche.git
-cd tyche
-npm install
-npm run dev          # localhost:5173 (or $PORT)
-npm run build        # tsc -b && vite build
-npm run deploy       # build + cp 404.html + gh-pages -d dist</code></pre>
-      </div>
-
-      <p class="card__desc">
-        Adding a list is a two-file change: drop a <code>Pack</code> JSON
-        into <code>public/data/packs/</code> and add a manifest entry. No
-        rebuild needed in dev, just refresh.
-      </p>
-    </article>
-
+    </div>
+    <script>
+    // One real list from Tyche, on a reel.
+    (function () {
+      var food = ["🍝 Italian", "🇫🇷 French", "🥘 Spanish", "🇬🇷 Greek", "🍣 Japanese", "🍜 Thai", "🇰🇷 Korean", "🍲 Vietnamese", "🍛 Indian", "🥡 Chinese", "🌮 Mexican", "🇵🇪 Peruvian", "🇧🇷 Brazilian", "🦐 Cajun", "🇪🇹 Ethiopian", "🇲🇦 Moroccan", "🥙 Lebanese", "🇹🇷 Turkish", "🧆 Israeli"];
+      var reel = document.getElementById("ty-reel"), say = document.getElementById("ty-say"), button = document.getElementById("ty-spin"), last = -1;
+      var still = matchMedia("(prefers-reduced-motion: reduce)"), pick = function () { return Math.floor(Math.random() * food.length); };
+      button.addEventListener("click", function () {
+        var answer; do { answer = pick(); } while (answer === last); last = answer;
+        var rows = [].map.call(reel.children, function (r) { return r.textContent; }).slice(-3), long = still.matches ? 0 : 26;
+        for (var i = 0; i < long; i++) rows.push(food[pick()]);
+        rows.push(food[(answer + 18) % 19], food[answer], food[(answer + 1) % 19]);
+        reel.textContent = ""; rows.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; reel.appendChild(li); });
+        var end = "translateY(-" + (rows.length - 3) * 3.8 + "rem)", done = function () {
+          reel.style.transform = end; say.textContent = food[answer].replace(/^\S+ /, "") + ". It has been decided."; button.disabled = false; button.textContent = "Not that. Again."; button.focus({ preventScroll: true });
+        };
+        if (!long) return done();
+        say.textContent = ""; button.disabled = true;
+        reel.animate([{ transform: "none" }, { transform: end }], { duration: 2600, easing: "cubic-bezier(0.12, 0.7, 0.1, 1)" }).onfinish = done;
+      });
+    })();
+    </script>
     <nav class="more" aria-label="Other projects">
       <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">

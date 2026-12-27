@@ -9,8 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/embeddings.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f1e7">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
@@ -58,6 +57,28 @@
     ]
   }
   </script>
+  <style>
+    :root { color-scheme: light; --page-bg: #f6f1e7; --page-text: #1c2536; --page-text-mute: #5d5850; --page-border: #cfc3a9; --page-rule: #dcd2bd; --ink-mix: #000; }
+    .em { --navy: #102a4c; --clay: #b5482a; display: flex; flex-direction: column; gap: 6rem; font-family: Georgia, "Times New Roman", serif; }
+    .em p { font-size: 1.16rem; line-height: 1.6; margin: 0; max-width: 36rem; } .em a { color: #1f5e8c; }
+    .em h1 { font-size: clamp(2.7rem, 8.6vw, 5.8rem); letter-spacing: -0.03em; line-height: 1; margin: 0 0 1.4rem; color: var(--navy); }
+    .em h2 { font-size: clamp(1.7rem, 4.6vw, 2.7rem); letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 0.9rem; color: var(--navy); }
+    .em-sheet { border: 1px solid #cfc3a9; border-radius: 6px; background: linear-gradient(#1f5e8c1c 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, #1f5e8c1c 1px, transparent 1px) 0 0 / 22px 100%, #fdfaf3; box-shadow: 0 14px 34px #4a3a1a1f; }
+    .em-hero { padding: 3rem; }
+    .em-go { display: inline-block; font-family: system-ui, sans-serif; background: var(--navy); color: #fff !important; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin-top: 1.7rem; } .em-go:hover { background: #1f5e8c; }
+    .em .em-sum { text-align: center; font-size: clamp(1.5rem, 5.4vw, 3.2rem); font-weight: 700; color: var(--navy); margin: 0 0 0.6rem !important; max-width: none !important; } .em-sum span { color: var(--clay); }
+    .em-fig { display: block; width: 100%; height: auto; }
+    .em-fig .grid { stroke: none; } .em-fig .thin { stroke: #102a4c; stroke-width: 1.5; opacity: 0.35; stroke-dasharray: 3 4; } .em-fig .vec, .em-fig .vecd { stroke: #1f5e8c; stroke-width: 3; fill: none; } .em-fig .vecd { stroke-dasharray: 7 5; }
+    .em-fig .pt { fill: #102a4c; } .em-fig .res { fill: none; stroke: #b5482a; stroke-width: 2.5; } .em-fig .wl { fill: #102a4c; font: 700 17px Georgia, serif; } .em-fig .vl { fill: #1f5e8c; font: italic 13px Georgia, serif; }
+    .em-math { padding: 2.4rem 2rem 1.4rem; margin-bottom: 1.8rem; }
+    .em-two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; } .em-two > * { min-width: 0; } .em-flip > :first-child { order: 2; } .em-flip { grid-template-columns: 1.25fr 1fr; }
+    .em-two img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #cfc3a9; box-shadow: 0 14px 34px #4a3a1a1f; }
+    .em-senses { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1.8rem; } .em-senses > div { padding: 1.6rem 1.7rem 1.8rem; } .em-senses h3 { font-size: 1.7rem; margin: 0 0 1rem; color: var(--navy); } .em-senses h3 span { color: var(--clay); }
+    .em-senses dl { margin: 0; display: grid; gap: 0.8rem; } .em-senses dl div { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem; } .em-senses dd { margin: 0; font-weight: 700; } .em-senses i { grid-column: 1 / -1; height: 0.8rem; width: calc(var(--n) * 2%); background: var(--c); border-radius: 0 3px 3px 0; }
+    .em .small { font-size: 1rem; color: var(--page-text-mute); margin-top: 1rem; }
+    .em-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .em-end p, .em-end summary { font-size: 1.02rem; max-width: 46rem; } .em-end pre { overflow-x: auto; background: #fdfaf3; color: #1c2536; border: 1px solid #cfc3a9; border-radius: 6px; padding: 1rem; font-size: 0.86rem; } .em-end pre code { background: none; color: inherit; padding: 0; } .em-end summary { cursor: pointer; font-weight: 700; }
+    @media (max-width: 760px) { .em { gap: 4.2rem; } .em-hero { padding: 1.8rem 1.3rem; } .em-math { padding: 1.4rem 0.6rem 0.6rem; } .em-two, .em-flip, .em-senses { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .em-flip > :first-child { order: 0; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -70,79 +91,28 @@
   </nav>
 
   <main id="main" class="main">
+    <div class="em">
 
-    <!-- ====================================================
-         HERO
-         ==================================================== -->
-    <article class="card card--large palette-scholar">
-      <div class="status status--corner">Live · Open tool</div>
-      <h1 class="card__title">Embedding Playground</h1>
-      <div class="hero-row">
-        <div class="hero-row__text">
-          <p class="card__desc">
-            An interactive demonstration that <em>meaning is geometry</em>, and
-            that "close in that geometry" is why rephrasing a prompt changes an
-            AI's answer. Four modes: measure distances between any words, do
-            arithmetic on meaning, walk through a word's neighborhood, and watch
-            a polysemous word's competing senses shift live with context. Every
-            calculation runs live in your browser on real GloVe word embeddings.
-          </p>
-          <div class="badges">
-            <span class="badge" style="background: #85620a; color: #faf7f0;">Vanilla HTML/CSS/JS</span>
-            <span class="badge" style="background: #1a2845; color: #faf7f0;">GloVe 6B · 300d</span>
-            <span class="badge" style="background: #5a5340; color: #faf7f0;">No build step</span>
-            <span class="badge" style="background: #872d2d; color: #faf7f0;">No tracking</span>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="repo-link" href="https://embeddings.awrylabs.com" target="_blank" rel="noopener" style="background: #1a2845; color: #faf7f0;">
-              ✦ Open the playground
-            </a>
-            <a class="repo-link" href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener" style="background: var(--card-pill); color: var(--card-text-strong); border: 1px solid var(--card-border);">
-              <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              rhoekstr/embedding-playground
-            </a>
-            <a class="repo-link" href="/stories/meaning-is-geometry/" style="background: var(--card-pill); color: var(--card-text-strong); border: 1px solid var(--card-border);">Read the story →</a>
-          </div>
-        </div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/embeddings-still.svg"><img class="hero-row__art" src="/assets/cards/embeddings.svg" alt="" width="200" height="200" style="view-transition-name: art-embeddings"></picture>
-      </div>
-      <footer class="card__footer">embeddings.awrylabs.com &middot; last commit <span data-stat="last-commit">2026-12-25</span> &middot; <a href="/embeddings/privacy/">Privacy</a></footer>
-    </article>
+      <section class="em-sheet em-hero">
+        <h1>Meaning has a map</h1>
+        <p>
+          A language model doesn't look words up. It puts them in a space, where words that are used alike sit close together. The Embedding
+          Playground lets you walk around in it.
+        </p>
+        <a class="em-go" href="https://embeddings.awrylabs.com">Open the playground</a>
+        <p class="small">Free, in your browser. Best on a big screen.</p>
+      </section>
 
-    <!-- ====================================================
-         VISUAL: meaning as geometry (analogy parallelogram)
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Meaning, as geometry</h2>
-      <p class="card__desc">
-        The same step that turns <em>man</em> into <em>king</em> turns <em>woman</em> into
-        <em>queen</em>. That parallel <em>is</em> the analogy, and it's why you can do
-        arithmetic on words.
-      </p>
-
-      <svg class="em-fig" viewBox="0 0 640 300" role="img"
+      <section>
+        <div class="em-sheet em-math">
+          <p class="em-sum">king <span>−</span> man <span>+</span> woman <span>=</span> queen</p>
+          <svg class="em-fig" viewBox="48 62 560 220" role="img"
            aria-label="Four words plotted as points forming a parallelogram: man and woman along the bottom, king and queen above them. The vector from man to king equals the vector from woman to queen, illustrating king minus man plus woman approximately equals queen.">
-        <style>
-          .em-fig { width: 100%; height: auto; display: block; }
-          .em-fig .grid { stroke: var(--card-border); stroke-width: 1; opacity: 0.4; }
-          .em-fig .thin { stroke: var(--card-text); stroke-width: 1.5; opacity: 0.3; stroke-dasharray: 3 4; fill: none; }
-          .em-fig .vec  { stroke: var(--card-accent); stroke-width: 3; fill: none; }
-          .em-fig .vecd { stroke: var(--card-accent); stroke-width: 3; fill: none; stroke-dasharray: 7 5; }
-          .em-fig .pt   { fill: var(--card-text-strong); }
-          .em-fig .res  { fill: none; stroke: var(--card-accent); stroke-width: 2.5; }
-          .em-fig .wl   { fill: var(--card-text-strong); font: 700 15px Georgia, "Times New Roman", serif; }
-          .em-fig .vl   { fill: var(--card-accent); font: 600 12px -apple-system, system-ui, sans-serif; }
-          .em-fig .eq   { fill: var(--card-text-strong); font: 600 16px Georgia, serif; }
-          .em-fig .eqa  { fill: var(--card-accent); font: 700 16px Georgia, serif; }
-        </style>
         <defs>
           <marker id="em-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--card-accent)"/>
+            <path d="M0 0 L10 5 L0 10 z" fill="#1f5e8c"/>
           </marker>
         </defs>
-
-        <!-- equation -->
-        <text class="eq" x="320" y="32" text-anchor="middle">king <tspan class="eqa">−</tspan> man <tspan class="eqa">+</tspan> woman <tspan class="eqa">≈</tspan> queen</text>
 
         <!-- faint axes -->
         <line class="grid" x1="60" y1="262" x2="600" y2="262"/>
@@ -171,275 +141,79 @@
         <circle class="pt" cx="460" cy="111" r="6"/>
         <text class="wl" x="476" y="101" text-anchor="start">queen</text>
       </svg>
-
-      <p class="card__desc" style="opacity: 0.8; font-size: 0.86rem; margin-top: 0.4rem;">
-        Add the gendered offset to <em>king</em> and you land on (or very near) <em>queen</em>.
-        Mode B animates this on the real 300-dimensional vectors: no hand-waving, just the
-        nearest word to the result.
-      </p>
-    </article>
-
-    <!-- ====================================================
-         AT-A-GLANCE KPIs
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">At a glance</h2>
-
-      <div class="kpi-row">
-        <div class="kpi">
-          <span class="kpi__label">Curated words</span>
-          <span class="kpi__value">755</span>
-          <span class="kpi__caption">Slice of GloVe 6B's 400K-word vocabulary, six thematic clusters. Each word's true top-20 neighbors are precomputed from the <em>full</em> space.</span>
         </div>
-        <div class="kpi">
-          <span class="kpi__label">Dimensions</span>
-          <span class="kpi__value">300</span>
-          <span class="kpi__caption">Each word is a 300-dim float32 vector. Cosine similarity and analogy arithmetic compute live on every interaction.</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi__label">Cosine in JS</span>
-          <span class="kpi__value">~15</span>
-          <span class="kpi__caption">Lines for the whole cosine and analogy kernel. No math libraries, no framework, no build step. The page, its logic, and the packed vectors are three small static files.</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi__label">Network calls</span>
-          <span class="kpi__value">0</span>
-          <span class="kpi__caption">After page load, no analytics, no requests. Everything runs client-side; a refresh resets state.</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         THE FOUR MODES
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Four modes, one geometry</h2>
-      <p class="card__desc">
-        Language models don't look words up. They place them in a geometric
-        space where distance encodes how words behave. Four interactive modes
-        make that geometry tangible.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-
-        <div class="obj">
-          <div class="obj__num">Mode A</div>
-          <div class="obj__title">How close are these?</div>
-          <div class="obj__desc">
-            A color-mapped grid of cosine similarities between any words you
-            choose. Jargon clusters densely: the reason phrasing a prompt one
-            way rather than another changes what you get back.
-          </div>
-        </div>
-
-        <div class="obj">
-          <div class="obj__num">Mode B</div>
-          <div class="obj__title">Word math</div>
-          <div class="obj__desc">
-            Subtracting builds a difference arrow; adding carries it to a new
-            word. The result resolves to the nearest real word, with
-            statistical ties shown honestly. <em>doctor − man + woman</em>
-            lands in a designed dead heat between <em>physician</em> and
-            <em>nurse</em>; the closeness is the lesson.
-          </div>
-        </div>
-
-        <div class="obj">
-          <div class="obj__num">Mode C</div>
-          <div class="obj__title">What's near this word?</div>
-          <div class="obj__desc">
-            Map a word's neighborhood and walk the space link by link. Reveals
-            how <em>plant</em> has its factory and botanical senses collapsed
-            into a single point: the limitation that motivated today's
-            contextual models.
-          </div>
-        </div>
-
-        <div class="obj">
-          <div class="obj__num">Mode D</div>
-          <div class="obj__title">Which meaning wins?</div>
-          <div class="obj__desc">
-            A many-sense word like <em>court</em> sits at the center of a
-            radial map: legal, royal, sports, and dating senses each on
-            their own spoke at their true distance. Type context words and
-            watch the distribution shift live: add <em>wedding</em> and the
-            dating sense rushes in from the margins. A hand-made version of
-            what contextual language models do automatically.
-          </div>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- ====================================================
-         HONESTY BY DESIGN
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Honesty by design</h2>
-      <p class="card__desc">
-        The interface labels its own simplifications. Four small choices that
-        keep the mental model honest while keeping the demo approachable.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Simplifications, flagged</span>
-          <p class="callout__text">
-            Every 2D projection is labeled as a flattening of 300-dimensional
-            math. The picture is a teaching aid, not the answer. Near-tie
-            analogy results draw <em>both</em> candidate words with their
-            cosine values, rather than pretending to a single winner.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Slice vs full vocabulary</span>
-          <p class="callout__text">
-            Within-slice nearest neighbors are contrasted with the true
-            neighbors from the full GloVe vocabulary, so slice-induced quirks
-            don't read as properties of the underlying geometry.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Bias, descriptively</span>
-          <p class="callout__text">
-            The tool shows how occupations project onto a he–she axis, framed
-            as "learned from how words co-occur in human writing", not as a
-            normative judgment.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">The mental model is the point</span>
-          <p class="callout__text">
-            Built as a hands-on teaching tool for a workplace AI-literacy
-            series. Designed so the mental model, not the tool, is what
-            you walk away with.
-          </p>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         TECH SPECS
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Vanilla JS, end to end</h2>
-      <p class="card__desc">
-        ~1.4 MB of total page weight, most of which is the vocabulary itself,
-        shipped at full float32 precision as a base64-packed Float32Array.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="obj">
-          <div class="obj__num">Stack</div>
-          <div class="obj__title">No frameworks, no build step</div>
-          <div class="obj__desc">
-            Plain HTML, CSS, and JavaScript across three static files (page,
-            logic, and the packed vectors). Cosine similarity is the dot product
-            of two normalized vectors. No React, no math libraries, no transpiler,
-            no bundler, nothing to build.
-          </div>
-        </div>
-        <div class="obj">
-          <div class="obj__num">Curation</div>
-          <div class="obj__title">Python preprocessing</div>
-          <div class="obj__desc">
-            Python + NumPy script filters the full 400K-word GloVe vocabulary
-            to a six-cluster lexicon. Precomputes each word's true top-20
-            neighbors from the full space, validates the sense-anchor sets,
-            and verifies every curated analogy resolves before it ships:
-            35 pre-baked scenarios across the four modes.
-          </div>
-        </div>
-        <div class="obj">
-          <div class="obj__num">Browser</div>
-          <div class="obj__title">Live computation</div>
-          <div class="obj__desc">
-            Cosine similarity, analogy vector arithmetic, and PCA-via-power-iteration
-            2D projections all run client-side on every interaction. No
-            backend, no API, no work cached server-side.
-          </div>
-        </div>
-        <div class="obj">
-          <div class="obj__num">Offline</div>
-          <div class="obj__title">Single-file build</div>
-          <div class="obj__desc">
-            A second build target ships as one HTML file containing the
-            vocabulary, code, and styles. Double-click to open in any browser,
-            no internet required. Byte-for-byte the same tool.
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         OPEN / EMBED / RUN OFFLINE
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Open it. Embed it. Run it offline.</h2>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Use it online</span>
-          <p class="callout__text">
-            <a href="https://embeddings.awrylabs.com" target="_blank" rel="noopener">embeddings.awrylabs.com</a>
-            opens straight into Mode A. Designed for desktop widths 1100px+;
-            functional at 1366×768. Evergreen Chrome / Edge / Firefox.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Embed it inline</span>
-          <p class="callout__text">
-            No frame restrictions. Drop it into any page as an
-            <code>&lt;iframe&gt;</code> for a live demo embedded in your own
-            article or slides.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div class="code-label">Embed snippet</div>
-<pre class="code"><code>&lt;iframe src="https://embeddings.awrylabs.com"
-        width="1100" height="700" loading="lazy"
-        title="Embedding Playground"&gt;&lt;/iframe&gt;</code></pre>
-      </div>
-
-      <div class="callout">
-        <span class="callout__title">Single-file offline version</span>
-        <p class="callout__text">
-          Download <a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">embedding-playground.html</a>,
-          one HTML file with the vocabulary, code, and styles bundled in. Double-click to open in any
-          modern browser, no internet required.
+        <h2>You can do math on words</h2>
+        <p>
+          The step from <em>man</em> to <em>king</em> is nearly the step from <em>woman</em> to <em>queen</em>. Nobody taught it that. It comes from
+          how people use the words.
         </p>
-      </div>
-    </article>
+      </section>
 
-    <!-- ====================================================
-         CREDITS
-         ==================================================== -->
-    <article class="card card--section palette-scholar">
-      <h2 class="card__title">Credits</h2>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">Word vectors</span>
-          <p class="callout__text">
-            <strong>GloVe</strong>, Pennington, Socher &amp; Manning (2014),
-            <em>GloVe: Global Vectors for Word Representation</em>, EMNLP.
-            Released under the Open Data Commons PDDL. Available at
-            <a href="https://github.com/stanfordnlp/GloVe" target="_blank" rel="noopener">github.com/stanfordnlp/GloVe</a>.
-          </p>
+      <section class="em-two">
+        <div>
+          <h2>How close are these?</h2>
+          <p>Pick some words and see. The darker the square, the closer the pair. Paris is close to France, and Tokyo is even closer to Japan.</p>
         </div>
-        <div class="callout">
-          <span class="callout__title">Concept &amp; direction</span>
-          <p class="callout__text">
-            Robert Hoekstra (awryLabs), 2026. Built for a workplace AI-literacy
-            series. Source under
-            <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">github.com/rhoekstr/embedding-playground</a>.
-          </p>
-        </div>
-      </div>
-    </article>
+        <img src="/assets/embeddings/grid.webp" width="1364" height="1270" loading="lazy" alt="A grid comparing France, Paris, Japan, Tokyo, Germany, Berlin, Italy and Rome. Each country's darkest square is its own capital: Paris and France score 0.66, Tokyo and Japan 0.68, Berlin and Germany 0.65, Rome and Italy 0.59.">
+      </section>
 
+      <section class="em-two em-flip">
+        <div>
+          <h2>What's near this word?</h2>
+          <p>Factories on one side, gardens on the other. The word <em>plant</em> gets one spot on this map, so it has to live in between. Click any neighbor and keep walking.</p>
+        </div>
+        <img src="/assets/embeddings/near.webp" width="1448" height="1330" loading="lazy" alt="The word plant in the middle, with factory, production, manufacturing and construction around one side, and fruit, tree and garden on the other.">
+      </section>
+
+      <section>
+        <h2>Which meaning wins?</h2>
+        <p>On its own, <em>court</em> is mostly about judges. Add <em>wedding</em> and romance takes over. That's why saying it another way can get you another answer from an AI.</p>
+        <div class="em-senses">
+          <div class="em-sheet"><h3>court</h3>
+          <dl>
+            <div><dt>the legal one</dt><dd>47%</dd><i style="--n:47;--c:#102a4c" aria-hidden="true"></i></div>
+            <div><dt>the royal one</dt><dd>21%</dd><i style="--n:21;--c:#5b83a6" aria-hidden="true"></i></div>
+            <div><dt>the sports one</dt><dd>17%</dd><i style="--n:17;--c:#5b83a6" aria-hidden="true"></i></div>
+            <div><dt>the dating one</dt><dd>15%</dd><i style="--n:15;--c:#b5482a" aria-hidden="true"></i></div>
+          </dl></div>
+          <div class="em-sheet"><h3>court <span>+ wedding</span></h3>
+          <dl>
+            <div><dt>the legal one</dt><dd>29%</dd><i style="--n:29;--c:#102a4c" aria-hidden="true"></i></div>
+            <div><dt>the royal one</dt><dd>24%</dd><i style="--n:24;--c:#5b83a6" aria-hidden="true"></i></div>
+            <div><dt>the sports one</dt><dd>13%</dd><i style="--n:13;--c:#5b83a6" aria-hidden="true"></i></div>
+            <div><dt>the dating one</dt><dd>33%</dd><i style="--n:33;--c:#b5482a" aria-hidden="true"></i></div>
+          </dl></div>
+        </div>
+        <p class="small">How much each sense pulls on the word, straight from the tool.</p>
+      </section>
+
+      <section>
+        <h2>It tells you when it's fudging</h2>
+        <p>
+          The real space has 300 dimensions and your screen has two, so every map here is a little wrong. The tool says so, and shows the real
+          numbers next to the picture. It also shows how people's bias ends up in the words. <a href="/stories/meaning-is-geometry/">The story behind it</a>.
+        </p>
+      </section>
+
+      <section class="em-end">
+        <p>
+          There are 755 words to play with, picked from GloVe's 400,000. Everything runs in your browser and nothing is sent anywhere. <a href="/embeddings/privacy/">Read the privacy page</a>.
+        </p>
+        <p>
+          Teaching with it? There's <a href="https://github.com/rhoekstr/embedding-playground/blob/main/dist/embedding-playground.html" target="_blank" rel="noopener">one file</a> you can download and open with no
+          internet at all. The code is <a href="https://github.com/rhoekstr/embedding-playground" target="_blank" rel="noopener">on GitHub</a>, last changed <span data-stat="last-commit">2026-12-25</span>.
+        </p>
+        <details>
+          <summary>Put it in your own page</summary>
+<pre><code>&lt;iframe src="https://embeddings.awrylabs.com" width="1100" height="700"
+        loading="lazy" title="Embedding Playground"&gt;&lt;/iframe&gt;</code></pre>
+        </details>
+        <p class="small" style="margin: 0;">
+          Word vectors from <a href="https://github.com/stanfordnlp/GloVe" target="_blank" rel="noopener">GloVe</a>, by Pennington, Socher and Manning (2014), shared under the Open Data Commons PDDL.
+        </p>
+      </section>
+
+    </div>
     <nav class="more" aria-label="Other projects">
       <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">

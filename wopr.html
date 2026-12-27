@@ -9,8 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/wopr.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#050a06">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
@@ -60,25 +59,38 @@
   }
   </script>
   <style>
-    .wp-shots { display: flex; gap: 1rem; align-items: flex-start; }
-    .wp-shots figure { margin: 0; flex: 1.0975 1 0; min-width: 0; }
-    .wp-shots figure + figure { flex-grow: 0.4621; }
-    .wp-shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
-    .wp-shots figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
-    .wp-pair { display: flex; gap: 1rem; align-items: flex-start; }
-    .wp-menu { margin: 0; flex: 2.075 1 0; min-width: 0; }
-    .wp-menu + .wp-menu { flex-grow: 1; }
-    .wp-menu img { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .wp-menu figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: var(--card-text); }
-    .wp-end { margin: 0.5rem auto 1rem; max-width: 34rem; }
-    .wp-end img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
-    .wp-end figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; color: #6ade7a; }
-    @media (max-width: 640px) {
-      .wp-shots, .wp-pair { flex-direction: column; align-items: center; }
-      .wp-menu, .wp-menu + .wp-menu { flex: none; width: 100%; }
-      .wp-shots figure { flex: none; width: 100%; }
-      .wp-shots figure + figure { width: min(100%, 17rem); }
+    :root { color-scheme: dark; --page-bg: #050a06; --page-text: #8dfca4; --page-text-mute: #55b86c; --page-border: #00aa3066; --page-rule: #00aa3040; --ink-mix: #fff; }
+    .wp { --hot: #00ff41; display: flex; flex-direction: column; gap: 5.5rem; font-family: "Courier New", Courier, ui-monospace, monospace; }
+    .wp p { font-size: 1.08rem; line-height: 1.6; margin: 0; max-width: 38rem; }
+    .wp a { color: var(--hot); }
+    .wp h1, .wp h2 { color: var(--hot); text-shadow: 0 0 14px #00ff4166; text-transform: uppercase; margin: 0; line-height: 1.1; }
+    .wp h1 { font-size: clamp(3.6rem, 14vw, 8rem); letter-spacing: 0.06em; }
+    .wp h2 { font-size: clamp(1.35rem, 4vw, 2.1rem); margin-bottom: 1rem; }
+    .wp h2::before { content: "> "; opacity: 0.6; }
+    .wp img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
+    .wp figure { margin: 0; } .wp figcaption, .wp .small { font-size: 0.92rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; }
+    /* The terminal */
+    .wp-term { position: relative; overflow: hidden; border: 2px solid #0c6b28; border-radius: 26px; padding: 3rem; background: radial-gradient(90% 90% at 50% 40%, #062a10, #020703); box-shadow: inset 0 0 90px #000, 0 0 50px #00ff4118; }
+    .wp-term::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 4px); }
+    .wp-ask { font-size: clamp(1.1rem, 3.4vw, 1.6rem) !important; letter-spacing: 0.06em; margin: 0.6rem 0 1.8rem !important; color: #c9ffd5; }
+    .wp-games { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0.15rem; font-size: clamp(0.98rem, 2.7vw, 1.2rem); }
+    .wp-games li { display: flex; align-items: baseline; gap: 0.8rem; }
+    .wp-games b { font-weight: 700; color: #c9ffd5; } .wp-games i { flex: 1; border-bottom: 2px dotted #00aa3088; } .wp-games span { color: var(--page-text-mute); text-align: right; }
+    .wp-cur { display: inline-block; width: 0.6em; height: 1em; vertical-align: -0.15em; background: var(--hot); animation: wp-blink 1.1s steps(1) infinite; } @keyframes wp-blink { 50% { opacity: 0; } }
+    .wp-go { position: relative; z-index: 1; display: inline-block; border: 2px solid var(--hot); color: #001a07 !important; background: var(--hot); font-weight: 700; font-size: 1.1rem; padding: 0.8rem 1.5rem; border-radius: 6px; text-decoration: none; box-shadow: 0 0 26px #00ff4155; } .wp-go:hover { background: transparent; color: var(--hot) !important; }
+    .wp-shots { display: grid; grid-template-columns: 1.0975fr 0.4621fr; gap: 1rem; margin-top: 1.8rem; align-items: start; }
+    .wp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } .wp-two > * { min-width: 0; }
+    .wp-two p + p { margin-top: 1rem; }
+    .wp-bars { display: grid; gap: 1.5rem; margin: 1.8rem 0 0; } .wp-bars div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.2rem 1rem; align-items: center; }
+    .wp-bars dt { grid-column: 2; grid-row: 2; } .wp-bars dd { margin: 0; grid-column: 1; grid-row: 1 / 3; font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; color: var(--hot); line-height: 1; }
+    .wp-bars i { height: 1.3rem; background: repeating-linear-gradient(90deg, var(--c) 0 10px, transparent 10px 13px); width: calc(var(--n) * 2%); }
+    .wp-end { border-top: 1px dashed #00aa30; padding-top: 2.2rem; display: grid; gap: 0.9rem; } .wp-end p { font-size: 1rem; max-width: 46rem; }
+    @media (max-width: 760px) {
+      .wp { gap: 4rem; } .wp-term { padding: 1.8rem 1.2rem; border-radius: 18px; }
+      .wp-shots, .wp-two { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .wp-shots figure + figure { width: min(100%, 17rem); margin: 0 auto; }
+      .wp-bars div { grid-template-columns: 5rem 1fr; }
     }
+    @media (prefers-reduced-motion: reduce) { .wp-cur { animation: none; } }
   </style>
 </head>
 <body>
@@ -92,375 +104,91 @@
   </nav>
 
   <main id="main" class="main">
+    <div class="wp">
 
-    <!-- ====================================================
-         HERO
-         ==================================================== -->
-    <article class="card card--large palette-phosphor">
-      <div class="status status--corner">Live · Play now</div>
-      <h1 class="card__title">WOPR</h1>
-      <div class="hero-row">
-        <div class="hero-row__text">
-          <p class="card__desc">
-            Five turn-based strategy games on a single menu, themed around the
-            1983 film <em>WarGames</em>. Four are classics: Tic-Tac-Toe, Connect
-            Four, Dots &amp; Boxes and Go. The fifth is Global Thermonuclear War,
-            played on a spinning globe with missiles arcing over the pole, six
-            CPU personalities and a DEFCON ladder. It runs on phones, tablets
-            and desktops. No analytics, no accounts.
+      <section class="wp-term">
+        <h1>WOPR</h1>
+        <p class="wp-ask">Shall we play a game? <span class="wp-cur" aria-hidden="true"></span></p>
+        <ol class="wp-games">
+          <li><b>Tic-Tac-Toe</b><i aria-hidden="true"></i><span>good luck</span></li>
+          <li><b>Connect Four</b><i aria-hidden="true"></i><span>7 by 6</span></li>
+          <li><b>Dots &amp; Boxes</b><i aria-hidden="true"></i><span>since 1889</span></li>
+          <li><b>Go</b><i aria-hidden="true"></i><span>small boards</span></li>
+          <li><b>Global Thermonuclear War</b><i aria-hidden="true"></i><span>1983</span></li>
+        </ol>
+        <a class="wp-go" href="https://wopr.awrylabs.com/">Play a game</a>
+        <p class="small">Free, in your browser, on any screen. No accounts and no tracking.</p>
+      </section>
+
+      <section>
+        <h2>The world of 1983</h2>
+        <p>
+          It's the year of <em>WarGames</em>, the USA against the USSR. The cities, missile fields and bomber bases are where they really were, and
+          Leningrad is still Leningrad. Turn the globe and you'll see why both sides watched the North Pole. It's the short way.
+        </p>
+        <div class="wp-shots">
+          <figure>
+            <img src="/assets/wopr/globe.webp?v=4" width="1317" height="1200" alt="A dark globe seen from above the North Pole, the USSR in pink at the top and the USA in green at the bottom. Yellow bombers and glowing missile trails cross over the Arctic, pink Soviet submarines fire from off the American east coast, green American ones wait near the USSR, and rings spread from the places already hit.">
+            <figcaption>Round one. The submarine patrols are a guess. The real ones were secret.</figcaption>
+          </figure>
+          <figure>
+            <img src="/assets/wopr/phone.webp?v=4" width="780" height="1688" loading="lazy" alt="The same game on a phone, playing as the USSR. The top half is a map with its missile fields, bomber bases and cities under their 1983 names, such as Leningrad and Sverdlovsk. Below it, every launcher is also a button.">
+            <figcaption>The same war, in your pocket.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wp-two">
+        <div>
+          <h2>It plays to win</h2>
+          <p>
+            Play the computer, play a friend, or let the computer play itself. In Tic-Tac-Toe, Impossible never loses.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-            <a class="repo-link" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener" style="background: #00ff41; color: #000900;">
-              ▶ Play at wopr.awrylabs.com
-            </a>
-            <a class="repo-link" href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">
-              <svg class="repo-link__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              rhoekstr/wopr
-            </a>
-            <a class="repo-link" href="/stories/the-only-winning-move/" style="background: #002b10; color: #00ff41; border: 1px solid #00aa30;">Read the story →</a>
-          </div>
+          <p>
+            In the war it has six personalities. One launches 95% of the time and goes for your silos first. Another hardly
+            launches at all. The log will tell you which one you drew.
+          </p>
         </div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/wopr-still.svg"><img class="hero-row__art" src="/assets/cards/wopr.svg" alt="" width="200" height="200" style="view-transition-name: art-wopr"></picture>
-      </div>
-      <footer class="card__footer">Five games &middot; React 18 + Vite 6 &middot; Free &middot; last commit <span data-stat="last-commit">2026-12-26</span> &middot; <a href="/wopr/privacy/">Privacy</a></footer>
-    </article>
+        <figure><img src="/assets/wopr/dots.webp" width="900" height="900" loading="lazy" alt="A 4 by 4 Dots &amp; Boxes board late in a game. Thick red and blue lines join cream dots, and dotted lines mark the moves still open. Red has claimed six boxes and blue two."></figure>
+      </section>
 
-    <!-- ====================================================
-         AT-A-GLANCE KPIs
-         ==================================================== -->
-    <article class="card card--section palette-slate">
-      <h2 class="card__title">At a glance</h2>
+      <section>
+        <h2>We let it play 100,000 wars</h2>
+        <p>Against itself, on Hard. The average one lasted between five and six rounds.</p>
+        <dl class="wp-bars">
+          <div><dt>ended in peace, with both sides standing down</dt><dd>49%</dd><i style="--n:49;--c:#00ff41" aria-hidden="true"></i></div>
+          <div><dt>ended with a winner, or with nobody left</dt><dd>26%</dd><i style="--n:26;--c:#ff5a4d" aria-hidden="true"></i></div>
+          <div><dt>ran out of weapons</dt><dd>25%</dd><i style="--n:25;--c:#ffc83d" aria-hidden="true"></i></div>
+        </dl>
+      </section>
 
-      <div class="kpi-row">
-        <div class="kpi tint-green">
-          <span class="kpi__label">Games</span>
-          <span class="kpi__value">5</span>
-          <span class="kpi__caption">Tic-Tac-Toe · Connect Four · Dots &amp; Boxes · Go · Global Thermonuclear War, all behind one menu.</span>
-        </div>
-        <div class="kpi tint-amber">
-          <span class="kpi__label">Screens</span>
-          <span class="kpi__value">Any</span>
-          <span class="kpi__caption">Phone, tablet or desktop, upright or sideways. Turn the device mid-game and the game carries on.</span>
-        </div>
-        <div class="kpi tint-violet">
-          <span class="kpi__label">Non-React deps</span>
-          <span class="kpi__value">0</span>
-          <span class="kpi__caption">No Tailwind, no game library, no animation library. Even the globe is drawn from scratch.</span>
-        </div>
-        <div class="kpi tint-success">
-          <span class="kpi__label">Tracking</span>
-          <span class="kpi__value">0</span>
-          <span class="kpi__caption">No accounts, no analytics, no localStorage. Each visit is fresh.</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         THE GLOBE
-         ==================================================== -->
-    <article class="card card--section palette-phosphor">
-      <h2 class="card__title">The war now has a world</h2>
-      <p class="card__desc">
-        Global Thermonuclear War used to be played on a flat map. Now it's on a globe, with real
-        coastlines, and cities and missile bases where they really are. You can finally see why both sides
-        were watching the North Pole: it's the short way. Each round plays out in front of you: bombers
-        fly the whole way and run into flak near their targets, and submarines sail to the enemy's
-        coast before they fire. There's a Skip button if you'd rather not watch.
-      </p>
-      <p class="card__desc">
-        It's the world of 1983, the year of the film. The missile fields and bomber bases are real,
-        and each side has its ten largest cities under the names they had then, so you'll find
-        Leningrad and Gorky. The submarine patrols are a guess. The real ones were secret.
-      </p>
-      <div class="wp-shots">
+      <section class="wp-two">
         <figure>
-          <img src="/assets/wopr/globe.webp?v=4" width="1317" height="1200" loading="lazy"
-               alt="A dark globe seen from above the North Pole, the USSR in pink at the top and the USA in green at the bottom. Yellow bombers and glowing missile trails cross over the Arctic, pink Soviet submarines fire from off the American east coast, green American ones wait near the USSR, and rings spread from the places already hit.">
-          <figcaption>Round one, with both sides firing. Drag to turn it, pinch or scroll to zoom.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/wopr/phone.webp?v=4" width="780" height="1688" loading="lazy"
-               alt="The same game on a phone, playing as the USSR. The top half is a map with its missile fields, bomber bases and cities under their 1983 names, such as Leningrad and Sverdlovsk. Below it, every launcher is also a button.">
-          <figcaption>On a phone, everything on the globe is a button too.</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         THE FIVE GAMES
-         ==================================================== -->
-    <article class="card card--section" data-theme="published">
-      <h2 class="card__title">The five games</h2>
-      <p class="card__desc">
-        Each game has its own background, accent color, and AI ladder. They
-        share a small set of UI primitives (the Back button, mode toggle,
-        difficulty toggle) so the menu feels like one app rather than five. The
-        four board games also work from a keyboard and with a screen reader.
-      </p>
-
-      <div class="wp-pair">
-      <figure class="wp-menu">
-        <picture>
-          <source media="(max-width: 640px)" srcset="/assets/wopr/menu-phone.webp" width="780" height="1573">
-          <img src="/assets/wopr/menu.webp" width="1720" height="829" loading="lazy"
-               alt="The WOPR menu, headed Shall we play a game? Five cards, one for each game, each with a small picture of that game being played: a finished line in Tic-Tac-Toe, four in a row in Connect Four, claimed boxes, stones on a Go board, and missiles crossing a globe.">
-        </picture>
-        <figcaption>Each icon on the menu plays out a short game of its own.</figcaption>
-      </figure>
-      <figure class="wp-menu">
-        <img src="/assets/wopr/dots.webp" width="900" height="900" loading="lazy"
-             alt="A 4 by 4 Dots &amp; Boxes board late in a game. Thick red and blue lines join cream dots, and dotted lines mark the moves still open. Red has claimed six boxes and blue two.">
-        <figcaption>Dots &amp; Boxes, computer against computer. Lines keep the color of whoever drew them.</figcaption>
-      </figure>
-      </div>
-
-      <div class="grid" style="--cols: 2;">
-
-        <div class="obj" style="--card-accent: #4ade80; --card-pill: rgba(74, 222, 128, 0.28);">
-          <div class="obj__num">3 × 3</div>
-          <div class="obj__title">Tic-Tac-Toe</div>
-          <div class="obj__desc">
-            Standard 3×3 with three modes (vs CPU, pass-and-play, CPU vs CPU)
-            and four AI levels topping out at full minimax. Impossible never
-            loses.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #ef4444; --card-pill: rgba(239, 68, 68, 0.22);">
-          <div class="obj__num">7 × 6</div>
-          <div class="obj__title">Connect Four</div>
-          <div class="obj__desc">
-            Animated piece drop with quadratic easing. Alpha-beta search with
-            center-first move ordering, scaling from depth-2 (Easy) to depth-8
-            (Impossible).
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #c8b89a; --card-pill: rgba(200, 184, 154, 0.32);">
-          <div class="obj__num">Lucas, 1889</div>
-          <div class="obj__title">Dots &amp; Boxes</div>
-          <div class="obj__desc">
-            Three board sizes (4×4 / 6×6 / 8×8). Iterative-deepening alpha-beta
-            with a chain-aware heuristic. Hard gets 3 seconds to think and
-            Impossible gets 6.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #d4b35a; --card-pill: rgba(212, 179, 90, 0.28);">
-          <div class="obj__num">5/7/9</div>
-          <div class="obj__title">Go (囲棋)</div>
-          <div class="obj__desc">
-            Captures, suicide rule, ko via board-position hashing, two-pass
-            end. Chinese-rules scoring with 6.5 komi. AI prefers captures and
-            atari escapes, then heuristic-ranked safe moves.
-          </div>
-        </div>
-
-        <div class="obj" style="--card-accent: #12913A; --card-pill: rgba(0, 255, 65, 0.22); --card-bg: rgba(0, 9, 0, 0.04); grid-column: 1 / -1;">
-          <div class="obj__num">The big one</div>
-          <div class="obj__title">Global Thermonuclear War</div>
-          <div class="obj__desc">
-            The USA against the 1983 USSR, on a globe you can turn. Nuclear
-            triad: silos, SSBNs, bombers, each with different rules for targetability, intercept,
-            and per-round limits. Six CPU personalities (firstStrike,
-            populationStrike, decapitation, defenseHeavy, deescalatory,
-            erratic), five-phase rounds, and four end conditions including
-            DEFCON-5 de-escalation peace.
-          </div>
-        </div>
-
-      </div>
-    </article>
-
-    <!-- ====================================================
-         WOPR DEEP DIVE
-         ==================================================== -->
-    <article class="card card--section palette-phosphor">
-      <h2 class="card__title">Inside Global Thermonuclear War</h2>
-      <p class="card__desc">
-        Most mechanically rich of the five. Models the nuclear triad with
-        strategic AI personalities, a phase machine, and, crucially, a
-        peaceful end condition.
-      </p>
-
-      <svg class="wp-fig" viewBox="0 0 760 168" role="img"
-           aria-label="The five-phase round loop: US launch, then RU launch, then US intercept, then RU intercept, then resolve, which loops back to the start of the next round.">
-        <style>
-          .wp-fig { width: 100%; height: auto; display: block; }
-          .wp-fig .box { fill: var(--card-surface); stroke: var(--card-accent); stroke-width: 1.5; }
-          .wp-fig .ph  { fill: var(--card-text-strong); font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; }
-          .wp-fig .arr { stroke: var(--card-accent); stroke-width: 2; fill: none; }
-          .wp-fig .loop{ stroke: var(--card-accent); stroke-width: 2; fill: none; stroke-dasharray: 5 4; opacity: 0.8; }
-          .wp-fig .lol { fill: var(--card-text); opacity: 0.85; font: 600 11px ui-monospace, monospace; }
-        </style>
-        <defs>
-          <marker id="wp-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--card-accent)"/>
-          </marker>
-        </defs>
-        <!-- five phase boxes -->
-        <g>
-          <rect class="box" x="8"   y="40" width="128" height="44" rx="7"/>
-          <text class="ph" x="72"  y="67" text-anchor="middle">us_launch</text>
-          <rect class="box" x="164" y="40" width="128" height="44" rx="7"/>
-          <text class="ph" x="228" y="67" text-anchor="middle">ru_launch</text>
-          <rect class="box" x="320" y="40" width="140" height="44" rx="7"/>
-          <text class="ph" x="390" y="67" text-anchor="middle">us_intercept</text>
-          <rect class="box" x="488" y="40" width="140" height="44" rx="7"/>
-          <text class="ph" x="558" y="67" text-anchor="middle">ru_intercept</text>
-          <rect class="box" x="656" y="40" width="96" height="44" rx="7"/>
-          <text class="ph" x="704" y="67" text-anchor="middle">resolve</text>
-        </g>
-        <!-- forward arrows -->
-        <line class="arr" x1="136" y1="62" x2="160" y2="62" marker-end="url(#wp-ah)"/>
-        <line class="arr" x1="292" y1="62" x2="316" y2="62" marker-end="url(#wp-ah)"/>
-        <line class="arr" x1="460" y1="62" x2="484" y2="62" marker-end="url(#wp-ah)"/>
-        <line class="arr" x1="628" y1="62" x2="652" y2="62" marker-end="url(#wp-ah)"/>
-        <!-- loop-back: resolve → us_launch (next round) -->
-        <path class="loop" d="M704 84 L704 132 L72 132 L72 88" marker-end="url(#wp-ah)"/>
-        <text class="lol" x="388" y="150" text-anchor="middle">next round · DEFCON adjusts · struck silos never fire</text>
-      </svg>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout">
-          <span class="callout__title">The triad</span>
-          <p class="callout__text">
-            Every game deals each side a different arsenal: 5 to 8 silos (2
-            missiles each, and they can be hit), 1 to 3 submarines (2 missiles,
-            can't be targeted), and 2 to 4 bombers (one sortie each).
-            Interceptors can stop missiles but not bombers. Those have to get
-            past anti-aircraft fire, and the farther they fly the worse their
-            odds.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Phase machine</span>
-          <p class="callout__text">
-            Each round runs <code>us_launch → ru_launch → us_intercept
-            → ru_intercept → resolve</code>. Interceptors and
-            anti-aircraft fire roll first. A silo that's hit loses whatever it was
-            about to launch, so a first strike can work, and so can defending
-            against one. Then come the casualties, and DEFCON moves.
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">Six personalities</span>
-          <p class="callout__text">
-            CPU sides are assigned one personality per game, from
-            <code>firstStrike</code> (95% launch rate, silos first) to
-            <code>deescalatory</code> (10% launch rate, prefers low-population
-            targets when it must fire).
-          </p>
-        </div>
-        <div class="callout">
-          <span class="callout__title">DEFCON ladder</span>
-          <p class="callout__text">
-            Real-world DEFCON, the right way around. DEFCON 5 is peacetime;
-            every launch drives it down toward DEFCON 1, all-out war. Quiet
-            rounds climb it back. Reaching 5 again with no launches that round
-            ends the game in de-escalation.
-          </p>
-        </div>
-      </div>
-
-      <div class="callout" style="--card-surface: rgba(0, 255, 65, 0.08); --card-text-strong: #00ff41;">
-        <span class="callout__title">A strange game</span>
-        <figure class="wp-end">
           <picture>
             <source media="(max-width: 640px)" srcset="/assets/wopr/peace-phone.webp?v=4" width="780" height="836">
-            <img src="/assets/wopr/peace.webp?v=4" width="1320" height="1067" loading="lazy"
-                 alt="The end of a war nobody fought. Over the globe, a card with a peace sign reads: DEFCON 5. Peace. The only winning move is not to play. Both sides still have all 10 cities and no dead.">
+            <img src="/assets/wopr/peace.webp?v=4" width="1320" height="1067" loading="lazy" alt="The end of a war nobody fought. Over the globe, a card with a peace sign reads: DEFCON 5. Peace. The only winning move is not to play. Both sides still have all 10 cities and no dead.">
           </picture>
-          <figcaption>Both sides held fire until DEFCON 5. All 20 cities are still there.</figcaption>
         </figure>
-        <p class="callout__text" style="font-style: italic; color: #6ade7a;">
-          The computer played itself 100,000 times on Hard. 49% ended in peace,
-          with both sides standing down to DEFCON 5. 26% ended in a win or in both
-          sides destroyed, and 25% ran out of weapons. The average war lasted
-          between five and six rounds. The most common outcome is "the only winning move is not to
-          play."
-        </p>
-        <p class="callout__text" style="color: #6ade7a;">
-          This page used to say 45, 43 and 13. That was only 200 games, and struck
-          silos were firing anyway because of a bug.
-          <a href="/stories/the-only-winning-move/" style="color: #00ff41;">The story</a> has the rest.
-        </p>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         ARCHITECTURE
-         ==================================================== -->
-    <article class="card card--section palette-amber">
-      <h2 class="card__title">Small on purpose</h2>
-      <p class="card__desc">
-        All five games live together in <code>src/games.jsx</code>. That sounds heretical, but for a
-        small static site it's the right call: five small games, one place to look. A few parts
-        outgrew it and have files of their own: the globe, the icons, and the Dots &amp; Boxes
-        opponent, which thinks in the background so the board never freezes.
-      </p>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
-          <div class="obj__num">React 18</div>
-          <div class="obj__title">Hooks only</div>
-          <div class="obj__desc"><code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useMemo</code>. No reducers, no context, no third-party state library. The one class is there to catch a crash and offer you the menu instead of a blank page. <code>GameRoom</code> keeps a single <code>screen</code> string and renders the matching component.</div>
-        </div>
-        <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
-          <div class="obj__num">Vite 6</div>
-          <div class="obj__title">Build pipeline</div>
-          <div class="obj__desc">Vite + <code>@vitejs/plugin-react</code>, plain JSX, no TypeScript. <code>npm run build</code> writes <code>dist/</code>; the deploy workflow ships it to GitHub Pages on every push to main.</div>
-        </div>
-        <div class="obj" style="--card-accent: #B8862B; --card-pill: rgba(184, 134, 43, 0.32);">
-          <div class="obj__num">Inline styles</div>
-          <div class="obj__title">No CSS toolchain</div>
-          <div class="obj__desc">Every component sets its own styles inline. No Tailwind, no CSS modules, no styled-components. SVG for the boards, canvas for the globe, HTML for the rest. Each game has its own background-color and accent so identity reads at a glance.</div>
-        </div>
-        <div class="obj" style="--card-accent: #C17D1E; --card-pill: rgba(193, 125, 30, 0.32);">
-          <div class="obj__num">Any screen</div>
-          <div class="obj__title">Boards that scale</div>
-          <div class="obj__desc">Every game used to sit in a phone-sized column, even on a big monitor. Now the board grows to fit the screen, and in landscape the controls move beside it.</div>
-        </div>
-      </div>
-    </article>
-
-    <!-- ====================================================
-         BUILD & PLAY
-         ==================================================== -->
-    <article class="card card--section" data-theme="launching">
-      <h2 class="card__title">Run it locally</h2>
-
-      <div>
-        <div class="code-label">Clone &amp; serve</div>
-<pre class="code"><code>git clone https://github.com/rhoekstr/wopr.git
-cd wopr
-npm install
-npm run dev          # localhost:5173
-npm run build        # writes dist/
-npm run preview      # serves dist/ locally</code></pre>
-      </div>
-
-      <div class="grid" style="--cols: 2;">
-        <div class="callout tint-success">
-          <span class="callout__title">Live</span>
-          <p class="callout__text">
-            <a href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">wopr.awrylabs.com</a>:
-            five games, free, no sign-in, mobile-friendly, deployed via GitHub
-            Pages on every push to main.
+        <div>
+          <h2>A strange game</h2>
+          <p>
+            Every launch pulls DEFCON down toward 1. Every quiet round lets it climb. Get back to 5 with nobody firing, and
+            the war is over with all 20 cities still there.
           </p>
+          <p><a href="/stories/the-only-winning-move/">The story behind it</a></p>
         </div>
-        <div class="callout tint-violet">
-          <span class="callout__title">Source</span>
-          <p class="callout__text">
-            <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">github.com/rhoekstr/wopr</a>:
-            the whole thing, open to read. Reference docs live in the
-            repo's <code>REFERENCE.md</code>. The coastlines come from Natural
-            Earth, which is public domain.
-          </p>
-        </div>
-      </div>
-    </article>
+      </section>
 
+      <section class="wp-end">
+        <p>
+          The code is open to read <a href="https://github.com/rhoekstr/wopr" target="_blank" rel="noopener">on GitHub</a>, last changed
+          <span data-stat="last-commit">2026-12-26</span>. It's React, and everything on the screen is drawn from scratch, globe included. The coastlines come from
+          Natural Earth, which is public domain.
+        </p>
+        <p>The four board games also work from a keyboard and with a screen reader. Nothing you do is saved or sent. <a href="/wopr/privacy/">Read the privacy page</a>.</p>
+      </section>
+
+    </div>
     <nav class="more" aria-label="Other projects">
       <h2 class="section-label">More from awryLabs</h2>
       <div class="more__list">
