@@ -9,8 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/thallo.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171b22">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=20">
   <meta property="og:type" content="website">
@@ -58,6 +57,8 @@
   }
   </script>
   <style>
+    /* Thallo's own canvas */
+    :root { color-scheme: dark; --page-bg: #171b22; --page-text: #f2f3f7; --page-text-mute: #aab1c0; --page-border: #ffffff26; --page-rule: #ffffff1c; --ink-mix: #fff; }
     .th { display: flex; flex-direction: column; gap: 4.5rem; }
     .th section { max-width: 660px; margin: 0 auto; width: 100%; text-align: center; }
     .th .wide { max-width: none; }
@@ -67,6 +68,7 @@
     .th h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.9rem; }
     .th p { font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; line-height: 1.7; max-width: 34em; margin: 0 auto; }
     .th p + p { margin-top: 1rem; }
+    .th h1 span { background: linear-gradient(90deg, #ff4d4d, #ff9d2e 18%, #ffe14d 34%, #4be08a 50%, #35c3ff 68%, #9a7bff 84%, #ff6ad5); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .th-go { display: inline-block; margin-top: 1.8rem; padding: 0.95rem 2rem; border-radius: 999px; background: #9417F0; color: #fff; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
     .th-go:hover { transform: scale(1.04); }
     .th-more { display: block; margin-top: 1.1rem; font-size: 0.95rem; color: var(--page-text-mute); }
@@ -100,11 +102,10 @@
           <img src="assets/thallo/bloom.webp" width="1040" height="440"
                alt="A flower in every color of the rainbow, its petals opening outward without end.">
         </picture>
-        <h1>Draw a line.<br>Watch it bloom.</h1>
+        <h1>Draw a line.<br><span>Watch it bloom.</span></h1>
         <p>
-          Any line will do. A squiggle, a heart, a wobble you didn't mean. Lift your finger and it
-          opens: one petal, then eight, then more than you can count, out past the edges of the
-          screen. Then the whole thing starts to move.
+          Any line will do, even a wobble you didn't mean. Lift your finger and it opens: one petal, then eight, then more than you
+          can count. Then the whole thing starts to move.
         </p>
         <a class="th-go" href="https://thallo.awrylabs.com/" target="_blank" rel="noopener">Draw something</a>
         <a class="th-more" href="/stories/the-art-i-couldnt-draw/">Or read the story behind Thallo</a>
@@ -113,8 +114,7 @@
       <section>
         <h2>You don't have to be good at this</h2>
         <p>
-          I'm certainly not. Here are three lines nobody would hang on a wall, and what was waiting
-          inside each of them.
+          I'm certainly not. Here are three lines nobody would hang on a wall, and what was waiting inside them.
         </p>
         <img class="th-lines" src="assets/thallo/three-lines.webp" width="1368" height="904" loading="lazy"
              alt="Three simple red lines on top: a nearly straight stroke, a wiggle, and a small spiral. Below each, what it grows into: a starburst, a twisting pinwheel, and a field of overlapping curls.">
@@ -123,9 +123,7 @@
       <section class="wide">
         <h2>One small drawing, so many lives</h2>
         <p>
-          A heart can open like a rose or scatter like petals. A curl can turn into a sea.
-          Turn it, mirror it, let it branch, pour a different color through it. Or hit shuffle, and
-          let it surprise you.
+          Turn it, mirror it, let it branch, pour a different color through it. Or hit shuffle, and let it surprise you.
         </p>
         <div class="th-art">
           <img src="assets/thallo/rose.webp" width="640" height="640" loading="lazy" alt="Hearts in soft rainbow colors, layered from the center like a rose.">
@@ -161,10 +159,8 @@
 
       <section>
         <p class="small">
-          Thallo is free. No ads, no account, no cookies, no tracking. Your drawings stay on your own
-          device and are never sent anywhere. The page itself comes from GitHub Pages, which, like any
-          web host, sees that a page was asked for. After the first visit it works with no connection.
-          On an iPhone, use Share, then Add to Home Screen, and open it once while you're online.
+          Thallo is free. No ads, no account, no cookies, no tracking, and your drawings never leave your device. After the first
+          visit it works with no connection. On an iPhone, use Share, then Add to Home Screen, and open it once while you're online.
           <a href="/thallo/privacy/">Read the privacy page</a>.
         </p>
       </section>
