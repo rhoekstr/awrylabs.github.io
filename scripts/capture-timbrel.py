@@ -14,10 +14,10 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "timbrel"
-DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&brown_noise.brightness=0.3&brown_noise.swell=1&brown_noise.level=0.4"
+DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&surf.size=0.3&surf.level=0.4"  # the same mix as the code on timbrel.html
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1143, 1.6), "desk-phone": (390, 660, 2)}
+SHOTS = {"desk": (1280, 1324, 1.5), "desk-phone": (390, 660, 2)}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -26,7 +26,7 @@ SHARE = """<body style="margin:0"><style>
   .rain { position: absolute; left: 0; right: 0; bottom: 0; width: 1172px; background: #0b1a12; border-top: 14px solid #0d0a08 }
   i { position: absolute; width: 150px; height: 150px; background: url(stickers.svg) calc(var(--c) * -150px) calc(var(--r) * -150px) / 900px auto no-repeat; filter: drop-shadow(0 2px 3px #000a) }
   u { position: absolute; right: 60px; top: 372px; font-size: 27px; font-weight: 600; text-decoration: none; opacity: .8 }
-</style><div><h1>Timbrel<br><b>From scratch</b></h1><p>Rain, crickets and brown noise, made from code.</p><img class="rain" src="downpour.svg"><u>awrylabs.com/timbrel</u>
+</style><div><h1>Timbrel<br><b>From scratch</b></h1><p>Rain, surf, crickets, chimes and more, made from code.</p><img class="rain" src="downpour.svg"><u>awrylabs.com/timbrel</u>
 <i style="--r:3;--c:0;right:50px;top:40px;rotate:8deg"></i><i style="--r:6;--c:0;right:236px;top:28px;rotate:-7deg"></i><i style="--r:0;--c:1;right:62px;top:204px;rotate:-5deg"></i></div>"""
 
 
@@ -34,10 +34,10 @@ async def shoot(browser, name, width, height, sharpness):
     page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=sharpness)
     await page.goto(DESK)
     await page.click("#play")
-    await page.wait_for_timeout(3500)
+    await page.wait_for_timeout(11500)  # the history screen shows the last ten seconds
     await page.mouse.move(0, 0)
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
-    picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 84, method=6)
+    picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 74, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 
 
