@@ -86,6 +86,7 @@ def card(slug, eyebrow, title, subtitle, accent, path):
     print(f"  {out.name:42} ({tsize}px title, {len(tlines)} line{'s' if len(tlines)!=1 else ''})")
 
 STORIES = [
+    ("the-snow-i-didnt-get", "Backstory · Lumi", "The snow I didn't get", "", "#86aef0", "stories/the-snow-i-didnt-get"),
     ("the-art-i-couldnt-draw", "Backstory · Thallo", "The art I couldn't draw", "", "#a82bff", "stories/the-art-i-couldnt-draw"),
     ("the-line-you-cant-draw", "Backstory · Morass", "The line you can't quite draw", "", "#d08a5e", "stories/the-line-you-cant-draw"),
     ("the-question-routing-doesnt-ask", "Backstory · Gravel", "The question routing libraries don't ask", "", "#5a9cd6", "stories/the-question-routing-doesnt-ask"),

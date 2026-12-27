@@ -5,9 +5,19 @@
   <link href="https://awrylabs.com/stories/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://awrylabs.com/stories/" rel="alternate" type="text/html"/>
   <id>https://awrylabs.com/stories/</id>
-  <updated>2026-12-24T12:00:00Z</updated>
+  <updated>2026-12-27T12:00:00Z</updated>
   <author><name>Robert Hoekstra</name><uri>https://awrylabs.com/me/</uri></author>
   <icon>https://awrylabs.com/favicon.svg</icon>
+
+  <entry>
+    <title>The snow I didn't get</title>
+    <link href="https://awrylabs.com/stories/the-snow-i-didnt-get/" rel="alternate" type="text/html"/>
+    <id>https://awrylabs.com/stories/the-snow-i-didnt-get/</id>
+    <published>2026-12-27T12:00:00Z</published>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <category term="Lumi"/>
+    <summary>The backstory behind Lumi: no real snow this season, a favorite kind of walk, and a small game that tries to hold both the quiet and the snowman.</summary>
+  </entry>
 
   <entry>
     <title>The art I couldn't draw</title>
