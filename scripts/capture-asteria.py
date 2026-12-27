@@ -22,6 +22,7 @@ SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station
     "ride": ("2026-12-26T22:31:00-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
 }
+FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
 
 async def shoot(browser, name, when, clicks):
@@ -48,10 +49,26 @@ async def shoot(browser, name, when, clicks):
     await context.close()
 
 
+async def close_up(browser, name):
+    """A planet's face, cut just inside the gold ring around it, or a spacecraft's drawing from its card."""
+    context = await browser.new_context(viewport={"width": 1300, "height": 820}, device_scale_factor=3, timezone_id="America/New_York")
+    page = await context.new_page()
+    await page.add_init_script("localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes')")
+    await page.goto(f"{SITE}#solar//body:{name.replace(' ', '%20')}")
+    await page.wait_for_selector("#panel h2")
+    await page.wait_for_timeout(2500)
+    x, y, r = 464, 435, 88
+    picture = Image.open(io.BytesIO(await page.screenshot(clip={"x": x - r, "y": y - r, "width": 2 * r, "height": 2 * r}))).convert("RGB")
+    picture.resize((480, 480), Image.LANCZOS).save(OUT / f"{name.lower()}.webp", quality=86, method=6)
+    print(f"  {name.lower()}.webp")
+    await context.close()
+
+
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--host-resolver-rules=MAP asteria.awrylabs.com 185.199.108.153"])
         await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()))
+        await asyncio.gather(*(close_up(browser, name) for name in FACES))
         await browser.close()
 
 

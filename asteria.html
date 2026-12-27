@@ -9,8 +9,7 @@
   <link rel="canonical" href="https://awrylabs.com/asteria.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1b1636">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=19">
   <meta property="og:type" content="website">
@@ -58,31 +57,39 @@
   }
   </script>
   <style>
-    .as { --deep: #1b1636; --ink: #f6f2ff; --dim: #c3bbe6; --gold: #ffd36b; display: flex; flex-direction: column; gap: 4rem; }
-    .as-hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 1rem; background: var(--deep); color: var(--ink); border-radius: 24px; padding: 1.5rem 1.5rem 1.5rem 3rem; }
+    @font-face { font-family: "Marcellus"; src: url("assets/asteria/marcellus-400.woff2") format("woff2"); font-display: swap; }
+    :root { color-scheme: dark; --page-bg: #1b1636; --page-text: #f6f2ff; --page-text-mute: #c3bae3; --page-border: #ffffff2e; --page-rule: #ffffff1f; --ink-mix: #fff; }
+    .as { --gold: #ffd36b; --dim: #c3bae3; --line: #3a3266; display: flex; flex-direction: column; gap: 6rem; }
+    .as-hero { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 1rem; }
     .as-hero img { display: block; width: 100%; height: auto; }
-    .as h1 { font-size: clamp(2.3rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 1.1rem; }
-    .as h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.8rem; }
-    .as h3 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.35rem; }
-    .as p { font-size: 1.08rem; line-height: 1.65; margin: 0; }
-    .as p + p { margin-top: 0.9rem; }
-    .as-hero p { color: var(--dim); }
-    .as-go { display: inline-block; margin-top: 1.6rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--gold); color: #1b1636; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
+    .as h1, .as h2, .as h3 { font-family: Marcellus, Georgia, serif; font-weight: 400; margin: 0; line-height: 1.08; }
+    .as h1 { font-size: clamp(2.8rem, 6.6vw, 4.7rem); margin-bottom: 1.3rem; }
+    .as h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+    .as h3 { font-size: 1.6rem; }
+    .as p { font-size: 1.1rem; line-height: 1.6; margin: 0; color: var(--dim); max-width: 34rem; }
+    .as-go { display: inline-block; margin-top: 1.7rem; padding: 0.9rem 1.8rem; border-radius: 999px; background: var(--gold); color: #1b1636; font-size: 1.08rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease; }
     .as-go:hover { transform: scale(1.04); }
-    .as-hero .as-note { display: block; margin-top: 1rem; font-size: 0.92rem; }
-    .as-text { max-width: 680px; margin: 0 auto; width: 100%; }
-    .as-text a:not(.as-go), .as-views a { color: inherit; font-weight: 600; }
-    .as-views { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 1.6rem; }
-    .as-views img { display: block; width: 100%; height: auto; border-radius: 18px; }
-    .as-views p { font-size: 1.02rem; }
-    .as-wide { grid-column: 1 / -1; } .as-wide p { max-width: 680px; }
-    .as .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    .as p a { color: #f6f2ff; font-weight: 600; }
+    .as .as-note { margin-top: 1rem; font-size: 0.95rem; }
+    .as-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .as-pic { display: block; width: 100%; height: auto; }
+    .as-round { border-radius: 24px; border: 1px solid var(--line); }
+    .as-center { text-align: center; } .as-center p { margin-inline: auto; }
+    .as-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.4rem; }
+    .as-faces a { color: inherit; text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; }
+    .as-faces img { display: block; width: 100%; height: auto; border-radius: 50%; margin-bottom: 0.7rem; transition: transform 0.3s ease; }
+    .as-faces a:hover img { transform: scale(1.05); }
+    .as-solar { height: 30rem; object-fit: cover; margin-top: 1.2rem; }
+    .as-end { border-top: 1px solid var(--line); padding-top: 2.4rem; display: grid; gap: 0.9rem; }
+    .as-end p { font-size: 0.98rem; max-width: 44rem; }
     @media (max-width: 760px) {
-      .as { gap: 3rem; }
-      .as-hero { grid-template-columns: 1fr; padding: 1.8rem 1.3rem 0.4rem; border-radius: 20px; }
-      .as-views { grid-template-columns: 1fr; }
+      .as { gap: 4.2rem; }
+      .as-hero, .as-pair { grid-template-columns: 1fr; gap: 1.6rem; }
+      .as-pair > img { order: -1; }
+      .as-faces { grid-template-columns: 1fr 1fr; }
+      .as-solar { height: auto; }
     }
-    @media (prefers-reduced-motion: reduce) { .as-go { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .as-go, .as-faces img { transition: none; } }
   </style>
 </head>
 <body>
@@ -102,8 +109,8 @@
         <div>
           <h1>What's above you right now?</h1>
           <p>
-            More than you'd think, and some of it you can go outside and see. Asteria starts with the
-            next thing you can spot with your own eyes, and tells you when to look and which way to face.
+            More than you'd think, and some of it you can go outside and see. Asteria finds the next thing
+            you can spot with your own eyes, and tells you when to look and which way to face.
           </p>
           <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
           <p class="as-note">Free, in any browser.</p>
@@ -114,101 +121,74 @@
         </picture>
       </section>
 
-      <section class="as-text">
-        <h2>Two questions, not fifteen thousand dots</h2>
-        <p>
-          There are good satellite trackers already. Most of them open on a cloud of dots, and it's a
-          wonderful cloud, but then what? Asteria asks two things instead: what's above me, and what can
-          I do with it? So it opens with about ten satellites that have names and something to do, and a scatter of small
-          quiet dots around them, colored by what they're for. Watch one cross the sky. Open today's picture from
-          another. Each one leads to others, so you can wander.
-        </p>
-        <p>
-          Or go looking. Show only the ones that watch the weather, only what's in your sky this minute, or only
-          what one country runs. The other fifteen thousand are there too, whenever you want to feel small.
-        </p>
-      </section>
-
-      <section class="as-text">
-        <h2>One long zoom</h2>
-        <p>
-          Start with your own sky. Keep zooming out, and you pass the satellites around Earth, then the planets
-          and their moons, and then the farthest things people have ever sent.
-          Zoom back in and you're home.
-        </p>
-      </section>
-
-      <section class="as-views">
+      <section class="as-pair">
         <div>
-          <img src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
-          <h3>Sky</h3>
+          <h2>Start with your own sky</h2>
           <p>
-            The dome over your head, with the Moon and the planets where they are now. Turn it to match the
-            way you're facing, and that bright thing by the Moon has a name. On a phone, tap Point my phone
-            and the sky turns with you.
+            The Moon, the planets and the satellites, where they are this minute. That bright thing by the
+            Moon has a name. On a phone, tap Point my phone and the sky turns with you.
           </p>
         </div>
+        <img class="as-pic as-round" src="assets/asteria/sky.webp" width="1080" height="900" loading="lazy" alt="The night sky over Asheville as a dome, with the Moon beside Jupiter low in the east, Saturn in the west, and small dots for the satellites overhead.">
+      </section>
+
+      <section class="as-pair">
+        <img class="as-pic as-round" src="assets/asteria/globe.webp" width="1080" height="900" loading="lazy" alt="A small Earth surrounded by GPS satellites. Gold lines run from the ones in reach to Asheville.">
         <div>
-          <img src="assets/asteria/globe.webp" width="1080" height="900" loading="lazy" alt="A small Earth surrounded by GPS satellites. Gold lines run from the ones in reach to Asheville.">
-          <h3>Globe</h3>
+          <h2>Zoom out</h2>
           <p>
-            Which satellites are finding your phone this minute? Which one would carry your message with
-            no signal, and which way should you face? Which ones are slowly losing height?
-          </p>
-        </div>
-        <div class="as-wide">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/asteria/solar-phone.webp" width="1080" height="900">
-            <img src="assets/asteria/solar.webp" width="2000" height="1000" loading="lazy" alt="The solar system, tilted. The planets circle the Sun among the dots of the asteroid belt and the Kuiper Belt, inside the glowing edge of the heliosphere, with Halley's Comet on the left and Voyager 1 on its way out.">
-          </picture>
-          <h3>Solar system</h3>
-          <p>
-            Turn it, tilt it, and go in close to <a href="https://asteria.awrylabs.com/#solar//body:Saturn" target="_blank" rel="noopener">Saturn</a>
-            to watch its moons go round. Dwarf planets, asteroids and Halley's Comet are out there too. So is Voyager 1:
-            say hello today, at the speed of light, and it gets there tomorrow.
-          </p>
-        </div>
-        <div class="as-wide">
-          <picture>
-            <source media="(max-width: 760px)" srcset="assets/asteria/ride-phone.webp" width="1080" height="900">
-            <img src="assets/asteria/ride.webp" width="2000" height="1000" loading="lazy" alt="The view from the Space Station as it comes down over India by day. The Sun is ahead, Mumbai is on the coast below, and more than a dozen other satellites are around it, labeled with how far away they are.">
-          </picture>
-          <h3>Ride</h3>
-          <p>
-            Or step off the zoom and take a seat on a satellite and look around. Earth slides by below, and the 40 nearest others go past,
-            each with its distance, all as it's happening. You can hop to a neighbor and ride that one instead. Or start with
-            <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the Space Station</a>, at 17,100 miles an hour.
+            Fifteen thousand satellites are up there, but Asteria opens with about ten that have something to
+            do. Which ones are finding your phone right now? Which would carry your message with no signal?
           </p>
         </div>
       </section>
 
-      <section class="as-text">
-        <h2>What it can't tell you</h2>
+      <section class="as-center">
+        <h2>Keep going</h2>
         <p>
-          It's for looking up, not for steering by. Positions are close enough to find something in the
-          sky, and no closer than that, so when two dots meet on a ride, it isn't a near miss. Asteria shows what's losing height, but it won't say when anything
-          will fall, and it links to the people whose job that is.
+          All the way out, the solar system sits in a bubble blown by the Sun. Only the two Voyagers have
+          crossed its edge. Say hello to Voyager 1 today, at the speed of light, and it gets there tomorrow.
         </p>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/asteria/solar-phone.webp" width="1080" height="900">
+          <img class="as-pic as-solar" src="assets/asteria/solar.webp" width="2000" height="1000" loading="lazy" alt="The solar system, tilted. The planets circle the Sun among the dots of the asteroid belt and the Kuiper Belt, inside the glowing edge of the heliosphere, with Halley's Comet on the left and Voyager 1 on its way out.">
+        </picture>
+        <div class="as-faces">
+          <a href="https://asteria.awrylabs.com/#solar//body:Mars" target="_blank" rel="noopener"><img src="assets/asteria/mars.webp" width="480" height="480" loading="lazy" alt="">Mars</a>
+          <a href="https://asteria.awrylabs.com/#solar//body:Jupiter" target="_blank" rel="noopener"><img src="assets/asteria/jupiter.webp" width="480" height="480" loading="lazy" alt="">Jupiter</a>
+          <a href="https://asteria.awrylabs.com/#solar//body:Saturn" target="_blank" rel="noopener"><img src="assets/asteria/saturn.webp" width="480" height="480" loading="lazy" alt="">Saturn</a>
+          <a href="https://asteria.awrylabs.com/#solar//body:Pluto" target="_blank" rel="noopener"><img src="assets/asteria/pluto.webp" width="480" height="480" loading="lazy" alt="">Pluto</a>
+        </div>
       </section>
 
-      <section class="as-text">
-        <h2>Where the rest comes from</h2>
+      <section>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/asteria/ride-phone.webp" width="1080" height="900">
+          <img class="as-pic as-round" src="assets/asteria/ride.webp" width="2000" height="1000" loading="lazy" alt="The view from the Space Station as it comes down over India by day. The Sun is ahead, Mumbai is on the coast below, and more than a dozen other satellites are around it, labeled with how far away they are.">
+        </picture>
+        <div class="as-pair" style="margin-top: 2rem; align-items: start;">
+          <h2>Or take a seat</h2>
+          <p>
+            Ride along on a satellite and look around, as it's happening. Start with
+            <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the Space Station</a>, at 17,100
+            miles an hour.
+          </p>
+        </div>
+      </section>
+
+      <section class="as-end">
+        <p>
+          Asteria is for looking up, not for steering by. When two dots meet on a ride, it isn't a near miss.
+        </p>
         <p>
           Satellite orbits come from <a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a>, probes, moons
           and asteroids from <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA/JPL</a>, and
           the map from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. The
-          <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">code</a> is free to use under the MIT License.
+          <a href="https://github.com/rhoekstr/asteria" target="_blank" rel="noopener">code</a> is free to use under the MIT
+          License. Asteria is the Greek Titaness of the stars.
         </p>
         <p>
-          Asteria is the Greek Titaness of the stars.
-        </p>
-        <a class="as-go" href="https://asteria.awrylabs.com/" target="_blank" rel="noopener">See what's up there</a>
-      </section>
-
-      <section class="as-text">
-        <p class="small">
-          No ads, no account, no cookies, no analytics. Pick a city, or tap to use your location. Your exact
-          location stays in your browser. Asteria doesn't contact any outside service.
+          No ads, no account, no cookies, no analytics, and your exact location stays in your browser.
           <a href="/asteria/privacy/">Read the privacy page</a>.
         </p>
       </section>
