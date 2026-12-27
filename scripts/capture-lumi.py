@@ -5,10 +5,12 @@ place's look changes. The clock and the randomness are fixed, as in Lumi's own s
 
 Needs playwright and Pillow, and a computer with a graphics card:
 
-    python3 scripts/capture-lumi.py
+    python3 scripts/capture-lumi.py            # everything
+    python3 scripts/capture-lumi.py khovsgol   # just this one
 """
 import asyncio
 import io
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -27,7 +29,7 @@ SHOTS = {  # name: window size, what to do first, and the part to keep as left, 
     "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
 }
-PLACES = ["xuexiang", "york", "woodstock"]  # the other places, each with a smaller picture and its sticker
+PLACES = ["xuexiang", "york", "woodstock", "khovsgol"]  # the other places, each with a smaller picture and its sticker
 SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
 
 
@@ -76,9 +78,11 @@ async def share(browser):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--ignore-gpu-blocklist", "--use-angle=metal"])
-        for name, how in SHOTS.items():  # one at a time, because each one fills the graphics card
-            await shoot(browser, name, *how)
-        await share(browser)
+        only = sys.argv[1:] or SHOTS
+        for name in only:  # one at a time, because each one fills the graphics card
+            await shoot(browser, name, *SHOTS[name])
+        if only is SHOTS:
+            await share(browser)
         await browser.close()
 
 
