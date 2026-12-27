@@ -53,6 +53,8 @@ async def shoot(browser, name, size, first, part):
         picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
     sticker = await page.evaluate("Lumi.scene().sticker()") if name in PLACES else None
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
+    if name in PLACES:  # phones show these small
+        picture.resize((560, round(picture.height * .7)), Image.LANCZOS).save(OUT / f"{name}-560.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
     if sticker:
         (OUT / f"{place}.svg").write_text(sticker + "\n")
