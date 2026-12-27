@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Take the pictures of Lumi on lumi.html from the live site, into assets/lumi/, copy each place's travel sticker,
-and make its share image, assets/og/lumi.png. Run it again when a place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
+and make its share image, assets/og/lumi.jpg. Run it again when a place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
+After retaking inari, run generate-card-art.py too: the home page card uses its sticker. It stops, and saves nothing for that picture, if the site opens some other place or shows an error.
 
 Needs playwright and Pillow, and a computer with a graphics card:
 
@@ -24,11 +25,11 @@ SNOWMAN = "{ const L = Lumi, V = L.view(), x = V.x + V.w * %s, a = L.mk(x, 330, 
 SHOTS = {  # name: window size, what to do first, and the part to keep as left, top, right, bottom from 0 to 1
     "village": ((1600, 900), SNOWMAN % ".44", (0, 0, 1, 1)),
     "village-phone": ((390, 780), SNOWMAN % ".42", (0, 0.2, 1, 1)),
-    "sleigh": ((1600, 900), "Lumi.fire('sleigh'); __step(325);", (0.24, 0.42, 0.76, 0.84)),
-    "lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
-    "out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
+    "sleigh": ((1600, 900), "if (!Lumi.fire('sleigh')) throw Error('no sleigh'); __step(325);", (0.24, 0.42, 0.76, 0.84)),
+    "lantern-lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
+    "lantern-out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
 }
-PLACES = ["inari", "xuexiang", "york", "woodstock", "khovsgol", "reine", "wengen", "quebec", "zakopane", "ilulissat", "ushuaia"]  # every place, each with a smaller picture and its sticker
+PLACES = ["inari", "xuexiang", "york", "woodstock", "khovsgol", "reine", "wengen", "quebec", "zakopane", "ilulissat", "ushuaia", "rothenburg", "ginzan"]  # every place, each with a smaller picture and its sticker
 SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
 
 
@@ -38,6 +39,9 @@ async def shoot(browser, name, size, first, part):
     place = name if name in PLACES else "inari"
     await page.goto(SITE + place)
     await page.wait_for_function("window.Lumi", polling=50)  # the clock is stopped, so the usual way of waiting never looks
+    opened = await page.evaluate("document.getElementById('fail').hidden ? Lumi.scene().id : 'an error'")  # an unknown id opens some other place
+    if opened != place:
+        sys.exit(f"{name}: asked for {place}, got {opened}. Is it live, and spelled as in the game's web/main.js?")
     await page.evaluate("document.fonts.ready")
     await page.evaluate("code => { __step(3); new Function(code)(); __step(8); }", first)
     await page.add_style_tag(content="header, nav, #hint { visibility: hidden !important }")
@@ -47,10 +51,11 @@ async def shoot(browser, name, size, first, part):
     most = 800 if name in PLACES else 2000
     if picture.width > most:
         picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
+    sticker = await page.evaluate("Lumi.scene().sticker()") if name in PLACES else None
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
-    if name in PLACES:
-        (OUT / f"{place}.svg").write_text(await page.evaluate("Lumi.scene().sticker()") + "\n")
+    if sticker:
+        (OUT / f"{place}.svg").write_text(sticker + "\n")
     await page.close()
 
 SHARE = """<body style="margin:0"><style>
@@ -68,10 +73,10 @@ async def share(browser):
     try:
         await page.goto(draft.as_uri())
         await page.evaluate("document.fonts.ready")
-        await page.screenshot(path=OUT.parent / "og" / "lumi.png")
+        await page.screenshot(path=OUT.parent / "og" / "lumi.jpg", quality=88)  # WhatsApp shows no picture over 600 KB
     finally:
         draft.unlink()
-    print("  og/lumi.png")
+    print("  og/lumi.jpg")
 
 
 async def main():
@@ -80,7 +85,7 @@ async def main():
         only = sys.argv[1:] or SHOTS
         for name in only:  # one at a time, because each one fills the graphics card
             await shoot(browser, name, *SHOTS[name])
-        if only is SHOTS:
+        if "village" in only:  # it is the share picture's background
             await share(browser)
         await browser.close()
 

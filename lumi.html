@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumi: a cozy snow game in your browser · awryLabs</title>
-  <meta name="description" content="A small, free web game about playing in the snow by lantern light, in real places around the world. Roll snowballs, build a snowman, and see who comes by." />
+  <meta name="description" content="Lumi is a free, cozy snow game for your browser. Build a snowman by lantern light, in real places around the world. No ads, no account, no way to lose." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/lumi.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,9 +14,9 @@
   <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lumi: a cozy snow game in your browser · awryLabs">
-  <meta property="og:description" content="A small, free web game about playing in the snow by lantern light, in real places around the world. Roll snowballs, build a snowman, and see who comes by.">
+  <meta property="og:description" content="Lumi is a free, cozy snow game for your browser. Build a snowman by lantern light, in real places around the world. No ads, no account, no way to lose.">
   <meta property="og:url" content="https://awrylabs.com/lumi.html">
-  <meta property="og:image" content="https://awrylabs.com/assets/og/lumi.png">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/lumi.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Go play in the snow: a snowman among lamplit cabins under green northern lights.">
@@ -32,11 +32,13 @@
           "VideoGame"
         ],
         "name": "Lumi",
-        "url": "https://lumi.awrylabs.com/",
+        "url": "https://awrylabs.com/lumi.html",
+        "sameAs": ["https://lumi.awrylabs.com/", "https://github.com/rhoekstr/lumi"],
+        "installUrl": "https://lumi.awrylabs.com/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript and WebGL 2",
-        "description": "A small, free web game about playing in the snow by lantern light, in real places around the world. Roll snowballs, build a snowman, and see who comes by.",
+        "description": "Lumi is a free, cozy snow game for your browser. Build a snowman by lantern light, in real places around the world. No ads, no account, no way to lose.",
         "author": {
           "@type": "Person",
           "@id": "https://awrylabs.com/#robert",
@@ -44,14 +46,18 @@
           "url": "https://awrylabs.com/me/"
         },
         "publisher": {
-          "@id": "https://awrylabs.com/#organization"
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
         },
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "image": "https://awrylabs.com/assets/og/lumi.png",
+        "image": "https://awrylabs.com/assets/og/lumi.jpg",
         "gamePlatform": "Web browser"
       },
       {
@@ -82,7 +88,7 @@
     .lu { --lamp: #ffcf6b; display: flex; flex-direction: column; gap: 5.5rem; }
     .lu h1, .lu h2 { font-family: "IM Fell English", Georgia, serif; font-weight: 400; line-height: 1.05; }
     .lu h1 { font-size: clamp(3.2rem, 10vw, 6.4rem); margin: 0 0 0.9rem; }
-    .lu h2 { font-size: clamp(2.2rem, 5.6vw, 3.4rem); margin: 0 0 0.7rem; }
+    .lu h2 { font-size: clamp(min(2.2rem, 11vw), 5.6vw, 3.4rem); margin: 0 0 0.7rem; }
     .lu p { font-size: 1.14rem; line-height: 1.6; max-width: 37rem; }
     .lu p + p { margin-top: 0.9rem; }
     .lu img { display: block; width: 100%; height: auto; }
@@ -90,13 +96,13 @@
     /* The village fills the top of the page, edge to edge */
     .lu-wide { width: 100vw; margin-left: calc(50% - 50vw); }
     .lu-hero { margin-top: -1rem; text-align: center; } .lu-hero p { text-wrap: balance; margin-inline: auto; color: var(--page-text-mute); }
-    .lu-scene { display: block; position: relative; } .lu-scene img { max-height: 88vh; object-fit: cover; }
+    .lu-scene { display: block; position: relative; } .lu-scene img { max-height: 88vh; object-fit: cover; object-position: 50% 65%; }
     .lu-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0f1b38, transparent 12% 62%, #0f1b38); }
     .lu-hero h1 { position: relative; margin-top: -0.9em; text-shadow: 0 2px 30px #0f1b38; }
     .lu-go { display: inline-block; margin-top: 1.6rem; padding: 0.95rem 1.9rem; border-radius: 999px; background: var(--lamp); color: #2b1a05; font-size: 1.12rem; font-weight: 700; text-decoration: none; box-shadow: 0 0 34px #ffb54a66; transition: box-shadow 0.3s ease; }
     .lu-go:hover { box-shadow: 0 0 54px #ffb54ab0; }
     .lu .lu-note { margin-top: 1.2rem; font-size: 0.95rem; }
-    .lu-text { max-width: 37rem; margin: 0 auto; width: 100%; }
+    .lu-text { max-width: 37rem; margin: 0 auto; }
     .lu-pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: 1.8rem; overflow: hidden; }
     .lu-pic { margin-top: 1.8rem; }
     .lu-places { --gap: clamp(0.8rem, 2.5vw, 1.6rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: 1.8rem; text-align: center; }
@@ -107,18 +113,20 @@
     .lu-snow { color: #14233f; background: #f1f5fb; position: relative; margin-top: 3rem; padding: 2rem 1.5rem 4.5rem; }
     .lu-snow > svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 70px; }
     .lu-stickers { text-align: center; text-wrap: balance; font-size: 0; max-width: 880px; margin: 0 auto 2.4rem; } /* set like words, so a row never ends up with one */
-    .lu .lu-stickers img { display: inline-block; width: 150px; margin: 0.6rem 0.8rem; rotate: -4deg; filter: drop-shadow(0 6px 9px #14233f55); } .lu-stickers img:nth-child(even) { rotate: 4deg; }
-    .lu-end { max-width: 880px; margin: 3rem auto 0; padding-top: 1.6rem; border-top: 1px solid #14233f33; } .lu-end p { font-size: 1rem; max-width: 46rem; }
+    .lu .lu-stickers img { display: inline-block; width: 150px; margin: 0.6rem 0.8rem; rotate: -4deg; filter: drop-shadow(0 6px 9px #14233f55); font-size: 0.8rem; } .lu-stickers img:nth-child(even) { rotate: 4deg; }
+    .lu-end { max-width: 880px; margin: 3rem auto 0; padding-top: 1.6rem; border-top: 1px solid #14233f33; } .lu-end p { font-size: 1rem; margin-inline: auto; }
     @media (max-width: 760px) {
       .lu .lu-places a { width: calc((100% - var(--gap)) / 2 - 1px); font-size: 0.95rem; }
-      .lu .lu-places a:nth-child(odd):last-child { width: 100%; }
+      .lu .lu-places a:nth-child(odd):last-child { width: min(100%, 24rem); }
+      .lu-places { row-gap: 1.6rem; }
       .lu .lu-stickers img { width: 22%; margin: 0.4rem 1.2%; }
       .lu { gap: 4rem; }
       .lu-pair { grid-template-columns: 1fr; }
     }
     @media (max-width: 19rem) { .lu .lu-places a { width: 100%; } } /* very large text */
     @media (min-width: 761px) { .lu .lu-places:has(> :nth-child(3n+1):last-child) > :nth-last-child(-n+4) { width: calc((100% - var(--gap)) / 2 - 1px); } } /* one left over: the last four go two by two */
-    @media (prefers-reduced-motion: reduce) { .lu-go { transition: none; } }
+    @media (forced-colors: active) { .lu-go { border: 2px solid; } }
+    @media print { :root { color-scheme: light; --page-bg: #fff; --page-text: #14233f; --page-text-mute: #44506a; --page-border: #0003; --page-rule: #0002; } .lu-scene::after { display: none; } .lu-hero h1 { margin-top: 1rem; text-shadow: none; } }
   </style>
 </head>
 <body>
@@ -138,27 +146,31 @@
         <a class="lu-scene lu-wide" href="https://lumi.awrylabs.com/?place=inari" target="_blank" rel="noopener">
           <picture>
             <source media="(max-width: 760px)" srcset="assets/lumi/village-phone.webp" width="780" height="1248">
-            <img src="assets/lumi/village.webp" width="2000" height="1125" fetchpriority="high" alt="A snowy village at night under green northern lights. Lamplight from cabins and a hanging lantern spills across the snow. In front are a notice board, a snowman in a wool hat, and a ring of snowballs with a candle burning in the middle.">
+            <img src="assets/lumi/village.webp" width="2000" height="1125" fetchpriority="high" alt="Play Lumi in Inari, Finland: a snowy village at night under green northern lights. Lamplight from cabins and a hanging lantern spills across the snow. In front are a notice board, a snowman in a wool hat, and a ring of snowballs with a candle burning in the middle.">
           </picture>
         </a>
         <h1>Go play in the snow</h1>
         <p>
-          Lumi is a small web game about playing in the snow at night, in real places around the world. The lanterns are lit and all this snow is yours. There's no score and no way to lose.
+          Lumi is a cozy web game about playing in the snow at night, in real places around the world. The lanterns are lit and all this snow is yours. There's no score and no way to lose.
         </p>
         <a class="lu-go" href="https://lumi.awrylabs.com/?place=inari" target="_blank" rel="noopener">Step outside</a>
-        <p class="lu-note">Free, in your browser. New places are still being added. <a href="#specs">Tech specs</a></p>
+        <p class="lu-note">Free, in your browser, with no ads and no account. <a href="#specs">Tech specs</a></p>
       </section>
 
       <section class="lu-text">
         <h2>Start with a snowball</h2>
         <p>
           Press the snow and drag. The ball grows as it rolls. Set it on another one and you've got a snowman, with a scarf and a hat. Tap its
-          head if you'd like a different hat. No mouse? The arrow keys and the space bar work too, at least in Chrome.
+          head if you'd like a different hat. Or flick a snowball as you let go, and it flies. A good shot puts out a lantern.
         </p>
         <p>
-          In Inari you can also take a candle from the box and build a snow lantern: a ring of snowballs with gaps for the light to get out. </p>
+          In Inari, in Finnish Lapland, you can also take a candle from the box and build a snow lantern: a ring of snowballs with gaps for the light to get out.
+        </p>
         <p>
-          Then leave it alone. After a couple of minutes the snow starts to cover what you made, and after about ten it's gone, even if you've closed the page. You get a clean field, and so does the next idea.
+          When you stop, the snow takes it back. After a couple of minutes it starts to cover what you made, and after about ten it's gone, even if you've closed the page. Try not to get attached.
+        </p>
+        <p>
+          On a keyboard, press Tab, then use the arrow keys and the space bar. That works in Chrome, at least.
         </p>
       </section>
 
@@ -166,16 +178,16 @@
         <div class="lu-text">
           <h2>Then touch everything</h2>
           <p>
-            Tap the lantern and it goes out, and its light goes with it. Give it twenty seconds. Try the windows. Tap a roof and its snow comes down. Knock on a door, and somebody may come out to see who's there. In Québec City, tap the slide and a toboggan comes down it.
+            Tap the lantern and it goes out, and its light goes with it. Give it twenty seconds. Try the windows. Tap a roof and its snow comes down. Knock on a door, and somebody may come out. In Québec City, tap the slide and a toboggan comes down it.
           </p>
           <p>
             There's a notice board, too. As it says at the top, round pins hold true things and tape holds the rest. Somebody
-            has lost a left mitten.
+            in Inari has lost a left mitten. A village in China has found one, but it's a right.
           </p>
         </div>
         <div class="lu-pair">
-          <img src="assets/lumi/lit.webp" width="1152" height="729" loading="lazy" alt="The hanging lantern lit, with warm light all over the snow, the fence and the front of a red cabin.">
-          <img src="assets/lumi/out.webp" width="1152" height="729" loading="lazy" alt="The same corner with the lantern out. The snow has gone blue, the notice board is dark, and most of the light left comes from the cabin's windows.">
+          <img src="assets/lumi/lantern-lit.webp" width="1152" height="729" loading="lazy" alt="The hanging lantern lit, with warm light all over the snow, the fence and the front of a red cabin.">
+          <img src="assets/lumi/lantern-out.webp" width="1152" height="729" loading="lazy" alt="The same corner with the lantern out. The snow has gone blue, the notice board is dark, and most of the light left comes from the cabin's windows.">
         </div>
       </section>
 
@@ -183,7 +195,7 @@
         <div class="lu-text">
           <h2>Or don't touch anything</h2>
           <p>
-            A neighbor heads next door with a lantern. Snow slides off a roof. A fox trots through, or a sleigh goes by behind a reindeer. In York a lamplighter comes to relight the lamp, and in Reine someone rows home with a lantern in the bow.
+            A neighbor heads next door with a lantern. A fox trots through, or a sleigh goes by behind a reindeer. In York a lamplighter comes to relight the lamp. In Reine someone rows home with a lantern in the bow. In Ushuaia the neighbors haul a whole house past on sledges, with the cat in the window.
           </p>
         </div>
         <img class="lu-pic" src="assets/lumi/sleigh.webp" width="1248" height="567" loading="lazy" alt="A reindeer pulling a wooden sleigh past the cabins, with a lantern at the front lighting the snow.">
@@ -193,8 +205,8 @@
         <div class="lu-text">
           <h2>Then go somewhere else</h2>
           <p>
-            Open <a href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Lumi</a> again and you'll be in a different place: a village in China under red lanterns, the green beside York's
-            Minster, or a harbor in Norway where still water doubles every window. The map takes you back and forth. In Ushuaia it's July, because that's when Argentina gets its winter.
+            <a href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Open Lumi</a> without choosing and it picks a place for you, never the one you were just in: a village in China under red lanterns, the green beside York's
+            Minster, or a harbor in Norway where still water doubles every window. The map takes you to the rest. In Ushuaia it's July, because that's when Argentina gets its winter. New places are still being added.
           </p>
         </div>
         <div class="lu-places">
@@ -209,6 +221,8 @@
           <a href="https://lumi.awrylabs.com/?place=zakopane" target="_blank" rel="noopener">Zakopane, Poland<img src="assets/lumi/zakopane.webp" width="800" height="564" loading="lazy" alt="A log house with a steep snowy roof and warm windows on a snowfield high above a town, whose lights glitter in the valley below. Beyond it rise jagged white mountains under the stars."></a>
           <a href="https://lumi.awrylabs.com/?place=ilulissat" target="_blank" rel="noopener">Ilulissat, Greenland<img src="assets/lumi/ilulissat.webp" width="800" height="564" loading="lazy" alt="A yellow wooden house with orange paper stars in its windows, beside a still bay with tall icebergs, under green northern lights"></a>
           <a href="https://lumi.awrylabs.com/?place=ushuaia" target="_blank" rel="noopener">Ushuaia, Argentina<img src="assets/lumi/ushuaia.webp" width="800" height="564" loading="lazy" alt="Small wooden houses in the snow beside a bay, with the orange lights of a whole town doubled in the water under sharp mountains"></a>
+          <a href="https://lumi.awrylabs.com/?place=rothenburg" target="_blank" rel="noopener">Rothenburg, Germany<img src="assets/lumi/rothenburg.webp" width="800" height="564" loading="lazy" alt="A snowy courtyard at night under a big bare tree. In the middle is an orange house with a tall pointed roof and a round clock tower, with older houses on either side. Iron lanterns light a low stone wall with a blue mailbox and a notice board."></a>
+          <a href="https://lumi.awrylabs.com/?place=ginzan" target="_blank" rel="noopener">Ginzan Onsen, Japan<img src="assets/lumi/ginzan.webp" width="800" height="564" loading="lazy" alt="Tall wooden inns with rows of glowing windows on both banks of a small river, crossed by a red bridge. Gas lamps light the snow in front, where a wooden foot bath steams beside a red mailbox."></a>
         </div>
       </section>
 
@@ -241,18 +255,19 @@
             <img src="assets/lumi/zakopane.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Zakopane, shaped like a wooden gable under snow, with two horses pulling a sleigh whose riders hold torches.">
             <img src="assets/lumi/ilulissat.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Ilulissat, shaped like a window, with an orange paper star in it and icebergs behind.">
             <img src="assets/lumi/ushuaia.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Ushuaia, shaped like a window under a snowy red roof, with a lit town and mountains across the water.">
+            <img src="assets/lumi/rothenburg.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Rothenburg ob der Tauber, with an orange house under a tall pointed red roof and a round clock tower beside it.">
+            <img src="assets/lumi/ginzan.svg" width="1000" height="1000" loading="lazy" alt="A travel sticker for Ginzan Onsen, with a wooden inn of three floors, a red bridge and a double gas lamp, all under snow.">
           </div>
           <div class="lu-text">
-            <h2>Real places, real stickers</h2>
+            <h2>Check the mailbox</h2>
             <p>
-              Every place in Lumi is a real one, from Finnish Lapland to a lake in northern Mongolia. Check the mailbox
-              while you're there: each has a travel sticker you can keep, and a link that brings a friend to the same spot.
+              Every place has one, with a travel sticker you can keep and a link that brings a friend to the same spot.
+              They'll have to build their own snowman.
             </p>
           </div>
         <div class="lu-end">
           <p>
-            Lumi means snow in Finnish and Estonian. No ads, no account, no cookies, no analytics, and what Lumi saves stays on your device and nowhere else.
-            Lumi needs a recent browser. <a href="/lumi/privacy/">Read the privacy page</a>.
+            Lumi means snow in Finnish and Estonian. No cookies and no analytics, either. <a href="/lumi/privacy/">Read the privacy page</a>.
           </p>
         </div>
       </section>
