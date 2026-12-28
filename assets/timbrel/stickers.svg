@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1600" width="600" height="1600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1700" width="600" height="1700">
   <!--
     Stickers from bands that never existed. Each fills a square of 100 and is drawn only once:
     no sticker appears twice on the page. Each panel has a row of its own, and each sound's row
-    follows in the order of sounds.js. A new sound needs six new stickers, in a new last row.
+    follows in the order of sounds.js, with the box for your own sound last. A new sound needs six new
+    stickers, in a new row before that one.
     `textLength` keeps the words the same width in whatever font a computer has.
   -->
   <style>
@@ -224,6 +225,20 @@
       <g transform="translate(400)"><circle cx="50" cy="50" r="46" fill="#35b8a0" stroke="#1b1511" stroke-width="4" /><path d="M38 13V31Q38 41 50 41T62 31V13M50 41V52" fill="none" stroke="#f1ead9" stroke-width="6" /><text x="50" y="70" textLength="66" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 15px">OUT OF TUNE</text><text x="50" y="85" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 14px">UNION</text></g>
       <!-- A cassette with its tape out -->
       <g transform="translate(500)"><path d="M6 22H94V72H6Z" fill="#7d4bb0" stroke="#f1ead9" stroke-width="4" /><path d="M16 30H84V52H16Z" fill="#f1ead9" /><circle cx="34" cy="41" r="7" fill="#1b1511" /><circle cx="66" cy="41" r="7" fill="#1b1511" /><circle cx="34" cy="41" r="2.5" fill="#f1ead9" /><circle cx="66" cy="41" r="2.5" fill="#f1ead9" /><path d="M28 72L33 60H67L72 72Z" fill="#1b1511" /><path d="M40 72C28 90 46 96 52 86S66 76 70 86S84 96 90 82" fill="none" stroke="#f1ead9" stroke-width="7" /><path d="M40 72C28 90 46 96 52 86S66 76 70 86S84 96 90 82" fill="none" stroke="#7a4a12" stroke-width="4" /></g>
+    </g>
+    <g id="own" transform="translate(0 1600)">
+      <!-- Write Your Own -->
+      <g><path d="M8 10L92 6L95 92L5 95Z" fill="#f1ead9" stroke="#1b1511" stroke-width="3" /><path d="M10 26L93 23M8 80L94 77" stroke="#3a9fd6" stroke-width="2" /><path d="M20 8V95" stroke="#d4232d" stroke-width="2" /><g transform="rotate(-2 50 50)"><text x="58" y="46" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 22px">WRITE</text><text x="58" y="70" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#d4232d" style="font-size: 20px">YOUR OWN</text></g></g>
+      <!-- A refrigerator that shakes -->
+      <g transform="translate(100)"><circle cx="50" cy="50" r="46" fill="#e0407f" /><path d="M30 12H70Q74 12 74 16V84H26V16Q26 12 30 12Z" fill="#bfe9f5" stroke="#1b1511" stroke-width="3.5" /><path d="M26 40H74M32 84V90M68 84V90" stroke="#1b1511" stroke-width="3.5" /><path d="M66 22V33M66 47V62" stroke="#1b1511" stroke-width="4" /><circle cx="40" cy="54" r="3.5" fill="#1b1511" /><circle cx="54" cy="54" r="3.5" fill="#1b1511" /><path d="M38 68Q42 62 47 68T56 68" fill="none" stroke="#1b1511" stroke-width="3" /><path d="M16 30L10 38L17 45L11 53M84 30L90 38L83 45L89 53" fill="none" stroke="#ffe34d" stroke-width="4" /></g>
+      <!-- Loud Homework -->
+      <g transform="translate(200)"><path d="M50 3L97 34L79 95H21L3 34Z" fill="#7d4bb0" stroke="#f1ead9" stroke-width="4" /><text x="50" y="47" textLength="58" lengthAdjust="spacingAndGlyphs" fill="#ffe34d" style="font-size: 27px">LOUD</text><text x="50" y="68" textLength="66" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 16px">HOMEWORK</text></g>
+      <!-- A pencil plugged in -->
+      <g transform="translate(300)"><path d="M4 20H96V80H4Z" fill="#35b8a0" stroke="#1b1511" stroke-width="3.5" /><path d="M20 42H66V58H20Z" fill="#ffd23c" stroke="#1b1511" stroke-width="3" /><path d="M20 47H66M20 53H66" stroke="#c08a1a" stroke-width="1.5" /><path d="M66 42L84 50L66 58Z" fill="#f1ead9" stroke="#1b1511" stroke-width="3" /><path d="M78 47.5L84 50L78 52.5Z" fill="#1b1511" /><path d="M12 42H20V58H12Z" fill="#e0407f" stroke="#1b1511" stroke-width="3" /><path d="M12 50Q2 50 6 64T26 70T50 72T60 88" fill="none" stroke="#1b1511" stroke-width="4" /></g>
+      <!-- Mind the Commas -->
+      <g transform="translate(400)"><path d="M50 4L96 88H4Z" fill="#ffd23c" stroke="#1b1511" stroke-width="5" /><text x="50" y="58" textLength="34" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 15px">MIND THE</text><text x="50" y="78" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 19px">COMMAS</text><path d="M50 22Q58 22 56 31Q54 39 46 42Q50 36 48 33Q43 31 44 27Q45 22 50 22Z" fill="#d4232d" /></g>
+      <!-- Two hands and a spark -->
+      <g transform="translate(500)"><circle cx="50" cy="50" r="46" fill="#1b1511" stroke="#f07a2e" stroke-width="4" /><path d="M50 18L56 36L74 30L64 46L82 54L63 58L68 76L52 64L40 80L40 61L20 62L35 50L22 36L41 40Z" fill="#ffe34d" stroke="#f07a2e" stroke-width="3" /><path d="M8 70L30 54L36 60L18 82ZM92 30L70 40L66 34L84 16Z" fill="#f1ead9" stroke="#1b1511" stroke-width="3" /></g>
     </g>
   </g>
 </svg>

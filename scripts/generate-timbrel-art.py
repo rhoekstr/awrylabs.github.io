@@ -6,7 +6,7 @@ are pulled in a little so the drizzle still shows at card size. Each set of stri
 copied from its web page.
 
 Needs numpy and a built copy of Timbrel (./scripts/check.sh in its repository), at the version that is live. Run it again when a
-sound changes, and check the numbers on timbrel.html against rain.rs, crickets.rs, brown_noise.rs and strings.rs in crates/timbrel/src:
+sound changes, and check the numbers on timbrel.html against rain.json, crickets.json, brown_noise.json and strings.json in crates/timbrel/sounds:
 
     python3 scripts/generate-timbrel-art.py ../Timbrel
 """
@@ -28,11 +28,11 @@ spec.loader.exec_module(cards)
 # Seconds to skip, seconds to draw, then each strip and how to start its sound. The page's links to the desk use the same settings, and the first number is
 # the sound's place on the desk, because the seed decides by place.
 STRIPS = [
-    (1, 3, {name: f"rain(0, intensity={value}, distance=0.0, level=0.8)" for name, value in (("drizzle", 0.0), ("steady", 0.45), ("downpour", 1.0))}),
-    (3, 6, {name: f"crickets(3, count=1, temperature={value}, level=0.8)" for name, value in (("cool", 10), ("hot", 30))}),
-    (1, 40, {name: f"brown_noise(4, brightness=0.3, swell={value}, level=0.6)" for name, value in (("roar", 0), ("waves", 1))}),
+    (1, 3, {name: f"0, 'rain', intensity={value}, distance=0.0, level=0.8" for name, value in (("drizzle", 0.0), ("steady", 0.45), ("downpour", 1.0))}),
+    (3, 6, {name: f"3, 'crickets', count=1, temperature={value}, level=0.8" for name, value in (("cool", 10), ("hot", 30))}),
+    (1, 40, {name: f"4, 'brown_noise', brightness=0.3, swell={value}, level=0.6" for name, value in (("roar", 0), ("waves", 1))}),
     # At this tempo a tune takes five seconds, so each strip shows it twice, once the first notes have rung out
-    (10, 10, {name: f"strings(12, tune=0, tempo=96, melody={melody}, touch={melody}, timing={timing}, level=0.7)" for name, melody, timing in (("written", 0, 0), ("loose", 0.7, 1))}),
+    (10, 10, {name: f"12, 'strings', tune=0, tempo=96, melody={melody}, touch={melody}, timing={timing}, level=0.7" for name, melody, timing in (("written", 0, 0), ("loose", 0.7, 1))}),
 ]
 SCREEN, GREEN, TEAL, SOOT, CREAM, ORANGE = "#0b1a12", "#93ffae", "#13545d", "#15110e", "#f4ead2", "#f07a2e"
 
@@ -41,7 +41,7 @@ import sys
 from timbrel import Engine
 start, skip, seconds = sys.argv[1:]
 engine = Engine(seed=7)
-eval("engine.start_" + start)
+eval(f"engine.start({start})")
 engine.render(seconds=int(skip))
 if seconds != "sweep":
     sys.stdout.buffer.write(engine.render(seconds=int(seconds)).samples)
