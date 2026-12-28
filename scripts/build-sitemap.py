@@ -22,6 +22,7 @@ def git(*args):
 def words(html):
     """What a reader sees, without the top bar, the project list and the footer."""
     main = html.split("<main")[-1].split("</main>")[0].split('<nav class="more"')[0].split("More from awryLabs")[0]
+    main = re.sub(r"(<[^>]*data-stat=[^>]*>)[^<]*", r"\1", main)  # the daily refresh fills these in
     return " ".join(re.sub(r"<[^>]+>", " ", main).split())
 
 

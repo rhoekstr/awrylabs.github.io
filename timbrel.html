@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timbrel: rain and brown noise made from code · awryLabs</title>
-  <meta name="description" content="Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Try it in your browser, then keep the Python for what you heard." />
+  <title>Timbrel: procedural audio in Rust and Python · awryLabs</title>
+  <meta name="description" content="Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,13 +13,13 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=23">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Timbrel: rain and brown noise made from code · awryLabs">
-  <meta property="og:description" content="Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Try it in your browser, then keep the Python for what you heard.">
+  <meta property="og:title" content="Timbrel: procedural audio in Rust and Python · awryLabs">
+  <meta property="og:description" content="Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Timbrel, from scratch: cricket, raindrop and crossed-out cassette stickers above a green sound wave.">
+  <meta property="og:image:alt" content="Timbrel, from scratch. Rain, birds, a piano and whole songs, made from code. Cricket, raindrop and crossed-out cassette stickers above a green sound wave.">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "@type": "SoftwareSourceCode",
           "name": "Timbrel",
           "url": "https://awrylabs.com/timbrel.html",
-          "description": "Rain, surf, wind, crickets and brown noise made from code, so it never repeats unless you loop it. Try it in your browser, then keep the Python for what you heard.",
+          "description": "Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser.",
           "codeRepository": "https://github.com/rhoekstr/timbrel",
           "programmingLanguage": [
             "Rust",
@@ -98,12 +98,12 @@
   </script>
   <style>
     :root { color-scheme: dark; --page-bg: #15110e; --page-text: #f4ead2; --page-text-mute: #c9bd9f; --page-border: #ffffff2b; --page-rule: #ffffff1c; --ink-mix: #fff; }
-    .ti { --soot: #15110e; --cream: #f4ead2; --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --blue: #1f5f8b; --purple: #5b3f7d; --orange: #ea8650;
+    .ti { --soot: var(--page-bg); --cream: var(--page-text); --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --blue: #1f5f8b; --purple: #5b3f7d; --orange: #ea8650;
       --punched: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Bahnschrift, sans-serif; display: flex; flex-direction: column; gap: 1.4rem; }
     .ti-box { position: relative; border-radius: 14px; border: 4px solid #0a0706; padding: 2.6rem 3rem; color: var(--cream); background: var(--paint) linear-gradient(170deg, #ffffff24, #0000 30% 70%, #00000030); }
     .ti-box .ti-in { max-width: 680px; margin: 0 auto; }
-    .ti-in p + p { margin-top: 0.9rem; }
-    .ti-keys { display: block; width: 100%; height: auto; margin: 1.4rem 0; border-radius: 8px; }
+    .ti-in p + p, .ti-strips + p { margin-top: 0.9rem; }
+    .ti-keys { margin: 1.4rem 0; border-radius: 8px; }
     .ti-hero { --paint: #2b231d; padding: 3rem 3rem 0; overflow: hidden; }
     .ti img { display: block; width: 100%; height: auto; }
     .ti-hero a.ti-desk { display: block; margin: 2.6rem -1.6rem 0; }
@@ -117,24 +117,29 @@
     .ti-go:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--crimson); }
     .ti-hero .ti-note { margin-top: 1.2rem; font-size: 0.92rem; }
     .ti-text { max-width: 680px; margin: 1.6rem auto; width: 100%; }
-    .ti p a:not(.ti-go) { font-weight: 600; }
-    .ti-stick { display: flex; gap: 0.9rem; }
+    .ti p a { font-weight: 600; }
+    .ti-stick { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     .ti-stick i { flex: none; width: var(--size); aspect-ratio: 1; rotate: -7deg; filter: drop-shadow(0 1px 2px #00000090); background: url("assets/timbrel/stickers.svg") calc(var(--c) * -1 * var(--size)) calc(var(--r) * -1 * var(--size)) / calc(6 * var(--size)) auto no-repeat; }
     .ti-stick i:nth-child(2n) { rotate: 6deg; }
     .ti-hero .ti-stick { position: absolute; top: 2.6rem; right: 2.2rem; display: grid; grid-template-columns: auto auto; --size: 104px; }
     .ti-in > .ti-stick { position: absolute; top: 1.1rem; right: 1.6rem; --size: 74px; }
-    .ti-strips { display: grid; gap: 0.8rem; margin: 1.8rem 0 0; }
+    .ti-strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin: 1.8rem 0 0; }
     .ti-strips a { background: #0b1a12; color: var(--cream); border: 4px solid #0f0d0b; border-radius: 14px; padding: 0.8rem 1.1rem 0.4rem; text-decoration: none; }
     .ti-strips a:hover .ti-hear { text-decoration: underline; text-underline-offset: 3px; }
-    .ti-strips span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--punched); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ti-strips span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-family: var(--punched); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     .ti-strips .ti-hear { color: #ffb43c; white-space: nowrap; }
-    .ti pre { background: #eae3d3; color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
+    .ti pre { background: linear-gradient(90deg, #eae3d3 40%, #eae3d300) 0 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #eae3d3 40%, #eae3d300) 100% 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #1b151180, #1b151100) 100% 0 / 1.1rem 100% scroll no-repeat, linear-gradient(90deg, #1b151180, #1b151100) 0 0 / 1.1rem 100% scroll no-repeat, #eae3d3; /* a shadow where there is more to scroll */ color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
     .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
     .ti-box .small { color: inherit; }
+    .ti .specs__what { margin-top: 0.8rem; }
+    @media (min-width: 900px) { /* seven rows: three, two and two */
+      .ti .specs dl { grid-template-columns: repeat(6, 1fr); } .ti .specs dl > div { grid-column: span 2; } .ti .specs dl > :nth-child(n+4) { grid-column: span 3; }
+    }
     @media (max-width: 1080px) {
       .ti-hero .ti-stick { position: static; display: flex; margin-bottom: 1.3rem; --size: 72px; }
       .ti-in > .ti-stick { position: static; margin-bottom: 1rem; --size: 66px; }
     }
+    @media (max-width: 440px) { .ti h1 { font-size: 11.6vw; } }
     @media (max-width: 760px) {
       .ti-box { padding: 1.7rem 1.1rem; }
       .ti-hero { padding-bottom: 0; }
@@ -160,24 +165,26 @@
     <div class="ti">
 
       <section class="ti-box ti-hero">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:0;--c:4"></i><i style="--r:0;--c:5"></i><i style="--r:6;--c:5"></i><i style="--r:5;--c:5"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:0;--c:4"></i><i style="--r:0;--c:5"></i><i style="--r:3;--c:5"></i><i style="--r:2;--c:5"></i></div>
         <h1>Sound, made <span>from scratch</span></h1>
         <p>
-          Timbrel is a sound library you can play with in your browser. There's no recording in it. A recording has to start over, and once you've noticed the spot, good luck not noticing it again. Timbrel
-          makes rain, wind, surf, crickets and more out of code while you listen, so it never repeats unless you ask it to. Whatever you set, you can keep the code.
+          Timbrel is an open-source code library that makes sound: rain, thunder, birds, twelve instruments and a few songs. There's no recording in it. A recording has to start over, and once you've noticed the spot, good luck not noticing it again.
+          The rain is made while you listen, so it never repeats unless you ask it to.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
         <a class="ti-desk" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">
           <picture>
+            <source type="image/avif" media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.avif" width="780" height="1420">
+            <source type="image/avif" srcset="assets/timbrel/desk-960.avif 960w, assets/timbrel/desk.avif 1920w" sizes="(max-width: 1080px) 88vw, 923px" width="1920" height="2100">
             <source media="(max-width: 760px)" srcset="assets/timbrel/desk-phone.webp" width="780" height="1420">
-            <img src="assets/timbrel/desk.webp" srcset="assets/timbrel/desk-960.webp 960w, assets/timbrel/desk.webp 1920w" sizes="(max-width: 1080px) 88vw, 923px" width="1920" height="2052" alt="Timbrel's web page, built like the mixing desk of a punk studio: scratched panels in teal, red, yellow, purple and orange, covered in stickers. Four screens show the sound: a glowing line, bars, a colored history of the last ten seconds and a needle for each ear. Around them are Play and Stop, a switch, faders and small knobs for each sound, and the Python for what's playing.">
+            <img src="assets/timbrel/desk.webp" srcset="assets/timbrel/desk-960.webp 960w, assets/timbrel/desk.webp 1920w" sizes="(max-width: 1080px) 88vw, 923px" width="1920" height="2100" alt="Open the desk: Timbrel's web page, built like the mixing desk of a punk studio: scratched panels in teal, red, yellow, purple and orange, covered in stickers. Four screens show the sound: a glowing line, bars, a colored history of the last ten seconds and a needle for each ear. Around them are Play and Stop, a switch, faders and small knobs for each sound, and the Python for what's playing.">
           </picture>
         </a>
       </section>
 
       <section class="ti-box" style="--paint: var(--teal)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:3;--c:3"></i><i style="--r:3;--c:5"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:1;--c:3"></i><i style="--r:1;--c:5"></i></div>
         <h2>You can see the drops</h2>
         <p>
           About 25 a second in a drizzle, hundreds in a downpour. Each one gets its own pitch, its own loudness
@@ -197,11 +204,11 @@
             <img src="assets/timbrel/downpour.svg" width="1080" height="160" loading="lazy" alt="A solid band several times taller, with the drops too close together to tell apart.">
           </a>
         </div>
-        <p class="small" style="margin-top: 0.9rem;">Three seconds of each, drawn from Timbrel's own sound to the same scale.</p>
+        <p class="small">Three seconds of each, drawn from Timbrel's own sound to the same scale.</p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--purple)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:6;--c:2"></i><i style="--r:6;--c:3"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:3;--c:2"></i><i style="--r:3;--c:3"></i></div>
         <h2>Crickets run on heat</h2>
         <p>
           The warmer the night, the faster they chirp, closely enough that people have used crickets as
@@ -217,11 +224,11 @@
             <img src="assets/timbrel/hot.svg" width="1080" height="160" loading="lazy" alt="The same line with about twenty chirps, packed close together.">
           </a>
         </div>
-        <p class="small" style="margin-top: 0.9rem;">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F.</p>
+        <p class="small">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F.</p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--orange); color: var(--soot)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:7;--c:2"></i><i style="--r:7;--c:4"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:4;--c:2"></i><i style="--r:4;--c:4"></i></div>
         <h2>Brown noise can breathe</h2>
         <p>
           Leave it alone and it's a waterfall behind a hill. Turn up Swell and the roar comes in as slow waves, no
@@ -237,14 +244,23 @@
             <img src="assets/timbrel/waves.svg" width="1080" height="160" loading="lazy" alt="The same band swelling and shrinking four times, each swell a different size.">
           </a>
         </div>
-        <p class="small" style="margin-top: 0.9rem;">Forty seconds of each.</p>
+        <p class="small">Forty seconds of each.</p>
+      </div></section>
+
+      <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:1;--c:4"></i><i style="--r:4;--c:5"></i></div>
+        <h2>Now put them somewhere</h2>
+        <p>
+          Every sound can sit left or right, near or far, with as much echo as you like. <a href="https://timbrel.awrylabs.com/#seed=7&amp;rain.intensity=0.5&amp;rain.distance=0.3&amp;rain.level=0.8&amp;rain.pan=-0.8&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;crickets.pan=0.7&amp;crickets.echo=0.5" target="_blank" rel="noopener">Put the rain on your left</a> and
+          the crickets off to the right, and wear headphones. Or have <a href="https://timbrel.awrylabs.com/#seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes, or <a href="https://timbrel.awrylabs.com/#seed=7&amp;thunder.pace=0.2&amp;thunder.nearness=0.1&amp;thunder.level=0.5&amp;frogs.count=7&amp;frogs.size=0.35&amp;frogs.level=0.3&amp;frogs.pan=-0.5&amp;loons.pace=0.4&amp;loons.laughter=0.3&amp;loons.level=0.5&amp;loons.pan=0.4&amp;loons.echo=0.5" target="_blank" rel="noopener">loons and frogs with thunder a long way off</a> without any mosquitoes.
+        </p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--teal)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:15;--c:2"></i><i style="--r:15;--c:5"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:5;--c:2"></i><i style="--r:5;--c:5"></i></div>
         <h2>The strings know four tunes</h2>
         <p>
-          They can play one exactly as written, the same every time round. Or give them some slack, and the notes wander, the
+          They can play one exactly as written. Or give them some slack, and the notes wander, the
           timing slips, and it sounds more like somebody on a porch.
         </p>
         <div class="ti-strips">
@@ -257,43 +273,25 @@
             <img src="assets/timbrel/loose.svg" width="1080" height="160" loading="lazy" alt="The same tune, but the notes differ in height from one time round to the next.">
           </a>
         </div>
-        <p class="small" style="margin-top: 0.9rem;">Ten seconds of each, so the tune comes round twice.</p>
-        <p>
-          If you miss tape, every sound but the plain tone has a Loop knob.
-        </p>
+        <p class="small">Ten seconds of each, so the tune comes round twice.</p>
       </div></section>
 
-      <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:3;--c:4"></i><i style="--r:7;--c:5"></i></div>
-        <h2>Now put them somewhere</h2>
-        <p>
-          Every sound has small knobs for left and right, near and far, and echo. One more sets the space they share,
-          from a room to a valley. <a href="https://timbrel.awrylabs.com/#seed=7&amp;rain.intensity=0.5&amp;rain.distance=0.3&amp;rain.level=0.8&amp;rain.pan=-0.8&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;crickets.pan=0.7&amp;crickets.echo=0.5" target="_blank" rel="noopener">Put the rain on your left</a> and
-          the crickets off to the right, and wear headphones.
-        </p>
-        <p>
-          There's also white noise, wind, thunder, surf, a stream, a fire, a fan, a drone, wind chimes, birds, frogs, owls, loons and cicadas. Which means you can have <a href="https://timbrel.awrylabs.com/#seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes, <a href="https://timbrel.awrylabs.com/#seed=7&amp;thunder.pace=0.2&amp;thunder.nearness=0.1&amp;thunder.level=0.5&amp;frogs.count=7&amp;frogs.size=0.35&amp;frogs.level=0.3&amp;frogs.pan=-0.5&amp;loons.pace=0.4&amp;loons.laughter=0.3&amp;loons.level=0.5&amp;loons.pan=0.4&amp;loons.echo=0.5" target="_blank" rel="noopener">loons and frogs with thunder a long way off</a> without any mosquitoes, or <a href="https://timbrel.awrylabs.com/#seed=7&amp;key=2&amp;scale=2&amp;drone.level=0.6&amp;chimes.pace=0.3&amp;chimes.size=0.2&amp;chimes.level=0.6&amp;chimes.echo=0.5" target="_blank" rel="noopener">chimes over a slow drone</a> without any neighbors.
-        </p>
-      </div></section>
-
-      <section class="ti-box" style="--paint: var(--teal)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:33;--c:0"></i><i style="--r:31;--c:1"></i></div>
+      <section class="ti-box" style="--paint: var(--purple)"><div class="ti-in">
+        <div class="ti-stick" aria-hidden="true"><i style="--r:7;--c:0"></i><i style="--r:6;--c:1"></i></div>
         <h2>Or play it yourself</h2>
         <p>
-          There are twelve instruments, each with an octave of keys: piano, electric piano, organ, guitar, bass, violin, flute, clarinet, bell, marimba, pad and drums.
-          <a href="https://timbrel.awrylabs.com/#seed=7&amp;piano.brightness=0.5&amp;piano.level=0.8" target="_blank" rel="noopener">Start with the piano</a>: press Play, scroll down to it and hit the keys. Or try <a href="https://timbrel.awrylabs.com/#seed=7&amp;drums.ring=0.5&amp;drums.level=0.7" target="_blank" rel="noopener">the drums</a>, where the keys are things to hit.
+          Twelve instruments, an octave of keys each. <a href="https://timbrel.awrylabs.com/#seed=7&amp;piano.brightness=0.5&amp;piano.level=0.8" target="_blank" rel="noopener">Start with the piano</a>: press Play, scroll down to it and hit the keys. Or try <a href="https://timbrel.awrylabs.com/#seed=7&amp;drums.ring=0.5&amp;drums.level=0.7" target="_blank" rel="noopener">the drums</a>.
         </p>
-        <img class="ti-keys" src="assets/timbrel/piano.webp" width="1254" height="850" loading="lazy" alt="The piano's red panel on the desk: a switch, faders for brightness and volume, small yellow knobs, an octave of piano keys, and dials for octave, force and length. One sticker says 88 Problems. Another is a grinning piano.">
+        <img class="ti-keys" src="assets/timbrel/piano.webp" srcset="assets/timbrel/piano-720.webp 720w, assets/timbrel/piano.webp 1254w" sizes="(max-width: 760px) calc(100vw - 83px), 680px" width="1254" height="850" loading="lazy" alt="The piano's red panel on the desk: a switch, faders for brightness and volume, small yellow knobs, an octave of piano keys, a knob for octave, and faders for force and length. One sticker says 88 Problems. Another is a grinning piano.">
         <p>
-          Or write it down. A song is a file of notes, and the last box on the desk plays one on several instruments at once: Frère Jacques in a round, Ode to Joy, or When the Saints Go Marching In.
-          The player leans into each phrase and strays a little from the beat. A dial says how much, down to not at all. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SONGS.md" target="_blank" rel="noopener">How to write a song</a>.
+          Or write it down. A song is a file of notes, and the desk has three to start from, including Frère Jacques in a round. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SONGS.md" target="_blank" rel="noopener">How to write a song</a>.
         </p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--yellow); color: var(--soot)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:7;--c:3"></i><i style="--r:5;--c:4"></i></div>
+        <div class="ti-stick" aria-hidden="true"><i style="--r:8;--c:0"></i><i style="--r:8;--c:4"></i></div>
         <h2>Keep the code</h2>
-        <p>Whatever you set, the desk writes the Python for it. Here's a damp night with crickets and some surf behind it:</p>
+        <p>Whatever you set, the desk writes the Python for it. Here's <a href="https://timbrel.awrylabs.com/#seed=7&amp;rain.intensity=0.2&amp;rain.distance=0.1&amp;rain.level=0.6&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4" target="_blank" rel="noopener">a damp night with crickets and surf</a>:</p>
         <pre><code>from timbrel import Engine
 
 engine = Engine(seed=7)
@@ -303,44 +301,25 @@ engine.start(6, "surf", size=0.3, level=0.4)
 sound = engine.render(seconds=10)
 sound.save("timbrel.wav")</code></pre>
         <p>
-          <a href="https://timbrel.awrylabs.com/#seed=7&amp;rain.intensity=0.2&amp;rain.distance=0.1&amp;rain.level=0.6&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4" target="_blank" rel="noopener">Open that night on the desk</a>.
           The same seed gives the same night, number for number, on Linux, Mac, Windows or the web.
         </p>
         <p>
-          Or press Save scene and keep the mix as a small file. The desk can open it again, and so can your own Python or Rust.
-        </p>
-      </div></section>
-
-      <section class="ti-box" style="--paint: var(--purple)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:34;--c:0"></i><i style="--r:34;--c:4"></i></div>
-        <h2>Write your own</h2>
-        <p>Every sound here is a short file of settings and formulas, and yours can do anything ours can. This one is a road, a long way off:</p>
-        <pre><code>{
-  "format": "timbrel-sound/0.1",
-  "name": "distant_road",
-  "settings": { "traffic": { "from": 0, "to": 1, "usual": 0.5 } },
-  "play": ["out = 0.6 * traffic * smooth(noise(main), 300)"]
-}</code></pre>
-        <p>
-          Paste it into the box called Your own on <a href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">the desk</a>, or start from the rain and break it. Each setting gets a fader,
-          and if you make a mistake, the desk says which line. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">How to write a sound</a>.
-        </p>
-        <p>
-          Yours can be an instrument, too. If it <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md#instruments" target="_blank" rel="noopener">takes notes</a>, the box grows its own keys.
+          Every sound here is a short file of settings and formulas, and yours can do anything ours can.
+          Switch on the box called Your own, start from the rain, and change it until it breaks. Press Use it, and the desk tells you which line did it. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">How to write a sound</a>.
         </p>
       </div></section>
 
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
-        <p class="specs__what">Rust library, with Python and web versions</p>
+        <p class="specs__what">Rust library for procedural audio, with Python and web versions</p>
         <dl>
           <div><dt>Version</dt><dd>v0.0.1, still early</dd></div>
           <div><dt>Install</dt><dd>Build it from GitHub. It isn't on PyPI yet</dd></div>
           <div><dt>Python</dt><dd>3.11 or later</dd></div>
-          <div><dt>On the web</dt><dd>WebAssembly, about 145 KB to download, and 80 more to play songs. <a href="https://github.com/rhoekstr/timbrel#make-it-smaller" target="_blank" rel="noopener">Leave parts out</a> to make it smaller</dd></div>
+          <div><dt>On the web</dt><dd>WebAssembly, about 145 KB, and 80 more for songs. <a href="https://github.com/rhoekstr/timbrel#make-it-smaller" target="_blank" rel="noopener">Leave parts out</a> to make it smaller</dd></div>
           <div><dt>Browsers</dt><dd>Chrome or Edge 91, Firefox 89, Safari 16.4, or later</dd></div>
-          <div><dt>File formats</dt><dd>JSON for <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">sounds</a>, <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SONGS.md" target="_blank" rel="noopener">songs</a> and <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/FORMAT.md" target="_blank" rel="noopener">scenes</a>. Version 0.1, so they may still change</dd></div>
-          <div><dt>License</dt><dd>Apache 2.0, free to use in your own work</dd></div>
+          <div><dt>File formats</dt><dd>JSON for <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">sounds</a>, <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SONGS.md" target="_blank" rel="noopener">songs</a> and <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/FORMAT.md" target="_blank" rel="noopener">scenes</a>. Still version 0.1</dd></div>
+          <div><dt>License</dt><dd>Apache 2.0, free to use</dd></div>
         </dl>
         <p class="specs__links">
           <a href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Open the desk</a>
@@ -349,13 +328,13 @@ sound.save("timbrel.wav")</code></pre>
       </section>
 
       <section class="ti-text">
-        <h2 style="--tape: var(--blue)">Still early</h2>
+        <h2 style="--tape: var(--blue)">About the name</h2>
         <p>
-          The desk keeps changing as Timbrel grows. A timbrel is an old name for a tambourine.
+          A timbrel is an old name for a tambourine.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="small" style="margin-top: 2rem;">
-          No ads, no account, no cookies, no analytics. The sound is made on your device, and nothing you do on the desk reaches us. <a href="/timbrel/privacy/">Read the privacy page</a>.
+          No ads, no account, no cookies, no analytics. The sound is made on your device. <a href="/timbrel/privacy/">Read the privacy page</a>.
         </p>
       </section>
 

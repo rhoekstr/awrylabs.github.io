@@ -13,7 +13,6 @@ sound changes, and check the numbers on timbrel.html against rain.json, crickets
 import importlib.util
 import math
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +33,8 @@ STRIPS = [
     # At this tempo a tune takes five seconds, so each strip shows it twice, once the first notes have rung out
     (10, 10, {name: f"12, 'strings', tune=0, tempo=96, melody={melody}, touch={melody}, timing={timing}, level=0.7" for name, melody, timing in (("written", 0, 0), ("loose", 0.7, 1))}),
 ]
+# The rows of Timbrel's sticker sheet that timbrel.html and its share image use. --r is a place in this list, so add new ones at the end.
+STICKERS = ["header", "rain", "tone", "crickets", "brown_noise", "strings", "marimba", "drums", "own"]
 SCREEN, GREEN, TEAL, SOOT, CREAM, ORANGE = "#0b1a12", "#93ffae", "#13545d", "#15110e", "#f4ead2", "#f07a2e"
 
 PLAY = """
@@ -102,7 +103,18 @@ def card():
     art.save("timbrel", TEAL, defs + body, still=defs + calm)
 
 
+def stickers():
+    """Only the rows we use, so that a new sound in Timbrel's own sheet moves nothing on our page."""
+    sheet = (Path(sys.argv[1]) / "web" / "stickers.svg").read_text()
+    rows = [re.search(rf'<g id="{row}" [^>]*>(.*?)\n    </g>', sheet, re.S)[1] for row in STICKERS]
+    style = re.search(r"<style>.*?</style>", sheet, re.S)[0]
+    (HERE.parent / "assets" / "timbrel" / "stickers.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 {100 * len(rows)}">{style}<g stroke-linejoin="round" stroke-linecap="round">'
+        + "".join(f'<g transform="translate(0 {100 * i})">{row}\n</g>' for i, row in enumerate(rows)) + "</g></svg>\n")
+    print("  stickers.svg")
+
+
 if __name__ == "__main__":
     strips()
     card()
-    shutil.copy(Path(sys.argv[1]) / "web" / "stickers.svg", HERE.parent / "assets" / "timbrel")
+    stickers()
