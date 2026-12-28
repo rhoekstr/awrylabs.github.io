@@ -33,7 +33,7 @@ for version, title, when, body in re.findall(r"(?ms)^## (\d+\.\d+): (.+?) \((.+?
     name, title, when = f"gravel-{version.replace('.', '-')}", html(title), when + NOTES.get(version, "")
     (x, y), (tx, ty) = wide[version], tall[version]
     stops.append(f'<button type="button" popovertarget="{name}" data-hover tabindex="-1" aria-label="Gravel {version}: {title}" style="--x: {x:.1f}%; --y: {y:.1f}%; --tx: {tx:.1f}%; --ty: {ty:.1f}%"></button>')
-    rows.append(f'<li><b>{version}</b><button type="button" popovertarget="{name}">{title}</button><time>{when}</time></li>')
+    rows.append(f'<li><b>{version}</b><button type="button" popovertarget="{name}" data-hover="beside">{title}</button><time>{when}</time></li>')
     points = "".join(f"<li>{html(point)}</li>" for point in re.split(r"(?m)^- ", body)[1:])
     boxes.append(f'<div class="info" id="{name}" popover><button type="button" class="info__close" popovertarget="{name}" popovertargetaction="hide" aria-label="Close">×</button>'
                  f'<h3>{version}: {title}</h3><p class="info__when">{when}</p><ul>{points}</ul></div>')
