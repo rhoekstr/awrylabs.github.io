@@ -17,7 +17,7 @@ OUT = Path(__file__).parent.parent / "assets" / "timbrel"
 DESK = "https://timbrel.awrylabs.com/#seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&surf.size=0.3&surf.level=0.4"  # the same mix as the code on timbrel.html
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1344, 1.5), "desk-phone": (390, 686, 2)}
+SHOTS = {"desk": (1280, 1368, 1.5), "desk-phone": (390, 710, 2)}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -38,9 +38,19 @@ async def shoot(browser, name, width, height, sharpness):
     await page.mouse.move(0, 0)
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
     if name == "desk":
-        picture.resize((960, 1008), Image.LANCZOS).save(OUT / "desk-960.webp", quality=74, method=6)  # for ordinary screens
+        picture.resize((960, picture.height // 2), Image.LANCZOS).save(OUT / "desk-960.webp", quality=74, method=6)  # for ordinary screens
     picture.save(OUT / f"{name}.webp", quality=70 if name == "desk-phone" else 74, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
+
+
+async def piano(browser):
+    page = await browser.new_page(viewport={"width": 1280, "height": 1000}, device_scale_factor=2)
+    await page.goto("https://timbrel.awrylabs.com/#seed=7&piano.brightness=0.5&piano.level=0.8")
+    await page.wait_for_timeout(1500)
+    panel = page.locator(".module").filter(has=page.get_by_role("heading", name="Piano", exact=True))
+    picture = Image.open(io.BytesIO(await panel.screenshot())).convert("RGB")
+    picture.save(OUT / "piano.webp", quality=74, method=6)
+    print(f"  piano.webp {picture.width}x{picture.height} {(OUT / 'piano.webp').stat().st_size / 1024:.0f} KB")
 
 
 async def share(browser):
@@ -58,7 +68,7 @@ async def share(browser):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--mute-audio"])
-        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), share(browser))
+        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), piano(browser), share(browser))
         await browser.close()
 
 
