@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 3500" width="600" height="3500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 3600" width="600" height="3600">
   <!--
     Stickers from bands that never existed. Each fills a square of 100 and is drawn only once:
     no sticker appears twice on the page. Each panel has a row of its own, and each sound's row
-    follows in the order of sounds.js, with the box for your own sound last. A new sound needs six new
+    follows in the order of sounds.js, then the box for your own sound, and the one for songs last. A new sound needs six new
     stickers, in a new row before that one.
     `textLength` keeps the words the same width in whatever font a computer has.
   -->
@@ -491,6 +491,20 @@
       <g transform="translate(400)"><path d="M50 4L96 88H4Z" fill="#ffd23c" stroke="#1b1511" stroke-width="5" /><text x="50" y="58" textLength="34" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 15px">MIND THE</text><text x="50" y="78" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 19px">COMMAS</text><path d="M50 22Q58 22 56 31Q54 39 46 42Q50 36 48 33Q43 31 44 27Q45 22 50 22Z" fill="#d4232d" /></g>
       <!-- Two hands and a spark -->
       <g transform="translate(500)"><circle cx="50" cy="50" r="46" fill="#1b1511" stroke="#f07a2e" stroke-width="4" /><path d="M50 18L56 36L74 30L64 46L82 54L63 58L68 76L52 64L40 80L40 61L20 62L35 50L22 36L41 40Z" fill="#ffe34d" stroke="#f07a2e" stroke-width="3" /><path d="M8 70L30 54L36 60L18 82ZM92 30L70 40L66 34L84 16Z" fill="#f1ead9" stroke="#1b1511" stroke-width="3" /></g>
+    </g>
+    <g id="song" transform="translate(0 3500)">
+      <!-- Second Verse, Worse -->
+      <g><path d="M4 16L95 8L97 84L6 93Z" fill="#e0407f" stroke="#1b1511" stroke-width="4" /><g transform="rotate(-4 50 50)"><text x="50" y="38" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 20px">SECOND</text><text x="50" y="58" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 20px">VERSE</text><text x="50" y="82" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#ffe34d" style="font-size: 26px">WORSE</text></g></g>
+      <!-- A note with a mohawk -->
+      <g transform="translate(100)"><circle cx="50" cy="50" r="46" fill="#ffd23c" stroke="#1b1511" stroke-width="3" /><ellipse cx="40" cy="70" rx="21" ry="16" fill="#1b1511" transform="rotate(-18 40 70)" /><path d="M57 64V24" stroke="#1b1511" stroke-width="6" /><path d="M54 26L58 8L64 20L72 8L74 23L84 16L80 32Z" fill="#d4232d" stroke="#1b1511" stroke-width="2.5" /><circle cx="33" cy="67" r="4" fill="#f1ead9" /><circle cx="47" cy="63" r="4" fill="#f1ead9" /><path d="M35 78Q43 80 50 73" fill="none" stroke="#f1ead9" stroke-width="3" /></g>
+      <!-- One More, Go Home -->
+      <g transform="translate(200)"><path d="M50 3L62 14H88V40L97 50L88 60V86H62L50 97L38 86H12V60L3 50L12 40V14H38Z" fill="#1f2f55" stroke="#a9d23c" stroke-width="4" /><text x="50" y="45" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#a9d23c" style="font-size: 25px">ONE MORE</text><text x="50" y="74" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 27px">GO HOME</text></g>
+      <!-- The middle of a small record -->
+      <g transform="translate(300)"><circle cx="50" cy="50" r="46" fill="#f07a2e" stroke="#1b1511" stroke-width="3" /><path d="M50 10Q62 30 84 28Q74 46 90 62Q68 62 64 84Q50 70 36 84Q32 62 10 62Q26 46 16 28Q38 30 50 10Z" fill="#ffe34d" stroke="#1b1511" stroke-width="3" /><circle cx="50" cy="51" r="9" fill="#1b1511" /></g>
+      <!-- What Bridge -->
+      <g transform="translate(400)"><path d="M4 14H96V86H4Z" fill="#35b8a0" stroke="#1b1511" stroke-width="4" /><text x="50" y="46" textLength="78" lengthAdjust="spacingAndGlyphs" fill="#1b1511" style="font-size: 27px">WHAT</text><text x="50" y="77" textLength="80" lengthAdjust="spacingAndGlyphs" fill="#f1ead9" style="font-size: 29px">BRIDGE</text></g>
+      <!-- A mouse at a microphone -->
+      <g transform="translate(500)"><path d="M6 8H94V94H6Z" fill="#7d4bb0" stroke="#f1ead9" stroke-width="4" /><circle cx="26" cy="32" r="13" fill="#b9b4a8" stroke="#1b1511" stroke-width="3" /><circle cx="56" cy="30" r="13" fill="#b9b4a8" stroke="#1b1511" stroke-width="3" /><path d="M18 90Q14 40 40 38Q66 40 62 90Z" fill="#b9b4a8" stroke="#1b1511" stroke-width="3" /><circle cx="35" cy="52" r="3" fill="#1b1511" /><circle cx="48" cy="52" r="3" fill="#1b1511" /><ellipse cx="44" cy="66" rx="7" ry="9" fill="#1b1511" /><path d="M54 66L74 60" stroke="#1b1511" stroke-width="5" /><circle cx="78" cy="58" r="9" fill="#ffe34d" stroke="#1b1511" stroke-width="3" /><path d="M78 67V92" stroke="#1b1511" stroke-width="4" /></g>
     </g>
   </g>
 </svg>
