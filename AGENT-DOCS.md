@@ -27,7 +27,8 @@ What helps an agent helps a person in a hurry, so there is one set of documentat
 8. **Say what surprises people:** units and ranges, defaults that change results, what an input must not contain, and what the library doesn't do.
 9. **Errors say what to do next.** An agent reads the error before it reads the manual.
 10. **It works offline too.** `help()` on each main function shows its arguments, units and a short example, because the installed package is what an agent has in front of it.
-11. **Say when to use something else.** An honest limit is what gets a tool recommended for the right job.
+11. **Give it a way to check the result in numbers.** An agent can't hear a sound or judge a map by eye. Show what to measure and what a good answer looks like: a file's length and the loudness of each side, a count of places cut off, a score against best sellers.
+12. **Say when to use something else.** An honest limit is what gets a tool recommended for the right job.
 
 ## How we check it
 After each release of a library, and once a month for all of them:
