@@ -14,7 +14,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "timbrel"
-DESK = "https://timbrel.awrylabs.com/#v=1&seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&surf.size=0.3&surf.level=0.4"  # the same mix as the code on timbrel.html
+DESK = "https://timbrel.awrylabs.com/#seed=7&rain.intensity=0.2&rain.distance=0.1&rain.level=0.6&crickets.count=12&crickets.temperature=20&crickets.level=0.4&surf.size=0.3&surf.level=0.4"  # the same mix as the code on timbrel.html
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
 SHOTS = {"desk": (1280, 1344, 1.5), "desk-phone": (390, 686, 2)}
