@@ -12,6 +12,8 @@
   <meta name="theme-color" content="#071a2c">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="/assets/details.css?v=1">
+  <script src="/assets/details.js?v=1" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravel: road network fragility analysis in Python · awryLabs">
   <meta property="og:description" content="Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.">
@@ -103,7 +105,14 @@
     .gv-exits i { font-style: normal; }
     .gv iframe { display: block; width: 100%; aspect-ratio: 975 / 672; border: 0; border-radius: 18px; background: #0c2238; }
     .gv-county { display: none; border-radius: 18px; overflow: hidden; }
+    @media (max-width: 620px) { .gv-stops button { left: var(--tx); top: var(--ty); width: 32px; height: 32px; } } /* the tall picture */
     @media (max-width: 620px) { .gv-county { display: block; } .gv .gv-county + div { display: none; } } /* a picture on phones, because the live map is heavy */
+    .gv-stops { position: relative; } .gv-stops picture, .gv-stops img { display: block; }
+    .gv-stops button { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; translate: -50% -50%; padding: 0; border: 4px solid #0000; border-radius: 50%; background: none; cursor: pointer; }
+    .gv-stops button:hover, .gv-stops button:focus-visible { border-color: var(--yellow); }
+    .info { --info-bg: #0b2a45; --info-text: #eef5fb; --info-edge: var(--yellow, #ffd23f); } .info li b { color: #fff; }
+    .gv-log li { position: relative; } .gv-log button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #ffffff55; text-underline-offset: 4px; }
+    .gv-log button::after { content: ""; position: absolute; inset: 0; } .gv-log li:hover button { text-decoration-color: currentColor; }
     .gv-log { list-style: none; margin: 1.6rem 0 0; padding: 0; columns: 2; column-gap: 3rem; }
     .gv-log li { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline; break-inside: avoid; padding: 0.4rem 0; border-bottom: 1px solid #ffffff1c; font-size: 0.98rem; }
     .gv-log b { color: var(--yellow); font-variant-numeric: tabular-nums; } .gv-log time { color: var(--page-text-mute); font-size: 0.86rem; white-space: nowrap; }
@@ -235,10 +244,11 @@
         </div>
       </section>
 
-      <!-- Picture: scripts/generate-gravel-timeline.py, from Gravel's HIGHLIGHTS.md -->
+      <!-- Picture: scripts/generate-gravel-timeline.py. Stops, list and windows: scripts/generate-gravel-stops.py. Both from Gravel's HIGHLIGHTS.md -->
       <section>
         <h2 class="gv-sign">How Gravel got here</h2>
-        <div class="gv-map">
+        <p style="margin-bottom: 1.2rem;">Pick a stop, on the map or in the list, to see what changed.</p>
+        <div class="gv-map gv-stops">
       <picture>
         <source media="(max-width: 620px) and (prefers-reduced-motion: reduce)" srcset="/assets/gravel-timeline-tall-still.svg" width="400" height="680">
         <source media="(max-width: 620px)" srcset="/assets/gravel-timeline-tall.svg" width="400" height="680">
@@ -246,24 +256,58 @@
         <img src="/assets/gravel-timeline-wide.svg" width="1040" height="400" loading="lazy"
              alt="A map of Asheville with a drive marked at each Gravel release, from 1.0 to 5.0. The drive is dotted until 2.2, the first public release. Flooded roads turn red at 2.5, a detour appears at 3.0, and more flooded roads turn red at 3.2. At 4.1 the roads that cross the water on bridges turn green. At 5.0 hospitals appear, and the neighborhoods cut off from them turn yellow.">
       </picture>
+          <!-- stops -->
+          <button type="button" popovertarget="gravel-5-0" data-hover tabindex="-1" aria-label="Gravel 5.0: Who can still reach help" style="--x: 95.0%; --y: 47.5%; --tx: 61.6%; --ty: 90.1%"></button>
+          <button type="button" popovertarget="gravel-4-1" data-hover tabindex="-1" aria-label="Gravel 4.1: Bridges that stay open" style="--x: 87.9%; --y: 54.8%; --tx: 53.6%; --ty: 90.2%"></button>
+          <button type="button" popovertarget="gravel-4-0" data-hover tabindex="-1" aria-label="Gravel 4.0: Realistic by default" style="--x: 79.8%; --y: 54.9%; --tx: 46.6%; --ty: 87.6%"></button>
+          <button type="button" popovertarget="gravel-3-2" data-hover tabindex="-1" aria-label="Gravel 3.2: Realistic hazards, scored by people" style="--x: 71.9%; --y: 60.1%; --tx: 41.5%; --ty: 81.6%"></button>
+          <button type="button" popovertarget="gravel-3-0" data-hover tabindex="-1" aria-label="Gravel 3.0: What a closure costs everyone else" style="--x: 67.5%; --y: 42.6%; --tx: 35.1%; --ty: 76.5%"></button>
+          <button type="button" popovertarget="gravel-2-8" data-hover tabindex="-1" aria-label="Gravel 2.8: Rank every edge in a network" style="--x: 63.7%; --y: 24.1%; --tx: 28.9%; --ty: 71.8%"></button>
+          <button type="button" popovertarget="gravel-2-7" data-hover tabindex="-1" aria-label="Gravel 2.7: Beyond roads" style="--x: 56.0%; --y: 18.1%; --tx: 26.5%; --ty: 65.4%"></button>
+          <button type="button" popovertarget="gravel-2-6" data-hover tabindex="-1" aria-label="Gravel 2.6: Hazard data built in" style="--x: 47.9%; --y: 18.4%; --tx: 21.4%; --ty: 59.4%"></button>
+          <button type="button" popovertarget="gravel-2-5" data-hover tabindex="-1" aria-label="Gravel 2.5: See it fail" style="--x: 40.6%; --y: 26.2%; --tx: 27.1%; --ty: 54.3%"></button>
+          <button type="button" popovertarget="gravel-2-4" data-hover tabindex="-1" aria-label="Gravel 2.4: Uncertainty and cascades" style="--x: 34.9%; --y: 40.9%; --tx: 26.9%; --ty: 47.8%"></button>
+          <button type="button" popovertarget="gravel-2-3" data-hover tabindex="-1" aria-label="Gravel 2.3: At home in Python, on every core" style="--x: 26.9%; --y: 45.5%; --tx: 24.2%; --ty: 41.6%"></button>
+          <button type="button" popovertarget="gravel-2-2" data-hover tabindex="-1" aria-label="Gravel 2.2: Connections between regions" style="--x: 20.8%; --y: 57.4%; --tx: 24.2%; --ty: 35.1%"></button>
+          <button type="button" popovertarget="gravel-2-1" data-hover tabindex="-1" aria-label="Gravel 2.1: Minutes to seconds" style="--x: 20.0%; --y: 78.1%; --tx: 22.1%; --ty: 28.5%"></button>
+          <button type="button" popovertarget="gravel-2-0" data-hover tabindex="-1" aria-label="Gravel 2.0: Watch a network degrade" style="--x: 13.0%; --y: 79.4%; --tx: 23.2%; --ty: 21.9%"></button>
+          <button type="button" popovertarget="gravel-1-0" data-hover tabindex="-1" aria-label="Gravel 1.0: The foundation" style="--x: 6.1%; --y: 72.5%; --tx: 23.2%; --ty: 15.6%"></button>
+          <!-- /stops -->
         </div>
+          <!-- releases -->
           <ol class="gv-log" reversed>
-            <li><b>5.0</b><span>Who can still reach help</span><time>December 2026</time></li>
-            <li><b>4.1</b><span>Bridges that stay open</span><time>December 2026</time></li>
-            <li><b>4.0</b><span>Realistic by default</span><time>December 2026</time></li>
-            <li><b>3.2</b><span>Realistic hazards, scored by people</span><time>December 2026</time></li>
-            <li><b>3.0</b><span>What a closure costs everyone else</span><time>July 2026</time></li>
-            <li><b>2.8</b><span>Rank every edge in a network</span><time>July 2026</time></li>
-            <li><b>2.7</b><span>Beyond roads</span><time>July 2026</time></li>
-            <li><b>2.6</b><span>Hazard data built in</span><time>July 2026</time></li>
-            <li><b>2.5</b><span>See it fail</span><time>July 2026</time></li>
-            <li><b>2.4</b><span>Uncertainty and cascades</span><time>July 2026</time></li>
-            <li><b>2.3</b><span>At home in Python, on every core</span><time>June 2026</time></li>
-            <li><b>2.2</b><span>Connections between regions</span><time>April 2026, first public</time></li>
-            <li><b>2.1</b><span>Minutes to seconds</span><time>April 2026, private</time></li>
-            <li><b>2.0</b><span>Watch a network degrade</span><time>December 2025, private</time></li>
-            <li><b>1.0</b><span>The foundation</span><time>September 2025, private</time></li>
+            <li><b>5.0</b><button type="button" popovertarget="gravel-5-0">Who can still reach help</button><time>December 2026</time></li>
+            <li><b>4.1</b><button type="button" popovertarget="gravel-4-1">Bridges that stay open</button><time>December 2026</time></li>
+            <li><b>4.0</b><button type="button" popovertarget="gravel-4-0">Realistic by default</button><time>December 2026</time></li>
+            <li><b>3.2</b><button type="button" popovertarget="gravel-3-2">Realistic hazards, scored by people</button><time>December 2026</time></li>
+            <li><b>3.0</b><button type="button" popovertarget="gravel-3-0">What a closure costs everyone else</button><time>July 2026</time></li>
+            <li><b>2.8</b><button type="button" popovertarget="gravel-2-8">Rank every edge in a network</button><time>July 2026</time></li>
+            <li><b>2.7</b><button type="button" popovertarget="gravel-2-7">Beyond roads</button><time>July 2026</time></li>
+            <li><b>2.6</b><button type="button" popovertarget="gravel-2-6">Hazard data built in</button><time>July 2026</time></li>
+            <li><b>2.5</b><button type="button" popovertarget="gravel-2-5">See it fail</button><time>July 2026</time></li>
+            <li><b>2.4</b><button type="button" popovertarget="gravel-2-4">Uncertainty and cascades</button><time>July 2026</time></li>
+            <li><b>2.3</b><button type="button" popovertarget="gravel-2-3">At home in Python, on every core</button><time>June 2026</time></li>
+            <li><b>2.2</b><button type="button" popovertarget="gravel-2-2">Connections between regions</button><time>April 2026, first public</time></li>
+            <li><b>2.1</b><button type="button" popovertarget="gravel-2-1">Minutes to seconds</button><time>April 2026, private</time></li>
+            <li><b>2.0</b><button type="button" popovertarget="gravel-2-0">Watch a network degrade</button><time>December 2025, private</time></li>
+            <li><b>1.0</b><button type="button" popovertarget="gravel-1-0">The foundation</button><time>September 2025, private</time></li>
           </ol>
+          <div class="info" id="gravel-5-0" popover><button type="button" class="info__close" popovertarget="gravel-5-0" popovertargetaction="hide" aria-label="Close">×</button><h3>5.0: Who can still reach help</h3><p class="info__when">December 2026</p><ul><li><b>From roads to people.</b> When roads close, see how many people can no longer reach a hospital, how much longer everyone else drives, and who misses a time limit you choose.</li><li><b>Any service, in either direction.</b> People drive to a hospital, but a fire engine drives to them. Use the built-in US data for hospitals, ambulances, fire stations, police and schools, or bring your own list.</li><li><b>Roads can slow down as well as close</b>, for snow, debris or detours.</li><li><b>Every location shows its source and age</b>, and corrections are kept on the record.</li><li><b>See it work.</b> In eight western North Carolina counties, flooding every mapped zone at once cuts about half of residents off from every listed hospital, even if the bridges stay open. A plain-language guide and five examples show how.</li></ul></div>
+          <div class="info" id="gravel-4-1" popover><button type="button" class="info__close" popovertarget="gravel-4-1" popovertargetaction="hide" aria-label="Close">×</button><h3>4.1: Bridges that stay open</h3><p class="info__when">December 2026</p><ul><li><b>A flood no longer has to close every bridge.</b> Tell Gravel which roads are elevated, straight from OpenStreetMap, and only the ground-level road floods. In central Asheville that is the difference between losing about 80% of trips and losing under half.</li><li><b>It holds up on simplified maps</b>, where one road can be part bridge and part riverbank.</li></ul></div>
+          <div class="info" id="gravel-4-0" popover><button type="button" class="info__close" popovertarget="gravel-4-0" popovertargetaction="hide" aria-label="Close">×</button><h3>4.0: Realistic by default</h3><p class="info__when">December 2026</p><ul><li><b>The realistic answer is now the standard one.</b> Hazard zones close every road that crosses them, and both directions of a road close together, with nothing to switch on.</li><li><b>Steadier scores at the same speed.</b> Location scores average three times as many simulated disruptions.</li><li><b>Documentation you can rely on.</b> The full Python reference is online, and automated tests keep it matched to the code.</li></ul></div>
+          <div class="info" id="gravel-3-2" popover><button type="button" class="info__close" popovertarget="gravel-3-2" popovertargetaction="hide" aria-label="Close">×</button><h3>3.2: Realistic hazards, scored by people</h3><p class="info__when">December 2026</p><ul><li><b>Measure who gets cut off, not just which intersections.</b> Weight any isolation score by population, jobs or whatever matters to you.</li><li><b>Catch every road a flood crosses.</b> Real road shapes are tested against real hazard zones. On narrow floodplains, checking only where roads begin and end misses about half of them.</li><li><b>Close roads the way storms do</b>, both directions at once.</li><li><b>The full toolkit in Python.</b> Ensembles, sensitivity analysis, fragility heat maps and data confidence, with one-line conversion to pandas.</li><li><b>A new national table.</b> All 3,221 US counties, 60 simulated disruptions each, in about 2.5 hours on a laptop.</li></ul></div>
+          <div class="info" id="gravel-3-0" popover><button type="button" class="info__close" popovertarget="gravel-3-0" popovertargetaction="hide" aria-label="Close">×</button><h3>3.0: What a closure costs everyone else</h3><p class="info__when">July 2026</p><ul><li><b>Traffic that reroutes and slows down.</b> <code>gravel.flow</code> estimates the region-wide delay when a road closes and drivers adjust. The solver reproduces the published Sioux Falls benchmark. Experimental: its driver-behavior setting is not yet calibrated to real cities.</li><li><b>Works for transit too</b>, using any city's published schedule.</li></ul></div>
+          <div class="info" id="gravel-2-8" popover><button type="button" class="info__close" popovertarget="gravel-2-8" popovertargetaction="hide" aria-label="Close">×</button><h3>2.8: Rank every edge in a network</h3><p class="info__when">July 2026</p><ul><li><b>One call finds the weak points.</b> For every road or power line, see how much longer the detour gets, or how many places are stranded if there is none.</li><li><b>Built for scale.</b> Finding every bridge in a 28-million-edge road network takes about 10 seconds.</li></ul></div>
+          <div class="info" id="gravel-2-7" popover><button type="button" class="info__close" popovertarget="gravel-2-7" popovertargetaction="hide" aria-label="Close">×</button><h3>2.7: Beyond roads</h3><p class="info__when">July 2026</p><ul><li><b>Power grids, the internet, airlines and transit</b>, all analyzed with the same tools as roads and loaded in one line.</li><li><b>Transit presets</b> for New York, Chicago, Boston, Washington and the San Francisco Bay Area.</li></ul></div>
+          <div class="info" id="gravel-2-6" popover><button type="button" class="info__close" popovertarget="gravel-2-6" popovertargetaction="hide" aria-label="Close">×</button><h3>2.6: Hazard data built in</h3><p class="info__when">July 2026</p><ul><li><b>From a FEMA flood map to closure risk in two calls.</b> The same goes for USGS earthquake shaking, the US Drought Monitor and FEMA's National Risk Index.</li><li><b>Results you can cite.</b> Every download records where it came from and when.</li></ul></div>
+          <div class="info" id="gravel-2-5" popover><button type="button" class="info__close" popovertarget="gravel-2-5" popovertargetaction="hide" aria-label="Close">×</button><h3>2.5: See it fail</h3><p class="info__when">July 2026</p><ul><li><b>Interactive maps, animations and shareable dashboards</b> that show a network coming apart, drawn along the real roads.</li></ul></div>
+          <div class="info" id="gravel-2-4" popover><button type="button" class="info__close" popovertarget="gravel-2-4" popovertargetaction="hide" aria-label="Close">×</button><h3>2.4: Uncertainty and cascades</h3><p class="info__when">July 2026</p><ul><li><b>A range, not a single guess.</b> Give each road its own chance of failing and get the full spread of outcomes.</li><li><b>Road capacity</b> from OpenStreetMap lanes and road class, to find the links that matter most.</li><li><b>Cascading failure</b> as an experimental stress test.</li></ul></div>
+          <div class="info" id="gravel-2-3" popover><button type="button" class="info__close" popovertarget="gravel-2-3" popovertargetaction="hide" aria-label="Close">×</button><h3>2.3: At home in Python, on every core</h3><p class="info__when">June 2026</p><ul><li><b>Works with NetworkX and GeoPandas</b> in both directions.</li><li><b>Parallel everywhere.</b> Macs gained multi-core support, about 4.6 times faster on key analyses, and national runs spread across counties.</li></ul></div>
+          <div class="info" id="gravel-2-2" popover><button type="button" class="info__close" popovertarget="gravel-2-2" popovertargetaction="hide" aria-label="Close">×</button><h3>2.2: Connections between regions</h3><p class="info__when">April 2026, first public</p><ul><li><b>How easily are neighboring counties cut off from each other?</b> A new analysis answers it for any set of regions, state lines included.</li><li><b><code>pip install</code> and go</b> on Linux, macOS and Windows, with OpenStreetMap support included.</li></ul></div>
+          <div class="info" id="gravel-2-1" popover><button type="button" class="info__close" popovertarget="gravel-2-1" popovertargetaction="hide" aria-label="Close">×</button><h3>2.1: Minutes to seconds</h3><p class="info__when">April 2026, private</p><ul><li><b>County isolation scores in about 2 seconds, down from more than 80 minutes</b>, thanks to a new shortest-path engine that updates only what changed.</li><li><b>US geography built in</b>: counties, metro areas, places and urban areas.</li></ul></div>
+          <div class="info" id="gravel-2-0" popover><button type="button" class="info__close" popovertarget="gravel-2-0" popovertargetaction="hide" aria-label="Close">×</button><h3>2.0: Watch a network degrade</h3><p class="info__when">December 2025, private</p><ul><li><b>The degradation curve.</b> Remove roads one by one, at random or worst first, and see where a region breaks.</li><li><b>Hazard scenarios.</b> Draw a footprint and compare before and after.</li></ul></div>
+          <div class="info" id="gravel-1-0" popover><button type="button" class="info__close" popovertarget="gravel-1-0" popovertargetaction="hide" aria-label="Close">×</button><h3>1.0: The foundation</h3><p class="info__when">September 2025, private</p><ul><li><b>Shortest paths in microseconds on county road networks</b>, and the question Gravel is built on: what happens when a road is gone?</li></ul></div>
+          <!-- /releases -->
       </section>
 
       <section class="gv-two" id="quick-start">

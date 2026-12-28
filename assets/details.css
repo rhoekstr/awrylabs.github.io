@@ -1,0 +1,12 @@
+/* Details windows: a button with popovertarget opens a .info box. The page sets --info-bg, --info-text and --info-edge. */
+.info { box-sizing: border-box; width: min(27rem, calc(100vw - 2rem)); max-height: min(26rem, 80vh); overflow: auto; margin: auto; padding: 1.2rem 1.3rem 1.3rem; border: 3px solid var(--info-edge); border-radius: 14px; background: var(--info-bg); color: var(--info-text); box-shadow: 0 14px 40px #000a; text-align: left; }
+.info h3 { margin: 0 2rem 0 0; font-size: 1.2rem; line-height: 1.3; }
+.info.info :is(p, li) { font-size: 0.98rem; line-height: 1.55; }
+.info.info p { margin: 0.6rem 0 0; }
+.info ul { margin: 0.7rem 0 0; padding-left: 1.1rem; }
+.info li + li { margin-top: 0.5rem; }
+.info__when { opacity: 0.8; }
+.info__close { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.info__close:hover { background: #8883; }
+/* Beside the button where the browser can, otherwise in the middle of the screen. */
+@supports (position-area: top) { .info { position: fixed; inset: auto; margin: 0.6rem; position-area: top; position-try-fallbacks: flip-block; } }
