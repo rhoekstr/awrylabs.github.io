@@ -102,6 +102,7 @@
       --punched: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Bahnschrift, sans-serif; display: flex; flex-direction: column; gap: 1.4rem; }
     .ti-box { position: relative; border-radius: 14px; border: 4px solid #0a0706; padding: 2.6rem 3rem; color: var(--cream); background: var(--paint) linear-gradient(170deg, #ffffff24, #0000 30% 70%, #00000030); }
     .ti-box .ti-in { max-width: 680px; margin: 0 auto; }
+    .ti-in p + p { margin-top: 0.9rem; }
     .ti-hero { --paint: #2b231d; padding: 3rem 3rem 0; overflow: hidden; }
     .ti img { display: block; width: 100%; height: auto; }
     .ti-hero a.ti-desk { display: block; margin: 2.6rem -1.6rem 0; }
@@ -256,7 +257,7 @@
           </a>
         </div>
         <p class="small" style="margin-top: 0.9rem;">Ten seconds of each, so the tune comes round twice.</p>
-        <p style="margin-top: 0.9rem;">
+        <p>
           If you miss tape, every sound but the plain tone has a Loop knob.
         </p>
       </div></section>
@@ -269,7 +270,7 @@
           from a room to a valley. <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.5&amp;rain.distance=0.3&amp;rain.level=0.8&amp;rain.pan=-0.8&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;crickets.pan=0.7&amp;crickets.echo=0.5" target="_blank" rel="noopener">Put the rain on your left</a> and
           the crickets off to the right, and wear headphones.
         </p>
-        <p style="margin-top: 0.9rem;">
+        <p>
           There's also white noise, wind, surf, a stream, a fire, a fan, a drone and wind chimes. Which means you can have <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;wind.strength=0.4&amp;wind.gustiness=0.8&amp;wind.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4&amp;surf.pan=-0.5&amp;fire.size=0.4&amp;fire.crackle=0.6&amp;fire.level=0.7&amp;fire.pan=0.3" target="_blank" rel="noopener">a campfire on a windy beach</a> without any sand in your shoes, or <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;key=2&amp;scale=2&amp;drone.level=0.6&amp;chimes.pace=0.3&amp;chimes.size=0.2&amp;chimes.level=0.6&amp;chimes.echo=0.5" target="_blank" rel="noopener">chimes over a slow drone</a> without any neighbors.
         </p>
       </div></section>
@@ -290,7 +291,7 @@ sound.save("timbrel.wav")</code></pre>
           <a href="https://timbrel.awrylabs.com/#v=1&amp;seed=7&amp;rain.intensity=0.2&amp;rain.distance=0.1&amp;rain.level=0.6&amp;crickets.count=12&amp;crickets.temperature=20&amp;crickets.level=0.4&amp;surf.size=0.3&amp;surf.level=0.4" target="_blank" rel="noopener">Open that night on the desk</a>.
           The same seed gives the same night, number for number, on Linux, Mac, Windows or the web.
         </p>
-        <p style="margin-top: 0.9rem;">
+        <p>
           Or press Save scene and keep the mix as a small file. The desk can open it again, and so can your own Python or Rust.
         </p>
       </div></section>
@@ -309,6 +310,9 @@ sound.save("timbrel.wav")</code></pre>
           Paste it into the box called Your own on <a href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">the desk</a>, or start from the rain and break it. Each setting gets a fader,
           and if you make a mistake, the desk says which line. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">How to write a sound</a>.
         </p>
+        <p>
+          A sound can take notes, too. Under Start from, pick the small organ and press Use it, and the box grows an octave of piano keys. Switch it on, press Play, and it's yours. In code, your program sends the notes.
+        </p>
       </div></section>
 
       <section class="specs" id="specs">
@@ -318,7 +322,7 @@ sound.save("timbrel.wav")</code></pre>
           <div><dt>Version</dt><dd>v0.0.1, still early</dd></div>
           <div><dt>Install</dt><dd>Build it from GitHub. It isn't on PyPI yet</dd></div>
           <div><dt>Python</dt><dd>3.11 or later</dd></div>
-          <div><dt>On the web</dt><dd>WebAssembly, about 125 KB to download. <a href="https://github.com/rhoekstr/timbrel#make-it-smaller" target="_blank" rel="noopener">Leave parts out</a> to make it smaller</dd></div>
+          <div><dt>On the web</dt><dd>WebAssembly, about 130 KB to download. <a href="https://github.com/rhoekstr/timbrel#make-it-smaller" target="_blank" rel="noopener">Leave parts out</a> to make it smaller</dd></div>
           <div><dt>File formats</dt><dd>JSON for <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SOUNDS.md" target="_blank" rel="noopener">sounds</a> and <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/FORMAT.md" target="_blank" rel="noopener">scenes</a>. Version 0.1, so they may still change</dd></div>
           <div><dt>License</dt><dd>Apache 2.0, free to use in your own work</dd></div>
         </dl>
