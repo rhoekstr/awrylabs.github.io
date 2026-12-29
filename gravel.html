@@ -39,7 +39,7 @@
         "downloadUrl": "https://pypi.org/project/gravel-fragility/",
         "installUrl": "https://pypi.org/project/gravel-fragility/",
         "sameAs": ["https://github.com/rhoekstr/gravel", "https://pypi.org/project/gravel-fragility/"],
-        "softwareVersion": "5.0.1",
+        "softwareVersion": "5.1.0",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "description": "Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
@@ -277,6 +277,7 @@
         </div>
           <!-- releases -->
           <ol class="gv-log" reversed>
+            <li><b>5.1</b><button type="button" popovertarget="gravel-5-1" data-hover="beside">Emergency rooms only</button><time>December 2026</time></li>
             <li><b>5.0</b><button type="button" popovertarget="gravel-5-0" data-hover="beside">Who can still reach help</button><time>December 2026</time></li>
             <li><b>4.1</b><button type="button" popovertarget="gravel-4-1" data-hover="beside">Bridges that stay open</button><time>December 2026</time></li>
             <li><b>4.0</b><button type="button" popovertarget="gravel-4-0" data-hover="beside">Realistic by default</button><time>December 2026</time></li>
@@ -293,6 +294,7 @@
             <li><b>2.0</b><button type="button" popovertarget="gravel-2-0" data-hover="beside">Watch a network degrade</button><time>December 2025, private</time></li>
             <li><b>1.0</b><button type="button" popovertarget="gravel-1-0" data-hover="beside">The foundation</button><time>September 2025, private</time></li>
           </ol>
+          <div class="info" id="gravel-5-1" popover><button type="button" class="info__close" popovertarget="gravel-5-1" popovertargetaction="hide" aria-label="Close">×</button><h3>5.1: Emergency rooms only</h3><p class="info__when">December 2026</p><ul><li><b>Ask about emergency care, not just hospitals.</b> Match your hospital list to Medicare's records and keep only those with an emergency department. Every match is shown, and hospitals the records cannot settle are listed separately so you can see how much they matter.</li></ul></div>
           <div class="info" id="gravel-5-0" popover><button type="button" class="info__close" popovertarget="gravel-5-0" popovertargetaction="hide" aria-label="Close">×</button><h3>5.0: Who can still reach help</h3><p class="info__when">December 2026</p><ul><li><b>From roads to people.</b> When roads close, see how many people can no longer reach a hospital, how much longer everyone else drives, and who misses a time limit you choose.</li><li><b>Any service, in either direction.</b> People drive to a hospital, but a fire engine drives to them. Use the built-in US data for hospitals, ambulances, fire stations, police and schools, or bring your own list.</li><li><b>Roads can slow down as well as close</b>, for snow, debris or detours.</li><li><b>Every location shows its source and age</b>, and corrections are kept on the record.</li><li><b>See it work.</b> In eight western North Carolina counties, flooding every mapped zone at once cuts about half of residents off from every listed hospital, even if the bridges stay open. A plain-language guide and five examples show how.</li></ul></div>
           <div class="info" id="gravel-4-1" popover><button type="button" class="info__close" popovertarget="gravel-4-1" popovertargetaction="hide" aria-label="Close">×</button><h3>4.1: Bridges that stay open</h3><p class="info__when">December 2026</p><ul><li><b>A flood no longer has to close every bridge.</b> Tell Gravel which roads are elevated, straight from OpenStreetMap, and only the ground-level road floods. In central Asheville that is the difference between losing about 80% of trips and losing under half.</li><li><b>It holds up on simplified maps</b>, where one road can be part bridge and part riverbank.</li></ul></div>
           <div class="info" id="gravel-4-0" popover><button type="button" class="info__close" popovertarget="gravel-4-0" popovertargetaction="hide" aria-label="Close">×</button><h3>4.0: Realistic by default</h3><p class="info__when">December 2026</p><ul><li><b>The realistic answer is now the standard one.</b> Hazard zones close every road that crosses them, and both directions of a road close together, with nothing to switch on.</li><li><b>Steadier scores at the same speed.</b> Location scores average three times as many simulated disruptions.</li><li><b>Documentation you can rely on.</b> The full Python reference is online, and automated tests keep it matched to the code.</li></ul></div>
@@ -318,7 +320,7 @@
             Which street would hurt most to lose? Close it and see who ends up farther from a hospital. Gravel finds the weak points in a road network, or
             any other kind. It's Python on top and C++ underneath, so scoring a whole county takes a second or two. The
             <a href="https://github.com/rhoekstr/gravel/blob/main/docs/ACCESS_GUIDE.md" target="_blank" rel="noopener">hospital access guide</a>
-            walks you through your own area.
+            walks you through your own area, and <a href="https://github.com/rhoekstr/gravel/blob/main/examples/python/16_which_road_matters_most.py" target="_blank" rel="noopener">this example</a> ranks every road by how much of the map it would cut off.
           </p>
         </div>
         <pre tabindex="0" role="region" aria-label="Example code"><code># needs: pip install "gravel-fragility[datasets]"
@@ -343,7 +345,7 @@ print(result.summary())</code></pre>
         <p class="specs__what">Python package for road network resilience and fragility, with a C++20 core</p>
         <pre class="specs__install"><code>pip install "gravel-fragility[datasets]"</code></pre>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v5.0.1</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v5.1.0</span></dd></div>
           <div><dt>Python</dt><dd>3.10 or later</dd></div>
           <div><dt>Needs</dt><dd>NumPy. <code>[datasets]</code> adds pandas and GeoPandas for hospitals and census data</dd></div>
           <div><dt>Builds for</dt><dd>Linux, Windows and Apple silicon Macs</dd></div>
@@ -365,7 +367,7 @@ print(result.summary())</code></pre>
           <a href="https://rhoekstr.github.io/gravel/api/python.html" target="_blank" rel="noopener">documentation</a> covers every function.
         </p>
         <p>
-          A listed hospital isn't always open, and drive times ignore traffic. Roads &copy; OpenStreetMap contributors, hospitals from USGS, people from the 2020 Census, flood zones from FEMA.
+          A listed hospital isn't always open, and drive times ignore traffic. New in 5.1: match the list to Medicare's records and keep only hospitals with an emergency department. It misses some, and lists the ones it can't settle separately. Roads &copy; OpenStreetMap contributors, hospitals from USGS, people from the 2020 Census, flood zones from FEMA.
         </p>
         <p>It runs on your machine and collects nothing. <a href="/gravel/privacy/">Read the privacy page</a>.</p>
         <details><summary>Cite it</summary><pre><code>@software{gravel2026,
@@ -373,7 +375,7 @@ print(result.summary())</code></pre>
   title   = {Gravel: Network Graph Fragility Analysis},
   year    = {2026},
   url     = {https://github.com/rhoekstr/gravel},
-  version = {5.0.1}
+  version = {5.1.0}
 }</code></pre></details>
       </section>
 
