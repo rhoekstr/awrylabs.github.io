@@ -37,6 +37,7 @@ PROJECTS: dict[str, dict[str, str]] = {
     "tekmor": {"repo": "rhoekstr/tekmor"},  # add "version": "pypi:tekmor" once it is on PyPI
     "wopr": {"repo": "rhoekstr/wopr"},
     "tyche": {"repo": "rhoekstr/tyche"},
+    "thallo": {"repo": "rhoekstr/thallo"},
     "embeddings": {"repo": "rhoekstr/embedding-playground"},
     "morass": {"appstore": "6782670807"},
 }
