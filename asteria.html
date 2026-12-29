@@ -12,6 +12,8 @@
   <meta name="theme-color" content="#1b1636">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="/assets/details.css?v=3">
+  <script src="/assets/details.js?v=2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asteria: live satellite tracker and star map · awryLabs">
   <meta property="og:description" content="Asteria is a free, live satellite tracker and star map. See the Space Station, planets and stars above you tonight, when to look and which way to face.">
@@ -80,6 +82,7 @@
     .as-far { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 2rem 0 1.8rem; }
     .as-far a:hover { text-decoration: underline; }
     .as-far img { border-radius: 24px; margin-bottom: 0.7rem; }
+    .info { --info-bg: #241d47; --info-text: #f6f2ff; --info-edge: #ffd36b; } .as .as-ask { margin-top: 0.6rem; font-size: 1rem; } .as-near + .as-ask { grid-column: 1 / -1; margin-inline: auto; margin-top: -1.8rem; }
     .as-near { grid-column: 1 / -1; margin-top: 0; text-align: center; } .as-faces.as-near img { border-radius: 0; }
     .as .as-solar { height: 30rem; object-fit: cover; margin-top: 1.2rem; }
     .as-end { border-top: 1px solid var(--line); padding-top: 2.4rem; display: grid; gap: 0.9rem; }
@@ -149,6 +152,8 @@
           <a href="https://asteria.awrylabs.com/#globe//sat:48274" target="_blank" rel="noopener"><img src="assets/asteria/tiangong.svg" width="128" height="88" loading="lazy" alt="">Tiangong</a>
           <a href="https://asteria.awrylabs.com/#globe//sat:60133" target="_blank" rel="noopener"><img src="assets/asteria/goes.svg" width="128" height="88" loading="lazy" alt="">GOES-19</a>
         </div>
+        <p class="as-ask"><button type="button" class="info-open" popovertarget="real-near" data-hover>What's real here, and what's drawn?</button></p>
+        <div class="info" id="real-near" popover><button type="button" class="info__close" popovertarget="real-near" popovertargetaction="hide" aria-label="Close">×</button><h3>The satellites</h3><p><b>Where they are is real.</b> It comes from tracked orbits that CelesTrak publishes, and Asteria picks up new ones every day.</p><p><b>What they look like is drawn.</b> The pictures are cartoons, made from published ones. Satellites of the same kind share a drawing.</p></div>
       </section>
 
       <section>
@@ -182,6 +187,8 @@
           <a href="https://asteria.awrylabs.com/#solar//body:Saturn" target="_blank" rel="noopener"><img src="assets/asteria/saturn.webp" width="480" height="480" loading="lazy" alt="">Saturn</a>
           <a href="https://asteria.awrylabs.com/#solar//body:Pluto" target="_blank" rel="noopener"><img src="assets/asteria/pluto.webp" width="480" height="480" loading="lazy" alt="">Pluto</a>
         </div>
+        <p class="as-ask"><button type="button" class="info-open" popovertarget="real-planets" data-hover>What's real here, and what's drawn?</button></p>
+        <div class="info" id="real-planets" popover><button type="button" class="info__close" popovertarget="real-planets" popovertargetaction="hide" aria-label="Close">×</button><h3>The planets</h3><p><b>Where they are is real.</b> The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does.</p><p><b>What they look like is drawn,</b> in code, with no photos. The famous marks are in their true places. The little craters are scattered by chance.</p></div>
         <p>
           Other planets' moons have phases too. Seen from Saturn, <a href="https://asteria.awrylabs.com/#solar//body:Titan" target="_blank" rel="noopener">Titan</a>
           goes from new to full and back in about 16 days, and Asteria shows how full it is tonight.
@@ -199,6 +206,8 @@
           <a href="https://asteria.awrylabs.com/#stars" target="_blank" rel="noopener"><img src="assets/asteria/stars.webp" width="1080" height="675" loading="lazy" alt="The Sun as a small gold dot among named stars, with Alpha Centauri close by and Betelgeuse, Rigel and Canopus much farther out.">The stars</a>
           <a href="https://asteria.awrylabs.com/#galaxies" target="_blank" rel="noopener"><img src="assets/asteria/galaxies.webp" width="1080" height="675" loading="lazy" alt="The Milky Way seen from outside, a pale blue spiral with a gold center. A small gold ring partway out is marked You are here.">The galaxies</a>
         </div>
+        <p class="as-ask"><button type="button" class="info-open" popovertarget="real-far" data-hover>What's real here, and what's drawn?</button></p>
+        <div class="info" id="real-far" popover><button type="button" class="info__close" popovertarget="real-far" popovertargetaction="hide" aria-label="Close">×</button><h3>The stars and galaxies</h3><p><b>The stars</b> sit at the distances and directions astronomers have measured.</p><p><b>The Milky Way's arms</b> follow a 2019 survey on our side of it. On the far side the same curves are carried on, because nobody has measured them there.</p><p><b>The neighbors</b> are where they really are, but the smallest are drawn larger than life.</p></div>
         <p>
           One more step and there's the Milky Way, with a ring that says You are here. It's a drawing made from measurements,
           because nobody has been outside to take the photo. Past that are nine of the neighbors, Andromeda included.

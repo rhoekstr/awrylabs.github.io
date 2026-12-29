@@ -11,3 +11,5 @@
 /* Beside the button where the browser can, otherwise in the middle of the screen. */
 @supports (position-area: top) { .info { position: fixed; inset: auto; margin: 0.6rem; position-area: top; position-try-fallbacks: flip-block; }
   .info--beside { position-area: right; position-try-fallbacks: flip-inline, top, bottom; } } /* leaves a list clear, to run the mouse down it */
+.info-open { padding: 0.6rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; text-decoration: underline dotted; text-underline-offset: 4px; cursor: pointer; }
+.info-open:hover { text-decoration-style: solid; }

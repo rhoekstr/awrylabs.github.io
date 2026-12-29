@@ -12,6 +12,8 @@
   <meta name="theme-color" content="#15110e">
   <meta name="robots" content="max-image-preview:large">
   <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="/assets/details.css?v=3">
+  <script src="/assets/details.js?v=2" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: procedural audio in Rust and Python · awryLabs">
   <meta property="og:description" content="Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser.">
@@ -133,6 +135,7 @@
     .ti-strips span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-family: var(--punched); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
     .ti-strips .ti-hear { color: #ffb43c; white-space: nowrap; }
     .ti pre { background: linear-gradient(90deg, #eae3d3 40%, #eae3d300) 0 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #eae3d3 40%, #eae3d300) 100% 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #1b151180, #1b151100) 100% 0 / 1.1rem 100% scroll no-repeat, linear-gradient(90deg, #1b151180, #1b151100) 0 0 / 1.1rem 100% scroll no-repeat, #eae3d3; /* a shadow where there is more to scroll */ color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
+    .info { --info-bg: #17120f; --info-text: #f4ead2; --info-edge: #f2b92f; }
     .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
     .ti-box .small { color: inherit; }
     .ti .specs__what { margin-top: 0.8rem; }
@@ -206,7 +209,8 @@
             <img src="assets/timbrel/downpour.svg" width="1080" height="160" loading="lazy" alt="A solid band several times taller, with the drops too close together to tell apart.">
           </a>
         </div>
-        <p class="small">Three seconds of each, drawn from Timbrel's own sound to the same scale.</p>
+        <p class="small">Three seconds of each, drawn from Timbrel's own sound to the same scale. <button type="button" class="info-open" popovertarget="how-rain" data-hover>How the rain is made</button></p>
+        <div class="info" id="how-rain" popover><button type="button" class="info__close" popovertarget="how-rain" popovertargetaction="hide" aria-label="Close">×</button><h3>How the rain is made</h3><p>It has three layers: a wash far away, single drops close by, and a patter in between once it's coming down hard.</p><p>Every close drop gets its own pitch, its own splash and its own place around you. A drizzle has about 25 of them a second. A downpour has about 650.</p><p>Then the whole thing swells and eases by itself over a few minutes, the way rain does.</p></div>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--purple)"><div class="ti-in">
@@ -226,7 +230,8 @@
             <img src="assets/timbrel/hot.svg" width="1080" height="160" loading="lazy" alt="The same line with about twenty chirps, packed close together.">
           </a>
         </div>
-        <p class="small">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F.</p>
+        <p class="small">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F. <button type="button" class="info-open" popovertarget="how-crickets" data-hover>How the crickets work</button></p>
+        <div class="info" id="how-crickets" popover><button type="button" class="info__close" popovertarget="how-crickets" popovertargetaction="hide" aria-label="Close">×</button><h3>How the crickets work</h3><p>At 10 °C a cricket chirps about 40 times a minute. Every degree warmer adds seven more, so at 30 °C it's about 180.</p><p>That's the average. Each cricket has its own pitch and runs a little fast or slow. Now and then one skips a chirp, or stops for a rest.</p></div>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
@@ -255,7 +260,8 @@
             <img src="assets/timbrel/loose.svg" width="1080" height="160" loading="lazy" alt="The same tune, but the notes differ in height from one time round to the next.">
           </a>
         </div>
-        <p class="small">Ten seconds of each, so the tune comes round twice.</p>
+        <p class="small">Ten seconds of each, so the tune comes round twice. <button type="button" class="info-open" popovertarget="how-strings" data-hover>What the slack does</button></p>
+        <div class="info" id="how-strings" popover><button type="button" class="info__close" popovertarget="how-strings" popovertargetaction="hide" aria-label="Close">×</button><h3>What the slack does</h3><ul><li><b>The notes.</b> Some are swapped for others from the same chord. Every fourth time round, the tune comes back as written.</li><li><b>The touch.</b> Some notes are plucked harder and brighter than others.</li><li><b>The timing.</b> Notes land up to 30 thousandths of a second off the beat, and they drift together, like a player who's leaning into it.</li></ul></div>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--purple)"><div class="ti-in">
