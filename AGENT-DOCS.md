@@ -47,3 +47,4 @@ Repeat the same job only to see whether a fix worked. One run is an anecdote: it
 | 2026-12-28 | Kindling 1.0.4 | Recommendations from an orders file, compared with best sellers | Yes | No | `kindling` on PyPI is another package |
 | 2026-12-28 | Tekmor 1.0.0 | Menus, search and related products for a small shop | Yes, menus rough without a language model | No | Not on PyPI yet, and an extra field such as a price is an error |
 | 2026-12-28 | Timbrel 0.0.1 | Rain, thunder and a piano in one file, then a new sound | Yes, in about a minute | No | No install command, though one line works |
+| 2026-12-29 | Timbrel 0.1.0a1 | A 32-second surf and piano loop, and a one-second chime, for a game | Yes, in under three minutes | No, only GitHub's own search | Saving the first round of a loop leaves a hole, because it fades in from silence |
