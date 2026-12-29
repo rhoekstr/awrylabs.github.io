@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tekmor: search and menus that learn from use · awryLabs</title>
-  <meta name="description" content="Tekmor is an open-source Python library for search and menus. It sorts any catalog into menus people can browse, works from day one, and gets better as people use it." />
+  <meta name="description" content="Tekmor is an open-source library for search and menus, for Python and JavaScript. It sorts any catalog into menus people can browse, works from day one, and gets better as people use it." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/tekmor.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
         "url": "https://awrylabs.com/tekmor.html",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows",
-        "programmingLanguage": "Python",
+        "programmingLanguage": ["Python", "JavaScript", "Rust"],
         "codeRepository": "https://github.com/rhoekstr/tekmor",
         "downloadUrl": "https://github.com/rhoekstr/tekmor",
         "installUrl": "https://github.com/rhoekstr/tekmor#install",
@@ -40,7 +40,7 @@
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "softwareVersion": "1.0.0",
         "keywords": "browsing, navigation, search, discovery, learning from use, categories, taxonomy, information architecture, recommender, embeddings",
-        "description": "An open-source Python library that organizes any catalog of described items into menus people can browse. Search results come with the menus around them, and each item with similar ones beside it. Both the search and the menus learn from what people open and where they look. Searching runs on your own machine without a language model.",
+        "description": "An open-source library for Python and JavaScript that organizes any catalog of described items into menus people can browse. Search results come with the menus around them, and each item with similar ones beside it. Both the search and the menus learn from what people open and where they look. Searching runs on your own machine without a language model.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -230,7 +230,7 @@
           <div>
             <h1>Nobody shops the way you shelved it</h1>
             <p>
-              They type sugar. They're really here to bake. Tekmor is a Python library that takes a list of things and builds the search and the menus
+              They type sugar. They're really here to bake. Tekmor is a library for Python and JavaScript that takes a list of things and builds the search and the menus
               together. Both work on day one, and both get better as people use them.
             </p>
             <div class="tm-get">
@@ -351,9 +351,10 @@
       <section id="production">
         <div class="tm-aisle"><b aria-hidden="true">4</b><h2>Open for business</h2></div>
         <p>
-          It's version 1.0 and ready for production. Several threads can use it at once, and a crash can't leave you with half a menu. The core
-          needs only NumPy and runs inside your app, next to the search, models and
-          permissions you already have.
+          It's version 1.0 and ready for production. Several threads can use it at once, and a crash can't leave you with half a menu. The core is
+          written in Rust, needs nothing else, and runs inside your app, next to the search, models and
+          permissions you already have. Build a menu in Python and open it in a web page, and it's the same menu.
+          Sorting 4,687 of Google's product categories takes about 0.15 seconds, without a language model.
         </p>
         <ul class="tm-tags">
           <li><b>Bring your search</b>Keep Elasticsearch, a database or a web API. Tekmor adds the shelves.</li>
@@ -370,12 +371,12 @@
         <div>
         <div class="tm-aisle"><b aria-hidden="true">5</b><h2>Take it home</h2></div>
           <p>
-            It isn't on PyPI yet, so install it from GitHub. Then look around 300 groceries in your terminal. You
+            It isn't on PyPI yet, so install it from GitHub, which needs <a href="https://rustup.rs" target="_blank" rel="noopener">Rust</a> for now. Then look around 300 groceries in your terminal. You
             don't need a key or an account. For your own list, each thing needs an ID and some text.
           </p>
-          <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Tekmor guide</a> covers the rest, from permissions to changing the defaults.</p>
+          <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Tekmor guide</a> covers the rest, from permissions to changing the defaults. For JavaScript, <a href="https://github.com/rhoekstr/tekmor/blob/main/js/README.md" target="_blank" rel="noopener">start here</a>.</p>
         </div>
-        <div class="tm-slip"><pre tabindex="0" role="region" aria-label="Example code"><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"
+        <div class="tm-slip"><pre tabindex="0" role="region" aria-label="Example code"><code>pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"
 python -m tekmor.lab groceries
 
 import tekmor
@@ -395,12 +396,13 @@ draft.accept()</code></pre></div>
 
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
-        <p class="specs__what">Python library, nothing to compile</p>
-        <pre class="specs__install"><code>pip install "tekmor[embed] @ git+https://github.com/rhoekstr/tekmor"</code></pre>
+        <p class="specs__what">Library for Python and JavaScript, with a Rust core</p>
+        <pre class="specs__install"><code>pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"</code></pre>
         <dl>
           <div><dt>Version</dt><dd>v1.0.0</dd></div>
           <div><dt>Python</dt><dd>3.11 or later, on any system</dd></div>
-          <div><dt>Needs</dt><dd>NumPy. <code>[embed]</code> adds a small word model</dd></div>
+          <div><dt>JavaScript</dt><dd>Node 20.16 or later, and browsers. Not on npm yet</dd></div>
+          <div><dt>Needs</dt><dd>Nothing else to run. Installing it from GitHub needs Rust</dd></div>
           <div><dt>Language model</dt><dd>Optional, and you choose it</dd></div>
           <div><dt>License</dt><dd>Apache 2.0</dd></div>
           <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-27</span></dd></div>
