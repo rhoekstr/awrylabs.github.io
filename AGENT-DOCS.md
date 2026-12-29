@@ -15,7 +15,7 @@ What helps an agent helps a person in a hurry, so there is one set of documentat
 ### Found
 1. **The GitHub description uses the words people type,** starting with what it is: "Python library for…". Topics cover the rest, up to 20.
 2. **It's on the registry people search:** PyPI, and crates.io for Rust. The summary there says the same as GitHub's, with keywords and a link to the documentation.
-3. **GitHub recognizes the license.** Keep `LICENSE` as the unedited text, and put the copyright line in `NOTICE` or the README.
+3. **GitHub recognizes the license.** Keep `LICENSE` as the full text. For Apache 2.0, your copyright line goes in the blank its appendix leaves for it, not above the text.
 
 ### Started
 4. **The README's first screen has it all:** what it is in one plain sentence, one install command, and one example that runs as pasted. Build instructions for contributors come later.
@@ -27,7 +27,7 @@ What helps an agent helps a person in a hurry, so there is one set of documentat
 8. **Say what surprises people:** units and ranges, defaults that change results, what an input must not contain, and what the library doesn't do.
 9. **Errors say what to do next.** An agent reads the error before it reads the manual.
 10. **It works offline too.** `help()` on each main function shows its arguments, units and a short example, because the installed package is what an agent has in front of it.
-11. **Give it a way to check the result in numbers.** An agent can't hear a sound or judge a map by eye. Show what to measure and what a good answer looks like: a file's length and the loudness of each side, a count of places cut off, a score against best sellers.
+11. **Give it a way to check the result in numbers.** An agent can't hear a sound or judge a map by eye. Show what to measure and what a good answer looks like: a file's length and the loudness of each side, a count of places cut off, a score against best sellers. Make it a fair comparison: if people buy things again, leave repeat purchases out, because a list of best sellers never repeats what someone already has.
 12. **Say when to use something else.** An honest limit is what gets a tool recommended for the right job.
 
 ## How we check it
