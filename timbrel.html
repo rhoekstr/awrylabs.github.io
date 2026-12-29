@@ -116,7 +116,7 @@
     .ti-go { display: inline-block; margin-top: 1.7rem; padding: 0.85rem 1.7rem; border-radius: 8px; border: 3px solid #0d0a08; background: var(--yellow); color: var(--soot); font-family: var(--punched); font-size: clamp(1.05rem, 5.4vw, 1.3rem); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; box-shadow: 5px 5px 0 var(--crimson); transition: translate 0.15s ease, box-shadow 0.15s ease; }
     .ti-go:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--crimson); }
     .ti-hero .ti-note { margin-top: 1.2rem; font-size: 0.92rem; }
-    .ti-text { max-width: 680px; margin: 1.6rem auto; width: 100%; }
+    .ti-text { max-width: 680px; margin: 1.6rem auto; width: 100%; } .ti-text p + p { margin-top: 0.9rem; }
     .ti p a { font-weight: 600; }
     .ti-stick { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     .ti-stick i { flex: none; width: var(--size); aspect-ratio: 1; rotate: -7deg; filter: drop-shadow(0 1px 2px #00000090); background: url("assets/timbrel/stickers.svg") calc(var(--c) * -1 * var(--size)) calc(var(--r) * -1 * var(--size)) / calc(6 * var(--size)) auto no-repeat; }
@@ -168,8 +168,7 @@
         <div class="ti-stick" aria-hidden="true"><i style="--r:0;--c:4"></i><i style="--r:0;--c:5"></i><i style="--r:3;--c:5"></i><i style="--r:2;--c:5"></i></div>
         <h1>Sound, made <span>from scratch</span></h1>
         <p>
-          Timbrel is an open-source code library that makes sound: rain, thunder, birds, a brass section and a few songs. There's no recording in it. A recording has to start over, and once you've noticed the spot, good luck not noticing it again.
-          The rain is made while you listen, so it never repeats unless you ask it to.
+          Timbrel is an open-source code library that makes sound: rain, thunder, birds, a brass section and a few songs. It's for the tune that's stuck in your head, or the scene that needs a little rain, when all you have is an idea and an afternoon.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
@@ -188,7 +187,7 @@
         <h2>You can see the drops</h2>
         <p>
           About 25 a second in a drizzle, hundreds in a downpour. Each one gets its own pitch, its own loudness
-          and its own place between your ears.
+          and its own place between your ears. Nothing here is a recording, so the rain never repeats unless you ask it to.
         </p>
         <div class="ti-strips">
           <a href="https://timbrel.awrylabs.com/#seed=7&amp;rain.intensity=0&amp;rain.distance=0&amp;rain.level=0.8" target="_blank" rel="noopener">
@@ -225,26 +224,6 @@
           </a>
         </div>
         <p class="small">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F.</p>
-      </div></section>
-
-      <section class="ti-box" style="--paint: var(--orange); color: var(--soot)"><div class="ti-in">
-        <div class="ti-stick" aria-hidden="true"><i style="--r:4;--c:2"></i><i style="--r:4;--c:4"></i></div>
-        <h2>Brown noise can breathe</h2>
-        <p>
-          Leave it alone and it's a waterfall behind a hill. Turn up Swell and the roar comes in as slow waves, no
-          two quite the same.
-        </p>
-        <div class="ti-strips">
-          <a href="https://timbrel.awrylabs.com/#seed=7&amp;brown_noise.brightness=0.3&amp;brown_noise.swell=0&amp;brown_noise.level=0.6" target="_blank" rel="noopener">
-            <span>Steady <span class="ti-hear">Hear it</span></span>
-            <img src="assets/timbrel/roar.svg" width="1080" height="160" loading="lazy" alt="A solid band, the same height all the way along.">
-          </a>
-          <a href="https://timbrel.awrylabs.com/#seed=7&amp;brown_noise.brightness=0.3&amp;brown_noise.swell=1&amp;brown_noise.level=0.6" target="_blank" rel="noopener">
-            <span>Waves <span class="ti-hear">Hear it</span></span>
-            <img src="assets/timbrel/waves.svg" width="1080" height="160" loading="lazy" alt="The same band swelling and shrinking four times, each swell a different size.">
-          </a>
-        </div>
-        <p class="small">Forty seconds of each.</p>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
@@ -333,9 +312,14 @@ sound.save("timbrel.wav")</code></pre>
       </section>
 
       <section class="ti-text">
-        <h2 style="--tape: var(--blue)">About the name</h2>
+        <h2 style="--tape: var(--blue)">Why I made it</h2>
         <p>
-          A timbrel is an old name for a tambourine.
+          Reading music, finding people with real instruments, recording them: wonderful skills, and also a
+          barrier. Timbrel will never be the work of an artist. It's here so an idea can turn into something
+          halfway decent in an afternoon. It isn't all the way there yet, and I'm still pushing it.
+        </p>
+        <p>
+          A timbrel, by the way, is an old name for a tambourine.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="small" style="margin-top: 2rem;">
