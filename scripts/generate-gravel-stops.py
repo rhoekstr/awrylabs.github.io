@@ -45,4 +45,4 @@ for name, lines in (("stops", stops), ("releases", ['<ol class="gv-log" reversed
     text, found = re.subn(rf"(<!-- {name} -->\n).*?( *<!-- /{name} -->)", lambda m: m[1] + filled + m[2], text, flags=re.S)
     assert found == 1, f"gravel.html needs one pair of <!-- {name} --> marks"
 page.write_text(text)
-print(f"  {len(rows)} releases, {rows[0][7:10]} to {rows[-1][7:10]}")
+print(f"  {len(rows)} releases")

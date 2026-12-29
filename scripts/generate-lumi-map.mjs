@@ -27,8 +27,14 @@ const places = P.map(([id, name, where, , , , , lit, passing], i) => {
 });
 const [north, title] = ground.match(text);
 const defs = whole.match(/<defs>[^]*?<\/defs>/)[0].replace(frame, '').replace('id="r"', 'id="lu-r"').replace('id="n"', 'id="lu-n"');
-const page = readFileSync(`${site}/lumi.html`, 'utf8');
-const filled = page.replace(/<!-- places -->[^]*<!-- \/places -->/, () => `<!-- places -->${defs}<g class="lu-words" aria-hidden="true"><g transform="translate(112 470)">${north}</g>${title}</g>\n${places.join('\n')}<!-- /places -->`);
-if (filled === page && !page.includes('<!-- places -->')) throw Error('lumi.html has no <!-- places -->');
-writeFileSync(`${site}/lumi.html`, filled);
+const fill = (page, name, words) => {
+  const marks = new RegExp(`<!-- ${name} -->[^]*<!-- /${name} -->`);
+  if (!marks.test(page)) throw Error(`lumi.html needs <!-- ${name} --> and <!-- /${name} -->`);
+  return page.replace(marks, () => `<!-- ${name} -->${words}<!-- /${name} -->`);
+};
+const list = P.map(([id, name, where]) => `<li><a href="https://lumi.awrylabs.com/?place=${id}" target="_blank" rel="noopener">${name}, ${where}</a></li>`);
+let page = readFileSync(`${site}/lumi.html`, 'utf8');
+page = fill(page, 'places', `${defs}<g class="lu-words" aria-hidden="true"><g transform="translate(112 470)">${north}</g>${title}</g>\n${places.join('\n')}`);
+page = fill(page, 'list', list.join('\n'));
+writeFileSync(`${site}/lumi.html`, page);
 console.log(`  ${places.length} places`);

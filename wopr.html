@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#050a06">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="assets/awry.css?v=24">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WOPR: Global Thermonuclear War and 4 board games · awryLabs">
   <meta property="og:description" content="Play Global Thermonuclear War on a 1983 globe, plus Tic-Tac-Toe, Connect Four, Dots &amp; Boxes and Go. Free in your browser, inspired by the film WarGames.">
@@ -65,21 +65,21 @@
     .wp p { font-size: 1.08rem; line-height: 1.6; margin: 0; max-width: 38rem; }
     .wp a { color: var(--hot); }
     .wp h1, .wp h2 { color: var(--hot); text-shadow: 0 0 14px #00ff4166; text-transform: uppercase; margin: 0; line-height: 1.1; }
-    .wp h1 { font-size: clamp(3.6rem, 14vw, 8rem); letter-spacing: 0.06em; }
+    .wp h1 { font-size: clamp(3.6rem, 9vw, 6.6rem); letter-spacing: 0.06em; margin-bottom: 1rem; }
     .wp h2 { font-size: clamp(1.35rem, 4vw, 2.1rem); margin-bottom: 1rem; }
     .wp h2::before { content: "> "; opacity: 0.6; }
     .wp img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
     .wp figure { margin: 0; } .wp figcaption, .wp .small { font-size: 0.92rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; }
     /* Words first, then the terminal */
-    .wp-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; align-items: center; } .wp-top h1 { font-size: clamp(3.6rem, 9vw, 6.6rem); margin-bottom: 1rem; } .wp-top .wp-go { margin-top: 1.6rem; }
+    .wp-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; align-items: center; } .wp-top .wp-go { margin-top: 1.6rem; } @media (max-width: 900px) { .wp-top { grid-template-columns: minmax(0, 1fr); } }
     .wp-term { position: relative; overflow: hidden; border: 2px solid #0c6b28; border-radius: 26px; padding: 2.4rem 2rem; background: radial-gradient(90% 90% at 50% 40%, #062a10, #020703); box-shadow: inset 0 0 90px #000, 0 0 50px #00ff4118; }
     .wp-term::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 4px); }
-    .wp-ask { font-size: clamp(1.1rem, 3.4vw, 1.6rem) !important; letter-spacing: 0.06em; margin: 0.6rem 0 1.8rem !important; color: #c9ffd5; }
+    .wp .wp-ask { font-size: clamp(1.1rem, 3.4vw, 1.6rem); letter-spacing: 0.06em; margin: 0.6rem 0 1.8rem; color: #c9ffd5; }
     .wp-games { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font-size: clamp(0.98rem, 2.7vw, 1.2rem); }
-    .wp-games li { display: flex; align-items: baseline; gap: 0.8rem; }
-    .wp-games b { font-weight: 700; color: #c9ffd5; } .wp-games i { flex: 1; border-bottom: 2px dotted #00aa3088; } .wp-games span { color: var(--page-text-mute); text-align: right; }
+    .wp-games li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.8rem; }
+    .wp-games b, .wp-games span { min-width: 0; } .wp-games b { font-weight: 700; color: #c9ffd5; } .wp-games i { flex: 1; border-bottom: 2px dotted #00aa3088; } .wp-games span { color: var(--page-text-mute); text-align: right; }
     .wp-cur { display: inline-block; width: 0.6em; height: 1em; vertical-align: -0.15em; background: var(--hot); animation: wp-blink 1.1s steps(1) infinite; } @keyframes wp-blink { 50% { opacity: 0; } }
-    .wp-go { position: relative; z-index: 1; display: inline-block; border: 2px solid var(--hot); color: #001a07 !important; background: var(--hot); font-weight: 700; font-size: 1.1rem; padding: 0.8rem 1.5rem; border-radius: 6px; text-decoration: none; box-shadow: 0 0 26px #00ff4155; } .wp-go:hover { background: transparent; color: var(--hot) !important; }
+    .wp .wp-go { display: inline-block; border: 2px solid var(--hot); color: #001a07; background: var(--hot); font-weight: 700; font-size: 1.1rem; padding: 0.8rem 1.5rem; border-radius: 6px; text-decoration: none; box-shadow: 0 0 26px #00ff4155; } .wp .wp-go:hover { background: transparent; color: var(--hot); }
     .wp-shots { display: grid; grid-template-columns: 1.0975fr 0.4621fr; gap: 1rem; margin-top: 1.8rem; align-items: start; }
     .wp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } .wp-two > * { min-width: 0; }
     .wp-two p + p { margin-top: 1rem; }
@@ -113,10 +113,11 @@
       <section class="wp-top">
         <div>
           <h1>WOPR</h1>
-          <p>Five turn-based strategy games to play in your browser, on any screen, against a friend or the computer.</p>
+          <p>Five turn-based strategy games to play online, against a friend or the computer. One of them is Global Thermonuclear War, from the film <em>WarGames</em>.</p>
           <a class="wp-go" href="https://wopr.awrylabs.com/" target="_blank" rel="noopener">Play a game</a>
           <p class="small">Free, with no accounts and no tracking. <a href="#specs">Tech specs</a></p>
         </div>
+        <figure>
         <div class="wp-term">
         <p class="wp-ask">Shall we play a game? <span class="wp-cur" aria-hidden="true"></span></p>
         <ol class="wp-games">
@@ -127,6 +128,8 @@
           <li><b>Global Thermonuclear War</b><i aria-hidden="true"></i><span>1983</span></li>
         </ol>
         </div>
+        <figcaption>What's on the menu.</figcaption>
+        </figure>
       </section>
 
       <section>
@@ -137,11 +140,11 @@
         </p>
         <div class="wp-shots">
           <figure>
-            <img src="/assets/wopr/globe.webp?v=4" width="1317" height="1200" alt="A dark globe seen from above the North Pole, the USSR in pink at the top and the USA in green at the bottom. Yellow bombers and glowing missile trails cross over the Arctic, pink Soviet submarines fire from off the American east coast, green American ones wait near the USSR, and rings spread from the places already hit.">
+            <picture><source type="image/avif" srcset="/assets/wopr/globe.avif"><img src="/assets/wopr/globe.webp?v=4" width="1317" height="1200" alt="A dark globe seen from above the North Pole, the USSR in pink at the top and the USA in green at the bottom. Yellow bombers and glowing missile trails cross over the Arctic, pink Soviet submarines fire from off the American east coast, green American ones wait near the USSR, and rings spread from the places already hit."></picture>
             <figcaption>Round one. The submarine patrols are a guess. The real ones were secret.</figcaption>
           </figure>
           <figure>
-            <img src="/assets/wopr/phone.webp?v=4" width="780" height="1688" loading="lazy" alt="The same game on a phone, playing as the USSR. The top half is a map with its missile fields, bomber bases and cities under their 1983 names, such as Leningrad and Sverdlovsk. Below it, every launcher is also a button.">
+            <picture><source type="image/avif" srcset="/assets/wopr/phone.avif"><img src="/assets/wopr/phone.webp?v=4" width="780" height="1688" loading="lazy" alt="The same game on a phone, playing as the USSR. The top half is a map with its missile fields, bomber bases and cities under their 1983 names, such as Leningrad and Sverdlovsk. Below it, every launcher is also a button."></picture>
             <figcaption>The same game, on a phone.</figcaption>
           </figure>
         </div>
@@ -163,7 +166,7 @@
 
       <section>
         <h2>We let it play 100,000 wars</h2>
-        <p>Against itself, on Hard. The average one lasted between five and six rounds.</p>
+        <p>Against itself, on Hard.</p>
         <dl class="wp-bars">
           <div><dt>ended in peace, with both sides standing down</dt><dd>49%</dd><i style="--n:49;--c:#00ff41" aria-hidden="true"></i></div>
           <div><dt>ended with a winner, or with nobody left</dt><dd>26%</dd><i style="--n:26;--c:#ff5a4d" aria-hidden="true"></i></div>
@@ -174,14 +177,16 @@
       <section class="wp-two">
         <figure>
           <picture>
+            <source media="(max-width: 640px)" type="image/avif" srcset="/assets/wopr/peace-phone.avif" width="780" height="836">
             <source media="(max-width: 640px)" srcset="/assets/wopr/peace-phone.webp?v=4" width="780" height="836">
+            <source type="image/avif" srcset="/assets/wopr/peace.avif">
             <img src="/assets/wopr/peace.webp?v=4" width="1320" height="1067" loading="lazy" alt="The end of a war nobody fought. Over the globe, a card with a peace sign reads: DEFCON 5. Peace. The only winning move is not to play. Both sides still have all 10 cities and no dead.">
           </picture>
         </figure>
         <div>
           <h2>A strange game</h2>
           <p>
-            Every round with a launch pulls DEFCON down toward 1. Every quiet round lets it climb. Get back to 5 and the war is over. If
+            DEFCON is the alarm level: 5 is calm, and 1 is as bad as it gets. A round with a launch pulls it down. A quiet round lets it climb. Get back to 5 and the war is over. If
             nobody ever fired, all 20 cities are still there.
           </p>
           <p><a href="/stories/the-only-winning-move/">The story behind it: the only winning move</a></p>

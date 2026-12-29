@@ -42,7 +42,7 @@ async def shoot(browser, base, name, path, part):
     page = await browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2, reduced_motion="reduce")
     await page.goto(f"{base}/{path}")
     await page.evaluate("document.fonts.ready")
-    await page.add_style_tag(content=".top nav, .nav nav, .top a:not(:first-child) { visibility: hidden } html { scrollbar-width: none } " + f"{part} ~ * {{ visibility: hidden }}")
+    await page.add_style_tag(content=f".nav-links {{ visibility: hidden }} html {{ scrollbar-width: none }} {part} ~ * {{ visibility: hidden }}")
     # shrink the page until the first screen fits, but never enlarge it
     await page.evaluate("""part => { const e = document.querySelector(part); let z = 1;
       while (z > .5 && e.getBoundingClientRect().bottom > 612) { z -= .02; document.body.style.zoom = z; } }""", part)

@@ -39,7 +39,7 @@ async def visit(browser, name, place, size):
     await page.wait_for_function("window.Lumi", polling=50)  # the clock is stopped, so the usual way of waiting never looks
     opened = await page.evaluate("document.getElementById('fail').hidden ? Lumi.scene().id : 'an error'")  # an unknown id opens some other place
     if opened != place:
-        sys.exit(f"{name}: asked for {place}, got {opened}. Is it live, and spelled as in the game's web/main.js?")
+        sys.exit(f"{name}: asked for {place}, got {opened}. Is it live, and spelled as in the game's web/map/map.js?")
     return page
 
 
@@ -61,8 +61,13 @@ async def shoot(browser, name, size, first, part):
     if picture.width > 2000:
         picture = picture.resize((2000, round(picture.height * 2000 / picture.width)), Image.LANCZOS)
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
-    if name == "village":  # the postcard at the top
+    card = picture
+    if name == "village":  # the postcard at the top, cut to its shape, and a small WebP for older browsers
+        wide = round(picture.height * 4 / 3)
+        left = round((picture.width - wide) * 0.42)
+        card = picture.crop((left, 0, left + wide, picture.height)).resize((1200, 900), Image.LANCZOS)
         picture.resize((1000, round(picture.height * 1000 / picture.width)), Image.LANCZOS).save(OUT / "village-1000.webp", quality=84, method=6)
+    card.save(OUT / ("village-card.avif" if name == "village" else f"{name}.avif"), quality=60, speed=3)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
     await page.close()
 

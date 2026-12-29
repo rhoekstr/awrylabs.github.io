@@ -11,9 +11,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#071a2c">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
-  <link rel="stylesheet" href="/assets/details.css?v=3">
-  <script src="/assets/details.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/awry.css?v=24">
+  <link rel="stylesheet" href="/assets/details.css?v=4">
+  <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gravel: road network fragility analysis in Python · awryLabs">
   <meta property="og:description" content="Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.">
@@ -91,32 +91,33 @@
     .gv-limits div { background: #fbfbf8; color: #111; border-radius: 14px; box-shadow: inset 0 0 0 5px #fbfbf8, inset 0 0 0 9px #111, 0 12px 30px #0006; padding: 1.5rem 1rem 1.4rem; text-align: center; font-family: var(--road); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.2; }
     .gv-limits b { display: block; font-size: clamp(3rem, 7.4vw, 4.6rem); letter-spacing: -0.04em; line-height: 1.1; }
     .gv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } .gv-two > * { min-width: 0; }
-    .gv-closed { background: #fff; color: #111; border-radius: 10px; overflow: hidden; display: inline-block; margin-bottom: 1.4rem; box-shadow: 0 12px 30px #0006; }
-    .gv-closed h2 { padding: 0.9rem 1.8rem 0.8rem; }
+    .gv-closed { background: #fff; color: #111; border-radius: 10px; overflow: hidden; display: inline-block; max-width: 100%; margin-bottom: 1.4rem; box-shadow: 0 12px 30px #0006; }
+    .gv-closed h2 { overflow-wrap: anywhere; padding: 0.9rem 1.8rem 0.8rem; }
     .gv-closed::before, .gv-closed::after { content: ""; display: block; height: 18px; background: repeating-linear-gradient(-45deg, var(--orange) 0 22px, #fff 22px 44px); }
     .gv-play { position: relative; display: block; border-radius: 18px; overflow: hidden; }
     .gv-play span { position: absolute; left: 50%; bottom: 1.2rem; translate: -50%; white-space: nowrap; background: #111; color: #fff; font-weight: 700; padding: 0.75rem 1.4rem; border-radius: 999px; transition: background 0.2s; }
     .gv-play img { aspect-ratio: 2.1; object-fit: cover; object-position: top; }
     .gv-play:hover span { background: #a33f00; }
+    @media (max-width: 860px) { .gv-play span { position: static; display: block; translate: none; border-radius: 0; text-align: center; } } /* the picture is too small to cover */
     .gv-diamond { display: grid; place-items: center; width: 15rem; height: 15rem; margin: 2.6rem auto; rotate: 45deg; background: var(--yellow); color: #111; border-radius: 20px; box-shadow: inset 0 0 0 6px var(--yellow), inset 0 0 0 10px #111, 0 12px 30px #0006; }
     .gv-diamond h2 { rotate: -45deg; text-align: center; font-size: 1.75rem; text-transform: uppercase; line-height: 1.1; }
     .gv-exits { list-style: none; margin: 0; padding: 0; font-family: var(--road); font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
     .gv-exits li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.3rem 0; }
     .gv-exits i { font-style: normal; }
     .gv iframe { display: block; width: 100%; aspect-ratio: 975 / 672; border: 0; border-radius: 18px; background: #0c2238; }
-    .gv-county { display: none; border-radius: 18px; overflow: hidden; }
-    @media (max-width: 620px) { .gv-stops button { left: var(--tx); top: var(--ty); width: 32px; height: 32px; } } /* the tall picture */
+    .gv-county { display: none; border-radius: 18px; overflow: hidden; } .gv-county span { display: block; padding: 0.7rem; background: #111; color: #fff; font-weight: 700; text-align: center; }
     @media (max-width: 620px) { .gv-county { display: block; } .gv .gv-county + div { display: none; } } /* a picture on phones, because the live map is heavy */
     .gv-stops { position: relative; } .gv-stops picture, .gv-stops img { display: block; }
     .gv-stops button { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; translate: -50% -50%; padding: 0; border: 4px solid #0000; border-radius: 50%; background: none; cursor: pointer; }
     .gv-stops button:hover, .gv-stops button:focus-visible { border-color: var(--yellow); }
-    .info { --info-bg: #0b2a45; --info-text: #eef5fb; --info-edge: var(--yellow, #ffd23f); } .info li b { color: #fff; }
+    @media (max-width: 620px) { .gv-stops button { left: var(--tx); top: var(--ty); width: 32px; height: 32px; } } /* the tall picture */
+    .info { --info-bg: #0b2a45; --info-text: #eef5fb; --info-edge: var(--yellow); } .info li b { color: #fff; }
     .gv-log li { position: relative; } .gv-log button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #ffffff55; text-underline-offset: 4px; }
     .gv-log button::after { content: ""; position: absolute; inset: 0; } .gv-log li:hover button { text-decoration-color: currentColor; }
     .gv-log { list-style: none; margin: 1.6rem 0 0; padding: 0; columns: 2; column-gap: 3rem; }
     .gv-log li { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline; break-inside: avoid; padding: 0.4rem 0; border-bottom: 1px solid #ffffff1c; font-size: 0.98rem; }
     .gv-log b { color: var(--yellow); font-variant-numeric: tabular-nums; } .gv-log time { color: var(--page-text-mute); font-size: 0.86rem; white-space: nowrap; }
-    .gv pre { min-width: 0; background: #03101d; color: #d9e8f5; border: 1px solid #1d4468; border-radius: 16px; padding: 1.3rem 1.4rem; margin: 0; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
+    .gv pre { min-width: 0; background: linear-gradient(90deg, #03101d 40%, #0000) 0 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #03101d 40%, #0000) 100% 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #4f9fdc55, #0000) 100% 0 / 1.1rem 100% scroll no-repeat, linear-gradient(90deg, #4f9fdc55, #0000) 0 0 / 1.1rem 100% scroll no-repeat, #03101d; /* a glow where there is more to scroll */ color: #d9e8f5; border: 1px solid #1d4468; border-radius: 16px; padding: 1.3rem 1.4rem; margin: 0; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
     .gv-end > * { min-width: 0; }
     .gv-end { border-top: 1px solid #ffffff2b; padding-top: 2.2rem; display: grid; gap: 0.9rem; }
     .gv-end p, .gv-end summary { font-size: 0.98rem; color: var(--dim); max-width: 48rem; }
@@ -150,7 +151,7 @@
       <section class="gv-hero">
         <div class="gv-sign">
           <h1>When the roads close, who gets cut off?</h1>
-          <p>Your map app finds the way there. Gravel is a free Python and C++ library that finds who's stranded when that way is gone.</p>
+          <p>Your map app finds the way there. Gravel is a free Python and C++ library for road networks that finds who's stranded when that way is gone.</p>
           <div class="gv-get">
             <code>pip install gravel-fragility</code>
             <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
@@ -168,7 +169,7 @@
         </picture>
         </div>
         <div class="gv-key">
-          <span><i style="background: #ffc83d"></i>Cut off in more than half of 200 runs</span>
+          <span><i style="background: #ffc83d"></i>Cut off in more than half of 200 simulated floods</span>
           <span><i style="border: 2px solid #fff"></i>Can usually get to a hospital</span>
           <span><b>H</b>Hospital</span>
         </div>
@@ -217,7 +218,7 @@
 
       <section>
         <h2 class="gv-sign">Every county in America</h2>
-        <a class="gv-county" href="/assets/gravel-fragility-map.html"><img src="/assets/gravel-counties.webp" width="1000" height="690" loading="lazy" alt="A map of US counties from green, hard to cut off, to red, easy to cut off. The Plains are green. The Appalachians and New England are red."></a>
+        <a class="gv-county" href="/assets/gravel-fragility-map.html"><img src="/assets/gravel-counties.webp" width="1000" height="690" loading="lazy" alt="A map of US counties from green, hard to cut off, to red, easy to cut off. The Plains are green. The Appalachians and New England are red."><span>Open the interactive map</span></a>
         <div><iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, a map by county" loading="lazy"></iframe></div>
         <p style="margin-top: 1rem;">
           How easily the roads in all 3,221 counties get cut off. Green has plenty of other ways around. Red doesn't.
@@ -316,7 +317,7 @@
           <p>
             Which street would hurt most to lose? Close it and see who ends up farther from a hospital. Gravel finds the weak points in a road network, or
             any other kind. It's Python on top and C++ underneath, so scoring a whole county takes a second or two. The
-            <a href="https://github.com/rhoekstr/gravel/blob/main/docs/ACCESS_GUIDE.md" target="_blank" rel="noopener">guide</a>
+            <a href="https://github.com/rhoekstr/gravel/blob/main/docs/ACCESS_GUIDE.md" target="_blank" rel="noopener">hospital access guide</a>
             walks you through your own area.
           </p>
         </div>
@@ -339,7 +340,7 @@ print(result.summary())</code></pre>
 
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
-        <p class="specs__what">Python package with a C++20 core</p>
+        <p class="specs__what">Python package for road network resilience and fragility, with a C++20 core</p>
         <pre class="specs__install"><code>pip install "gravel-fragility[datasets]"</code></pre>
         <dl>
           <div><dt>Version</dt><dd><span data-stat="version">v5.0.1</span></dd></div>

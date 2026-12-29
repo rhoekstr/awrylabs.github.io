@@ -20,9 +20,8 @@ from playwright.async_api import async_playwright
 OUT = Path(__file__).parent.parent / "assets" / "timbrel"
 PAGE = OUT.parent.parent / "timbrel.html"
 DESK, PIANO = (unescape(re.search(rf'href="([^"]+)"[^>]*>{words}', PAGE.read_text())[1]) for words in ("a damp night", "Start with the piano"))
-# Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
-# sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1400, 1.5)}
+# The picture is whatever fits, so make this taller when the desk grows. Then check that no sticker it shows is on the page too: each is used only once.
+DESK_SIZE = {"width": 1280, "height": 1400}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -42,8 +41,8 @@ def fix(pattern, text, places=1):
 
 
 def save(picture, name, quality, small=None):
-    """As WebP, and the desk as AVIF too, which is a third smaller. `small` is a width for a second copy."""
-    formats = {"webp": {"quality": quality, "method": 6}} | ({"avif": {"quality": 48, "speed": 4}} if name.startswith("desk") else {})
+    """As WebP, and as AVIF, which is a third smaller. `small` is a width for a second copy."""
+    formats = {"webp": {"quality": quality, "method": 6}, "avif": {"quality": 48, "speed": 4}}
     for kind, how in formats.items():
         picture.save(OUT / f"{name}.{kind}", **how)
         if small:
@@ -64,8 +63,8 @@ def download_size():
     fix(r"about \d+ KB, plus \d+ for songs and \d+ for sheet music", "about {} KB, plus {} for songs and {} for sheet music".format(*(round(size / 5000) * 5 for size in sizes)))
 
 
-async def shoot(browser, name, width, height, sharpness):
-    page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=sharpness)
+async def desk(browser):
+    page = await browser.new_page(viewport=DESK_SIZE, device_scale_factor=1.5)
     await page.goto(DESK)
     await page.click("#play")
     await page.wait_for_timeout(11500)  # the history screen shows the last ten seconds
@@ -74,7 +73,7 @@ async def shoot(browser, name, width, height, sharpness):
     assert await page.locator("#signal.lit").count(), "the desk is silent"
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
     picture = picture.resize((960, round(picture.height * 960 / picture.width)), Image.LANCZOS)  # it is a small photo on the page
-    save(picture, name, 74)
+    save(picture, "desk", 74)
 
 
 async def piano(browser):
@@ -103,7 +102,7 @@ async def main():
     download_size()
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--mute-audio"])
-        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), piano(browser), share(browser))
+        await asyncio.gather(desk(browser), piano(browser), share(browser))
         await browser.close()
 
 

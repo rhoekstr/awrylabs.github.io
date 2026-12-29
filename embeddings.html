@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f1e7">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="assets/awry.css?v=24">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Embedding Playground: explore word embeddings · awryLabs">
   <meta property="og:description" content="Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.">
@@ -65,7 +65,7 @@
     .em h2 { font-size: clamp(1.7rem, 4.6vw, 2.7rem); letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 0.9rem; color: var(--navy); }
     .em-sheet { border: 1px solid #cfc3a9; border-radius: 6px; background: linear-gradient(#1f5e8c1c 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, #1f5e8c1c 1px, transparent 1px) 0 0 / 22px 100%, #fdfaf3; box-shadow: 0 14px 34px #4a3a1a1f; }
     .em-hero { padding: 3rem; }
-    .em-go { display: inline-block; font-family: system-ui, sans-serif; background: var(--navy); color: #fff !important; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin-top: 1.7rem; } .em-go:hover { background: #1f5e8c; }
+    .em-go { display: inline-block; box-sizing: border-box; max-width: 100%; font-family: system-ui, sans-serif; background: var(--navy); color: #fff !important; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin-top: 1.7rem; } .em-go:hover { background: #1f5e8c; }
     .em .em-sum { text-align: center; font-size: clamp(0.95rem, 5vw, 3.2rem); white-space: nowrap; font-weight: 700; color: var(--navy); margin: 0 0 0.6rem !important; max-width: none !important; } .em-sum span { color: var(--clay); }
     .em-fig { display: block; width: 100%; height: auto; }
     .em-fig .thin { stroke: #102a4c; stroke-width: 1.5; opacity: 0.35; stroke-dasharray: 3 4; } .em-fig .vec, .em-fig .vecd { stroke: #1f5e8c; stroke-width: 3; fill: none; } .em-fig .vecd { stroke-dasharray: 7 5; }
@@ -99,8 +99,7 @@
       <section class="em-sheet em-hero">
         <h1>Meaning has a map</h1>
         <p>
-          A language model doesn't look words up. It gives each one a place in a space, called a word embedding, so words that are used alike sit close together. The Embedding
-          Playground lets you walk around in it.
+          The Embedding Playground is a web page where you can walk around inside word embeddings. That's how a language model keeps words: each one gets a place in a space, and words that are used alike sit close together.
         </p>
         <a class="em-go" href="https://embeddings.awrylabs.com" target="_blank" rel="noopener">Open the playground</a>
         <p class="small">Free, in your browser. Best on a big screen. <a href="#specs">Tech specs</a></p>

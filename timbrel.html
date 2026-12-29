@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timbrel: procedural audio in Rust and Python · awryLabs</title>
-  <meta name="description" content="Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser." />
+  <meta name="description" content="Timbrel is an open-source procedural audio library for Rust, Python and the web. Rain, birds, a piano and whole songs, made from code, not recordings." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/timbrel.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#15110e">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
-  <link rel="stylesheet" href="/assets/details.css?v=3">
-  <script src="/assets/details.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/awry.css?v=24">
+  <link rel="stylesheet" href="/assets/details.css?v=4">
+  <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Timbrel: procedural audio in Rust and Python · awryLabs">
-  <meta property="og:description" content="Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser.">
+  <meta property="og:description" content="Timbrel is an open-source procedural audio library for Rust, Python and the web. Rain, birds, a piano and whole songs, made from code, not recordings.">
   <meta property="og:url" content="https://awrylabs.com/timbrel.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/timbrel.png">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
           "@type": "SoftwareSourceCode",
           "name": "Timbrel",
           "url": "https://awrylabs.com/timbrel.html",
-          "description": "Rain, birds, a piano and whole songs, all made from code, not recordings. An open-source library for Rust, Python and WebAssembly. Try it in your browser.",
+          "description": "Timbrel is an open-source procedural audio library for Rust, Python and the web. Rain, birds, a piano and whole songs, made from code, not recordings.",
           "codeRepository": "https://github.com/rhoekstr/timbrel",
           "programmingLanguage": [
             "Rust",
@@ -100,7 +100,7 @@
   </script>
   <style>
     :root { color-scheme: dark; --page-bg: #15110e; --page-text: #f4ead2; --page-text-mute: #c9bd9f; --page-border: #ffffff2b; --page-rule: #ffffff1c; --ink-mix: #fff; }
-    .ti { --soot: var(--page-bg); --cream: var(--page-text); --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --blue: #1f5f8b; --purple: #5b3f7d; --orange: #ea8650;
+    .ti { --soot: var(--page-bg); --cream: var(--page-text); --dim: #d3c7ab; --teal: #13545d; --crimson: #a02039; --yellow: #f2b92f; --blue: #1f5f8b; --purple: #5b3f7d;
       --punched: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Bahnschrift, sans-serif; display: flex; flex-direction: column; gap: 1.4rem; }
     .ti-box { position: relative; border-radius: 14px; border: 4px solid #0a0706; padding: 2.6rem 3rem; color: var(--cream); background: var(--paint) linear-gradient(170deg, #ffffff24, #0000 30% 70%, #00000030); }
     .ti-box .ti-in { max-width: 680px; margin: 0 auto; }
@@ -127,7 +127,7 @@
     .ti-stick { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     .ti-stick i { flex: none; width: var(--size); aspect-ratio: 1; rotate: -7deg; filter: drop-shadow(0 1px 2px #00000090); background: url("assets/timbrel/stickers.svg") calc(var(--c) * -1 * var(--size)) calc(var(--r) * -1 * var(--size)) / calc(6 * var(--size)) auto no-repeat; }
     .ti-stick i:nth-child(2n) { rotate: 6deg; }
-    .ti-hero .ti-stick { flex-wrap: nowrap; margin-bottom: 1.3rem; --size: clamp(48px, 6.4vw, 72px); }
+    .ti-hero .ti-stick { margin-bottom: 1.3rem; --size: clamp(48px, 6.4vw, 72px); }
     .ti-in > .ti-stick { position: absolute; top: 1.1rem; right: 1.6rem; --size: 74px; }
     .ti-strips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin: 1.8rem 0 0; }
     .ti-strips a { background: #0b1a12; color: var(--cream); border: 4px solid #0f0d0b; border-radius: 14px; padding: 0.8rem 1.1rem 0.4rem; text-decoration: none; }
@@ -136,7 +136,7 @@
     .ti-strips .ti-hear { color: #ffb43c; white-space: nowrap; }
     .ti pre { background: linear-gradient(90deg, #eae3d3 40%, #eae3d300) 0 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #eae3d3 40%, #eae3d300) 100% 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #1b151180, #1b151100) 100% 0 / 1.1rem 100% scroll no-repeat, linear-gradient(90deg, #1b151180, #1b151100) 0 0 / 1.1rem 100% scroll no-repeat, #eae3d3; /* a shadow where there is more to scroll */ color: #1b1511; border: 3px solid #0d0a08; padding: 1.2rem 1.4rem; margin: 1.4rem 0; overflow-x: auto; font-size: 0.95rem; line-height: 1.65; }
     .info { --info-bg: #17120f; --info-text: #f4ead2; --info-edge: #f2b92f; }
-    .ti .small { font-size: 0.95rem; color: var(--page-text-mute); }
+    .ti .small { font-size: 0.95rem; color: var(--page-text-mute); } .ti .small .info-open { margin-block: -0.6rem; }
     .ti-box .small { color: inherit; }
     .ti .specs__what { margin-top: 0.8rem; }
     @media (min-width: 900px) { /* seven rows: three, two and two */
@@ -174,7 +174,7 @@
         <div class="ti-stick" aria-hidden="true"><i style="--r:0;--c:4"></i><i style="--r:0;--c:5"></i><i style="--r:3;--c:5"></i><i style="--r:2;--c:5"></i></div>
         <h1>Sound, made <span>from scratch</span></h1>
         <p>
-          Timbrel is an open-source code library that makes sound: rain, thunder, birds, a brass section and a few songs. It's for the tune that's stuck in your head, or the scene that needs a little rain, when all you have is an idea and an afternoon.
+          Timbrel is an open-source audio library for Rust, Python and the web. It makes rain, thunder, birds, a brass section and a few songs, all from code. It's for the tune that's stuck in your head, or the scene that needs a little rain, when all you have is an idea and an afternoon.
         </p>
         <a class="ti-go" href="https://timbrel.awrylabs.com/" target="_blank" rel="noopener">Make some noise</a>
         <p class="ti-note">Free, in your browser. It stays quiet until you press Play. <a href="#specs">Tech specs</a></p>
@@ -184,7 +184,7 @@
             <source type="image/avif" srcset="assets/timbrel/desk.avif">
             <img src="assets/timbrel/desk.webp" width="960" height="1050" fetchpriority="high" alt="A photo of the desk, Timbrel's web page. It's built like the mixing desk of a punk studio: scratched panels in teal, red, yellow, purple and orange, covered in stickers. Four screens show the sound: a glowing line, bars, a colored history of the last ten seconds and a needle for each ear. Around them are Play and Stop, a switch, faders and small knobs for each sound, and the Python for what's playing.">
           </picture>
-          <figcaption>The desk. Yours to wreck.</figcaption>
+          <figcaption>The mixing desk, on the web. Yours to wreck.</figcaption>
         </figure>
       </section>
 
@@ -231,7 +231,7 @@
           </a>
         </div>
         <p class="small">Six seconds of each. That's 50&nbsp;°F and 86&nbsp;°F. <button type="button" class="info-open" popovertarget="how-crickets" data-hover>How the crickets work</button></p>
-        <div class="info" id="how-crickets" popover><button type="button" class="info__close" popovertarget="how-crickets" popovertargetaction="hide" aria-label="Close">×</button><h3>How the crickets work</h3><p>At 10 °C a cricket chirps about 40 times a minute. Every degree warmer adds seven more, so at 30 °C it's about 180.</p><p>That's the average. Each cricket has its own pitch and runs a little fast or slow. Now and then one skips a chirp, or stops for a rest.</p></div>
+        <div class="info" id="how-crickets" popover><button type="button" class="info__close" popovertarget="how-crickets" popovertargetaction="hide" aria-label="Close">×</button><h3>How the crickets work</h3><p>At 10 °C a cricket aims for 40 chirps a minute. Every degree warmer adds seven, so at 30 °C it's 180.</p><p>Aims for. Each one has its own pitch and runs a little fast or slow. They skip chirps and stop to rest, too, so count for a whole minute and you'll get fewer. One in five doesn't chirp at all. It trills.</p></div>
       </div></section>
 
       <section class="ti-box" style="--paint: var(--crimson)"><div class="ti-in">
@@ -270,7 +270,7 @@
         <p>
           Twenty-two instruments, from piano to marching drums, with an octave of keys each. <a href="https://timbrel.awrylabs.com/#seed=7&amp;piano.brightness=0.5&amp;piano.level=0.8" target="_blank" rel="noopener">Start with the piano</a>: press Play, scroll down to it and hit the keys. Or try <a href="https://timbrel.awrylabs.com/#seed=7&amp;tuba.brightness=0.5&amp;tuba.level=0.8" target="_blank" rel="noopener">the tuba</a>.
         </p>
-        <img class="ti-keys" src="assets/timbrel/piano.webp" srcset="assets/timbrel/piano-720.webp 720w, assets/timbrel/piano.webp 1254w" sizes="(max-width: 760px) calc(100vw - 83px), 680px" width="1254" height="850" loading="lazy" alt="The piano's panel on the desk: a switch, faders for brightness and volume, small knobs, an octave of piano keys, a knob for octave, and faders for force and length. One sticker says 88 Problems. Another is a grinning piano.">
+        <picture><source type="image/avif" srcset="assets/timbrel/piano-720.avif 720w, assets/timbrel/piano.avif 1254w" sizes="(max-width: 760px) calc(100vw - 83px), 680px"><img class="ti-keys" src="assets/timbrel/piano.webp" srcset="assets/timbrel/piano-720.webp 720w, assets/timbrel/piano.webp 1254w" sizes="(max-width: 760px) calc(100vw - 83px), 680px" width="1254" height="850" loading="lazy" alt="The piano's panel on the desk: a switch, faders for brightness and volume, small knobs, an octave of piano keys, a knob for octave, and faders for force and length. One sticker says 88 Problems. Another is a grinning piano."></picture>
         <p>
           Or write it down. A song is a file of notes, and the desk has three to start from, including Frère Jacques in a round. <a href="https://github.com/rhoekstr/timbrel/blob/main/docs/SONGS.md" target="_blank" rel="noopener">How to write a song</a>.
         </p>
@@ -302,9 +302,9 @@ sound.save("timbrel.wav")</code></pre>
 
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
-        <p class="specs__what">Rust library for procedural audio, with Python and web versions</p>
+        <p class="specs__what">Rust library for procedural audio and sound synthesis, with Python and web versions</p>
         <dl>
-          <div><dt>Version</dt><dd>v0.0.1, still early. Until 1.0, any release can break things</dd></div>
+          <div><dt>Version</dt><dd>v0.1.0-alpha.1, still early. Until 1.0, any release can break things</dd></div>
           <div><dt>Install</dt><dd>Build it from GitHub. It isn't on PyPI yet</dd></div>
           <div><dt>Python</dt><dd>3.11 or later</dd></div>
           <div><dt>On the web</dt><dd>WebAssembly, about 155 KB, plus 100 for songs and 195 for sheet music. <a href="https://github.com/rhoekstr/timbrel#make-it-smaller" target="_blank" rel="noopener">Leave parts out</a> to make it smaller</dd></div>

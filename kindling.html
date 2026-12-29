@@ -11,9 +11,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1a0a06">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
-  <link rel="stylesheet" href="/assets/details.css?v=3">
-  <script src="/assets/details.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/awry.css?v=24">
+  <link rel="stylesheet" href="/assets/details.css?v=4">
+  <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kindling: a recommender system for Python · awryLabs">
   <meta property="og:description" content="Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks.">
@@ -81,22 +81,21 @@
     .ki .ki-note { font-size: 0.92rem; margin-top: 1.1rem; }
     .ki-chart { --card-border: #a5583c; --card-text: #f3d3bf; --card-text-strong: #fff; --card-pill: #4a1710; --card-bg: #250e08; background: #250e08; border: 1px solid #6b2a1a; border-radius: 24px; padding: 1.6rem; margin-top: 1.8rem; }
     .ki-matches { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-    .ki-matches li { display: grid; align-content: start; justify-items: center; text-align: center; gap: 0.15rem; }
-    .ki-matches li { position: relative; }
+    .ki-matches li { position: relative; display: grid; align-content: start; justify-items: center; text-align: center; gap: 0.15rem; }
     .ki-matches button { font: inherit; font-size: 1.15rem; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; margin-top: 0.9rem; cursor: pointer; text-decoration: underline; text-decoration-color: #ffffff66; text-underline-offset: 4px; }
     .ki-matches button::after { content: ""; position: absolute; inset: 0; } .ki-matches li:hover button { text-decoration-color: currentColor; }
     .info { --info-bg: #2b0d07; --info-text: #fff1dc; --info-edge: #f0600f; }
-    .ki-matches li > span:last-child { color: var(--dim); font-size: 0.98rem; line-height: 1.4; }
+    .ki-matches li > span:last-child { text-wrap: balance; color: var(--dim); font-size: 0.98rem; line-height: 1.4; }
     .ki-match { display: grid; justify-items: center; }
     .ki-match svg { width: 74px; height: 102px; margin-bottom: -20px; transform-origin: 50% 90%; animation: ki-lick 0.7s ease-in-out infinite alternate; filter: drop-shadow(0 0 18px #ff7a1a99); }
     .ki-matches li:nth-child(2n) svg { animation-duration: 0.84s; animation-delay: -0.3s; }
     .ki-matches li:nth-child(3n) svg { animation-duration: 0.76s; animation-delay: -0.5s; }
     .ki-match i { width: 11px; height: 130px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#2b0d07 0 16px, #8a5a34 34px, #e9c48f 60px); }
     @keyframes ki-lick { from { transform: skewX(4deg) scaleY(1.05); } to { transform: skewX(-5deg) scaleY(0.92); } }
-    .ki-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .ki-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .ki-nums b { display: block; font-size: clamp(2.8rem, 7.4vw, 4.8rem); font-weight: 850; letter-spacing: -0.05em; line-height: 1; color: var(--gold); margin-bottom: 0.6rem; }
     .ki-code { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem; align-items: center; }
-    .ki pre { min-width: 0; background: #0f0503; color: #ffe3c9; border: 1px solid #6b2a1a; border-radius: 18px; padding: 1.4rem 1.5rem; margin: 0; overflow-x: auto; font-size: 0.92rem; line-height: 1.65; }
+    .ki pre { min-width: 0; background: linear-gradient(90deg, #0f0503 40%, #0000) 0 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #0f0503 40%, #0000) 100% 0 / 3rem 100% local no-repeat, linear-gradient(270deg, #f0600f55, #0000) 100% 0 / 1.1rem 100% scroll no-repeat, linear-gradient(90deg, #f0600f55, #0000) 0 0 / 1.1rem 100% scroll no-repeat, #0f0503; /* a glow where there is more to scroll */ color: #ffe3c9; border: 1px solid #6b2a1a; border-radius: 18px; padding: 1.4rem 1.5rem; margin: 0; overflow-x: auto; font-size: 0.92rem; line-height: 1.65; }
     .ki-code > * { min-width: 0; }
     .ki-end > * { min-width: 0; }
     .ki-end { border-top: 1px solid #ffffff2b; padding-top: 2.2rem; display: grid; gap: 0.9rem; }
@@ -120,21 +119,21 @@
     #kg { --kg-grid: var(--card-border); }
     #kg .kg__controls { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1rem; margin:0.2rem 0 0.7rem; }
     #kg .kg__field { display:flex; align-items:center; gap:0.45rem; font:600 0.82rem -apple-system,system-ui,sans-serif; color:var(--card-text); }
-    #kg select { font:600 0.85rem -apple-system,system-ui,sans-serif; color:var(--card-text-strong); background:var(--card-pill); border:1px solid var(--card-border); border-radius:7px; padding:0.32rem 0.5rem; cursor:pointer; }
-    #kg .kg__metric { display:inline-flex; border:1px solid var(--card-border); border-radius:7px; overflow:hidden; }
-    #kg .kg__btn { font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:transparent; border:0; padding:0.34rem 0.7rem; cursor:pointer; }
+    #kg select { font:600 0.85rem -apple-system,system-ui,sans-serif; color:var(--card-text-strong); background:var(--card-pill); border:1px solid var(--card-border); border-radius:7px; padding:0.55rem 0.5rem; cursor:pointer; }
+    #kg .kg__metric { display:inline-flex; flex-wrap:wrap; border:1px solid var(--card-border); border-radius:7px; overflow:hidden; }
+    #kg .kg__btn { font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:transparent; border:0; padding:0.6rem 0.9rem; cursor:pointer; }
     #kg .kg__btn + .kg__btn { border-left:1px solid var(--card-border); }
     #kg .kg__btn.is-on { background:#c2470a; color:#fff; }
     #kg .kg__meta { font:600 0.74rem -apple-system,system-ui,sans-serif; color:var(--card-text); letter-spacing:0.01em; }
-    #kg #kg-svg { width:100%; height:auto; display:block; touch-action:pan-y; }
+    #kg #kg-svg { width:100%; height:auto; display:block; cursor:crosshair; touch-action:pan-y; }
     #kg .kg__ask { margin: 0.3rem 0 0; font-size: 0.95rem; }
-    #kg .kg__legend { display:flex; flex-wrap:wrap; gap:0.4rem 0.9rem; margin-top:0.6rem; }
-    #kg .kg__leg { display:inline-flex; align-items:center; gap:0.4rem; font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:none; border:0; padding:0; cursor:pointer; }
+    #kg .kg__legend { display:flex; flex-wrap:wrap; gap:0 0.9rem; margin-top:0.6rem; }
+    #kg .kg__leg { display:inline-flex; align-items:center; gap:0.4rem; font:600 0.78rem -apple-system,system-ui,sans-serif; color:var(--card-text); background:none; border:0; padding:0.5rem 0; cursor:pointer; }
     #kg .kg__leg.off { opacity:0.32; text-decoration:line-through; }
     #kg .kg__sw { width:18px; height:3px; border-radius:2px; display:inline-block; }
     #kg .kg-ax { stroke:var(--kg-grid); stroke-width:1.4; }
     #kg .kg-grid { stroke:var(--kg-grid); stroke-width:1; opacity:0.22; }
-    #kg { position: relative; } #kg-svg { cursor: crosshair; touch-action: pan-y; } #kg .kg-at { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.7; }
+    #kg { position: relative; } #kg .kg-at { stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.7; }
     .kg-read { position: absolute; z-index: 1; pointer-events: none; box-sizing: border-box; width: max-content; min-width: 11.5rem; padding: 0.6rem 0.8rem; border: 2px solid #f0600f; border-radius: 10px; background: #2b0d07; color: #fff1dc; font-size: 0.85rem; line-height: 1.6; }
     @media (max-width: 600px) { .kg-read { position: static; margin-top: 0.6rem; } } /* no room beside the line */
     .kg-read[hidden] { display: none; } .kg-read b, .kg-read > span { display: block; } .kg-read > span > span { float: right; margin-left: 0.8rem; font-variant-numeric: tabular-nums; } .kg-read i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.4rem; }
@@ -142,7 +141,6 @@
     #kg .kg-dot circle { stroke:var(--card-bg, var(--page-bg)); stroke-width:1; }
     #kg .kg-txt { fill:var(--card-text); font:600 11px -apple-system,system-ui,sans-serif; }
     #kg .kg-cap { fill:var(--card-text); opacity:0.6; font:700 10px -apple-system,system-ui,sans-serif; letter-spacing:0.12em; }
-    #kg .kg__btn { padding: 0.6rem 0.9rem; } #kg select { padding: 0.55rem 0.5rem; } #kg .kg__leg { padding: 0.5rem 0; } #kg .kg__legend { gap: 0 0.9rem; }
     @media (forced-colors: active) { #kg .kg-txt, #kg .kg-cap { fill: CanvasText; } #kg .kg__sw { forced-color-adjust: none; } #kg .kg__btn.is-on { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
     @media (max-width: 19rem) { .ki .ki-hero h1 { font-size: 13vw; } .ki-get code { display: block; white-space: normal; overflow-wrap: anywhere; } #kg .kg__field { flex-wrap: wrap; } #kg select { width: 100%; min-width: 0; } } /* very large text */
   </style>
@@ -165,7 +163,7 @@
         <div>
           <h1>It catches <em>fast</em></h1>
           <p>
-            Kindling is an open-source recommender system for Python. Show it who chose what, and it works out what each person will want next. Somebody
+            Kindling is an open-source recommendation library for Python. Show it who chose what, and it works out what each person will want next. Somebody
             new needs only a handful of clicks. There's no training loop, no GPU, and nothing to tune.
           </p>
           <div class="ki-get">
@@ -183,7 +181,7 @@
         <h2>Watch it <em>grow</em></h2>
         <p>
           From 1% of the history to all of it, on 11 real datasets. Kindling is the orange line with the dots. Early on, just showing everyone what's popular beats it.
-          With all the data, Kindling finishes first on nine of the 11. Point at the chart, or tap it, for the numbers.
+          With all the data, Kindling finishes first on nine of the 11. On six of those, people go back for the same things, and only Kindling can suggest that. Point at the chart, or tap it, for the numbers.
         </p>
         <div class="ki-chart">
       <div class="kg" id="kg">
@@ -198,9 +196,9 @@
           <span id="kg-meta" class="kg__meta"></span>
         </div>
         <svg id="kg-svg" viewBox="0 0 740 340" tabindex="0" role="img" aria-label="Chart of how good the recommendations are as the history grows. Left and right arrow keys read out the numbers."></svg>
-        <div id="kg-read" class="kg-read" role="status" hidden></div>
         <div id="kg-legend" class="kg__legend" role="group" aria-label="Lines on the chart"></div>
         <p class="kg__ask"><button type="button" class="info-open" popovertarget="chart-names" data-hover>What the names mean</button></p>
+        <div id="kg-read" class="kg-read" role="status" hidden></div>
         <div class="info" id="chart-names" popover><button type="button" class="info__close" popovertarget="chart-names" popovertargetaction="hide" aria-label="Close">×</button><h3>What the names mean</h3><ul><li><b>kindling</b> is the whole thing, with whatever it decided to switch on.</li><li><b>cooc (base)</b> is Kindling with only its simplest start: what turns up together.</li><li><b>EASE</b> works out in one go how much each thing says about every other. It's what Kindling starts from when there are 20,000 things or fewer, so bigger catalogs don't have this line.</li><li><b>item-kNN</b> finds things that the same people chose.</li><li><b>implicit ALS</b> boils every person and thing down to 64 numbers, and adjusts them over 15 rounds.</li><li><b>LightGCN</b> is a neural network trained on who picked what. We ran it on one dataset.</li><li><b>popularity</b> shows everyone the same favorites, minus what they already have.</li></ul><p><b>Recall@10</b> asks how much of what people went on to pick was in the first ten. <b>NDCG@10</b> asks that too, and gives more credit near the top.</p></div>
         <noscript>
           <p class="card__desc" style="opacity:.8;font-size:.86rem;">Interactive chart needs JavaScript. The full per-dataset growth curves are in <a href="https://github.com/rhoekstr/kindling/blob/HEAD/docs/RESULTS.md" target="_blank" rel="noopener">RESULTS.md</a>.</p>
@@ -323,31 +321,31 @@
           Kindling starts from one solid idea, that things which go together keep going together. Then it looks at your data and
           lights whatever else will help. You don't pick a model. Your data does. Pick a match to see when it lights.
         </p>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="flame" viewBox="-9 -22 18 25"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></symbol></svg>
         <ul class="ki-matches">
-          <li><span class="ki-match"><svg viewBox="-9 -22 18 25" aria-hidden="true"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></svg><i></i></span><button type="button" popovertarget="match-people" data-hover>People like you</button><span>when there's little history</span></li>
-          <li><span class="ki-match"><svg viewBox="-9 -22 18 25" aria-hidden="true"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></svg><i></i></span><button type="button" popovertarget="match-next" data-hover>What's next</button><span>when you know the order</span></li>
-          <li><span class="ki-match"><svg viewBox="-9 -22 18 25" aria-hidden="true"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></svg><i></i></span><button type="button" popovertarget="match-hot" data-hover>What's hot</button><span>when you have dates</span></li>
-          <li><span class="ki-match"><svg viewBox="-9 -22 18 25" aria-hidden="true"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></svg><i></i></span><button type="button" popovertarget="match-again" data-hover>Buy it again</button><span>when people really do</span></li>
-          <li><span class="ki-match"><svg viewBox="-9 -22 18 25" aria-hidden="true"><path d="M0 2C-6.500 2 -7.600 -4 -5 -9C-3.500 -12 -1 -14 .5 -21C2 -15.500 7.400 -11 6.900 -4.500C6.500 0 4 2 0 2Z" fill="#F0600F"/><path d="M0 1.500C-4 1.500 -4.700 -2.500 -3 -5.500C-2 -7.500 -.5 -9 .3 -13C1.300 -9.500 4.600 -7 4.300 -3C4 .3 2.500 1.500 0 1.500Z" fill="#FFC445"/><path d="M0 1C-2 1 -2.400 -1.200 -1.400 -3C-.8 -4.200 0 -5 .3 -7C.9 -5 2.400 -3.800 2.200 -1.600C2 .3 1.200 1 0 1Z" fill="#FFF6DC"/></svg><i></i></span><button type="button" popovertarget="match-stars" data-hover>Star ratings</button><span>when they're real ratings</span></li>
+          <li><span class="ki-match"><svg aria-hidden="true"><use href="#flame"/></svg><i></i></span><button type="button" popovertarget="match-people" data-hover>People like you</button><span>when there's little history</span></li>
+          <li><span class="ki-match"><svg aria-hidden="true"><use href="#flame"/></svg><i></i></span><button type="button" popovertarget="match-next" data-hover>What's next</button><span>when you know the order</span></li>
+          <li><span class="ki-match"><svg aria-hidden="true"><use href="#flame"/></svg><i></i></span><button type="button" popovertarget="match-hot" data-hover>What's hot</button><span>when you have dates</span></li>
+          <li><span class="ki-match"><svg aria-hidden="true"><use href="#flame"/></svg><i></i></span><button type="button" popovertarget="match-again" data-hover>Buy it again</button><span>when people really do</span></li>
+          <li><span class="ki-match"><svg aria-hidden="true"><use href="#flame"/></svg><i></i></span><button type="button" popovertarget="match-stars" data-hover>Star ratings</button><span>when they're real ratings</span></li>
         </ul>
         <div class="info" id="match-people" popover><button type="button" class="info__close" popovertarget="match-people" popovertargetaction="hide" aria-label="Close">×</button><h3>People like you</h3><p>It looks for others whose history resembles yours, and borrows from them. It joins in when the typical person has 20 items or fewer.</p><p>That helped by about 4.5% on Amazon Beauty. On MovieLens, where people have rated a lot of films, it made things 1.6% worse, so there it stays out.</p></div>
         <div class="info" id="match-next" popover><button type="button" class="info__close" popovertarget="match-next" popovertargetaction="hide" aria-label="Close">×</button><h3>What's next</h3><p>It takes the last five things you picked and looks at what people usually went to after them.</p><p>It needs dates, and dates that mean something. If everybody rated a pile of films in one sitting, the order says nothing, so it stays out.</p></div>
-        <div class="info" id="match-hot" popover><button type="button" class="info__close" popovertarget="match-hot" popovertargetaction="hide" aria-label="Close">×</button><h3>What's hot</h3><p>It gives a nudge to whatever has been popular lately, meaning the latest tenth of your data.</p><p>No dates, no nudge.</p></div>
-        <div class="info" id="match-again" popover><button type="button" class="info__close" popovertarget="match-again" popovertargetaction="hide" aria-label="Close">×</button><h3>Buy it again</h3><p>Most recommenders hide what you've already bought. That's right for a sofa and wrong for coffee.</p><p>So Kindling hides the latest 15% of the history, tries to guess it both ways, and keeps reorders only if they guess better. It turned them down for Steam, where a repeat just means somebody opened the game again.</p></div>
+        <div class="info" id="match-hot" popover><button type="button" class="info__close" popovertarget="match-hot" popovertargetaction="hide" aria-label="Close">×</button><h3>What's hot</h3><p>It gives a nudge to whatever has been popular lately, meaning the last tenth of the time your data covers.</p><p>No dates, no nudge.</p></div>
+        <div class="info" id="match-again" popover><button type="button" class="info__close" popovertarget="match-again" popovertargetaction="hide" aria-label="Close">×</button><h3>Buy it again</h3><p>Most recommenders hide what you've already bought. That's right for a sofa and wrong for coffee.</p><p>So Kindling hides the latest 15% of the history, tries to guess it both ways, and keeps reorders only if they guess better. That turned them down for Steam, where a repeat just means somebody opened the game again.</p><p>With no dates, or more than 20,000 things, it skips the test and just checks that at least one pick in 20 is a repeat.</p></div>
         <div class="info" id="match-stars" popover><button type="button" class="info__close" popovertarget="match-stars" popovertargetaction="hide" aria-label="Close">×</button><h3>Star ratings</h3><p>If your numbers are real ratings, five stars count for more than two. If they only say that something happened, everything counts the same.</p><p>It works out which kind you have.</p></div>
       </section>
 
       <section class="ki-nums">
         <div><b>0.17 ms</b><p>to recommend, on MovieLens. The math runs in Rust.</p></div>
-        <div><b>4 of 4</b><p>headline benchmarks where it's the strongest personalized model.</p></div>
-        <div><b>9×</b><p>the best baseline on a grocery store's data, where people buy the same things again.</p></div>
+        <div><b>9×</b><p>the best of the others on a grocery store's data. It can suggest buying something again, and they don't.</p></div>
       </section>
 
       <section class="ki-code">
         <div>
           <h2>Light it</h2>
           <p>
-            One table of who chose what is enough. Somebody brand new still gets an answer, and one or two things
+            One table of who chose what is enough. Cold starts are fine, too: somebody brand new still gets an answer, and one or two things
             they like will do to start.
           </p>
         </div>

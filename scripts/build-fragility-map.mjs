@@ -56,7 +56,9 @@ function color(risk) {
 // ---- project lon/lat -> 975x610 via Albers USA (AK/HI rendered as insets) ----
 const proj = geoAlbersUsa().fitSize([975, 610], feature(topo, topo.objects.counties));
 const path = geoPath(proj);
-const rnd = s => s ? s.replace(/-?\d+\.\d+/g, m => Math.round(+m)) : '';
+// Each point is written as a step from the one before it, which makes the file 40% smaller.
+const steps = s => { let x, y; return s.replace(/([ML])(-?\d+),(-?\d+)/g, (_, c, a, b) => { const o = c === 'M' ? `M${a},${b}` : +a === x && +b === y ? '' : `l${a - x},${b - y}`; x = +a; y = +b; return o; }); };
+const rnd = s => s ? steps(s.replace(/-?\d+\.\d+/g, m => Math.round(+m))) : '';
 
 let paths = '', withData = 0, without = 0;
 for (const f of counties) {

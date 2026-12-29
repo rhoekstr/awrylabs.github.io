@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0a0014">
   <meta name="robots" content="max-image-preview:large">
   <link rel="preload" href="/assets/tyche/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/awry.css?v=23">
+  <link rel="stylesheet" href="assets/awry.css?v=24">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tyche: a random picker for small decisions · awryLabs">
   <meta property="og:description" content="Can't decide what's for dinner? Tyche is a free random picker with 28 ready-made lists, or your own. Spin a slot machine, coin, dice, card or prism.">
@@ -66,9 +66,9 @@
     .ty { display: flex; flex-direction: column; gap: 6rem; font-family: "Space Grotesk", system-ui, sans-serif; }
     .ty p { font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 36rem; } .ty a { color: #38e8ff; }
     .ty h1, .ty h2, .ty b, .ty-reel, .ty-spin, .ty-go { font-family: "Bungee", "Space Grotesk", system-ui, sans-serif; font-weight: 400; }
-    .ty h1 { font-size: clamp(2.2rem, 7.2vw, 4.6rem); line-height: 1.02; margin: 0 0 1.4rem; background: linear-gradient(95deg, #ff5cf4, #ffb03a 38%, #ffe600 52%, #5dff3c 72%, #38e8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ty h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.02; margin: 0 0 1.4rem; background: linear-gradient(95deg, #ff5cf4, #ffb03a 38%, #ffe600 52%, #5dff3c 72%, #38e8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .ty h2 { font-size: clamp(1.6rem, 5vw, 2.9rem); line-height: 1.05; margin: 0 0 0.9rem; color: var(--c, #ffe600); text-shadow: 0 0 26px color-mix(in srgb, var(--c, #ffe600) 55%, transparent); }
-    .ty-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-top: 1.5rem; } .ty .ty-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); } .ty-hero .ty-go { margin: 1.7rem 0 1.1rem; }
+    .ty-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-top: 1.5rem; } .ty-hero .ty-go { margin: 1.7rem 0 1.1rem; }
     .ty-hero > div + div { text-align: center; } .ty .ty-small { font-size: 1rem; color: var(--page-text-mute); } .ty-hero > div + div p { margin-inline: auto; }
     /* The spinner */
     .ty-reel { position: relative; height: 11.4rem; margin: 1rem auto 1.4rem; max-width: 40rem; overflow: hidden; border-radius: 26px; border: 3px solid #ff5cf4; background: #16002b; box-shadow: 0 0 34px #ff2bd680, inset 0 0 40px #000; font-size: clamp(1.5rem, 6vw, 2.5rem); }
@@ -86,7 +86,7 @@
     .ty-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .ty-end p { font-size: 1rem; color: var(--page-text-mute); max-width: 46rem; }
     @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-hero { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
     @media print { .ty h1 { background: none; color: #000; } .ty-reel::after { display: none; } }
-    @media (max-width: 19rem) { .ty .ty-hero h1 { font-size: 11vw; } .ty-ways { grid-template-columns: 1fr; } .ty-ways li, .ty-ways li:nth-child(n+4) { grid-column: auto; } } /* very large text */
+    @media (max-width: 19rem) { .ty h1 { font-size: 11vw; } .ty-ways { grid-template-columns: 1fr; } .ty-ways li, .ty-ways li:nth-child(n+4) { grid-column: auto; } } /* very large text */
   </style>
   <noscript><style>.ty-spin { display: none; }</style></noscript>
 </head>
@@ -106,7 +106,7 @@
       <section class="ty-hero">
         <div>
         <h1>What do you want for dinner?</h1>
-        <p>I don't know. What do <em>you</em> want? Tyche is a free random picker for the small decisions you can't make. Pick a list, spin it, and do what it says.</p>
+        <p>I don't know. What do <em>you</em> want? Tyche is a free random picker and decision maker, for when you can't choose what to eat, play or do. Pick a list, spin it, and do what it says.</p>
         <a class="ty-go" href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">Open Tyche</a>
         <p class="ty-small">Free, in your browser. <a href="#specs">Tech specs</a></p>
         </div>
@@ -203,8 +203,7 @@
         </div>
       </section>
 
-      <section class="ty-hero">
-        <p style="margin-bottom: 1.4rem;">Free, in your browser, with no account. Your lists stay on your device.</p>
+      <section>
         <a class="ty-go" href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">Open Tyche</a>
       </section>
 

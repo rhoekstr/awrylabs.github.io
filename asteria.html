@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asteria: live satellite tracker and star map · awryLabs</title>
-  <meta name="description" content="Asteria is a free, live satellite tracker and star map. See the Space Station, planets and stars above you tonight, when to look and which way to face." />
+  <meta name="description" content="Asteria is a free, live satellite tracker and star map. See the ISS, planets and stars above you tonight, when to look and which way to face." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/asteria.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1b1636">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=23">
-  <link rel="stylesheet" href="/assets/details.css?v=3">
-  <script src="/assets/details.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/awry.css?v=24">
+  <link rel="stylesheet" href="/assets/details.css?v=4">
+  <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asteria: live satellite tracker and star map · awryLabs">
-  <meta property="og:description" content="Asteria is a free, live satellite tracker and star map. See the Space Station, planets and stars above you tonight, when to look and which way to face.">
+  <meta property="og:description" content="Asteria is a free, live satellite tracker and star map. See the ISS, planets and stars above you tonight, when to look and which way to face.">
   <meta property="og:url" content="https://awrylabs.com/asteria.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/asteria.png">
   <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@
         "operatingSystem": "Web browser",
         "browserRequirements": "Requires JavaScript",
         "installUrl": "https://asteria.awrylabs.com/",
-        "description": "Asteria is a free, live satellite tracker and star map. See the Space Station, planets and stars above you tonight, when to look and which way to face.",
+        "description": "Asteria is a free, live satellite tracker and star map. See the ISS, planets and stars above you tonight, when to look and which way to face.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -74,7 +74,7 @@
     .as .as-note { margin-top: 1rem; font-size: 0.95rem; }
     .as-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
     .as-round { border-radius: 24px; border: 1px solid var(--line); }
-    .as-center { text-align: center; } .as-center p { margin-inline: auto; text-wrap: balance; } .as-faces + p { margin-top: 1.8rem; }
+    .as-center { text-align: center; } .as-center p { margin-inline: auto; text-wrap: balance; }
     .as-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.4rem; }
     .as-faces a, .as-far a { text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; }
     .as-faces img { border-radius: 50%; margin-bottom: 0.7rem; transition: transform 0.3s ease; }
@@ -82,13 +82,13 @@
     .as-far { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 2rem 0 1.8rem; }
     .as-far a:hover { text-decoration: underline; }
     .as-far img { border-radius: 24px; margin-bottom: 0.7rem; }
-    .info { --info-bg: #241d47; --info-text: #f6f2ff; --info-edge: #ffd36b; } .as .as-ask { margin-top: 0.6rem; font-size: 1rem; } .as-near + .as-ask { grid-column: 1 / -1; margin-inline: auto; margin-top: -1.8rem; }
+    .info { --info-bg: #241d47; --info-text: #f6f2ff; --info-edge: #ffd36b; } .as .as-ask { margin-top: 0.6rem; font-size: 1rem; } .as .as-ask + .info + p { margin-top: 1.2rem; } .as-near + .as-ask { grid-column: 1 / -1; margin-inline: auto; margin-top: -1.8rem; }
     .as-near { grid-column: 1 / -1; margin-top: 0; text-align: center; } .as-faces.as-near img { border-radius: 0; }
     .as .as-solar { height: 30rem; object-fit: cover; margin-top: 1.2rem; }
     .as-end { border-top: 1px solid var(--line); padding-top: 2.4rem; display: grid; gap: 0.9rem; }
     .as-end p { font-size: 0.98rem; max-width: 44rem; }
     @media (max-width: 760px) {
-      .as { gap: 4.2rem; }
+      .as { gap: 4.2rem; } .as .as-near + .as-ask { margin-top: -0.6rem; }
       .as-hero, .as-pair { grid-template-columns: 1fr; gap: 1.6rem; }
       .as-pair > img { order: -1; } .as-pair > h2 { margin-bottom: -0.8rem; }
       .as-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .as-far { grid-template-columns: 1fr; }
@@ -142,7 +142,7 @@
           <h2>Zoom out</h2>
           <p>
             More than sixteen thousand satellites are up there, but Asteria opens with about ten that have something to
-            do. Which ones are finding your phone right now? Which would carry your message with no signal?
+            do. Which ones is your phone using to find itself right now? Which would carry your message with no signal?
             The famous ones look like themselves.
           </p>
         </div>
@@ -165,7 +165,7 @@
           <h2>Or take a seat</h2>
           <p>
             Ride along on a satellite and look around, as it's happening. Start with
-            <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the Space Station</a>, at 17,100
+            <a href="https://asteria.awrylabs.com/#ride/25544" target="_blank" rel="noopener">the International Space Station (ISS)</a>, at 17,100
             miles an hour.
           </p>
         </div>
@@ -188,7 +188,7 @@
           <a href="https://asteria.awrylabs.com/#solar//body:Pluto" target="_blank" rel="noopener"><img src="assets/asteria/pluto.webp" width="480" height="480" loading="lazy" alt="">Pluto</a>
         </div>
         <p class="as-ask"><button type="button" class="info-open" popovertarget="real-planets" data-hover>What's real here, and what's drawn?</button></p>
-        <div class="info" id="real-planets" popover><button type="button" class="info__close" popovertarget="real-planets" popovertargetaction="hide" aria-label="Close">×</button><h3>The planets</h3><p><b>Where they are is real.</b> The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does.</p><p><b>What they look like is drawn,</b> in code, with no photos. The famous marks are in their true places. The little craters are scattered by chance.</p></div>
+        <div class="info" id="real-planets" popover><button type="button" class="info__close" popovertarget="real-planets" popovertargetaction="hide" aria-label="Close">×</button><h3>The planets</h3><p><b>Where they are is real.</b> The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does. The distances are squeezed so that everything fits.</p><p><b>What they look like is drawn,</b> in code, with no photos. The famous marks are in their true places. The little craters are scattered by chance.</p></div>
         <p>
           Other planets' moons have phases too. Seen from Saturn, <a href="https://asteria.awrylabs.com/#solar//body:Titan" target="_blank" rel="noopener">Titan</a>
           goes from new to full and back in about 16 days, and Asteria shows how full it is tonight.
@@ -207,7 +207,7 @@
           <a href="https://asteria.awrylabs.com/#galaxies" target="_blank" rel="noopener"><img src="assets/asteria/galaxies.webp" width="1080" height="675" loading="lazy" alt="The Milky Way seen from outside, a pale blue spiral with a gold center. A small gold ring partway out is marked You are here.">The galaxies</a>
         </div>
         <p class="as-ask"><button type="button" class="info-open" popovertarget="real-far" data-hover>What's real here, and what's drawn?</button></p>
-        <div class="info" id="real-far" popover><button type="button" class="info__close" popovertarget="real-far" popovertargetaction="hide" aria-label="Close">×</button><h3>The stars and galaxies</h3><p><b>The stars</b> sit at the distances and directions astronomers have measured.</p><p><b>The Milky Way's arms</b> follow a 2019 survey on our side of it. On the far side the same curves are carried on, because nobody has measured them there.</p><p><b>The neighbors</b> are where they really are, but the smallest are drawn larger than life.</p></div>
+        <div class="info" id="real-far" popover><button type="button" class="info__close" popovertarget="real-far" popovertargetaction="hide" aria-label="Close">×</button><h3>The stars and galaxies</h3><p><b>The stars</b> are in the directions astronomers have measured. The distances are measured too, but squeezed, so that near and far fit in one picture.</p><p><b>The Milky Way's arms</b> follow a 2019 survey on our side of it. On the far side the same curves are carried on, because nobody has measured them there.</p><p><b>The neighbors</b> are in their true directions, with the distances squeezed again. The smallest are drawn larger than life.</p></div>
         <p>
           One more step and there's the Milky Way, with a ring that says You are here. It's a drawing made from measurements,
           because nobody has been outside to take the photo. Past that are nine of the neighbors, Andromeda included.

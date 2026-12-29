@@ -1066,7 +1066,7 @@ pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
   .nav { padding: 1.25rem 1.25rem 0; }
   .main { padding: 2rem 1.25rem 3rem; }
   .footer { padding: 1.25rem 1.25rem; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
   .latest { grid-column: auto; padding: 1.25rem 0.25rem; }
   .nav { gap: 0.55rem; }
   .nav-links { gap: 0.9rem; }
