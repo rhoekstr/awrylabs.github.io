@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Take the pictures of Lumi on lumi.html from the live site, into assets/lumi/, copy each place's travel sticker,
 and make its share image, assets/og/lumi.jpg. Run it again when a place's look changes. The clock and the randomness are fixed, as in Lumi's own scripts/shots.mjs, so two runs of one version match.
+The map comes from generate-lumi-map.mjs.
 After retaking inari, run generate-card-art.py too: the home page card uses its sticker. It stops, and saves nothing for that picture, if the site opens some other place or shows an error.
 
 Needs playwright and Pillow, and a computer with a graphics card:
@@ -28,37 +29,41 @@ SHOTS = {  # name: window size, what to do first, and the part to keep as left, 
     "lantern-lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "lantern-out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
 }
-PLACES = ["inari", "xuexiang", "york", "woodstock", "khovsgol", "reine", "wengen", "quebec", "zakopane", "ilulissat", "ushuaia", "rothenburg", "ginzan", "goreme", "bukchon", "imlil", "semonkong", "namche", "suzdal", "srinagar", "capeevans", "naseby", "lonquimay", "kiandra"]  # every place, each with a smaller picture and its sticker
-SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
+PLACES = ["inari", "xuexiang", "york", "woodstock", "khovsgol", "reine", "wengen", "quebec", "zakopane", "ilulissat", "ushuaia", "rothenburg", "ginzan", "goreme", "bukchon", "imlil", "semonkong", "namche", "suzdal", "srinagar", "capeevans", "naseby", "lonquimay", "kiandra"]  # every place, for its sticker
 
 
-async def shoot(browser, name, size, first, part):
+async def visit(browser, name, place, size):
     page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1.5)
     await page.add_init_script(STILL)
-    place = name if name in PLACES else "inari"
     await page.goto(SITE + place)
     await page.wait_for_function("window.Lumi", polling=50)  # the clock is stopped, so the usual way of waiting never looks
     opened = await page.evaluate("document.getElementById('fail').hidden ? Lumi.scene().id : 'an error'")  # an unknown id opens some other place
     if opened != place:
         sys.exit(f"{name}: asked for {place}, got {opened}. Is it live, and spelled as in the game's web/main.js?")
+    return page
+
+
+async def sticker(browser, place):
+    page = await visit(browser, place, place, (400, 300))
+    (OUT / f"{place}.svg").write_text(await page.evaluate("Lumi.scene().sticker()") + "\n")
+    print(f"  {place}.svg")
+    await page.close()
+
+
+async def shoot(browser, name, size, first, part):
+    page = await visit(browser, name, "inari", size)
     await page.evaluate("document.fonts.ready")
     await page.evaluate("code => { __step(3); new Function(code)(); __step(8); }", first)
     await page.add_style_tag(content="header, nav, #hint { visibility: hidden !important }")
     picture = Image.open(io.BytesIO(await page.screenshot(timeout=60000))).convert("RGB")
     wide, high = picture.size
     picture = picture.crop((round(wide * part[0]), round(high * part[1]), round(wide * part[2]), round(high * part[3])))
-    most = 800 if name in PLACES else 2000
-    if picture.width > most:
-        picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
-    sticker = await page.evaluate("Lumi.scene().sticker()") if name in PLACES else None
+    if picture.width > 2000:
+        picture = picture.resize((2000, round(picture.height * 2000 / picture.width)), Image.LANCZOS)
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
     if name == "village":  # the postcard at the top
         picture.resize((1000, round(picture.height * 1000 / picture.width)), Image.LANCZOS).save(OUT / "village-1000.webp", quality=84, method=6)
-    if name in PLACES:  # phones show these small
-        picture.resize((560, round(picture.height * .7)), Image.LANCZOS).save(OUT / f"{name}-560.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
-    if sticker:
-        (OUT / f"{place}.svg").write_text(sticker + "\n")
     await page.close()
 
 SHARE = """<body style="margin:0"><style>
@@ -85,9 +90,9 @@ async def share(browser):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(args=["--ignore-gpu-blocklist", "--use-angle=metal"])
-        only = sys.argv[1:] or SHOTS
+        only = sys.argv[1:] or [*SHOTS, *PLACES]
         for name in only:  # one at a time, because each one fills the graphics card
-            await shoot(browser, name, *SHOTS[name])
+            await (sticker(browser, name) if name in PLACES else shoot(browser, name, *SHOTS[name]))
         if "village" in only:  # it is the share picture's background
             await share(browser)
         await browser.close()
