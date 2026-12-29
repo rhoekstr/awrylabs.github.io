@@ -60,8 +60,8 @@ async def check(page, sounds):
 
 
 def download_size():
-    sizes = (len(urlopen(Request(f"https://timbrel.awrylabs.com/{name}.wasm", headers={"Accept-Encoding": "gzip", "User-Agent": "Mozilla/5.0"})).read()) for name in ("timbrel", "notes"))
-    fix(r"about \d+ KB, and \d+ more", "about {} KB, and {} more".format(*(round(size / 5000) * 5 for size in sizes)))
+    sizes = (len(urlopen(Request(f"https://timbrel.awrylabs.com/{name}.wasm", headers={"Accept-Encoding": "gzip", "User-Agent": "Mozilla/5.0"})).read()) for name in ("timbrel", "notes", "musicxml"))
+    fix(r"about \d+ KB, plus \d+ for songs and \d+ for sheet music", "about {} KB, plus {} for songs and {} for sheet music".format(*(round(size / 5000) * 5 for size in sizes)))
 
 
 async def shoot(browser, name, width, height, sharpness):
