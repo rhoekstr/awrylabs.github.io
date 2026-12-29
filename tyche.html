@@ -68,9 +68,10 @@
     .ty h1, .ty h2, .ty b, .ty-reel, .ty-spin, .ty-go { font-family: "Bungee", "Space Grotesk", system-ui, sans-serif; font-weight: 400; }
     .ty h1 { font-size: clamp(2.2rem, 7.2vw, 4.6rem); line-height: 1.02; margin: 0 0 1.4rem; background: linear-gradient(95deg, #ff5cf4, #ffb03a 38%, #ffe600 52%, #5dff3c 72%, #38e8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .ty h2 { font-size: clamp(1.6rem, 5vw, 2.9rem); line-height: 1.05; margin: 0 0 0.9rem; color: var(--c, #ffe600); text-shadow: 0 0 26px color-mix(in srgb, var(--c, #ffe600) 55%, transparent); }
-    .ty-hero { text-align: center; padding-top: 1.5rem; } .ty-hero p { margin: 0 auto; }
+    .ty-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-top: 1.5rem; } .ty .ty-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.7rem); } .ty-hero .ty-go { margin: 1.7rem 0 1.1rem; }
+    .ty-hero > div + div { text-align: center; } .ty .ty-small { font-size: 1rem; color: var(--page-text-mute); } .ty-hero > div + div p { margin-inline: auto; }
     /* The spinner */
-    .ty-reel { position: relative; height: 11.4rem; margin: 2.2rem auto 1.4rem; max-width: 40rem; overflow: hidden; border-radius: 26px; border: 3px solid #ff5cf4; background: #16002b; box-shadow: 0 0 34px #ff2bd680, inset 0 0 40px #000; font-size: clamp(1.5rem, 6vw, 2.5rem); }
+    .ty-reel { position: relative; height: 11.4rem; margin: 1rem auto 1.4rem; max-width: 40rem; overflow: hidden; border-radius: 26px; border: 3px solid #ff5cf4; background: #16002b; box-shadow: 0 0 34px #ff2bd680, inset 0 0 40px #000; font-size: clamp(1.5rem, 6vw, 2.5rem); }
     .ty-reel::before { content: ""; position: absolute; inset: 3.8rem 0.8rem; border-radius: 14px; border: 2px solid #ffe600; box-shadow: 0 0 20px #ffe60066; z-index: 1; }
     .ty-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#16002bf2, transparent 36% 64%, #16002bf2); }
     .ty-reel ol { list-style: none; margin: 0; padding: 0; will-change: transform; } .ty-reel li { height: 3.8rem; display: flex; align-items: center; justify-content: center; gap: 0.7rem; white-space: nowrap; color: #fff; }
@@ -83,7 +84,7 @@
     .ty-lists { list-style: none; margin: 1.8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; } .ty-lists li { border: 2px solid var(--c); color: var(--c); background: #16002b; border-radius: 999px; padding: 0.45rem 1.05rem; font-weight: 600; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); }
     .ty-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
     .ty-end { border-top: 1px solid var(--page-border); padding-top: 2.2rem; display: grid; gap: 0.9rem; } .ty-end p { font-size: 1rem; color: var(--page-text-mute); max-width: 46rem; }
-    @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
+    @media (max-width: 760px) { .ty { gap: 4.2rem; } .ty-hero { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-two { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ty-ways { grid-template-columns: repeat(6, 1fr); } .ty-ways li { grid-column: span 2; } .ty-ways li:nth-child(n+4) { grid-column: span 3; } .ty-ways svg { max-width: 6.5rem; } }
     @media print { .ty h1 { background: none; color: #000; } .ty-reel::after { display: none; } }
     @media (max-width: 19rem) { .ty .ty-hero h1 { font-size: 11vw; } .ty-ways { grid-template-columns: 1fr; } .ty-ways li, .ty-ways li:nth-child(n+4) { grid-column: auto; } } /* very large text */
   </style>
@@ -103,12 +104,18 @@
     <div class="ty">
 
       <section class="ty-hero">
+        <div>
         <h1>What do you want for dinner?</h1>
-        <p>I don't know. What do <em>you</em> want?</p>
+        <p>I don't know. What do <em>you</em> want? Tyche is a free random picker for the small decisions you can't make. Pick a list, spin it, and do what it says.</p>
+        <a class="ty-go" href="https://tyche.awrylabs.com/" target="_blank" rel="noopener">Open Tyche</a>
+        <p class="ty-small">Free, in your browser. <a href="#specs">Tech specs</a></p>
+        </div>
+        <div>
+        <p class="ty-small">Or try one spin right here:</p>
         <div class="ty-reel" aria-hidden="true"><ol id="ty-reel"><li>🍣 Japanese</li><li>🌮 Mexican</li><li>🍜 Thai</li></ol></div>
         <button class="ty-spin" id="ty-spin" type="button">Spin</button>
         <p class="ty-say" id="ty-say" role="status"></p>
-        <p>Tyche is a free random picker for the small decisions you can't make. Pick a list, spin it, and do what it says. <a href="#specs">Tech specs</a></p>
+        </div>
       </section>
 
       <section style="--c:#38e8ff">

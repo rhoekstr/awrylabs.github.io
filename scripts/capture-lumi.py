@@ -24,7 +24,6 @@ window.__step = n => { for (let i = 0; i < n; i++) { now += 33; const c = [...q.
 SNOWMAN = "{ const L = Lumi, V = L.view(), x = V.x + V.w * %s, a = L.mk(x, 330, 50), b = L.mk(x, 332, 36), c = L.mk(x, 334, 26); b.on = a; c.on = b; c.dress = 1; c.hat = 0; } __step(30);"
 SHOTS = {  # name: window size, what to do first, and the part to keep as left, top, right, bottom from 0 to 1
     "village": ((1600, 900), SNOWMAN % ".44", (0, 0, 1, 1)),
-    "village-phone": ((390, 780), SNOWMAN % ".42", (0, 0.2, 1, 1)),
     "sleigh": ((1600, 900), "if (!Lumi.fire('sleigh')) throw Error('no sleigh'); __step(325);", (0.24, 0.42, 0.76, 0.84)),
     "lantern-lit": ((1600, 900), "", (0, 0.28, 0.48, 0.82)),
     "lantern-out": ((1600, 900), "Lumi.lamps()[0].poke(3); __step(40);", (0, 0.28, 0.48, 0.82)),
@@ -34,7 +33,7 @@ SHOTS |= {place: ((1000, 750), "", (0, 0.06, 1, 1)) for place in PLACES}
 
 
 async def shoot(browser, name, size, first, part):
-    page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=2 if "phone" in name else 1.5)
+    page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=1.5)
     await page.add_init_script(STILL)
     place = name if name in PLACES else "inari"
     await page.goto(SITE + place)
@@ -53,6 +52,8 @@ async def shoot(browser, name, size, first, part):
         picture = picture.resize((most, round(picture.height * most / picture.width)), Image.LANCZOS)
     sticker = await page.evaluate("Lumi.scene().sticker()") if name in PLACES else None
     picture.save(OUT / f"{name}.webp", quality=84, method=6)
+    if name == "village":  # the postcard at the top
+        picture.resize((1000, round(picture.height * 1000 / picture.width)), Image.LANCZOS).save(OUT / "village-1000.webp", quality=84, method=6)
     if name in PLACES:  # phones show these small
         picture.resize((560, round(picture.height * .7)), Image.LANCZOS).save(OUT / f"{name}-560.webp", quality=84, method=6)
     print(f"  {name}.webp {picture.width}x{picture.height} {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")

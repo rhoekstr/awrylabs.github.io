@@ -22,7 +22,7 @@ PAGE = OUT.parent.parent / "timbrel.html"
 DESK, PIANO = (unescape(re.search(rf'href="([^"]+)"[^>]*>{words}', PAGE.read_text())[1]) for words in ("a damp night", "Start with the piano"))
 # Name: window size and sharpness. The picture is whatever fits, so make the big one taller when the desk grows. Then check that no
 # sticker it shows is on the page too: each is used only once.
-SHOTS = {"desk": (1280, 1400, 1.5), "desk-phone": (390, 710, 2)}
+SHOTS = {"desk": (1280, 1400, 1.5)}
 
 SHARE = """<body style="margin:0"><style>
   div { box-sizing: border-box; position: relative; width: 1200px; height: 630px; padding: 58px 70px; overflow: hidden; background: #221c18 linear-gradient(170deg, #ffffff1c, #0000 40%); color: #f4ead2; border: 14px solid #0d0a08; font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif }
@@ -49,7 +49,7 @@ def save(picture, name, quality, small=None):
         if small:
             picture.resize((small, round(picture.height * small / picture.width)), Image.LANCZOS).save(OUT / f"{name}-{small}.{kind}", **how)
         print(f"  {name}.{kind} {picture.width}x{picture.height} {(OUT / f'{name}.{kind}').stat().st_size / 1024:.0f} KB")
-    fix(rf'({name}\.(?:webp|avif)[^>]*? width=)"\d+" height="\d+"', rf'\1"{picture.width}" height="{picture.height}"', len(formats))
+    fix(rf'({name}\.webp[^>]*? width=)"\d+" height="\d+"', rf'\1"{picture.width}" height="{picture.height}"')
 
 
 async def check(page, sounds):
@@ -73,7 +73,8 @@ async def shoot(browser, name, width, height, sharpness):
     await check(page, ["Rain", "Crickets", "Surf"])
     assert await page.locator("#signal.lit").count(), "the desk is silent"
     picture = Image.open(io.BytesIO(await page.screenshot())).convert("RGB")
-    save(picture, name, *((74, 960) if name == "desk" else (70,)))
+    picture = picture.resize((960, round(picture.height * 960 / picture.width)), Image.LANCZOS)  # it is a small photo on the page
+    save(picture, name, 74)
 
 
 async def piano(browser):

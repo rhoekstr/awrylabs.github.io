@@ -18,6 +18,7 @@ Each project page looks like its own project (Kindling is on fire, Gravel is hig
 - The page's own `<style>` sets `:root` colors (`--page-bg`, `--page-text`, `--page-text-mute`, `--page-border`, `--page-rule`, `--ink-mix`), so the shared top bar and footer match. Dark-only pages also set `color-scheme: dark`.
 - Pictures come from the real product. Fonts a project uses are self-hosted beside its pictures, with their license.
 - Every page has one **tech specs card** (`<section class="specs" id="specs">`, shared style in `awry.css`) just before its last section, with a "Tech specs" link near the top: what it is, install command, version, what it needs, license, links. Check each row against the project's repo when it changes, and don't repeat those facts elsewhere on the page.
+- The first screen, on a computer and on a phone, shows words first: the headline, what it is, and the button. A picture of the app looks like a picture (a postcard, a taped photo) and never fills the top, or people think they are already in the app.
 - The first paragraph says plainly what the thing is ("a Python library that…"), because the headline usually doesn't.
 - After a big change, run a review of each of these: robustness, documentation, code efficiency, links, performance, layout, narrative and SEO.
 
