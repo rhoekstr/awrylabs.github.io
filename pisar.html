@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pisar: a font with Old English capitals · awryLabs</title>
-  <meta name="description" content="Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here." />
+  <title>Pisar: a font drawn for readability · awryLabs</title>
+  <meta name="description" content="Pisar is a new font for apps and websites, drawn around access and readability: letters made to be told apart and bold that takes no extra room. A draft." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/pisar.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
   <link rel="preload" href="assets/pisar/Pisar-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/awry.css?v=25">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pisar: a font with Old English capitals · awryLabs">
-  <meta property="og:description" content="Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here.">
+  <meta property="og:title" content="Pisar: a font drawn for readability · awryLabs">
+  <meta property="og:description" content="Pisar is a new font for apps and websites, drawn around access and readability: letters made to be told apart and bold that takes no extra room. A draft.">
   <meta property="og:url" content="https://awrylabs.com/pisar.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/pisar.jpg">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
         "subjectOf": { "@type": "WebApplication", "name": "Pisar font playground", "url": "https://pisar.awrylabs.com/", "applicationCategory": "DesignApplication" },
         "license": "https://openfontlicense.org/",
         "isAccessibleForFree": true,
-        "description": "Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here.",
+        "description": "Pisar is a new font for apps and websites, drawn around access and readability: letters made to be told apart and bold that takes no extra room. A draft.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -91,9 +91,9 @@
     .ps-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.6rem, 5vw, 3.5rem); align-items: center; }
     .sheet p { max-width: none; } .ps .sheet .cap { margin: 0.9rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--page-text-mute); }
     .ps .grid-type { --u: 0.15em; width: max-content; padding-right: 1px; font-size: min(10.4vw, 3.3rem); line-height: 1.32; white-space: nowrap; background: repeating-linear-gradient(90deg, #26211d40 0 1px, transparent 1px var(--u)); }
-    .grid-type span { display: block; } .ps .grid-type.sums { display: flex; gap: 0.6em; margin-top: 0.35em; } .sums span { width: 0.9em; box-shadow: -1px 0 var(--page-text), 1px 0 var(--page-text); }
+    .grid-type span { display: block; }
     .bi { font-weight: 700; } .it { font-style: italic; }
-    .ps .caps { font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.12; } .caps i { font-style: normal; color: var(--ribbon); }
+    .ps .sizes p { line-height: 1.5; } .sizes p + p { margin-top: 0.7rem; }
     .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
     @media print { .bleed { background: none; color: inherit; } }
     @media (max-width: 760px) { .ps { gap: 2.6rem; } .ps-two { grid-template-columns: minmax(0, 1fr); } .ps-two > .sheet { order: 1; } .stamp { top: 0.4rem; border-width: 3px; } }
@@ -136,8 +136,8 @@
       <section class="ps-top">
         <h1>Pisar</h1>
         <p>
-          Pisar is an original font for apps and websites. It has the plain, sturdy build of Franklin Gothic, with a touch of Old English in
-          the capitals, the kind of lettering you see on diplomas. The name is a Slavic word for scribe. Say it PEE-sar.
+          Pisar is a new font for apps and websites, drawn around access and readability. The letters are plain and sturdy, in the tradition
+          of Franklin Gothic, and each one is made to be told apart from its neighbors. The name is a Slavic word for scribe. Say it PEE-sar.
         </p>
         <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Open the font playground</a>
         <p class="small">It's a draft. The letters will still change, so it isn't ready to build on. The text on this page is set in it. <a href="#specs">Tech specs</a></p>
@@ -152,60 +152,73 @@
 
       <section class="ps-two">
         <div>
-          <h2>Two sets of capitals</h2>
-          <p>
-            A capital that starts a word gets the Old English shape, with a pen's slant and a pointed curve. Put two or more side by side and they
-            switch to plain ones by themselves, because a PDF shouldn't look like a royal decree.
-          </p>
-        </div>
-        <div class="sheet">
-          <p class="caps"><i>Q</i>uiet <i>M</i>ode<br>Export <i>PDF</i></p>
-          <p class="cap">In red: Old English on top, plain below.</p>
-        </div>
-      </section>
-
-      <div class="rule"></div>
-
-      <section class="ps-two">
-        <div class="sheet">
-          <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
-          <p class="grid-type sums"><span>lll</span><span>ni</span><span>ft</span><span>m</span></p>
-          <p class="cap">Each stripe is one unit. All four styles are the same width. Below them, each group is six units wide.</p>
-        </div>
-        <div>
-          <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
-          <p>
-            In most fonts, bold letters are wider, so bold text pushes things around. Pisar's keep the same width in bold and in italic. Make a
-            button bold and nothing around it moves.
-          </p>
-          <p>
-            Every letter is a whole number of units wide, so they add up. Three l's take exactly as much room as one m. So does an n with an i,
-            or an f with a t.
-          </p>
-        </div>
-      </section>
-
-      <div class="rule"></div>
-
-      <section class="ps-two">
-        <div>
           <h2><span class="bleed">The missing 1</span></h2>
           <p>
-            Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password field is less forgiving.
-            Here, I has bars, l has a tail and 1 has a base. O and 0, B and 8, and rn and m are drawn further apart than in Libre Franklin.
+            Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password or a prescription number
+            is less forgiving, so every letter should look like itself.
           </p>
-          <p>Those are drawing choices. No readers have tested them, with low vision or without, so this isn't a claim that Pisar is easier to read.</p>
+          <p>Here, I has bars, l has a tail and 1 has a base. The zero has a mark inside, to tell it from an O.</p>
         </div>
         <div class="sheet"><ul class="ps-pairs"><li>I l 1</li><li>O 0</li><li>B 8</li><li>rn m</li></ul></div>
       </section>
 
+      <div class="rule"></div>
+
+      <section class="ps-two">
+        <div class="sheet sizes">
+          <p style="font-size: 22px">Your ride arrives at 6:08</p>
+          <p style="font-size: 17px">Take one tablet twice a day with food</p>
+          <p style="font-size: 14px">Card ending 3085 expires in March</p>
+          <p style="font-size: 12px">You can change this later in Settings</p>
+          <p class="cap">22, 17, 14 and 12 pixels.</p>
+        </div>
+        <div>
+          <h2>Small print is still print</h2>
+          <p>
+            Most of what an app says, it says small: a label, a date, a warning. Pisar is drawn for those sizes, from 12 pixels up. The openings
+            in a, c, e and s are kept wide to help them stay open when they shrink.
+          </p>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="ps-two">
+        <div>
+          <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
+          <p>
+            Some people turn on bold text for their whole phone because it's easier to read. In most fonts that makes the words wider, and
+            buttons and menus pay for it.
+          </p>
+          <p>Every letter in Pisar keeps its width in bold and in italic. Change the style and nothing around it moves.</p>
+        </div>
+        <div class="sheet">
+          <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
+          <p class="cap">Four styles, one width.</p>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
       <section>
-        <h2>Put it beside your own fonts</h2>
+        <h2>Still being typed</h2>
         <p>
-          The playground is a typewriter with room for up to four sheets of paper, each with its own font. Type once and compare. Blur them. See
-          which letters run together, and what a computer thinks it's reading. There are 15 short lessons about type, too.
+          The letters are still moving. The capitals you see here have a touch of Old English, and calmer ones are on the drawing board, because
+          a detail should stay only if it helps you tell one letter from another.
         </p>
-        <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Compare some fonts</a>
+        <p>
+          Pisar is meant to stay readable for people with low vision. That's the aim, not a result. No readers have tested it yet, so it makes
+          no promises.
+        </p>
+      </section>
+
+      <section>
+        <h2>Try it on a typewriter</h2>
+        <p>
+          The playground is a typewriter you can load with Pisar or a font of your own. Type something, blur it, and see which letters hold up.
+          There are 15 short lessons about type, too.
+        </p>
+        <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Start typing</a>
       </section>
 
       <section class="specs" id="specs">
