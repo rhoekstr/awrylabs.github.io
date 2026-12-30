@@ -120,10 +120,10 @@
         <p>Click a name in one chart, or reach it with Tab and press Enter. Charts that show that name mark it, and the other charts count only what you chose.</p>
         <figure class="together">
           <picture>
-            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1958">
-            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="784" height="1958">
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="2126">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="784" height="2126">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/together-dark.webp">
-            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health, and the two numbers read 13,345 employees and 52,446 dollars average pay." width="1600" height="1189">
+            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health, and the two numbers read 13,345 employees, up 16.8% from a year earlier, and 52,446 dollars average pay, down 18 dollars." width="1600" height="1291">
           </picture>
           <figcaption>Someone chose Health. It's marked, and both numbers now count only Health.</figcaption>
         </figure>
@@ -160,7 +160,7 @@
 
       <section class="line l4">
         <h2>See if it's going to plan</h2>
-        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. The sentence underneath says so in words.</p>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. The sentence underneath says so in words. It can also compare with the same dates a year earlier, as the city's charts above do.</p>
         <p>If your data has projections, it can draw those too, and how sure they are. It doesn't make any of its own.</p>
         <figure class="chart">
           <picture>
@@ -178,12 +178,11 @@
         <p>“Check 508” is in every chart's menu. It's named for Section 508, the US law that requires federal agencies' technology to be accessible to people with disabilities. It measures what the browser really drew against part of WCAG 2.2 AA, the international guidelines for accessible websites. If a color is too pale or a button is too small, Scrutable fixes it and says what it changed.</p>
         <p>Some things only a person can judge, so it lists those too. This is part of a real report, after someone picked a yellow that was too pale:</p>
         <div class="report">
-          <h3>For a person to test (4)</h3>
+          <h3>For a person to test (3)</h3>
           <ul role="list">
             <li>Screen reader use. Someone who uses a screen reader every day should try it.</li>
             <li>Summaries make sense. Read each summary without looking at the chart.</li>
-            <li>Larger text. Zoom the browser to 200%, and check that nothing is cut off.</li>
-            <li>The rest of the page. This covers only the charts, and not the page around them.</li>
+            <li>The rest of the page. This covers only the charts, and not the page around them. Zoom the whole page to 200% and 400%, and check that nothing is cut off.</li>
           </ul>
           <h3>Fixed (1)</h3>
           <div class="swatch" aria-hidden="true"><b style="background: #ffe680"></b><b style="background: #9d8509"></b></div>
@@ -209,7 +208,7 @@
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
           <div><dt>Written in</dt><dd>TypeScript</dd></div>
           <div><dt>Checks</dt><dd>Part of WCAG 2.2 AA</dd></div>
-          <div><dt>Saves as</dt><dd>PNG, SVG or CSV</dd></div>
+          <div><dt>Saves as</dt><dd>PNG, SVG, GIF or CSV</dd></div>
         </dl>
         <p class="specs__links">
           <a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
