@@ -73,7 +73,7 @@
     .ps .small { font-size: 1rem; color: var(--page-text-mute); margin-top: 1.4rem; }
 
     /* the typewriter's marks: rough, uneven ink, struck a little twice */
-    .ps h2:not(.specs__title), .ps-type label, .ps-go::before, .rule::before { filter: url(#ink); } .stamp { filter: url(#stamped); }
+    .ps h2:not(.specs__title), .ps-go::before, .rule::before { filter: url(#ink); } .stamp { filter: url(#stamped); }
     .ps h2:not(.specs__title) { font: 700 clamp(1.6rem, 4.4vw, 2.2rem)/1.2 var(--typed); margin: 0 0 0.8rem; text-shadow: 0.8px 0.4px #26211d66; }
     .oops { position: relative; font-style: normal; } .oops::before { content: attr(data-word) / ""; font-weight: 400; } .oops::after { content: attr(data-x) / ""; position: absolute; left: -0.04em; top: -0.03em; }
     .bleed { background: linear-gradient(var(--page-text) 66%, var(--ribbon) 74%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none !important; }
@@ -95,7 +95,7 @@
     .bi { font-weight: 700; } .it { font-style: italic; }
     .ps .sizes p { line-height: 1.5; } .sizes p + p { margin-top: 0.7rem; }
     .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
-    @media print { .bleed { background: none; color: inherit; } }
+    @media print { .bleed { background: none; color: inherit; } .ps-go { background: none; color: inherit; border: 1px solid; } .ps-go::before { content: none; } }
     @media (max-width: 760px) { .ps { gap: 2.6rem; } .ps-two { grid-template-columns: minmax(0, 1fr); } .ps-two > .sheet { order: 1; } .stamp { top: 0.4rem; border-width: 3px; } }
     @media (max-width: 380px) { .stamp { font-size: 0.85rem; } }
     @media (min-width: 761px) and (max-width: 960px) { .ps .grid-type { font-size: min(5.6vw, 3.1rem); } }
@@ -137,7 +137,7 @@
         <h1>Pisar</h1>
         <p>
           Pisar is a new font for apps and websites, drawn around access and readability. The letters are plain and sturdy, in the tradition
-          of Franklin Gothic, and each one is made to be told apart from its neighbors. The name is a Slavic word for scribe. Say it PEE-sar.
+          of Franklin Gothic, and each one is made to be told apart from its lookalikes. The name is a Slavic word for scribe. Say it PEE-sar.
         </p>
         <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Open the font playground</a>
         <p class="small">It's a draft. The letters will still change, so it isn't ready to build on. The text on this page is set in it. <a href="#specs">Tech specs</a></p>
@@ -155,7 +155,7 @@
           <h2><span class="bleed">The missing 1</span></h2>
           <p>
             Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password or a prescription number
-            is less forgiving, so every letter should look like itself.
+            is less forgiving, so every character should look like itself.
           </p>
           <p>Here, I has bars, l has a tail and 1 has a base. The zero has a mark inside, to tell it from an O.</p>
         </div>
@@ -176,7 +176,7 @@
           <h2>Small print is still print</h2>
           <p>
             Most of what an app says, it says small: a label, a date, a warning. Pisar is drawn for those sizes, from 12 pixels up. The openings
-            in a, c, e and s are kept wide to help them stay open when they shrink.
+            in a, c, e and s are kept wide, to help keep them from closing up when the letters shrink.
           </p>
         </div>
       </section>
@@ -187,14 +187,14 @@
         <div>
           <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
           <p>
-            Some people turn on bold text for their whole phone because it's easier to read. In most fonts that makes the words wider, and
+            Some people turn on bold text for their whole phone because they find it easier to read. In most fonts that makes the words wider, and
             buttons and menus pay for it.
           </p>
           <p>Every letter in Pisar keeps its width in bold and in italic. Change the style and nothing around it moves.</p>
         </div>
         <div class="sheet">
           <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
-          <p class="cap">Four styles, one width.</p>
+          <p class="cap">Four styles, one width. Each stripe is one unit.</p>
         </div>
       </section>
 
@@ -203,8 +203,8 @@
       <section>
         <h2>Still being typed</h2>
         <p>
-          The letters are still moving. The capitals you see here have a touch of Old English, and calmer ones are on the drawing board, because
-          a detail should stay only if it helps you tell one letter from another.
+          The letters are still moving. The capitals you see here have a touch of Old English, and even that
+          has to earn its place. The rule is simple: a detail stays only if it helps you tell one letter from another.
         </p>
         <p>
           Pisar is meant to stay readable for people with low vision. That's the aim, not a result. No readers have tested it yet, so it makes
