@@ -277,24 +277,24 @@ p { text-wrap: pretty; }
 .palette-punk .pill:nth-child(2) { background: #1F5F8B; }
 .palette-punk .pill:nth-child(3) { background: #A32A5F; }
 
-/* Scrutable's charts: ink on white cards, the same day and night, and tags outlined in three of its line patterns. */
+/* Scrutable's dark theme: violet on night blue, the same day and night, and tags outlined in three of its line colors. */
 .palette-chart {
-  --card-bg:          #FFFFFF;
-  --card-surface:     #ECEEF4;
-  --card-border:      #14161F;
-  --card-pill:        #FFFFFF;
-  --card-accent:      #4B3FA6;
-  --card-text:        #3B3F4E;
-  --card-text-strong: #14161F;
+  --card-bg:          radial-gradient(120% 90% at 100% 0, #3D3385 0, transparent 72%), #161826;
+  --card-surface:     #232532;
+  --card-border:      #9184D9;
+  --card-pill:        #232532;
+  --card-accent:      #B3A8F0;
+  --card-text:        #D6D8E4;
+  --card-text-strong: #FFFFFF;
   --card-border-style: solid;
-  --card-status-bg:   #14161F;
-  --card-status-text: #FFFFFF;
-  --card-status-dot:  #A99EEA;
-  --ink-mix: #000;
+  --card-status-bg:   #9184D9;
+  --card-status-text: #14161F;
+  --card-status-dot:  #14161F;
+  --ink-mix: #fff;
 }
-.palette-chart .pill { color: #14161F; border: 2px solid #4B3FA6; border-radius: 6px; }
-.palette-chart .pill:nth-child(2) { border: 2px dashed #AE7710; }
-.palette-chart .pill:nth-child(3) { border: 2px dotted #4D7B9F; }
+.palette-chart .pill { color: #FFFFFF; border: 2px solid #9184D9; border-radius: 6px; }
+.palette-chart .pill:nth-child(2) { border-color: #C1861D; }
+.palette-chart .pill:nth-child(3) { border-color: #5F93BD; }
 
 .palette-slate {
   --card-bg:          #EBEEF3;
