@@ -7,10 +7,10 @@
   "kindling": {
     "version": "v1.0.4",
     "released": "June 2026",
-    "last-commit": "2026-12-27"
+    "last-commit": "2026-12-30"
   },
   "wopr": {
-    "last-commit": "2026-12-27"
+    "last-commit": "2026-12-30"
   },
   "tyche": {
     "last-commit": "2026-12-27"
@@ -28,6 +28,9 @@
     "last-commit": "2026-12-29"
   },
   "thallo": {
-    "last-commit": "2026-12-29"
+    "last-commit": "2026-12-30"
+  },
+  "pisar": {
+    "last-commit": "2026-12-30"
   }
 }

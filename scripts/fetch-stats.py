@@ -38,6 +38,7 @@ PROJECTS: dict[str, dict[str, str]] = {
     "wopr": {"repo": "rhoekstr/wopr"},
     "tyche": {"repo": "rhoekstr/tyche"},
     "thallo": {"repo": "rhoekstr/thallo"},
+    "pisar": {"repo": "rhoekstr/pisar"},
     "embeddings": {"repo": "rhoekstr/embedding-playground"},
     "morass": {"appstore": "6782670807"},
 }

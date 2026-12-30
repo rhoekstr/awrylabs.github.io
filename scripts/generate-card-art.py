@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor,lumi}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor,lumi,pisar}.svg.
 It also draws the contour lines behind the Morass page, morass/contours.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
@@ -445,5 +445,31 @@ def lumi():
     a.save("lumi", "#0f1b38", place + snow, still=place + still)
 
 
+def pisar():
+    """A typewriter spells the font's name in its own letters, read from the Pisar project, whose folder beside this one is awry-gothic."""
+    letters = OUT.parent.parent.parent / "awry-gothic" / "svg" / "regular"
+    if not letters.exists():
+        return print(f"  pisar.svg skipped: no {letters}")
+    a, k, x, word, bars, still = Art(9), .0275, -1275, "", "", ""
+    carriage = []
+    for n, (name, wide, rest) in enumerate((("P-cap", 600, -52), ("i", 300, 38), ("s", 600, -24), ("a", 600, 52), ("r", 450, 12))):
+        t = .9 + n * .62  # when this letter hits the paper
+        d = re.findall(r' d="([^"]+)"', (letters / f"{name}.svg").read_text())
+        ink = f'<path transform="translate({x * k:.2f} 0) scale({k})" d="{"".join(d)}"/>'
+        word += f'<g {a.move((0, "opacity:0"), (t, "opacity:0"), (t + .02, "opacity:1"), (8.2, "opacity:1"), (8.5, "opacity:0"), (9, "opacity:0"), ease="linear")}>{ink}</g>'
+        middle = -(x + wide / 2) * k  # the paper moves so each letter lands in the same place
+        carriage += [(t - .2, f"transform:translateX({middle:.1f}px)"), (t + .16, f"transform:translateX({middle:.1f}px)")]
+        x += wide
+        down = f"transform:rotate({rest}deg)"
+        hit = a.move((0, down), (t - .13, down), (t, "transform:rotate(0deg) scaleY(2.1)"), (t + .05, "transform:rotate(0deg) scaleY(2.1)"), (t + .2, down), (9, down), ease="linear")
+        bars += f'<path d="M0 -12V-27" transform="rotate({rest})" {hit}/>'
+    first = carriage[0][1]
+    slide = a.move((0, first), *carriage, (4.3, "transform:translateX(0)"), (8.4, "transform:translateX(0)"), (8.9, first), (9, first))
+    fan = "".join(f'<path d="M0 -12V-27" transform="rotate({r})"/>' for r in (-66, -38, -10, 25, 66))
+    body = f'<g {slide}><path d="M8 7H88V56H8Z" fill="#fff"/><g transform="translate(48 18)" fill="#17120f">{word}</g><rect x="1" y="50" width="94" height="11" rx="3" fill="#0b0908"/><path d="M4 53H92" stroke="#5d5450" stroke-width="1.6"/></g>'
+    body += f'<path d="M12 98A36 34 0 0 1 84 98Z" fill="#17120f"/><g transform="translate(48 98)" stroke="#e4dfdc" stroke-width="2.8" stroke-linecap="round">{fan}{bars}</g>'
+    a.save("pisar", "#7d0a1b", body)
+
+
 if __name__ == "__main__":
-    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor(); lumi()
+    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor(); lumi(); pisar()

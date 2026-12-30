@@ -13,12 +13,20 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=24">
+  <link rel="stylesheet" href="assets/awry.css?v=25">
   <style>
     .card__row .pills { flex-direction: column; align-items: flex-start; }  /* what it is, what it runs on, what sets it apart */
     .pill--on { display: inline-flex; align-items: center; gap: 0.4em; box-sizing: border-box; min-height: 2em; }
     .pill--on svg { flex: none; width: 1.2em; height: 1.2em; }
     .pill--on svg + svg { margin-left: 0.25em; }
+    .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .filter button { min-height: 2.5rem; padding: 0.4rem 1rem; border: 1px solid var(--page-border); border-radius: 999px; background: none; color: var(--page-text); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .filter button:hover { border-color: var(--page-text); }
+    .filter button[aria-pressed="true"] { background: var(--page-text); border-color: var(--page-text); color: var(--page-bg); }
+    .filter span { font-size: 0.85rem; color: var(--page-text-mute); margin-left: 0.3rem; }
+    .card[hidden] { display: none; }
+    .filtered .latest { grid-column: 1 / -1; }
+    @media (scripting: none) { .filter { display: none; } }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="awryLabs: independent software, a little off on purpose">
@@ -77,7 +85,8 @@
           { "@type": "ListItem", "position": 8, "name": "Thallo", "url": "https://awrylabs.com/thallo.html" },
           { "@type": "ListItem", "position": 9, "name": "WOPR", "url": "https://awrylabs.com/wopr.html" },
           { "@type": "ListItem", "position": 10, "name": "Tyche", "url": "https://awrylabs.com/tyche.html" },
-          { "@type": "ListItem", "position": 11, "name": "Embedding Playground", "url": "https://awrylabs.com/embeddings.html" }
+          { "@type": "ListItem", "position": 11, "name": "Embedding Playground", "url": "https://awrylabs.com/embeddings.html" },
+          { "@type": "ListItem", "position": 12, "name": "Pisar", "url": "https://awrylabs.com/pisar.html" }
         ]
       }
     ]
@@ -117,12 +126,22 @@
     </section>
 
     <h2 class="section-label">Works</h2>
+    <div class="filter" role="group" aria-label="Show only">
+      <button type="button" data-show="" aria-pressed="true">All</button>
+      <button type="button" data-show="library" aria-pressed="false">Libraries</button>
+      <button type="button" data-show="game" aria-pressed="false">Games</button>
+      <button type="button" data-show="web" aria-pressed="false">Web apps</button>
+      <button type="button" data-show="learn" aria-pressed="false">Educational</button>
+      <button type="button" data-show="ios" aria-pressed="false">iOS</button>
+      <span role="status"></span>
+    </div>
 
     <!-- Every card fills the same spots. Badge: status, and version if it has one. Tags: what it is, what it runs on,
-         one thing that sets it apart. Footer: where to get it, and what it costs. -->
+         one thing that sets it apart. Footer: where to get it, and what it costs.
+         data-kind: the filter buttons that keep it. A card can have several. -->
     <div class="grid" style="--cols: 3;">
 
-      <a class="card card--large card--link palette-morass" href="/morass/">
+      <a class="card card--large card--link palette-morass" data-kind="game ios" href="/morass/">
         <div class="status status--corner">Published · <span data-stat="morass-version">v1.1</span></div>
         <h2 class="card__title">Morass</h2>
         <p class="card__desc">
@@ -141,7 +160,7 @@
         <footer class="card__footer">App Store · Free</footer>
       </a>
 
-      <a class="card card--large card--link" href="gravel.html" data-theme="published">
+      <a class="card card--large card--link" data-kind="library" href="gravel.html" data-theme="published">
         <div class="status status--corner">Published · <span data-stat="gravel-version">v5.1.0</span></div>
         <h2 class="card__title">Gravel</h2>
         <p class="card__desc">
@@ -161,7 +180,7 @@
         <footer class="card__footer">PyPI · Free and open source</footer>
       </a>
 
-      <a class="card card--large card--link palette-ember" href="kindling.html">
+      <a class="card card--large card--link palette-ember" data-kind="library" href="kindling.html">
         <div class="status status--corner">Published · <span data-stat="kindling-version">v1.0.4</span></div>
         <h2 class="card__title">Kindling</h2>
         <p class="card__desc">
@@ -181,7 +200,7 @@
         <footer class="card__footer">PyPI · Free and open source</footer>
       </a>
 
-      <a class="card card--large card--link palette-teal" href="tekmor.html">
+      <a class="card card--large card--link palette-teal" data-kind="library" href="tekmor.html">
         <div class="status status--corner">On GitHub · v1.0.0</div>
         <h2 class="card__title">Tekmor</h2>
         <p class="card__desc">
@@ -201,7 +220,7 @@
         <footer class="card__footer">GitHub · Free and open source</footer>
       </a>
 
-      <a class="card card--large card--link palette-punk" href="timbrel.html">
+      <a class="card card--large card--link palette-punk" data-kind="library web" href="timbrel.html">
         <div class="status status--corner">Early</div>
         <h2 class="card__title">Timbrel</h2>
         <p class="card__desc">
@@ -220,7 +239,7 @@
         <footer class="card__footer">timbrel.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-violet" href="asteria.html">
+      <a class="card card--large card--link palette-violet" data-kind="web learn" href="asteria.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">Asteria</h2>
         <p class="card__desc">
@@ -238,7 +257,7 @@
         <footer class="card__footer">asteria.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-snow" href="lumi.html">
+      <a class="card card--large card--link palette-snow" data-kind="game web learn" href="lumi.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">Lumi</h2>
         <p class="card__desc">
@@ -257,7 +276,7 @@
         <footer class="card__footer">lumi.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-slate" href="thallo.html">
+      <a class="card card--large card--link palette-slate" data-kind="web" href="thallo.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">Thallo</h2>
         <p class="card__desc">
@@ -276,7 +295,7 @@
         <footer class="card__footer">thallo.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-phosphor" href="wopr.html">
+      <a class="card card--large card--link palette-phosphor" data-kind="game web" href="wopr.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">WOPR</h2>
         <p class="card__desc">
@@ -296,7 +315,7 @@
         <footer class="card__footer">wopr.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-neon" href="tyche.html">
+      <a class="card card--large card--link palette-neon" data-kind="web" href="tyche.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">Tyche</h2>
         <p class="card__desc">
@@ -317,7 +336,7 @@
         <footer class="card__footer">tyche.awrylabs.com · Free</footer>
       </a>
 
-      <a class="card card--large card--link palette-scholar" href="embeddings.html">
+      <a class="card card--large card--link palette-scholar" data-kind="web learn" href="embeddings.html">
         <div class="status status--corner">Live</div>
         <h2 class="card__title">Embedding Playground</h2>
         <p class="card__desc">
@@ -336,6 +355,25 @@
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/embeddings-still.svg"><img class="card__art" src="/assets/cards/embeddings.svg" alt="" width="84" height="84" style="view-transition-name: art-embeddings" loading="lazy"></picture>
         </div>
         <footer class="card__footer">embeddings.awrylabs.com · Free</footer>
+      </a>
+
+      <a class="card card--large card--link palette-typewriter" data-kind="web learn" href="pisar.html">
+        <div class="status status--corner">Draft · v0.2</div>
+        <h2 class="card__title">Pisar</h2>
+        <p class="card__desc">
+          A typeface for apps and websites, with a touch of Old English in the
+          capitals and bold that takes no extra room. Type on it, then put it
+          beside your own fonts on a red typewriter.
+        </p>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">Typeface</span>
+            <span class="pill pill--on"><svg aria-hidden="true"><use href="#on-web"/></svg>Any browser</span>
+            <span class="pill">Compare fonts</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/pisar-still.svg"><img class="card__art" src="/assets/cards/pisar.svg" alt="" width="84" height="84" style="view-transition-name: art-pisar" loading="lazy"></picture>
+        </div>
+        <footer class="card__footer">pisar.awrylabs.com · Free</footer>
       </a>
 
       <section class="latest">
@@ -364,5 +402,20 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script>
+    // Filter buttons. Without this script the buttons are hidden and every card shows.
+    (() => {
+      const bar = document.querySelector(".filter"), cards = [...document.querySelectorAll("[data-kind]")];
+      bar.addEventListener("click", e => {
+        const button = e.target.closest("button");
+        if (!button) return;
+        const kind = button.dataset.show;
+        for (const b of bar.querySelectorAll("button")) b.setAttribute("aria-pressed", b === button);
+        for (const c of cards) c.hidden = kind !== "" && !c.dataset.kind.split(" ").includes(kind);
+        cards[0].parentElement.classList.toggle("filtered", kind !== "");
+        bar.querySelector("span").textContent = kind ? `${cards.filter(c => !c.hidden).length} of ${cards.length}` : "";
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -46,6 +46,7 @@ PAGES: list[dict] = [
     {"file": "wopr.html", "project": "wopr"},
     {"file": "tyche.html", "project": "tyche"},
     {"file": "thallo.html", "project": "thallo"},
+    {"file": "pisar.html", "project": "pisar"},
     {"file": "embeddings.html", "project": "embeddings"},
     {"file": "morass/index.html", "project": "morass", "cascade": True},
 ]

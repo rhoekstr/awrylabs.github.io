@@ -241,6 +241,23 @@ p { text-wrap: pretty; }
   --ink-mix: #fff;
 }
 
+/* Pisar's typewriter: red enamel with black keys, the same day and night. */
+.palette-typewriter {
+  --card-bg:          linear-gradient(170deg, #C4162F, #A80F25);
+  --card-surface:     #8E0C1E;
+  --card-border:      #17120F;
+  --card-pill:        #17120F;
+  --card-accent:      #17120F;
+  --card-text:        #FFF4F2;
+  --card-text-strong: #FFFFFF;
+  --card-border-style: solid;
+  --card-status-bg:   #FFFFFF;
+  --card-status-text: #17120F;
+  --card-status-dot:  #B5122A;
+  --ink-mix: #fff;
+}
+.palette-typewriter .pill { color: #fff; }
+
 /* Timbrel's punk mixing desk: yellow enamel and black label tape, the same day and night. */
 .palette-punk {
   --card-bg:          #F2B92F;

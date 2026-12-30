@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pisar: a typeface with Old English capitals · awryLabs</title>
+  <meta name="description" content="Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground." />
+  <meta name="author" content="Robert Hoekstra">
+  <link rel="canonical" href="https://awrylabs.com/pisar.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#b5122a">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="stylesheet" href="assets/awry.css?v=25">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pisar: a typeface with Old English capitals · awryLabs">
+  <meta property="og:description" content="Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground.">
+  <meta property="og:url" content="https://awrylabs.com/pisar.html">
+  <meta property="og:image" content="https://awrylabs.com/assets/og/pisar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A red typewriter with a sheet of paper in it, typed in Pisar.">
+  <meta property="og:site_name" content="awryLabs">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Pisar",
+        "url": "https://awrylabs.com/pisar.html",
+        "genre": "Typeface",
+        "creativeWorkStatus": "Draft",
+        "version": "0.2",
+        "sameAs": ["https://pisar.awrylabs.com/", "https://github.com/rhoekstr/pisar"],
+        "license": "https://openfontlicense.org/",
+        "isAccessibleForFree": true,
+        "description": "Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground.",
+        "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://awrylabs.com/#organization",
+          "name": "awryLabs",
+          "url": "https://awrylabs.com/",
+          "logo": "https://awrylabs.com/assets/logo.png"
+        },
+        "image": "https://awrylabs.com/assets/og/pisar.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "awryLabs", "item": "https://awrylabs.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Pisar", "item": "https://awrylabs.com/pisar.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    /* A red typewriter and white paper, like the playground. The samples are the real font, not pictures. */
+    @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-Italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+    @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+    :root { color-scheme: light; --page-bg: #b5122a; --page-text: #fff; --page-text-mute: #ffe3e6; --page-border: #ffffff59; --page-rule: #ffffff40; --ink-mix: #fff; --ink: #17120f; --red: #b5122a; --deep: #7d0a1b; --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace; }
+    .ps { display: flex; flex-direction: column; gap: 4rem; font-family: "Pisar", sans-serif; font-synthesis: none; }
+    .ps p { font-size: 1.15rem; line-height: 1.6; max-width: 34em; } .ps p + p { margin-top: 0.9rem; }
+    .ps h1 { font: 400 clamp(4.6rem, 19vw, 10rem)/0.95 "Pisar", sans-serif; margin: 0 0 0.12em -0.03em; }
+    .ps h2 { font: 700 clamp(1.6rem, 4.4vw, 2.2rem)/1.15 var(--typed); margin: 0 0 0.8rem; }
+    .ps-go { display: inline-block; box-sizing: border-box; max-width: 100%; margin-top: 1.6rem; padding: 0.95rem 1.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 1.1rem; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 3px #e4dfdc, 0 7px 0 3px var(--deep); transition: transform 0.1s, box-shadow 0.1s; }
+    .ps-go:hover { transform: translateY(2px); box-shadow: 0 0 0 3px #e4dfdc, 0 5px 0 3px var(--deep); } .ps-go:active { transform: translateY(5px); box-shadow: 0 0 0 3px #e4dfdc, 0 2px 0 3px var(--deep); }
+    .ps .small { font-size: 1rem; color: var(--page-text-mute); margin-top: 1.5rem; }
+
+    /* the machine */
+    .ps-machine { margin-top: 3rem; }
+    .ps-machine textarea { display: block; box-sizing: border-box; width: calc(100% - clamp(28px, 10vw, 120px)); height: 5.6em; margin: 0 auto; padding: 0.7em 0.8em 0.4em; border: 0; border-radius: 3px 3px 0 0; background: #fff; color: var(--ink); font: 400 clamp(1.5rem, 5vw, 2.5rem)/1.3 "Pisar", sans-serif; resize: none; }
+    .ps-machine textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: -8px; }
+    .ps-roller { position: relative; height: 40px; margin: 0 12px; border-radius: 8px; background: linear-gradient(#4a4340, #17120f 45%, #0b0908); }
+    .ps-roller::before, .ps-roller::after { content: ""; position: absolute; top: -7px; bottom: -7px; width: 20px; border-radius: 6px; background: repeating-linear-gradient(#2c2624 0 4px, #0b0908 4px 7px); }
+    .ps-roller::before { left: -10px; } .ps-roller::after { right: -10px; }
+    .ps-basket { display: block; width: min(100%, 560px); margin: 0 auto; }
+    #ps-arm { opacity: 0; } #ps-arm.hit { opacity: 1; }
+    .ps-keys { display: grid; gap: clamp(9px, 1.8vw, 16px); justify-content: center; margin-top: 1.6rem; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    .ps-keys div { display: flex; justify-content: center; gap: clamp(5px, 1.5vw, 15px); }
+    .ps-keys b { display: grid; place-items: center; flex: none; width: clamp(24px, 7.4vw, 50px); height: clamp(24px, 7.4vw, 50px); border-radius: 50%; background: radial-gradient(circle at 38% 30%, #4b4441, var(--ink) 62%); color: #fff; font-weight: 400; font-size: clamp(0.95rem, 3.4vw, 1.6rem); line-height: 1; cursor: pointer; box-shadow: 0 0 0 clamp(1.5px, 0.4vw, 3px) #e4dfdc, 0 clamp(3px, 0.8vw, 6px) 0 clamp(1.5px, 0.4vw, 3px) var(--deep); }
+    .ps-keys b.wide { width: clamp(150px, 42vw, 330px); border-radius: 999px; } .ps-keys b.mid { width: clamp(38px, 10vw, 84px); border-radius: 999px; font-size: clamp(0.75rem, 2.2vw, 1.05rem); }
+    .ps-keys b.down, .ps-keys b[data-on] { background: #fff; color: var(--ink); transform: translateY(3px); box-shadow: 0 0 0 clamp(1.5px, 0.4vw, 3px) #e4dfdc, 0 1px 0 clamp(1.5px, 0.4vw, 3px) var(--deep); }
+    @media (scripting: none) { .ps-keys b { cursor: default; } }
+
+    /* sheets of paper */
+    .ps-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.6rem, 5vw, 3.5rem); align-items: center; }
+    .sheet { margin: 0; padding: clamp(1.1rem, 3vw, 1.8rem); border-radius: 3px; background: #fff; color: var(--ink); overflow: hidden; }
+    .sheet p { max-width: none; } .sheet .cap { margin: 1rem 0 0; font-size: 0.98rem; line-height: 1.45; color: #5b4f4a; }
+    .ps .grid-type { --u: 0.15em; width: max-content; padding-right: 1px; font-size: min(10.4vw, 3.3rem); line-height: 1.32; white-space: nowrap; background: repeating-linear-gradient(90deg, #b5122a59 0 1px, transparent 1px var(--u)); }
+    .grid-type span { display: block; } .ps .grid-type.sums { display: flex; gap: 0.6em; margin-top: 0.35em; } .sums span { width: 0.9em; box-shadow: -1px 0 var(--red), 1px 0 var(--red); }
+    .bi { font-weight: 700; } .it { font-style: italic; }
+    .ps .caps { font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.12; } .caps i { font-style: normal; color: var(--red); }
+    .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
+    @media (max-width: 760px) { .ps { gap: 3.2rem; } .ps-two { grid-template-columns: minmax(0, 1fr); } .ps-two > .sheet { order: 1; } .ps-machine { margin-top: 2.4rem; } }
+    @media print { .ps-machine { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav">
+    <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
+    <span class="nav-sep">/</span>
+    <span class="nav-current">Pisar</span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+  </nav>
+
+  <main id="main" class="main">
+    <div class="ps">
+
+      <section class="ps-top">
+        <h1>Pisar</h1>
+        <p>
+          Pisar is an original typeface for apps and websites. It has the plain, sturdy build of Franklin Gothic, with a touch of
+          Old English in the capitals. The name is a Slavic word for scribe. Say it PEE-sar.
+        </p>
+        <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Open the font playground</a>
+        <p class="small">It's a draft, and the letters will still change. <a href="#specs">Tech specs</a></p>
+        <div class="ps-machine">
+          <textarea id="ps-text" aria-label="Type here to try Pisar" maxlength="300" spellcheck="false" autocomplete="off" autocapitalize="sentences">Dear Reader, go on and type something.</textarea>
+          <div class="ps-roller"></div>
+          <svg class="ps-basket" viewBox="0 0 560 150" aria-hidden="true"><path d="M0 12H560V24H0Z" fill="#17120f"/><path d="M0 24H560V34H0Z" fill="#ff5a6c"/><path d="M50 150A230 142 0 0 1 510 150Z" fill="#17120f"/><g stroke="#e4dfdc" stroke-width="6" stroke-linecap="round"><path d="M153 132L79 123"/><path d="M161 114L93 98"/><path d="M175 98L114 75"/><path d="M193 85L143 55"/><path d="M215 74L178 39"/><path d="M240 66L217 28"/><path d="M266 62L259 23"/><path d="M294 62L301 23"/><path d="M320 66L343 28"/><path d="M345 74L382 39"/><path d="M367 85L417 55"/><path d="M385 98L446 75"/><path d="M399 114L467 98"/><path d="M407 132L481 123"/></g><g id="ps-arm"><path d="M280 146V20" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="258" y="0" width="44" height="42" rx="5" fill="#fff"/><text x="280" y="32" text-anchor="middle" font-size="32" fill="#17120f"></text></g></svg>
+          <div class="ps-keys" id="ps-keys" aria-hidden="true">
+            <div><b>Q</b><b>W</b><b>E</b><b>R</b><b>T</b><b>Y</b><b>U</b><b>I</b><b>O</b><b>P</b></div>
+            <div><b>A</b><b>S</b><b>D</b><b>F</b><b>G</b><b>H</b><b>J</b><b>K</b><b>L</b></div>
+            <div><b class="mid" data-key="Shift">Shift</b><b>Z</b><b>X</b><b>C</b><b>V</b><b>B</b><b>N</b><b>M</b><b class="mid" data-key="Backspace">Back</b></div>
+            <div><b class="wide" data-key=" "></b></div>
+          </div>
+          <p class="small">What you type here isn't saved or sent anywhere.</p>
+        </div>
+      </section>
+
+      <section class="ps-two">
+        <div>
+          <h2>Bold takes no extra room</h2>
+          <p>
+            Every character is a whole number of units wide, and it keeps that width in bold and in italic. Make a button bold and nothing
+            around it moves.
+          </p>
+          <p>The units add up, too. Three l's take exactly as much room as one m. So does an n with an i, or an f with a t.</p>
+        </div>
+        <div class="sheet">
+          <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
+          <p class="grid-type sums"><span>lll</span><span>ni</span><span>ft</span><span>m</span></p>
+          <p class="cap">Each stripe is one unit. Four styles end in the same place, and so do four ways to fill six units.</p>
+        </div>
+      </section>
+
+      <section class="ps-two">
+        <div class="sheet">
+          <p class="caps"><i>Q</i>uiet <i>M</i>ode<br>Export <i>PDF</i></p>
+          <p class="cap">Old English on top, plain below.</p>
+        </div>
+        <div>
+          <h2>Two sets of capitals</h2>
+          <p>
+            A capital that starts a word gets the Old English shape, with a pen's slant and a pointed curve. Put two or more side by side and they
+            switch to plain ones by themselves, because a PDF shouldn't look like a royal decree.
+          </p>
+        </div>
+      </section>
+
+      <section class="ps-two">
+        <div>
+          <h2>The missing 1</h2>
+          <p>
+            Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password field is less forgiving, so
+            the letters that usually get mixed up are drawn to look different here.
+          </p>
+          <p>It hasn't been tested with readers who have low vision, so this isn't a claim that it helps them.</p>
+        </div>
+        <div class="sheet"><ul class="ps-pairs"><li>I l 1</li><li>O 0</li><li>B 8</li><li>S 5</li><li>Z 2</li><li>rn m</li></ul></div>
+      </section>
+
+      <section>
+        <h2>Put it beside your own fonts</h2>
+        <p>
+          The playground is a bigger typewriter. Load up to four sheets of paper, each with its own font, then type once and compare. Blur them. See
+          which letters run together, and what a computer thinks it's reading. There are 15 short lessons about type, too.
+        </p>
+        <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Compare some fonts</a>
+      </section>
+
+      <section class="specs" id="specs">
+        <h2 class="specs__title">Tech specs</h2>
+        <p class="specs__what">Typeface for interfaces</p>
+        <dl>
+          <div><dt>Status</dt><dd>Draft 0.2</dd></div>
+          <div><dt>Styles</dt><dd>Regular, bold, italic, bold italic</dd></div>
+          <div><dt>Characters</dt><dd>Basic Latin and common symbols, no accented letters yet</dd></div>
+          <div><dt>Widths</dt><dd>2 to 6 units, the same in every style</dd></div>
+          <div><dt>Drawn in</dt><dd>Python code</dd></div>
+          <div><dt>Playground</dt><dd>Runs in your browser</dd></div>
+          <div><dt>License</dt><dd>SIL Open Font License 1.1</dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-29</span></dd></div>
+        </dl>
+        <p class="specs__links">
+          <a href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Playground</a>
+          <a href="https://github.com/rhoekstr/pisar" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/rhoekstr/pisar/blob/main/docs/PRD.md" target="_blank" rel="noopener">Design notes</a>
+        </p>
+      </section>
+
+      <section>
+        <p>
+          Pisar isn't ready to build on yet. It has no accented letters, and shapes will move before it's done. For now it's here to look at and type with.
+        </p>
+        <p>The playground keeps your settings in your own browser and sends nothing. <a href="/pisar/privacy/">Read the privacy page</a>.</p>
+      </section>
+
+    </div>
+    <nav class="more" aria-label="Other projects">
+      <h2 class="section-label">More from awryLabs</h2>
+      <div class="more__list">
+        <a href="/morass/"><img src="/assets/cards/morass-still.svg" alt="" width="56" height="56" loading="lazy">Morass</a>
+        <a href="/gravel.html"><img src="/assets/cards/gravel-still.svg" alt="" width="56" height="56" loading="lazy">Gravel</a>
+        <a href="/kindling.html"><img src="/assets/cards/kindling-still.svg" alt="" width="56" height="56" loading="lazy">Kindling</a>
+        <a href="/tekmor.html"><img src="/assets/cards/tekmor-still.svg" alt="" width="56" height="56" loading="lazy">Tekmor</a>
+        <a href="/timbrel.html"><img src="/assets/cards/timbrel-still.svg" alt="" width="56" height="56" loading="lazy">Timbrel</a>
+        <a href="/asteria.html"><img src="/assets/cards/asteria-still.svg" alt="" width="56" height="56" loading="lazy">Asteria</a>
+        <a href="/lumi.html"><img src="/assets/cards/lumi-still.svg" alt="" width="56" height="56" loading="lazy">Lumi</a>
+        <a href="/thallo.html"><img src="/assets/cards/thallo-still.svg" alt="" width="56" height="56" loading="lazy">Thallo</a>
+        <a href="/wopr.html"><img src="/assets/cards/wopr-still.svg" alt="" width="56" height="56" loading="lazy">WOPR</a>
+        <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
+        <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
+      </div>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/">awryLabs</a>
+    <a href="/stories/">Stories</a>
+    <a href="/about.html">About</a>
+    <a href="/me/">Robert Hoekstra</a>
+    <a href="/pisar/privacy/">Pisar privacy</a>
+    <a href="/stories/feed.xml">Feed</a>
+    <span>© 2026 awryLabs</span>
+  </footer>
+
+  <script>
+    // The keys type onto the paper. A real keyboard works too, and lights up the same keys.
+    (() => {
+      const paper = document.getElementById("ps-text"), keys = document.getElementById("ps-keys"), arm = document.getElementById("ps-arm"), slug = arm.querySelector("text");
+      const shift = keys.querySelector("[data-key=Shift]"), name = k => k.dataset.key ?? k.textContent;
+      let rest;
+      const strike = (key, letter) => {
+        key?.classList.add("down");
+        slug.textContent = letter;
+        arm.classList.toggle("hit", letter.trim() !== "" && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+        clearTimeout(rest);
+        rest = setTimeout(() => { arm.classList.remove("hit"); keys.querySelectorAll(".down").forEach(k => k.classList.remove("down")); }, 110);
+      };
+      keys.addEventListener("pointerdown", e => {
+        const key = e.target.closest("b");
+        if (!key) return;
+        e.preventDefault();
+        const k = name(key), end = paper.value.length;
+        if (k === "Shift") return shift.toggleAttribute("data-on");
+        const letter = k === "Backspace" ? "" : shift.hasAttribute("data-on") ? k : k.toLowerCase();
+        if (letter && end >= paper.maxLength) return;
+        paper.setRangeText(letter, letter ? end : Math.max(0, end - 1), end, "end");
+        paper.scrollTop = paper.scrollHeight;
+        shift.removeAttribute("data-on");
+        strike(key, letter);
+      });
+      paper.addEventListener("input", e => { const letter = e.data?.slice(-1) ?? ""; strike([...keys.querySelectorAll("b")].find(k => name(k) === letter.toUpperCase()), letter); });
+    })();
+  </script>
+</body>
+</html>
