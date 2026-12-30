@@ -39,7 +39,7 @@ async def shoot(browser, name, when, clicks, wide_one=False):
     for what in clicks:
         await page.click(what)
     await page.wait_for_timeout(2500)
-    await page.evaluate("for(const e of document.querySelectorAll('#time,#place,.zoom'))e.style.visibility='hidden'")
+    await page.evaluate("for(const e of document.querySelectorAll('#time,#place,.zoom,.split,.split *'))e.style.visibility='hidden'")
     box = await page.locator("#c").bounding_box()
     shot = await page.screenshot(clip={"x": box["x"], "y": box["y"], "width": box["width"], "height": box["height"] - 40})
     picture = Image.open(io.BytesIO(shot)).convert("RGB")
