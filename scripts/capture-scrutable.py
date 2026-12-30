@@ -17,10 +17,21 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from PIL import Image
+from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "scrutable"
+
+
+def keep(picture, name):
+    """Save a picture, unless the one we have looks the same. Every run moves a few edges by a fraction of a pixel."""
+    file = OUT / f"{name}.webp"
+    if file.exists() and (old := Image.open(file).convert("RGB")).size == picture.size:
+        change = ImageChops.difference(old.reduce(4), picture.reduce(4)).convert("L").getextrema()[1]
+        if change < 12:  # noise reached 9 when this was written; a changed digit is nearly always more
+            return print(f"  {name}.webp looks the same ({change})")
+    picture.save(file, quality=88, method=6)
+    print(f"  {name}.webp", picture.size)
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -49,8 +60,7 @@ def cards(browser, site, mode):
             picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
             if picture.width > 1600:
                 picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
-            picture.save(OUT / f"{name}{end}-{mode}.webp", quality=88, method=6)
-            print(f"  {name}{end}-{mode}.webp", picture.size)
+            keep(picture, f"{name}{end}-{mode}")
         page.set_viewport_size({"width": 1180, "height": 900})
         page.emulate_media(reduced_motion="reduce")
     page.close()
@@ -88,16 +98,14 @@ def take(browser, site, mode):
     everything, last = page.locator("#charts").bounding_box(), chart("Jobs funded and filled").bounding_box()  # the top three rows are enough
     clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
     picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-    picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS).save(OUT / f"together-{mode}.webp", quality=88, method=6)
-    print(f"  together-{mode}.webp", picture.size)
+    keep(picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS), f"together-{mode}")
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     top, end = chart("Jobs filled now").bounding_box(), chart("Employees over time").bounding_box()
     y = page.evaluate("scrollY")
     clip = {"x": top["x"] - 12, "y": top["y"] + y - 12, "width": top["width"] + 24, "height": end["y"] + end["height"] - top["y"] + 24}
     phone = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-    phone.save(OUT / f"together-phone-{mode}.webp", quality=86, method=6)
-    print(f"  together-phone-{mode}.webp", phone.size)
+    keep(phone, f"together-phone-{mode}")
     page.emulate_media(reduced_motion="reduce")
     page.set_viewport_size({"width": 1180, "height": 900})
     page.get_by_text("Library visits", exact=True).click()
