@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://awrylabs.com/assets/og/scrutable.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The name Scrutable above five lines, each with its own color and its own pattern of dashes.">
+  <meta property="og:image:alt" content="The name Scrutable above a stack of lines, each with its own color and its own pattern inside.">
   <meta property="og:site_name" content="awryLabs">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -56,7 +56,7 @@
   }
   </script>
   <style>
-    /* Scrutable's own colors, and its lines, which differ in dashes as well as color. Each section starts with one of them. */
+    /* Scrutable's own colors, and its lines, which differ in the pattern inside as well as in color. Each section starts with one of them. */
     :root { color-scheme: light dark; --page-bg: #eceef4; --page-text: #14161f; --page-text-mute: #535970; --page-border: #757b8e; --page-rule: #d2d6e1; --panel: #fff; --ink-mix: #000; }
     @media (prefers-color-scheme: dark) { :root { --page-bg: #161826; --page-text: #e9e9ed; --page-text-mute: #b2b6ca; --page-border: #787c8f; --page-rule: #3f424d; --panel: #232532; --ink-mix: #fff; } }
     .sc { display: flex; flex-direction: column; gap: 4rem; }
@@ -69,15 +69,16 @@
     .sc .go { display: inline-block; background: light-dark(#4b3fa6, #9184d9); color: light-dark(#fff, #14161f); font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin: 1.6rem 0 1.1rem; } .sc .go:hover { text-decoration: underline; }
     .sc .small { font-size: 1rem; color: var(--page-text-mute); }
     .lines { display: grid; gap: 7px; margin-top: 1.4rem; }
-    .lines i, .line::before { content: ""; display: block; height: 5px; background: var(--dash); forced-color-adjust: none; }
+    .lines i, .line::before { content: ""; display: block; height: 8px; background: var(--in, none) center / 100% 3px no-repeat, var(--c); forced-color-adjust: none; }
     .line::before { width: 9rem; max-width: 100%; margin-bottom: 1.3rem; }
-    .l1 { --dash: light-dark(#4b3fa6, #9184d9); }
-    .l2 { --dash: repeating-linear-gradient(90deg, light-dark(#ae7710, #c1861d) 0 21px, transparent 0 30px); }
-    .l3 { --dash: repeating-linear-gradient(90deg, light-dark(#4d7b9f, #5483a7) 0 6px, transparent 0 15px); }
-    .l4 { --dash: repeating-linear-gradient(90deg, light-dark(#5e9125, #6ea339) 0 33px, transparent 0 42px, light-dark(#5e9125, #6ea339) 0 48px, transparent 0 57px); }
-    .l5 { --dash: repeating-linear-gradient(90deg, light-dark(#c05a4f, #c55f53) 0 15px, transparent 0 30px); }
-    .l7 { --dash: repeating-linear-gradient(90deg, light-dark(#a1477f, #b9609a) 0 42px, transparent 0 51px); }
-    .l6 { --dash: repeating-linear-gradient(90deg, light-dark(#757b8e, #787c8f) 0 3px, transparent 0 15px); }
+    .l1 { --c: light-dark(#4b3fa6, #9184d9); }
+    .l2 { --c: light-dark(#ae7710, #c1861d); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 14px, transparent 0 22px); }
+    .l3 { --c: light-dark(#4d7b9f, #5483a7); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 4px, transparent 0 10px); }
+    .l8 { --c: light-dark(#2a7d72, #3f9588); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 9px, transparent 0 13px); }
+    .l7 { --c: light-dark(#a1477f, #b9609a); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 30px, transparent 0 38px); }
+    .l4 { --c: light-dark(#5e9125, #6ea339); --in: repeating-linear-gradient(90deg, var(--page-bg), var(--page-bg)); }
+    .l5 { --c: light-dark(#c05a4f, #c55f53); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 20px, transparent 0 25px, var(--page-bg) 0 29px, transparent 0 34px); }
+    .l6 { --c: light-dark(#757b8e, #787c8f); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 4px, transparent 0 20px); }
     .sc figure { margin: 1.6rem 0 0; }
     .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 12px; }
     .sc figcaption { font-size: 1rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; max-width: 36em; }
@@ -111,7 +112,7 @@
       <header class="sc-top">
         <p class="badge">Early Draft</p>
         <h1>Scrutable</h1>
-        <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
+        <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
         <p>Scrutable is a JavaScript library for accessible charts that filter each other. Every chart works from the keyboard and comes with a real data table.</p>
         <a class="go" href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
@@ -139,12 +140,12 @@
         <p>A missing number is never shown as zero. If a branch library has no count for a month, its line breaks there, and a note under the chart says that numbers are missing.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="370" height="588">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="370" height="588">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="370" height="594">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="370" height="594">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gap-dark.svg">
-            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The dotted line for Lakeview stops partway through 2025, then starts again. A note below says that some of the numbers are missing." width="556" height="413" loading="lazy">
+            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The line for Lakeview, blue with dots inside, stops partway through 2025, then starts again. A note below says that some numbers are missing." width="556" height="398" loading="lazy">
           </picture>
-          <figcaption>In this made-up city, nobody counted visits at Lakeview while it was being repaired, so its dotted line has a gap in 2025.</figcaption>
+          <figcaption>In this made-up city, nobody counted visits at Lakeview while it was being repaired, so its line, with the dots inside, has a gap in 2025.</figcaption>
         </figure>
       </section>
 
@@ -153,63 +154,77 @@
         <p>One trail repair can be about safety and drainage at the same time. The overlap donut counts it once, and gives each combination its own piece.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="370" height="505">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="370" height="505">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="370" height="498">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="370" height="498">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-dark.svg">
-            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="556" height="483" loading="lazy">
+            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="556" height="476" loading="lazy">
           </picture>
           <figcaption>The gray pieces have two reasons. The 12 in the middle have all three.</figcaption>
         </figure>
       </section>
 
+      <section class="line l8">
+        <h2>Follow where things go</h2>
+        <p>A Sankey chart, or flow diagram, follows a total from one column to the next. This one goes from where people worked before, to the department that hired them, to the hours they work. Choose a name, and bolder bands show its share the whole way.</p>
+        <figure class="chart">
+          <picture>
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/flow-phone-dark.svg" width="370" height="1209">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/flow-phone-light.svg" width="370" height="1209">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/flow-dark.svg">
+            <img src="assets/scrutable/flow-light.svg" alt="A Sankey chart with The military chosen, 17,115 of the city's people. Bolder bands run from it to each department, the widest to Fire, and on to full-time, part-time and seasonal work." width="556" height="770" loading="lazy">
+          </picture>
+          <figcaption>Someone chose The military. More than half of those 17,115 people went to Fire.</figcaption>
+        </figure>
+      </section>
+
       <section class="line l7">
         <h2>See the whole crowd</h2>
-        <p>An average can hide a lot. A distribution shows how something is spread out, such as how long people have worked for the city. A density field compares two things at once. It shades where most of the crowd is, and draws only those farthest from it as dots.</p>
+        <p>An average can hide a lot. A distribution shows how something is spread out, such as how long people have worked for the city, with a box plot over it if you like. A density field compares two things at once. It shades where most of the crowd is, and draws only those farthest from it as dots.</p>
         <figure class="duo">
           <div>
             <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/spread-phone-dark.svg" width="370" height="445">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/spread-phone-light.svg" width="370" height="445">
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/spread-phone-dark.svg" width="370" height="513">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/spread-phone-light.svg" width="370" height="513">
               <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/spread-dark.svg">
-              <img src="assets/scrutable/spread-light.svg" alt="A curve of how long people have worked for a city, from a few years to more than 30. It's highest around 10 to 15 years, and a line marks the middle at 13.2." width="556" height="399" loading="lazy">
+              <img src="assets/scrutable/spread-light.svg" alt="A curve of how long people have worked for a city, highest at around 10 to 16 years. A box plot above it marks the middle at 13.1. A small separate bar at the right stands for 299 people who have been there longer, up to 33.9 years." width="556" height="444" loading="lazy">
             </picture>
             <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/field-phone-dark.svg" width="370" height="638">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/field-phone-light.svg" width="370" height="638">
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/field-phone-dark.svg" width="370" height="628">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/field-phone-light.svg" width="370" height="628">
               <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/field-dark.svg">
-              <img src="assets/scrutable/field-light.svg" alt="A chart of average pay against years worked, one team at a time. Shaded areas show where most teams in Fire, Health and all the other departments are, with a line through the middle of each. Dots mark the teams farthest from the rest." width="556" height="463" loading="lazy">
+              <img src="assets/scrutable/field-light.svg" alt="A chart of average pay against years worked, one team at a time. Shaded areas show where most teams in Fire, Health and all the other departments are, with a line through the middle of each. Dots mark the teams farthest from the rest." width="556" height="476" loading="lazy">
             </picture>
           </div>
-          <figcaption>Half the people have been there less than 13.2 years. In the density field, each dot is a team that isn't like the rest.</figcaption>
+          <figcaption>Half the people have been there less than 13.1 years. The 299 who've been there longest get a bar of their own at the end, so they don't squash everyone else. In the density field, each dot is a team that isn't like the rest.</figcaption>
         </figure>
       </section>
 
       <section class="line l4">
         <h2>See if it's going to plan</h2>
-        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can also compare with the same dates a year earlier, as the city's charts above do.</p>
-        <p>If your data has projections, it can draw those too, and how sure they are. It doesn't make any of its own.</p>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too.</p>
+        <p>If your data has projections, it can draw those, and how sure they are. It doesn't make any of its own.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/plan-phone-dark.svg" width="370" height="534">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/plan-phone-light.svg" width="370" height="534">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/plan-phone-dark.svg" width="370" height="539">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/plan-phone-light.svg" width="370" height="539">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/plan-dark.svg">
-            <img src="assets/scrutable/plan-light.svg" alt="A line chart of bus riders over three years, against a dashed line for the plan. Where riders are above the plan the space between is solid, and where they are below it is striped. Riders end at 235,508, and the plan at 254,808." width="556" height="372" loading="lazy">
+            <img src="assets/scrutable/plan-light.svg" alt="A line chart of bus riders over three years, against a line for the plan. Where riders are above the plan the space between is solid, and where they are below it is striped. Riders end at 235,508, and the plan at 254,808." width="556" height="377" loading="lazy">
           </picture>
           <figcaption>Stripes mean fewer riders than planned, so nobody has to tell two colors apart.</figcaption>
         </figure>
         <figure class="duo">
           <div>
             <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-phone-dark.svg" width="370" height="364">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/gauge-phone-light.svg" width="370" height="364">
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-phone-dark.svg" width="370" height="377">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/gauge-phone-light.svg" width="370" height="377">
               <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-dark.svg">
-              <img src="assets/scrutable/gauge-light.svg" alt="A gauge shaped like half a ring, filled to 92.0%. A mark shows the minimum of 90.0%, and a small triangle shows 89.6%, the year before." width="556" height="343" loading="lazy">
+              <img src="assets/scrutable/gauge-light.svg" alt="A gauge shaped like half a ring, filled to 92.0%. A mark shows the minimum of 90.0%, and a small triangle shows 89.6%, the year before." width="556" height="356" loading="lazy">
             </picture>
             <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/level-phone-dark.svg" width="370" height="325">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/level-phone-light.svg" width="370" height="325">
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/level-phone-dark.svg" width="370" height="338">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/level-phone-light.svg" width="370" height="338">
               <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/level-dark.svg">
-              <img src="assets/scrutable/level-light.svg" alt="A builder's level for all riders, 8,514,042. The bubble sits left of the two center lines. Beside the number is −158,500, the distance from a plan of 8,672,542." width="556" height="279" loading="lazy">
+              <img src="assets/scrutable/level-light.svg" alt="A builder's level for all riders, 8,514,042. The bubble sits left of the two center lines. Beside the number is −158,500, the distance from a plan of 8,672,542." width="556" height="292" loading="lazy">
             </picture>
           </div>
           <figcaption>For just one number, there's a gauge, or a builder's level. Its bubble sits in the middle when you're right on plan.</figcaption>
@@ -223,7 +238,7 @@
         <div class="report">
           <h3>For a person to test (4)</h3>
           <ul role="list">
-            <li>More than color. “Courses people took”. “Pay and years worked, team by team”. Shapes there have different colors. Check that each one also has a label or another difference.</li>
+            <li>More than color. “Courses people took”. “Where people came from, and the hours…”. “Pay and years worked, team by team”. Shapes there have different colors. Check that each one also has a label or another difference.</li>
             <li>Screen reader use. Someone who uses a screen reader every day should try it.</li>
             <li>Summaries make sense. Read each summary without looking at the chart.</li>
             <li>The rest of the page. This covers only the charts, and not the page around them. Zoom the whole page to 200% and 400%, and check that nothing is cut off.</li>
@@ -246,7 +261,7 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
           <div><dt>Status</dt><dd>Early draft, not released</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, distributions, and density fields</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, and density fields</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
