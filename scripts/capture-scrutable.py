@@ -7,6 +7,7 @@ Needs playwright and Pillow, and Scrutable built first (`npm run build` in its f
     python3 scripts/capture-scrutable.py ../Scrutable/dist/playground
 
 Its folder can be ahead of the live playground. If it is, download the live files into a folder and use that.
+Add "light" or "dark" to take only those. The two can run at the same time.
 """
 import io
 import re
@@ -25,6 +26,34 @@ OUT = Path(__file__).parent.parent / "assets" / "scrutable"
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def play(browser, site, mode):
+    """Two charts stopped on a date partway through."""
+    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
+    page.goto(site)
+    chart = lambda title: page.get_by_role("region", name=title, exact=True)
+    page.set_default_timeout(5000)
+    chart("Employees over time").get_by_role("button", name="Go through the dates").click()  # with less movement, each press is one date
+    for _ in range(100):
+        if "Jun 2024" in chart("Jobs filled now").inner_text():
+            break
+        chart("Employees over time").get_by_role("button", name="Next date").click()
+        page.wait_for_timeout(60)
+    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
+    page.evaluate("document.activeElement.blur()")
+    page.mouse.move(0, 0)
+    for width, end in ((1180, ""), (400, "-phone")):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.wait_for_timeout(1000)
+        a, b, y = chart("Jobs filled now").bounding_box(), chart("Employees over time").bounding_box(), page.evaluate("scrollY")
+        clip = {"x": a["x"] - 12, "y": a["y"] + y - 12, "width": b["x"] + b["width"] - a["x"] + 24, "height": b["y"] + b["height"] - a["y"] + 24}
+        picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
+        if picture.width > 1600:
+            picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
+        picture.save(OUT / f"play{end}-{mode}.webp", quality=88, method=6)
+        print(f"  play{end}-{mode}.webp", picture.size)
+    page.close()
 
 
 def take(browser, site, mode):
@@ -54,6 +83,8 @@ def take(browser, site, mode):
     page.wait_for_timeout(800)
     page.mouse.move(0, 0)
     page.evaluate("document.activeElement.blur()")
+    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
+    page.wait_for_timeout(800)
     everything, last = page.locator("#charts").bounding_box(), chart("Jobs funded and filled").bounding_box()  # the top three rows are enough
     clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
     picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
@@ -67,6 +98,7 @@ def take(browser, site, mode):
     phone = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
     phone.save(OUT / f"together-phone-{mode}.webp", quality=86, method=6)
     print(f"  together-phone-{mode}.webp", phone.size)
+    page.emulate_media(reduced_motion="reduce")
     page.set_viewport_size({"width": 1180, "height": 900})
     page.get_by_text("Library visits", exact=True).click()
     chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap, and choosing it makes the line thicker
@@ -103,7 +135,8 @@ def main():
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for mode in ("light", "dark"):
+        for mode in sys.argv[2:] or ("light", "dark"):
+            play(browser, f"http://127.0.0.1:{server.server_port}/", mode)
             take(browser, f"http://127.0.0.1:{server.server_port}/", mode)
         browser.close()
 
