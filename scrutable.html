@@ -32,7 +32,7 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "1.1.0",
+        "version": "1.2.0",
         "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -79,6 +79,7 @@
     .l4 { --c: light-dark(#5e9125, #6ea339); --in: repeating-linear-gradient(90deg, var(--page-bg), var(--page-bg)); }
     .l5 { --c: light-dark(#c05a4f, #c55f53); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 20px, transparent 0 25px, var(--page-bg) 0 29px, transparent 0 34px); }
     .l9 { --c: light-dark(#77741c, #a3a03c); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 18px, transparent 0 22px, var(--page-bg) 0 26px, transparent 0 30px); }
+    .l10 { --c: light-dark(#80583c, #b5876a); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 6px, transparent 0 9px, var(--page-bg) 0 24px, transparent 0 27px); }
     .l6 { --c: light-dark(#757b8e, #787c8f); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 4px, transparent 0 20px); }
     .sc figure { margin: 1.6rem 0 0; }
     .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 12px; }
@@ -111,7 +112,7 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v1.1.0</span></p>
+        <p class="badge"><span data-stat="version">v1.2.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -215,9 +216,23 @@
         </figure>
       </section>
 
+      <section class="line l10">
+        <h2>Fit a lot in a little</h2>
+        <p>A table can hold small charts, also called sparklines: a row for each name, with a trend, a bar or a gauge beside each number. Small multiples draw the same small chart once for each name. Choose any of them, and it opens at full size.</p>
+        <figure class="together">
+          <picture>
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/small-phone-dark.webp" width="732" height="1348">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/small-phone-light.webp" width="732" height="1348">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/small-dark.webp">
+            <img src="assets/scrutable/small-light.webp" alt="A table with a row for each city department. Fire, for example, has a small line for its 25,159 employees, a bar for its pay against its budget, a gauge at 94.2% of jobs filled, a curve of years worked, and average pay of $49,418." width="1600" height="1064" loading="lazy">
+          </picture>
+          <figcaption>Each department's employees, pay, jobs filled and years worked, side by side with their numbers.</figcaption>
+        </figure>
+      </section>
+
       <section class="line l4">
         <h2>See if it's going to plan</h2>
-        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too.</p>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too. For just one number, there's a gauge, or a builder's level, whose bubble sits in the middle when you're right on plan. Both are in the dashboard above.</p>
         <p>If your data has projections, it can draw those, and how sure they are. It doesn't make any of its own.</p>
         <figure class="chart">
           <picture>
@@ -228,23 +243,6 @@
           </picture>
           <figcaption>Stripes mean fewer riders than planned, so nobody has to tell two colors apart.</figcaption>
         </figure>
-        <figure class="duo">
-          <div>
-            <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-phone-dark.svg" width="370" height="414">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/gauge-phone-light.svg" width="370" height="414">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-dark.svg">
-              <img src="assets/scrutable/gauge-light.svg" alt="A gauge shaped like half a ring, filled to 92.0%. A mark shows the minimum of 90.0%, and a small triangle shows 89.6%, the year before." width="556" height="368" loading="lazy">
-            </picture>
-            <picture>
-              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/level-phone-dark.svg" width="370" height="350">
-              <source media="(max-width: 900px)" srcset="assets/scrutable/level-phone-light.svg" width="370" height="350">
-              <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/level-dark.svg">
-              <img src="assets/scrutable/level-light.svg" alt="A builder's level for all riders, 8,514,042. The bubble sits left of the two center lines. Beside the number is −158,500, the distance from a plan of 8,672,542." width="556" height="304" loading="lazy">
-            </picture>
-          </div>
-          <figcaption>For just one number, there's a gauge, or a builder's level. Its bubble sits in the middle when you're right on plan.</figcaption>
-        </figure>
       </section>
 
       <section class="line l5">
@@ -254,7 +252,7 @@
         <div class="report">
           <h3>For a person to test (4)</h3>
           <ul role="list">
-            <li>More than color. “Courses people took”. “Where people came from, and the hours they work”. “Pay and years worked, team by team”. Shapes there have different colors. Check that each one also has a label or another difference.</li>
+            <li>More than color. “Courses people took”. “Where people came from, and the hours they work”. “Pay and years worked, team by team”. “Every department at a glance”. Shapes there have different colors. Check that each one also has a label or another difference.</li>
             <li>Screen reader use. Someone who uses a screen reader every day should try it.</li>
             <li>Summaries make sense. Read each summary without looking at the chart.</li>
             <li>The rest of the page. This covers only the charts, and not the page around them. Zoom the whole page to 200% and 400%, and check that nothing is cut off.</li>
@@ -276,9 +274,9 @@
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v1.1.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.2.0</span></dd></div>
           <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, and density fields</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, tables of small charts, and small multiples</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
