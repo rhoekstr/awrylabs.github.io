@@ -25,10 +25,11 @@ SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station
     "ride": ("2026-12-26T20:54:20-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
     "places": ("2026-12-26T18:40:00-05:00", []),
+    "stand": ("2026-12-27T20:30:00-05:00", []),
     "stars": ("2026-12-26T18:40:00-05:00", ["[data-view=stars]"]),
     "galaxies": ("2026-12-26T18:40:00-05:00", ["[data-view=galaxies]"]),
 }
-HASH = {"places": "#solar//spot:Jezero%20Crater"}  # these open on a card of their own
+HASH = {"places": "#solar//spot:Jezero%20Crater", "stand": "#stand/Io"}  # these open on a card of their own
 NEAR = {"station": 25544, "hubble": 20580, "tiangong": 48274, "goes": 60133}  # satellites drawn as themselves on their cards
 FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
