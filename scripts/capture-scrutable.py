@@ -61,6 +61,12 @@ def take(browser, site, mode):
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     save("Visits each month", "gap-phone")
+    page.get_by_text("Trail repairs").first.click()
+    chart("Why repairs are open").wait_for()
+    save("Why repairs are open", "overlap-phone")
+    page.set_viewport_size({"width": 1180, "height": 900})
+    page.wait_for_timeout(800)
+    save("Why repairs are open", "overlap")
     page.close()
 
 
