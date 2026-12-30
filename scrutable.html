@@ -32,7 +32,7 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "1.0.0",
+        "version": "1.1.0",
         "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -78,6 +78,7 @@
     .l7 { --c: light-dark(#a1477f, #b9609a); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 30px, transparent 0 38px); }
     .l4 { --c: light-dark(#5e9125, #6ea339); --in: repeating-linear-gradient(90deg, var(--page-bg), var(--page-bg)); }
     .l5 { --c: light-dark(#c05a4f, #c55f53); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 20px, transparent 0 25px, var(--page-bg) 0 29px, transparent 0 34px); }
+    .l9 { --c: light-dark(#77741c, #a3a03c); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 18px, transparent 0 22px, var(--page-bg) 0 26px, transparent 0 30px); }
     .l6 { --c: light-dark(#757b8e, #787c8f); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 4px, transparent 0 20px); }
     .sc figure { margin: 1.6rem 0 0; }
     .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 12px; }
@@ -110,7 +111,7 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v1.0.0</span></p>
+        <p class="badge"><span data-stat="version">v1.1.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -125,12 +126,27 @@
         <p>For the exact numbers, point at a chart, tap it, or use the arrow keys. A button on each chart makes it as large as the window.</p>
         <figure class="together">
           <picture>
-            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1782">
-            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="784" height="1782">
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1866">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="784" height="1866">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/together-dark.webp">
-            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health in the chart that names it. The others count only Health, such as a gauge that shows 94.3% of its jobs filled, and a line chart with one scale for employees and another for pay." width="1600" height="1591">
+            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health in the chart that names it. The others count only Health, such as a gauge that shows 94.3% of its jobs filled, and a line chart with one scale for employees and another for pay." width="1600" height="1704">
           </picture>
           <figcaption>Someone chose Health. It's marked where its name appears, and the other charts now count only Health.</figcaption>
+        </figure>
+      </section>
+
+      <section class="line l9">
+        <h2>Press play</h2>
+        <p>Charts over time have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. Pause it wherever something looks interesting.</p>
+        <p>If your device is set to reduce motion, nothing plays by itself. Each press goes forward one date.</p>
+        <figure class="together">
+          <picture>
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/play-phone-dark.webp" width="784" height="1866">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/play-phone-light.webp" width="784" height="1866">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/play-dark.webp">
+            <img src="assets/scrutable/play-light.webp" alt="Two charts stopped at June 2024. A bar stands at that date on a line chart of employees over time, and the numbers beside it are for that month. The gauge shows 85.4% of jobs filled, short of its minimum of 90%." width="1600" height="558" loading="lazy">
+          </picture>
+          <figcaption>Stopped at June 2024. The gauge shows how many jobs were filled that month.</figcaption>
         </figure>
       </section>
 
@@ -143,7 +159,7 @@
             <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="370" height="606">
             <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="370" height="606">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gap-dark.svg">
-            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The line for Lakeview, blue with dots inside, stops partway through 2025, then starts again. A note below says that some numbers are missing." width="556" height="410" loading="lazy">
+            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The line for Lakeview, blue with dots inside, stops partway through 2025, then starts again. A note below says that some numbers are missing." width="556" height="425" loading="lazy">
           </picture>
           <figcaption>In this made-up city, nobody counted visits at Lakeview while it was being repaired, so its line, with the dots inside, has a gap in 2025.</figcaption>
         </figure>
@@ -154,10 +170,10 @@
         <p>One trail repair can be about safety and drainage at the same time. The overlap donut counts it once, and gives each combination its own piece.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="370" height="534">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="370" height="534">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="370" height="541">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="370" height="541">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-dark.svg">
-            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="556" height="488" loading="lazy">
+            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="556" height="495" loading="lazy">
           </picture>
           <figcaption>The gray pieces have two reasons. The 12 in the middle have all three.</figcaption>
         </figure>
@@ -260,7 +276,7 @@
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v1.0.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.1.0</span></dd></div>
           <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
           <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, and density fields</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
@@ -269,7 +285,7 @@
           <div><dt>Written in</dt><dd>TypeScript</dd></div>
           <div><dt>Checks</dt><dd>Part of WCAG 2.2 AA</dd></div>
           <div><dt>Colors</dt><dd>Seven palettes, or your own</dd></div>
-          <div><dt>Movement</dt><dd>Less than a second, and you can turn it off</dd></div>
+          <div><dt>Movement</dt><dd>Less than a second, unless you press play. You can turn it off.</dd></div>
           <div><dt>Saves as</dt><dd>PNG, SVG, GIF or CSV</dd></div>
         </dl>
         <p class="specs__links">
