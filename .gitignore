@@ -7,6 +7,12 @@
 .idea/
 .claude/
 
+# Notes for our own coding agents, kept on this computer
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+AGENT-DOCS.md
+
 # Accidental duplicates (Finder sometimes creates "<name> 2")
 *\ 2
 *\ 2.*

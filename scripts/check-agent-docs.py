@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check whether an AI agent, or a person in a hurry, could find our libraries and start using them. Reads GitHub and PyPI only, changes nothing.
-What the checks are based on is in AGENT-DOCS.md. Run it after a library's release and once a month:
+Run it after a library's release and once a month:
 
     python3 scripts/check-agent-docs.py            # all of them, about a minute
     python3 scripts/check-agent-docs.py gravel
 
-It needs the GitHub command line tool, signed in. It can't tell whether the documentation works: that takes the agent test in AGENT-DOCS.md.
+It needs the GitHub command line tool, signed in. It can't tell whether the documentation works: that takes giving an agent a real job.
 """
 import json
 import re
