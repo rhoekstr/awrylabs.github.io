@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://awrylabs.com/scrutable.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eceef4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161826" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=26">
+  <link rel="stylesheet" href="assets/awry.css?v=27">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Scrutable: accessible JavaScript chart library · awryLabs">
   <meta property="og:description" content="An early draft of a JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.">
@@ -55,9 +55,9 @@
   }
   </script>
   <style>
-    /* Scrutable's own charts: plain ink on white or near-black, and its five lines, which differ in dashes as well as color. Each section starts with one of them. */
-    :root { color-scheme: light dark; --page-bg: #fff; --page-text: #1a1a1a; --page-text-mute: #595959; --page-border: #8c8c8c; --page-rule: #d9d9d9; --ink-mix: #000; }
-    @media (prefers-color-scheme: dark) { :root { --page-bg: #1a1a1a; --page-text: #f2f2f2; --page-text-mute: #b8b8b8; --page-border: #7d7d7d; --page-rule: #404040; --ink-mix: #fff; } }
+    /* Scrutable's own colors, and its lines, which differ in dashes as well as color. Each section starts with one of them. */
+    :root { color-scheme: light dark; --page-bg: #eceef4; --page-text: #14161f; --page-text-mute: #535970; --page-border: #757b8e; --page-rule: #d2d6e1; --panel: #fff; --ink-mix: #000; }
+    @media (prefers-color-scheme: dark) { :root { --page-bg: #161826; --page-text: #e9e9ed; --page-text-mute: #b2b6ca; --page-border: #787c8f; --page-rule: #3f424d; --panel: #232532; --ink-mix: #fff; } }
     .sc { display: flex; flex-direction: column; gap: 4rem; }
     .sc p { font-size: 1.1rem; line-height: 1.6; max-width: 36em; } .sc p + p { margin-top: 0.9rem; }
     .sc h1 { font-size: clamp(min(3.1rem, 17vw), 13.5vw, 7rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin: 1rem 0 0; }
@@ -69,22 +69,24 @@
     .lines { display: grid; gap: 7px; margin-top: 1.4rem; }
     .lines i, .line::before { content: ""; display: block; height: 5px; background: var(--dash); forced-color-adjust: none; }
     .line::before { width: 9rem; max-width: 100%; margin-bottom: 1.3rem; }
-    .l1 { --dash: #2f6fb7; }
-    .l2 { --dash: repeating-linear-gradient(90deg, #c2571a 0 21px, transparent 0 30px); }
-    .l3 { --dash: repeating-linear-gradient(90deg, #0f8a68 0 6px, transparent 0 15px); }
-    .l4 { --dash: repeating-linear-gradient(90deg, #8a4fbf 0 33px, transparent 0 42px, #8a4fbf 0 48px, transparent 0 57px); }
-    .l5 { --dash: repeating-linear-gradient(90deg, #a87900 0 15px, transparent 0 30px); }
+    .l1 { --dash: light-dark(#4b3fa6, #9184d9); }
+    .l2 { --dash: repeating-linear-gradient(90deg, light-dark(#ae7710, #c1861d) 0 21px, transparent 0 30px); }
+    .l3 { --dash: repeating-linear-gradient(90deg, light-dark(#4d7b9f, #5483a7) 0 6px, transparent 0 15px); }
+    .l4 { --dash: repeating-linear-gradient(90deg, light-dark(#5e9125, #6ea339) 0 33px, transparent 0 42px, light-dark(#5e9125, #6ea339) 0 48px, transparent 0 57px); }
+    .l5 { --dash: repeating-linear-gradient(90deg, light-dark(#c05a4f, #c55f53) 0 15px, transparent 0 30px); }
+    .l6 { --dash: repeating-linear-gradient(90deg, light-dark(#757b8e, #787c8f) 0 3px, transparent 0 15px); }
     .sc figure { margin: 1.6rem 0 0; }
-    .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 8px; }
+    .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 12px; }
     .sc figcaption { font-size: 1rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; max-width: 36em; }
     .sc .chart img { max-width: 640px; }
     @media (max-width: 820px) { .sc .together img { max-width: 420px; } }
     @media (max-width: 600px) { .sc .chart img { max-width: 420px; } }
-    .report { border: 1px solid var(--page-border); border-radius: 8px; padding: 1.2rem clamp(1rem, 3.5vw, 1.6rem) 1.4rem; margin-top: 1.6rem; max-width: 640px; }
+    .sc .specs { background: var(--panel); border-color: var(--page-rule); }
+    .report { background: var(--panel); border: 1px solid var(--page-rule); border-radius: 12px; padding: 1.2rem clamp(1rem, 3.5vw, 1.6rem) 1.4rem; margin-top: 1.6rem; max-width: 640px; }
     .report h3 { font-size: 1.1rem; margin: 1.3rem 0 0.5rem; } .report h3:first-child { margin-top: 0; }
     .report ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; line-height: 1.5; }
-    /* The two yellows sit on white, the background they were checked against. */
-    .swatch { display: flex; max-width: 15.4rem; gap: 0.8rem; margin: 0 0 0.6rem; padding: 0.7rem 0.8rem; background: #fff; border: 1px solid var(--page-rule); border-radius: 6px; }
+    /* The two yellows sit on the light background they were checked against. */
+    .swatch { display: flex; max-width: 15.4rem; gap: 0.8rem; margin: 0 0 0.6rem; padding: 0.7rem 0.8rem; background: #eceef4; border: 1px solid var(--page-rule); border-radius: 6px; }
     .swatch b { flex: 1; height: 20px; border-radius: 0 3px 3px 0; forced-color-adjust: none; }
   </style>
 </head>
@@ -104,7 +106,7 @@
       <header class="sc-top">
         <p class="badge">Early Draft</p>
         <h1>Scrutable</h1>
-        <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i></div>
+        <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
         <p>Scrutable is a JavaScript library for accessible charts that filter each other. Every chart works from the keyboard and comes with a real data table.</p>
         <p class="small">It isn't out yet. The pictures here are its real charts, drawn from made-up data. <a href="#specs">Tech specs</a></p>
@@ -115,10 +117,10 @@
         <p>Click a name in one chart, or reach it with Tab and press Enter. Charts that show that name mark it, and the other charts count only what you chose.</p>
         <figure class="together">
           <picture>
-            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="716" height="1932">
-            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="716" height="1932">
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1958">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/together-phone-light.webp" width="784" height="1958">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/together-dark.webp">
-            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health, and the two numbers read 13,345 employees and 52,446 dollars average pay." width="1600" height="1204">
+            <img src="assets/scrutable/together-light.webp" alt="A dashboard about who works for a city, with the Health department chosen. A check mark sits beside Health, and the two numbers read 13,345 employees and 52,446 dollars average pay." width="1600" height="1189">
           </picture>
           <figcaption>Someone chose Health. It's marked, and both numbers now count only Health.</figcaption>
         </figure>
@@ -126,14 +128,14 @@
 
       <section class="line l2">
         <h2>Ask where a number came from</h2>
-        <p>Every chart has an Info button. It says where the numbers come from, how they were made, which dates and filters are in use, and whether anything is missing.</p>
+        <p>Every chart has an Info button, the small i. It says where the numbers come from, how they were made, which dates and filters are in use, and whether anything is missing.</p>
         <p>A missing number is never shown as zero. If a branch library has no count for a month, its line breaks there, and the sentence under the chart says that numbers are missing.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="367" height="672">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="367" height="672">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="370" height="673">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="370" height="673">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gap-dark.svg">
-            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The line for Lakeview is thicker than the rest. It stops partway through 2025, then starts again. The sentence below says that some of the numbers are missing." width="574" height="419" loading="lazy">
+            <img src="assets/scrutable/gap-light.svg" alt="A line chart of visits to library branches over four years. The line for Lakeview is thicker than the rest. It stops partway through 2025, then starts again. The sentence below says that some of the numbers are missing." width="556" height="440" loading="lazy">
           </picture>
           <figcaption>In this made-up city, nobody counted visits at Lakeview while it was being repaired, so its line has a gap.</figcaption>
         </figure>
@@ -141,19 +143,34 @@
 
       <section class="line l3">
         <h2>See what overlaps</h2>
-        <p>One trail repair can be about safety and drainage at the same time. The overlap donut counts it once, and gives each combination its own piece. You can choose any piece, like everything else.</p>
+        <p>One trail repair can be about safety and drainage at the same time. The overlap donut counts it once, and gives each combination its own piece.</p>
         <figure class="chart">
           <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="367" height="738">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="367" height="738">
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="370" height="739">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="370" height="739">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-dark.svg">
-            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="574" height="451" loading="lazy">
+            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="556" height="451" loading="lazy">
           </picture>
           <figcaption>The gray pieces have two reasons. The 12 in the middle have all three.</figcaption>
         </figure>
       </section>
 
       <section class="line l4">
+        <h2>See if it's going to plan</h2>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. The sentence underneath says so in words.</p>
+        <p>If your data has projections, it can draw those too, and how sure they are. It doesn't make any of its own.</p>
+        <figure class="chart">
+          <picture>
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/plan-phone-dark.svg" width="370" height="605">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/plan-phone-light.svg" width="370" height="605">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/plan-dark.svg">
+            <img src="assets/scrutable/plan-light.svg" alt="A line chart of bus riders over three years, against a dashed line for the plan. Where riders are above the plan the space between is solid, and where they are below it is striped. The sentence below says riders ended 19,300 below plan, and were above it on 14 of 36 dates." width="556" height="419" loading="lazy">
+          </picture>
+          <figcaption>Stripes mean fewer riders than planned, so nobody has to tell two colors apart.</figcaption>
+        </figure>
+      </section>
+
+      <section class="line l5">
         <h2>It checks itself, and says what it can't know</h2>
         <p>“Check 508” is in every chart's menu. It's named for Section 508, the US law that requires federal agencies' technology to be accessible to people with disabilities. It measures what the browser really drew against part of WCAG 2.2 AA, the international guidelines for accessible websites. If a color is too pale or a button is too small, Scrutable fixes it and says what it changed.</p>
         <p>Some things only a person can judge, so it lists those too. This is part of a real report, after someone picked a yellow that was too pale:</p>
@@ -166,12 +183,12 @@
             <li>The rest of the page. This covers only the charts, and not the page around them.</li>
           </ul>
           <h3>Fixed (1)</h3>
-          <div class="swatch" aria-hidden="true"><b style="background: #ffe680"></b><b style="background: #ab9224"></b></div>
-          <ul role="list"><li>Accent color. #ffe680 became #ab9224, to reach a contrast of 3 to 1 against the background.</li></ul>
+          <div class="swatch" aria-hidden="true"><b style="background: #ffe680"></b><b style="background: #9d8509"></b></div>
+          <ul role="list"><li>Accent color. #ffe680 became #9d8509, to reach a contrast of 3 to 1 against the background.</li></ul>
         </div>
       </section>
 
-      <section class="line l5">
+      <section class="line l6">
         <h2>What “early draft” means</h2>
         <p>Scrutable is being built toward Section 508, but passing its own check doesn't prove that a page meets the law.</p>
         <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome. Things will change before it's released.</p>
@@ -182,7 +199,7 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
           <div><dt>Status</dt><dd>Early draft, not released</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, bars, single numbers, and overlap donuts for two or three groups</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, bars, single numbers, and overlap donuts for two or three groups. Lines and bars can show a target or a plan</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
