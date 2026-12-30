@@ -27,6 +27,7 @@
     .card[hidden] { display: none; }
     .filtered .latest { grid-column: 1 / -1; }
     @media (scripting: none) { .filter { display: none; } }
+    @media (forced-colors: active) { .filter button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; } }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="awryLabs: independent software, a little off on purpose">
@@ -362,9 +363,9 @@
         <div class="status status--corner">Draft · v0.2</div>
         <h2 class="card__title">Pisar</h2>
         <p class="card__desc">
-          A typeface for apps and websites, with a touch of Old English in the
-          capitals and bold that takes no extra room. Type on it, then put it
-          beside your own fonts on a typewriter.
+          A font for apps and websites, with a touch of Old English in the
+          capitals and bold that takes no extra room. Try it on a typewriter,
+          beside your own fonts.
         </p>
         <div class="card__row">
           <div class="pills">
@@ -404,7 +405,7 @@
   </footer>
 
   <script>
-    // Filter buttons. Without this script the buttons are hidden and every card shows.
+    // Filter buttons. Where scripting is off, the styles above hide the buttons and every card shows.
     (() => {
       const bar = document.querySelector(".filter"), cards = [...document.querySelectorAll("[data-kind]")];
       bar.addEventListener("click", e => {

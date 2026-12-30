@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pisar: a typeface with Old English capitals · awryLabs</title>
-  <meta name="description" content="Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground." />
+  <title>Pisar: a font with Old English capitals · awryLabs</title>
+  <meta name="description" content="Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/pisar.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#f3ede0">
   <meta name="robots" content="max-image-preview:large">
+  <link rel="preload" href="assets/pisar/Pisar-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/awry.css?v=25">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pisar: a typeface with Old English capitals · awryLabs">
-  <meta property="og:description" content="Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground.">
+  <meta property="og:title" content="Pisar: a font with Old English capitals · awryLabs">
+  <meta property="og:description" content="Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here.">
   <meta property="og:url" content="https://awrylabs.com/pisar.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/pisar.jpg">
   <meta property="og:image:width" content="1200">
@@ -33,10 +34,11 @@
         "genre": "Typeface",
         "creativeWorkStatus": "Draft",
         "version": "0.2",
-        "sameAs": ["https://pisar.awrylabs.com/", "https://github.com/rhoekstr/pisar"],
+        "sameAs": ["https://github.com/rhoekstr/pisar"],
+        "subjectOf": { "@type": "WebApplication", "name": "Pisar font playground", "url": "https://pisar.awrylabs.com/", "applicationCategory": "DesignApplication" },
         "license": "https://openfontlicense.org/",
         "isAccessibleForFree": true,
-        "description": "Pisar is an original typeface for apps and websites, with Old English capitals and bold that takes no extra room. Type on it, or compare it in the playground.",
+        "description": "Pisar is an original font for apps and websites, with Old English capitals and bold that takes no extra room. It's a draft, and you can type with it here.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -75,10 +77,10 @@
     .ps h2:not(.specs__title) { font: 700 clamp(1.6rem, 4.4vw, 2.2rem)/1.2 var(--typed); margin: 0 0 0.8rem; text-shadow: 0.8px 0.4px #26211d66; }
     .oops { position: relative; font-style: normal; } .oops::before { content: attr(data-word) / ""; font-weight: 400; } .oops::after { content: attr(data-x) / ""; position: absolute; left: -0.04em; top: -0.03em; }
     .bleed { background: linear-gradient(var(--page-text) 66%, var(--ribbon) 74%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none !important; }
-    .rule { overflow: hidden; height: 1.3em; } .rule::before { content: "- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -" / ""; display: block; white-space: nowrap; font: 700 1.1rem/1.2 var(--typed); opacity: 0.75; }
+    .rule { overflow: hidden; height: 1.3em; } .rule::before { content: ""; display: block; margin-top: 0.6em; border-top: 2px dashed; }
     .ps-top { position: relative; }
     .stamp { position: absolute; top: 1.6rem; right: 0; padding: 0.12em 0.5em; border: 5px solid; border-radius: 6px; color: var(--ribbon); font: 700 clamp(1.5rem, 5vw, 3.4rem)/1.15 var(--typed); letter-spacing: 0.12em; transform: rotate(-9deg); opacity: 0.72; }
-    .ps-go { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; margin-top: 1.5rem; padding: 0.95rem 1.7rem; color: var(--page-bg); font-size: 1.1rem; font-weight: 700; text-decoration: none; isolation: isolate; }
+    .ps-go { position: relative; display: inline-block; box-sizing: border-box; max-width: 100%; margin-top: 1.5rem; padding: 0.95rem 1.7rem; color: var(--page-bg); font-size: 1.1rem; font-weight: 700; text-decoration: none; isolation: isolate; background: linear-gradient(#4a4139 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat; }
     .ps-go::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px; background: var(--page-text); } .ps-go:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
     .ps-type { margin-top: 2.6rem; } .ps-type label { display: block; font: 700 1rem/1.4 var(--typed); }
@@ -93,7 +95,10 @@
     .bi { font-weight: 700; } .it { font-style: italic; }
     .ps .caps { font-size: clamp(2.2rem, 9vw, 3.8rem); line-height: 1.12; } .caps i { font-style: normal; color: var(--ribbon); }
     .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
+    @media print { .bleed { background: none; color: inherit; } }
     @media (max-width: 760px) { .ps { gap: 2.6rem; } .ps-two { grid-template-columns: minmax(0, 1fr); } .ps-two > .sheet { order: 1; } .stamp { top: 0.4rem; border-width: 3px; } }
+    @media (max-width: 380px) { .stamp { font-size: 0.85rem; } }
+    @media (min-width: 761px) and (max-width: 960px) { .ps .grid-type { font-size: min(5.6vw, 3.1rem); } }
   </style>
 </head>
 <body>
@@ -131,11 +136,11 @@
       <section class="ps-top">
         <h1>Pisar</h1>
         <p>
-          Pisar is an original typeface for apps and websites. It has the plain, sturdy build of Franklin Gothic, with a touch of
-          Old English in the capitals. The name is a Slavic word for scribe. Say it PEE-sar.
+          Pisar is an original font for apps and websites. It has the plain, sturdy build of Franklin Gothic, with a touch of Old English in
+          the capitals, the kind of lettering you see on diplomas. The name is a Slavic word for scribe. Say it PEE-sar.
         </p>
         <a class="ps-go" href="https://pisar.awrylabs.com/" target="_blank" rel="noopener">Open the font playground</a>
-        <p class="small">It's a draft, and the letters will still change. The text on this page is set in it. <a href="#specs">Tech specs</a></p>
+        <p class="small">It's a draft. The letters will still change, so it isn't ready to build on. The text on this page is set in it. <a href="#specs">Tech specs</a></p>
         <span class="stamp" aria-hidden="true">DRAFT</span>
         <div class="ps-type">
           <label for="ps-text">Type here:</label>
@@ -147,17 +152,15 @@
 
       <section class="ps-two">
         <div>
-          <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
+          <h2>Two sets of capitals</h2>
           <p>
-            Every character is a whole number of units wide, and it keeps that width in bold and in italic. Make a button bold and nothing
-            around it moves.
+            A capital that starts a word gets the Old English shape, with a pen's slant and a pointed curve. Put two or more side by side and they
+            switch to plain ones by themselves, because a PDF shouldn't look like a royal decree.
           </p>
-          <p>The units add up, too. Three l's take exactly as much room as one m. So does an n with an i, or an f with a t.</p>
         </div>
         <div class="sheet">
-          <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
-          <p class="grid-type sums"><span>lll</span><span>ni</span><span>ft</span><span>m</span></p>
-          <p class="cap">Each stripe is one unit. Four styles end in the same place, and so do four ways to fill six units.</p>
+          <p class="caps"><i>Q</i>uiet <i>M</i>ode<br>Export <i>PDF</i></p>
+          <p class="cap">In red: Old English on top, plain below.</p>
         </div>
       </section>
 
@@ -165,14 +168,19 @@
 
       <section class="ps-two">
         <div class="sheet">
-          <p class="caps"><i>Q</i>uiet <i>M</i>ode<br>Export <i>PDF</i></p>
-          <p class="cap">Old English on top, plain below.</p>
+          <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
+          <p class="grid-type sums"><span>lll</span><span>ni</span><span>ft</span><span>m</span></p>
+          <p class="cap">Each stripe is one unit. All four styles are the same width. Below them, each group is six units wide.</p>
         </div>
         <div>
-          <h2>Two sets of capitals</h2>
+          <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
           <p>
-            A capital that starts a word gets the Old English shape, with a pen's slant and a pointed curve. Put two or more side by side and they
-            switch to plain ones by themselves, because a PDF shouldn't look like a royal decree.
+            In most fonts, bold letters are wider, so bold text pushes things around. Pisar's keep the same width in bold and in italic. Make a
+            button bold and nothing around it moves.
+          </p>
+          <p>
+            Every letter is a whole number of units wide, so they add up. Three l's take exactly as much room as one m. So does an n with an i,
+            or an f with a t.
           </p>
         </div>
       </section>
@@ -184,11 +192,11 @@
           <h2><span class="bleed">The missing 1</span></h2>
           <p>
             Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password field is less forgiving, so
-            the letters that usually get mixed up are drawn to look different here.
+            several of the letters that usually get mixed up are drawn further apart here.
           </p>
-          <p>It hasn't been tested with readers who have low vision, so this isn't a claim that it helps them.</p>
+          <p>That's a drawing choice, not an accessibility claim. It hasn't been tested with readers who have low vision.</p>
         </div>
-        <div class="sheet"><ul class="ps-pairs"><li>I l 1</li><li>O 0</li><li>B 8</li><li>S 5</li><li>Z 2</li><li>rn m</li></ul></div>
+        <div class="sheet"><ul class="ps-pairs"><li>I l 1</li><li>O 0</li><li>B 8</li><li>rn m</li></ul></div>
       </section>
 
       <section>
@@ -207,7 +215,7 @@
           <div><dt>Status</dt><dd>Draft 0.2</dd></div>
           <div><dt>Styles</dt><dd>Regular, bold, italic, bold italic</dd></div>
           <div><dt>Characters</dt><dd>Western and Central European letters, common symbols</dd></div>
-          <div><dt>Widths</dt><dd>2 to 6 units, the same in every style</dd></div>
+          <div><dt>Widths</dt><dd>2 to 7 units, the same in every style</dd></div>
           <div><dt>Drawn in</dt><dd>Python code</dd></div>
           <div><dt>Playground</dt><dd>Runs in your browser</dd></div>
           <div><dt>License</dt><dd>SIL Open Font License 1.1</dd></div>
@@ -221,9 +229,6 @@
       </section>
 
       <section>
-        <p>
-          Pisar isn't ready to build on yet. The shapes will move before it's done. For now it's here to look at and type with.
-        </p>
         <p>The playground keeps your settings in your own browser and sends nothing. <a href="/pisar/privacy/">Read the privacy page</a>.</p>
       </section>
 
