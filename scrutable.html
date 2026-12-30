@@ -83,6 +83,8 @@
     .sc .chart img { max-width: 640px; }
     @media (max-width: 820px) { .sc .together img { max-width: 420px; } }
     @media (max-width: 600px) { .sc .chart img { max-width: 420px; } }
+    .duo > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: start; }
+    @media (max-width: 600px) { .duo img { max-width: 420px; } }
     .sc .specs { background: var(--panel); border-color: var(--page-rule); }
     .report { background: var(--panel); border: 1px solid var(--page-rule); border-radius: 12px; padding: 1.2rem clamp(1rem, 3.5vw, 1.6rem) 1.4rem; margin-top: 1.6rem; max-width: 640px; }
     .report h3 { font-size: 1.1rem; margin: 1.3rem 0 0.5rem; } .report h3:first-child { margin-top: 0; }
@@ -172,6 +174,23 @@
           </picture>
           <figcaption>Stripes mean fewer riders than planned, so nobody has to tell two colors apart.</figcaption>
         </figure>
+        <figure class="duo">
+          <div>
+            <picture>
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-phone-dark.svg" width="370" height="412">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/gauge-phone-light.svg" width="370" height="412">
+              <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/gauge-dark.svg">
+              <img src="assets/scrutable/gauge-light.svg" alt="A gauge shaped like half a ring, filled to 92.0%. A mark shows the minimum of 90.0%, and a small triangle shows 89.6%, the year before. The sentence below says it meets the minimum." width="556" height="390" loading="lazy">
+            </picture>
+            <picture>
+              <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/level-phone-dark.svg" width="370" height="348">
+              <source media="(max-width: 900px)" srcset="assets/scrutable/level-phone-light.svg" width="370" height="348">
+              <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/level-dark.svg">
+              <img src="assets/scrutable/level-light.svg" alt="A builder's level for all riders, 8,514,042. The bubble sits left of the two center lines. The sentence below says 158,500 below plan." width="556" height="302" loading="lazy">
+            </picture>
+          </div>
+          <figcaption>For just one number, there's a gauge, or a builder's level. Its bubble sits in the middle when you're right on plan.</figcaption>
+        </figure>
       </section>
 
       <section class="line l5">
@@ -203,7 +222,7 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
           <div><dt>Status</dt><dd>Early draft, not released</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, bars across or upright, single numbers, and overlap donuts for two or three groups. Lines and bars can show a target or a plan</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, bars across or upright, single numbers, gauges, levels, and overlap donuts for two or three groups</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
