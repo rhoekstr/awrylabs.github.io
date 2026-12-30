@@ -54,7 +54,7 @@ def take(browser, site, mode):
     page.wait_for_timeout(800)
     page.mouse.move(0, 0)
     page.evaluate("document.activeElement.blur()")
-    everything, last = page.locator("#charts").bounding_box(), chart("Largest departments").bounding_box()  # the top four rows are enough
+    everything, last = page.locator("#charts").bounding_box(), chart("Jobs funded and filled").bounding_box()  # the top three rows are enough
     clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
     picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
     picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS).save(OUT / f"together-{mode}.webp", quality=88, method=6)
