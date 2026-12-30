@@ -56,6 +56,27 @@ def play(browser, site, mode):
     page.close()
 
 
+def small(browser, site, mode):
+    """The table of small charts. A phone gets its first two departments."""
+    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
+    page.goto(site)
+    table = page.get_by_role("region", name="Every department at a glance", exact=True)
+    table.wait_for()
+    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
+    for width, end in ((1180, ""), (400, "-phone")):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.wait_for_timeout(1000)
+        box, y = table.bounding_box(), page.evaluate("scrollY")
+        bottom = table.get_by_role("button", name="Libraries", exact=False).first.bounding_box()["y"] - 14 if end else box["y"] + box["height"]
+        clip = {"x": box["x"] + 1, "y": box["y"] + y + 1, "width": box["width"] - 2, "height": bottom - box["y"] - 2}
+        picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
+        if picture.width > 1600:
+            picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
+        picture.save(OUT / f"small{end}-{mode}.webp", quality=88, method=6)
+        print(f"  small{end}-{mode}.webp", picture.size)
+    page.close()
+
+
 def take(browser, site, mode):
     page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")  # so no chart is caught halfway
     page.goto(site)
@@ -116,13 +137,9 @@ def take(browser, site, mode):
     page.get_by_text("Bus service", exact=True).click()
     chart("Riders against the plan").wait_for()
     save("Riders against the plan", "plan")
-    save("Buses on time now", "gauge")
-    save("All riders, against the plan", "level")
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     save("Riders against the plan", "plan-phone")
-    save("Buses on time now", "gauge-phone")
-    save("All riders, against the plan", "level-phone")
     page.close()
 
 
@@ -137,6 +154,7 @@ def main():
         browser = p.chromium.launch()
         for mode in sys.argv[2:] or ("light", "dark"):
             play(browser, f"http://127.0.0.1:{server.server_port}/", mode)
+            small(browser, f"http://127.0.0.1:{server.server_port}/", mode)
             take(browser, f"http://127.0.0.1:{server.server_port}/", mode)
         browser.close()
 
