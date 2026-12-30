@@ -28,7 +28,7 @@ PAGES = {  # name: (page, the part to fit into the picture, anything to leave ou
     "tekmor": ("tekmor.html", ".tm-front"),
     "thallo": ("thallo.html", ".th-hero"),
     "pisar": ("pisar.html", ".ps-top", ".ps-top .small"),
-    "scrutable": ("scrutable.html", ".sc-top", ".sc-top .small"),
+    "scrutable": ("scrutable.html", ".sc-top", ".sc-top .small, .sc-top .badge"),
     "wopr": ("wopr.html", ".wp-top"),
     "tyche": ("tyche.html", ".ty-hero"),
     "embeddings": ("embeddings.html", ".em > :first-child"),

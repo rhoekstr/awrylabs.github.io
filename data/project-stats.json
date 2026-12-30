@@ -32,5 +32,8 @@
   },
   "pisar": {
     "last-commit": "2026-12-30"
+  },
+  "scrutable": {
+    "version": "v1.0.0"
   }
 }

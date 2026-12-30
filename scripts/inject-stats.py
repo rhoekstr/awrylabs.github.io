@@ -34,6 +34,7 @@ PLACEHOLDER = re.compile(
 # Each pattern captures (prefix)(value)(suffix).
 VERSION_FORMS: dict[str, re.Pattern[str]] = {
     "JSON-LD softwareVersion": re.compile(r'("softwareVersion":\s*")([^"]*)(")'),
+    "JSON-LD version": re.compile(r'("version":\s*")([^"]*)(")'),  # source code has no softwareVersion
     "BibTeX version": re.compile(r"(version = \{)([^}]*)(\})"),
 }
 
@@ -48,6 +49,7 @@ PAGES: list[dict] = [
     {"file": "thallo.html", "project": "thallo"},
     {"file": "pisar.html", "project": "pisar"},
     {"file": "embeddings.html", "project": "embeddings"},
+    {"file": "scrutable.html", "project": "scrutable", "cascade": True},
     {"file": "morass/index.html", "project": "morass", "cascade": True},
 ]
 
@@ -58,6 +60,7 @@ AGGREGATE_PAGES: dict[str, dict[str, tuple[str, str]]] = {
         "gravel-version": ("gravel", "version"),
         "kindling-version": ("kindling", "version"),
         "morass-version": ("morass", "version"),
+        "scrutable-version": ("scrutable", "version"),
     },
 }
 
