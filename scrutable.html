@@ -32,7 +32,7 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "1.3.0",
+        "version": "1.4.0",
         "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -80,6 +80,7 @@
     .l5 { --c: light-dark(#c05a4f, #c55f53); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 20px, transparent 0 25px, var(--page-bg) 0 29px, transparent 0 34px); }
     .l9 { --c: light-dark(#77741c, #a3a03c); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 18px, transparent 0 22px, var(--page-bg) 0 26px, transparent 0 30px); }
     .l10 { --c: light-dark(#80583c, #b5876a); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 6px, transparent 0 9px, var(--page-bg) 0 24px, transparent 0 27px); }
+    .l11 { --c: light-dark(#7a55ad, #a688d4); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 12px, transparent 0 15px, var(--page-bg) 0 18px, transparent 0 30px); }
     .l6 { --c: light-dark(#757b8e, #787c8f); --in: repeating-linear-gradient(90deg, var(--page-bg) 0 4px, transparent 0 20px); }
     .sc figure { margin: 1.6rem 0 0; }
     .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 12px; }
@@ -112,7 +113,7 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v1.3.0</span></p>
+        <p class="badge"><span data-stat="version">v1.4.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -140,15 +141,6 @@
         <h2>Press play</h2>
         <p>Charts over time have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. Pause it wherever something looks interesting.</p>
         <p>If your device is set to reduce motion, nothing plays by itself. Each press goes forward one date.</p>
-        <figure class="together">
-          <picture>
-            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/play-phone-dark.webp" width="784" height="1866">
-            <source media="(max-width: 820px)" srcset="assets/scrutable/play-phone-light.webp" width="784" height="1866">
-            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/play-dark.webp">
-            <img src="assets/scrutable/play-light.webp" alt="Two charts stopped at June 2024. A bar stands at that date on a line chart of employees over time, and the numbers beside it are for that month. The gauge shows 85.4% of jobs filled, short of its minimum of 90%." width="1600" height="558" loading="lazy">
-          </picture>
-          <figcaption>Stopped at June 2024. The gauge shows how many jobs were filled that month.</figcaption>
-        </figure>
       </section>
 
       <section class="line l2">
@@ -217,6 +209,21 @@
         </figure>
       </section>
 
+      <section class="line l11">
+        <h2>Hear what people said</h2>
+        <p>Likert charts show survey answers, from strongly disagree to strongly agree. Bars can grow both ways from a middle line, which is called a diverging stacked bar chart, or each answer can have a small bar of its own.</p>
+        <p>Neutral answers sit across the line and have their own number, so they aren't counted as agreement.</p>
+        <figure class="together">
+          <picture>
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/survey-phone-dark.webp" width="732" height="712">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/survey-phone-light.webp" width="732" height="712">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/survey-dark.webp">
+            <img src="assets/scrutable/survey-light.webp" alt="A chart of a staff survey, with a bar for each question. People who disagree are left of a line, people who agree are right of it, and neutral answers are across it. For “I know what is expected of me”, 8% disagree, 82% agree, 11% are neutral, and 7 people said it didn't apply." width="1600" height="468" loading="lazy">
+          </picture>
+          <figcaption>In this made-up survey, 82% say they know what's expected of them, and 54% say their manager gives useful feedback.</figcaption>
+        </figure>
+      </section>
+
       <section class="line l10">
         <h2>Fit a lot in a little</h2>
         <p>A table can hold small charts, also called sparklines: a row for each name, with a trend, a bar or a gauge beside each number. Small multiples draw the same small chart once for each name. Choose any of them, and it opens at full size.</p>
@@ -233,7 +240,7 @@
 
       <section class="line l4">
         <h2>See if it's going to plan</h2>
-        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too. For just one number, there's a gauge, or a builder's level, whose bubble sits in the middle when you're right on plan. Both are in the dashboard above.</p>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too. For just one number, there's a gauge, or a builder's level, whose bubble sits in the middle when you're right on plan. Both are in the playground.</p>
         <p>If your data has projections, it can draw those, and how sure they are. It doesn't make any of its own.</p>
         <figure class="chart">
           <picture>
@@ -275,9 +282,9 @@
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v1.3.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.4.0</span></dd></div>
           <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, tables of small charts, and small multiples</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, Likert charts for survey answers, tables of small charts, and small multiples</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
