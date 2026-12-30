@@ -67,6 +67,8 @@
     @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
     @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-Italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
     @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Pisar Fixed"; src: url("assets/pisar/PisarFixed-Regular.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Pisar Fixed"; src: url("assets/pisar/PisarFixed-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
     :root { color-scheme: light; --page-bg: #f3ede0; --page-text: #26211d; --page-text-mute: #5c534a; --page-border: #26211d4d; --page-rule: #26211d2e; --ink-mix: #000; --ribbon: #9c3328; --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace; }
     body { background: var(--page-bg) url("assets/pisar/paper.webp"); }
     .ps { display: flex; flex-direction: column; gap: 3.4rem; font-family: "Pisar", sans-serif; font-synthesis: none; }
@@ -96,6 +98,7 @@
     .grid-type span { display: block; }
     .bi { font-weight: 700; } .it { font-style: italic; }
     .ps .sizes p { line-height: 1.5; } .sizes p + p { margin-top: 0.7rem; }
+    .ps .fixed { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 400 clamp(1.1rem, 5.2vw, 1.75rem)/1.5 "Pisar Fixed", monospace; overflow-x: auto; }
     .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
     /* footnotes, on an index card */
     .ps .ps-notes { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 0.7rem; font-size: 1rem; } .ps-notes .info-open::before { content: "*" / ""; display: inline-block; margin-right: 0.35em; font: 700 1.1em/1 var(--typed); color: var(--ribbon); }
@@ -240,6 +243,25 @@
 
       <div class="rule"></div>
 
+      <section class="ps-two">
+        <div class="sheet">
+<pre class="fixed">2 coffees     $7.00
+1 oat milk    $0.75
+11 muffins   $38.50
+<b>Total        $46.25</b></pre>
+          <p class="cap">Every character is as wide as the next, in bold too.</p>
+        </div>
+        <div>
+          <h2>An i gets as much room as an m</h2>
+          <p>
+            That's how a typewriter works, and it's why its columns line up. Pisar Fixed does the same. It's a second set of the same
+            letters, for code, tables and receipts.
+          </p>
+        </div>
+      </section>
+
+      <div class="rule"></div>
+
       <section>
         <h2>Still being typed</h2>
         <p>
@@ -278,9 +300,10 @@
         <p class="specs__what">Typeface for interfaces</p>
         <dl>
           <div><dt>Status</dt><dd>Draft 0.2</dd></div>
-          <div><dt>Styles</dt><dd>Regular, bold, italic, bold italic</dd></div>
+          <div><dt>Families</dt><dd>Pisar, and Pisar Fixed for code and tables</dd></div>
+          <div><dt>Styles</dt><dd>Regular, bold, italic and bold italic in each</dd></div>
           <div><dt>Characters</dt><dd>Western and Central European letters, common symbols</dd></div>
-          <div><dt>Widths</dt><dd>2 to 7 units, the same in every style</dd></div>
+          <div><dt>Widths</dt><dd>2 to 7 units, the same in every style. All the same in Pisar Fixed</dd></div>
           <div><dt>Drawn in</dt><dd>Python code</dd></div>
           <div><dt>Playground</dt><dd>Runs in your browser</dd></div>
           <div><dt>License</dt><dd>SIL Open Font License 1.1</dd></div>
