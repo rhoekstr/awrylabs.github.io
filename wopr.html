@@ -69,6 +69,8 @@
     .wp h2 { font-size: clamp(1.35rem, 4vw, 2.1rem); margin-bottom: 1rem; }
     .wp h2::before { content: "> "; opacity: 0.6; }
     .wp img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #00aa30; background: #000900; }
+    .wp-games li { position: relative; padding: 0.3rem 0; } @media (pointer: coarse) { .wp-games li { padding: 0.65rem 0; } } .wp .wp-games a { color: inherit; text-decoration: none; } .wp-games a::after { content: ""; position: absolute; inset: 0; } /* the whole line is the link */
+    .wp .wp-games a:hover, .wp .wp-games a:focus-visible { text-decoration: underline; text-underline-offset: 0.25em; } .wp-games li:has(a:hover, a:focus-visible) { background: #00ff411f; }
     .wp figure { margin: 0; } .wp figcaption, .wp .small { font-size: 0.92rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; }
     /* Words first, then the terminal */
     .wp-top { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; align-items: center; } .wp-top .wp-go { margin-top: 1.6rem; } @media (max-width: 900px) { .wp-top { grid-template-columns: minmax(0, 1fr); } }
@@ -121,14 +123,14 @@
         <div class="wp-term">
         <p class="wp-ask">Shall we play a game? <span class="wp-cur" aria-hidden="true"></span></p>
         <ol class="wp-games">
-          <li><b>Tic-Tac-Toe</b><i aria-hidden="true"></i><span>good luck</span></li>
-          <li><b>Connect Four</b><i aria-hidden="true"></i><span>7 by 6</span></li>
-          <li><b>Dots &amp; Boxes</b><i aria-hidden="true"></i><span>since 1889</span></li>
-          <li><b>Go</b><i aria-hidden="true"></i><span>small boards</span></li>
-          <li><b>Global Thermonuclear War</b><i aria-hidden="true"></i><span>1983</span></li>
+          <li><b><a href="https://wopr.awrylabs.com/?game=tic-tac-toe" target="_blank" rel="noopener">Tic-Tac-Toe</a></b><i aria-hidden="true"></i><span>good luck</span></li>
+          <li><b><a href="https://wopr.awrylabs.com/?game=connect-four" target="_blank" rel="noopener">Connect Four</a></b><i aria-hidden="true"></i><span>7 by 6</span></li>
+          <li><b><a href="https://wopr.awrylabs.com/?game=dots-and-boxes" target="_blank" rel="noopener">Dots &amp; Boxes</a></b><i aria-hidden="true"></i><span>since 1889</span></li>
+          <li><b><a href="https://wopr.awrylabs.com/?game=go" target="_blank" rel="noopener">Go</a></b><i aria-hidden="true"></i><span>small boards</span></li>
+          <li><b><a href="https://wopr.awrylabs.com/?game=war" target="_blank" rel="noopener">Global Thermonuclear War</a></b><i aria-hidden="true"></i><span>1983</span></li>
         </ol>
         </div>
-        <figcaption>What's on the menu.</figcaption>
+        <figcaption>What's on the menu. Pick one to play it.</figcaption>
         </figure>
       </section>
 
