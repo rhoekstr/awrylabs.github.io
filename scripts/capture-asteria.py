@@ -24,9 +24,11 @@ SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station
     "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]", "[data-go=paths]"]),
     "ride": ("2026-12-26T20:54:20-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
+    "places": ("2026-12-26T18:40:00-05:00", []),
     "stars": ("2026-12-26T18:40:00-05:00", ["[data-view=stars]"]),
     "galaxies": ("2026-12-26T18:40:00-05:00", ["[data-view=galaxies]"]),
 }
+HASH = {"places": "#solar//spot:Jezero%20Crater"}  # these open on a card of their own
 NEAR = {"station": 25544, "hubble": 20580, "tiangong": 48274, "goes": 60133}  # satellites drawn as themselves on their cards
 FACES = ["Jupiter", "Saturn", "Mars", "Pluto"]
 
@@ -36,7 +38,7 @@ async def shoot(browser, name, when, clicks, wide_one=False):
     context = await browser.new_context(viewport={"width": 1500 if wide_one else 1060, "height": 690}, device_scale_factor=2, timezone_id="America/New_York")
     page = await context.new_page()
     await page.add_init_script(f"localStorage.setItem('asteria place','Asheville');localStorage.setItem('asteria still','yes');const gap={int(datetime.fromisoformat(when).timestamp() * 1000)}-Date.now(),now=Date.now.bind(Date);Date.now=()=>now()+gap;")
-    await page.goto(SITE)
+    await page.goto(SITE + HASH.get(name, ""))
     await page.wait_for_selector("#panel h2")
     for what in clicks:
         await page.click(what)
