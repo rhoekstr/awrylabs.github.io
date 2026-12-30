@@ -27,7 +27,7 @@ PAGES = {  # name: (page, the part to fit into the picture, anything to leave ou
     "kindling": ("kindling.html", ".ki-hero"),
     "tekmor": ("tekmor.html", ".tm-front"),
     "thallo": ("thallo.html", ".th-hero"),
-    "pisar": ("pisar.html", ".ps-top", ".ps-keys, .ps-top .small"),
+    "pisar": ("pisar.html", ".ps-top", ".ps-top .small"),
     "wopr": ("wopr.html", ".wp-top"),
     "tyche": ("tyche.html", ".ty-hero"),
     "embeddings": ("embeddings.html", ".em > :first-child"),

@@ -466,9 +466,9 @@ def pisar():
     first = carriage[0][1]
     slide = a.move((0, first), *carriage, (4.3, "transform:translateX(0)"), (8.4, "transform:translateX(0)"), (8.9, first), (9, first))
     fan = "".join(f'<path d="M0 -12V-27" transform="rotate({r})"/>' for r in (-66, -38, -10, 25, 66))
-    body = f'<g {slide}><path d="M8 7H88V56H8Z" fill="#fff"/><g transform="translate(48 18)" fill="#17120f">{word}</g><rect x="1" y="50" width="94" height="11" rx="3" fill="#0b0908"/><path d="M4 53H92" stroke="#5d5450" stroke-width="1.6"/></g>'
-    body += f'<path d="M12 98A36 34 0 0 1 84 98Z" fill="#17120f"/><g transform="translate(48 98)" stroke="#e4dfdc" stroke-width="2.8" stroke-linecap="round">{fan}{bars}</g>'
-    a.save("pisar", "#7d0a1b", body)
+    body = f'<g {slide}><path d="M8 7H88V56H8Z" fill="#f6f0e3"/><g transform="translate(48 18)" fill="#26211d">{word}</g><rect x="1" y="50" width="94" height="11" rx="3" fill="#0b0908"/><path d="M4 53H92" stroke="#5d5450" stroke-width="1.6"/></g>'
+    body += f'<path d="M12 98A36 34 0 0 1 84 98Z" fill="#14100e"/><g transform="translate(48 98)" stroke="#e4dfdc" stroke-width="2.8" stroke-linecap="round">{fan}{bars}</g>'
+    a.save("pisar", "#4a4139", body)
 
 
 if __name__ == "__main__":
