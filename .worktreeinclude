@@ -2,4 +2,4 @@ CLAUDE.md
 CLAUDE.local.md
 AGENTS.md
 AGENT-DOCS.md
-.claude/
+.claude/launch.json
