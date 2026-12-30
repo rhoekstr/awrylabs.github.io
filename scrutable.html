@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scrutable: accessible JavaScript chart library · awryLabs</title>
-  <meta name="description" content="An early draft of a JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table." />
+  <meta name="description" content="An early JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/scrutable.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=27">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Scrutable: accessible JavaScript chart library · awryLabs">
-  <meta property="og:description" content="An early draft of a JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.">
+  <meta property="og:description" content="An early JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table.">
   <meta property="og:url" content="https://awrylabs.com/scrutable.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/scrutable.jpg">
   <meta property="og:image:width" content="1200">
@@ -42,7 +42,8 @@
           "url": "https://awrylabs.com/",
           "logo": "https://awrylabs.com/assets/logo.png"
         },
-        "image": "https://awrylabs.com/assets/og/scrutable.jpg"
+        "image": "https://awrylabs.com/assets/og/scrutable.jpg",
+        "workExample": { "@type": "WebApplication", "name": "Scrutable playground", "url": "https://scrutable.awrylabs.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)" }
       },
       {
         "@type": "BreadcrumbList",
@@ -65,6 +66,7 @@
     .sc .badge { display: inline-block; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--page-border); border-radius: 6px; padding: 0.25rem 0.7rem; margin: 0; }
     .sc .says { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; margin: 1.2rem 0 1rem; }
     .sc a { color: inherit; text-underline-offset: 3px; }
+    .sc .go { display: inline-block; background: light-dark(#4b3fa6, #9184d9); color: light-dark(#fff, #14161f); font-weight: 700; font-size: 1.08rem; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none; margin: 1.6rem 0 1.1rem; } .sc .go:hover { text-decoration: underline; }
     .sc .small { font-size: 1rem; color: var(--page-text-mute); }
     .lines { display: grid; gap: 7px; margin-top: 1.4rem; }
     .lines i, .line::before { content: ""; display: block; height: 5px; background: var(--dash); forced-color-adjust: none; }
@@ -109,7 +111,8 @@
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
         <p>Scrutable is a JavaScript library for accessible charts that filter each other. Every chart works from the keyboard and comes with a real data table.</p>
-        <p class="small">It isn't out yet. The pictures here are its real charts, drawn from made-up data. <a href="#specs">Tech specs</a></p>
+        <a class="go" href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
+        <p class="small">It's early, and some of it is still messy, but you can already play with it. The charts there and the pictures here are real, and the data is made up. <a href="#specs">Tech specs</a></p>
       </header>
 
       <section class="line l1">
@@ -192,6 +195,7 @@
         <h2>What “early draft” means</h2>
         <p>Scrutable is being built toward Section 508, but passing its own check doesn't prove that a page meets the law.</p>
         <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome. Things will change before it's released.</p>
+        <p><a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">The playground</a> is where to watch it change. If something there breaks or makes no sense to you, <a href="mailto:coffee@awrylabs.com?subject=Scrutable">tell us</a>. If you use a screen reader, we'd especially like to hear from you.</p>
       </section>
 
       <section class="specs" id="specs">
@@ -207,6 +211,9 @@
           <div><dt>Checks</dt><dd>Part of WCAG 2.2 AA</dd></div>
           <div><dt>Saves as</dt><dd>PNG, SVG or CSV</dd></div>
         </dl>
+        <p class="specs__links">
+          <a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
+        </p>
       </section>
 
       <section>
