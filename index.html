@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=25">
+  <link rel="stylesheet" href="assets/awry.css?v=26">
   <style>
     .card__row .pills { flex-direction: column; align-items: flex-start; }  /* what it is, what it runs on, what sets it apart */
     .pill--on { display: inline-flex; align-items: center; gap: 0.4em; box-sizing: border-box; min-height: 2em; }
@@ -87,7 +87,8 @@
           { "@type": "ListItem", "position": 9, "name": "WOPR", "url": "https://awrylabs.com/wopr.html" },
           { "@type": "ListItem", "position": 10, "name": "Embedding Playground", "url": "https://awrylabs.com/embeddings.html" },
           { "@type": "ListItem", "position": 11, "name": "Tyche", "url": "https://awrylabs.com/tyche.html" },
-          { "@type": "ListItem", "position": 12, "name": "Pisar", "url": "https://awrylabs.com/pisar.html" }
+          { "@type": "ListItem", "position": 12, "name": "Pisar", "url": "https://awrylabs.com/pisar.html" },
+          { "@type": "ListItem", "position": 13, "name": "Scrutable", "url": "https://awrylabs.com/scrutable.html" }
         ]
       }
     ]
@@ -376,6 +377,26 @@
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/pisar-still.svg"><img class="card__art" src="/assets/cards/pisar.svg" alt="" width="84" height="84" style="view-transition-name: art-pisar" loading="lazy"></picture>
         </div>
         <footer class="card__footer">pisar.awrylabs.com · Free</footer>
+      </a>
+
+      <a class="card card--large card--link palette-chart" data-kind="library" href="scrutable.html">
+        <div class="status status--corner">Early Draft</div>
+        <h2 class="card__title">Scrutable</h2>
+        <p class="card__desc">
+          Accessible charts that filter each other. Every one works from the
+          keyboard, comes with a real data table, and says where its numbers
+          came from. A built-in check fixes weak contrast, then lists what a
+          person still has to test.
+        </p>
+        <div class="card__row">
+          <div class="pills">
+            <span class="pill">Code library</span>
+            <span class="pill pill--on"><svg aria-hidden="true"><use href="#on-web"/></svg>JavaScript</span>
+            <span class="pill">Checks itself</span>
+          </div>
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/scrutable-still.svg"><img class="card__art" src="/assets/cards/scrutable.svg" alt="" width="84" height="84" style="view-transition-name: art-scrutable" loading="lazy"></picture>
+        </div>
+        <footer class="card__footer">Not released yet</footer>
       </a>
 
       <section class="latest">

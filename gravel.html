@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#071a2c">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=25">
+  <link rel="stylesheet" href="assets/awry.css?v=26">
   <link rel="stylesheet" href="/assets/details.css?v=4">
   <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
@@ -76,12 +76,12 @@
     .gv h2 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); }
     .gv h2.gv-sign { margin-bottom: 1.4rem; }
     .gv-hero { display: grid; justify-items: center; text-align: center; }
-    .gv-hero .gv-sign { padding: 2.2rem 3rem 2rem; max-width: 52rem; }
+    .gv-hero .gv-sign { padding: 2.2rem 3rem 2rem; max-width: min(52rem, 100%); }
     .gv-hero .gv-sign p { text-wrap: balance; color: #fff; margin: 0.9rem auto 0; font-size: 1.15rem; }
     .gv-posts { width: min(60%, 30rem); height: 58px; border-inline: 16px solid #8d9aa5; }
     .gv-map { width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid #1d4468; }
     .gv-get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem 1.2rem; margin-top: 1.3rem; }
-    .gv-get code { white-space: nowrap; background: var(--yellow); color: #14110a; border-radius: 10px; padding: 0.8rem 1.2rem; font-size: clamp(0.85rem, 4.2vw, 1.05rem); font-weight: 700; }
+    .gv-get code { max-width: 100%; overflow-wrap: anywhere; background: var(--yellow); color: #14110a; border-radius: 10px; padding: 0.8rem 1.2rem; font-size: clamp(0.85rem, 4.2vw, 1.05rem); font-weight: 700; }
     .gv-get a { color: #fff; font-weight: 600; padding: 0.5rem 0.2rem; }
     .gv-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin-top: 1rem; font-size: 0.95rem; color: var(--dim); }
     .gv-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
@@ -122,7 +122,7 @@
     .gv-end { border-top: 1px solid #ffffff2b; padding-top: 2.2rem; display: grid; gap: 0.9rem; }
     .gv-end p, .gv-end summary { font-size: 0.98rem; color: var(--dim); max-width: 48rem; }
     .gv-end summary { cursor: pointer; font-weight: 600; } .gv-end pre { margin-top: 0.8rem; }
-    @media (max-width: 760px) {
+    @media (max-width: 47.5em) {
       .gv { gap: 4.2rem; }
       .gv-hero .gv-sign { padding: 1.8rem 1.5rem 1.6rem; } .gv-posts { height: 36px; border-inline-width: 12px; }
       .gv-two { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
@@ -394,6 +394,7 @@ print(result.summary())</code></pre>
         <a href="/tyche.html"><img src="/assets/cards/tyche-still.svg" alt="" width="56" height="56" loading="lazy">Tyche</a>
         <a href="/embeddings.html"><img src="/assets/cards/embeddings-still.svg" alt="" width="56" height="56" loading="lazy">Embedding Playground</a>
         <a href="/pisar.html"><img src="/assets/cards/pisar-still.svg" alt="" width="56" height="56" loading="lazy">Pisar</a>
+        <a href="/scrutable.html"><img src="/assets/cards/scrutable-still.svg" alt="" width="56" height="56" loading="lazy">Scrutable</a>
       </div>
     </nav>
 
