@@ -4,9 +4,11 @@
 Needs playwright and Pillow:
 
     python3 scripts/capture-asteria.py
+    python3 scripts/capture-asteria.py ride solar   # only these views
 """
 import asyncio
 import io
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -17,10 +19,10 @@ OUT = Path(__file__).parent.parent / "assets" / "asteria"
 SITE = "https://asteria.awrylabs.com/"
 FAR = {"stars", "galaxies"}  # these sit side by side, so they are less tall
 WIDE = {"ride", "solar"}  # these get a wide picture, and another taken in a narrower window for phones
-SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station comes down over India by day
+SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station passes over the Himalaya by day
     "globe": ("2026-12-26T18:40:00-05:00", ['[data-go="topic g"]']),
     "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]"]),
-    "ride": ("2026-12-26T22:31:00-05:00", ["[data-view=ride]"]),
+    "ride": ("2026-12-26T20:54:20-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
     "stars": ("2026-12-26T18:40:00-05:00", ["[data-view=stars]"]),
     "galaxies": ("2026-12-26T18:40:00-05:00", ["[data-view=galaxies]"]),
@@ -82,10 +84,15 @@ async def drawing(browser, name, number):
 
 
 async def main():
+    only = sys.argv[1:]
+    views = {name: how for name, how in SHOTS.items() if not only or name in only}
+    if only and len(views) < len(set(only)):
+        sys.exit(f"The views are {', '.join(SHOTS)}.")
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
-        await asyncio.gather(*(shoot(browser, name, *how) for name, how in SHOTS.items()), *(shoot(browser, name, *SHOTS[name], True) for name in WIDE))
-        await asyncio.gather(*(close_up(browser, name) for name in FACES), *(drawing(browser, *one) for one in NEAR.items()))
+        browser = await p.chromium.launch(args=["--ignore-gpu-blocklist", "--use-angle=metal"])
+        await asyncio.gather(*(shoot(browser, name, *how) for name, how in views.items()), *(shoot(browser, name, *views[name], True) for name in WIDE & views.keys()))
+        if not only:
+            await asyncio.gather(*(close_up(browser, name) for name in FACES), *(drawing(browser, *one) for one in NEAR.items()))
         await browser.close()
 
 
