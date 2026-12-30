@@ -476,14 +476,14 @@ def scrutable():
     chart = (OUT.parent / "scrutable" / "gap-light.svg").read_text()
     a, white, bars = Art(9), "#f2f2f2", ""
     lines, chosen, still = "", "", ""
-    for n, (name, rgb, color, dash) in enumerate((("Downtown", "75, 63, 166", "#9184d9", "none"), ("Eastside", "174, 119, 16", "#c1861d", "5 3"),
+    for n, (name, rgb, color, dash) in enumerate((("Downtown", "75, 63, 166", "#9184d9", ""), ("Eastside", "174, 119, 16", "#c1861d", "5 3"),
                                                   ("Lakeview", "77, 123, 159", "#5f93bd", "2 2.4"))):  # rgb finds its line in the light chart; color is from the dark one
         points = re.search(rf' d="([^"]+)"[^>]*stroke="rgb\({rgb}\)"', chart)[1]
-        path = re.sub(r"([ML])([\d.]+) ([\d.]+)", lambda m: f"{m[1]}{5 + (float(m[2]) - 53) * 86 / 274:.1f} {7 + (float(m[3]) - 28) * 48 / 163:.1f}", points)
-        value = int(re.search(rf">{name}: ([\d,]+)<", chart)[1].replace(",", ""))
-        line = f'<path d="{path}" stroke="{color}" stroke-dasharray="{dash}" stroke-width="{{}}"/>'
+        path = re.sub(r"([ML])([\d.]+) ([\d.]+)", lambda m: f"{m[1]}{5 + (float(m[2]) - 61.8) * 86 / 262:.1f} {7 + (float(m[3]) - 12) * 48 / 202:.1f}", points)
+        value = int(re.search(rf">{name}<.*?>([\d,]+)<", chart, re.S)[1].replace(",", ""))
+        line = f'<path d="{path}" stroke="{color}" stroke-width="{{}}"/>'
         lines += line.format(1.3)
-        start, on = n * 3, line.format(3.4)
+        start, on = n * 3, line.format(3.8) + (f'<path d="{path}" stroke="#161826" stroke-width="1.4" stroke-dasharray="{dash}"/>' if dash else "")  # its pattern is inside the line
         keys = [(0, "opacity:1"), (2.8, "opacity:1"), (3, "opacity:0"), (8.8, "opacity:0"), (9, "opacity:1")] if n == 0 else \
                [(0, "opacity:0"), (start - .2, "opacity:0"), (start, "opacity:1"), (start + 2.8, "opacity:1"), (start + 3, "opacity:0"), *([(9, "opacity:0")] if n < 2 else [])]
         chosen += f"<g {a.move(*keys)}>{on}</g>"

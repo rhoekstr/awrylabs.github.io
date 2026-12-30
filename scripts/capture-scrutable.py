@@ -45,6 +45,11 @@ def take(browser, site, mode):
         page.wait_for_timeout(800)
         save("How long people have worked here", f"spread{end}")
         save("Pay and years worked, team by team", f"field{end}")
+        flow = chart("Where people came from, and the hours they work").get_by_role("button", name="The military")
+        flow.click()  # its share of each band stands out
+        page.wait_for_timeout(800)
+        save("Where people came from, and the hours they work", f"flow{end}")
+        flow.click()
     chart("Largest departments").get_by_role("button", name="Health 13,345").click()
     page.wait_for_timeout(800)
     page.mouse.move(0, 0)
