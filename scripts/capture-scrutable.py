@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Take the charts on scrutable.html from Scrutable's own playground, into assets/scrutable/, in light and dark. Run it again when the charts change.
+
+The charts are the files its Menu saves. The dashboard is a picture of the page after Health is chosen, and phones get a narrow one.
+Needs playwright and Pillow, and Scrutable built first (`npm run build` in its folder):
+
+    python3 scripts/capture-scrutable.py ../Scrutable/dist/playground
+"""
+import io
+import re
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+OUT = Path(__file__).parent.parent / "assets" / "scrutable"
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def take(browser, site, mode):
+    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode)
+    page.goto(site)
+    chart = lambda title: page.get_by_role("region", name=title, exact=True)
+
+    def save(title, name):
+        chart(title).get_by_role("button", name=f"Menu: {title}").click()
+        with page.expect_download() as file:
+            chart(title).get_by_text("Download picture (SVG)").click()
+        svg = re.sub(r"\d+\.\d{2,}", lambda n: f"{float(n[0]):.1f}", Path(file.value.path()).read_text())  # a tenth of a pixel is plenty
+        (OUT / f"{name}-{mode}.svg").write_text(svg)
+        print(f"  {name}-{mode}.svg {len(svg) / 1024:.0f} KB")
+
+    chart("Largest departments").get_by_role("button", name="Health 13,345").click()
+    page.wait_for_timeout(800)
+    page.mouse.move(0, 0)
+    page.evaluate("document.activeElement.blur()")
+    picture = Image.open(io.BytesIO(page.locator("#charts").screenshot())).convert("RGB")
+    picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS).save(OUT / f"together-{mode}.webp", quality=88, method=6)
+    print(f"  together-{mode}.webp", picture.size)
+    page.set_viewport_size({"width": 400, "height": 900})
+    page.wait_for_timeout(800)
+    top, end = chart("Employees now").bounding_box(), chart("Employees over time").bounding_box()
+    y = page.evaluate("scrollY")
+    clip = {"x": top["x"] - 12, "y": top["y"] + y - 12, "width": top["width"] + 24, "height": end["y"] + end["height"] - top["y"] + 24}
+    phone = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
+    phone.save(OUT / f"together-phone-{mode}.webp", quality=86, method=6)
+    print(f"  together-phone-{mode}.webp", phone.size)
+    page.set_viewport_size({"width": 1180, "height": 900})
+    page.get_by_text("Library visits").click()
+    chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap, and choosing it makes the line thicker
+    page.wait_for_timeout(800)
+    save("Visits each month", "gap")
+    page.set_viewport_size({"width": 400, "height": 900})
+    page.wait_for_timeout(800)
+    save("Visits each month", "gap-phone")
+    page.close()
+
+
+def main():
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else "../Scrutable/dist/playground")
+    if not (folder / "scrutable.js").exists():
+        sys.exit(f"No built playground in {folder}. Run `npm run build` in Scrutable's folder first.")
+    OUT.mkdir(parents=True, exist_ok=True)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(folder)))
+    Thread(target=server.serve_forever, daemon=True).start()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for mode in ("light", "dark"):
+            take(browser, f"http://127.0.0.1:{server.server_port}/", mode)
+        browser.close()
+
+
+main()

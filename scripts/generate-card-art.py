@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor,lumi,pisar}.svg.
+"""Draw the animated project pictures on the home page cards: assets/cards/{morass,wopr,tyche,gravel,kindling,thallo,embeddings,tekmor,lumi,pisar,scrutable}.svg.
 It also draws the contour lines behind the Morass page, morass/contours.svg.
 
 Each is one SVG with its own CSS animation, so it stays sharp, weighs a few KB and needs no script.
@@ -471,5 +471,30 @@ def pisar():
     a.save("pisar", "#4a4139", body)
 
 
+def scrutable():
+    """Choose a bar and its line answers. The lines and numbers are a chart Scrutable drew, saved by capture-scrutable.py."""
+    chart = (OUT.parent / "scrutable" / "gap-light.svg").read_text()
+    a, white, bars = Art(9), "#f2f2f2", ""
+    lines, chosen, still = "", "", ""
+    for n, (name, rgb, color, dash) in enumerate((("Downtown", "47, 111, 183", "#4a8ad4", "none"), ("Eastside", "194, 87, 26", "#e0702a", "5 3"),
+                                                  ("Lakeview", "15, 138, 104", "#1fae86", "2 2.4"))):  # rgb finds its line in the chart; color is brighter, for the small size
+        points = re.search(rf' d="([^"]+)"[^>]*stroke="rgb\({rgb}\)"', chart)[1]
+        path = re.sub(r"([ML])([\d.]+) ([\d.]+)", lambda m: f"{m[1]}{5 + (float(m[2]) - 53) * 86 / 289:.1f} {7 + (float(m[3]) - 28) * 48 / 163:.1f}", points)
+        value = int(re.search(rf">{name}: ([\d,]+)<", chart)[1].replace(",", ""))
+        line = f'<path d="{path}" stroke="{color}" stroke-dasharray="{dash}" stroke-width="{{}}"/>'
+        lines += line.format(1.3)
+        start, on = n * 3, line.format(3.4)
+        keys = [(0, "opacity:1"), (2.8, "opacity:1"), (3, "opacity:0"), (8.8, "opacity:0"), (9, "opacity:1")] if n == 0 else \
+               [(0, "opacity:0"), (start - .2, "opacity:0"), (start, "opacity:1"), (start + 2.8, "opacity:1"), (start + 3, "opacity:0"), *([(9, "opacity:0")] if n < 2 else [])]
+        chosen += f"<g {a.move(*keys)}>{on}</g>"
+        still += on if n == 0 else ""
+        bars += f'<path d="M19 {64 + n * 10.5}h{value * 66 / 11869:.1f}v5h-{value * 66 / 11869:.1f}z" fill="{color}"/>'
+    at = [f"transform:translateY({n * 10.5}px)" for n in range(3)]
+    ring = f'<rect x="5" y="61.5" width="86" height="10" rx="2.5" stroke="{white}" stroke-width="1.6"/><path d="M8.8 66.6l2 2 3.6-4.2" stroke="{white}" stroke-width="1.8"/>'
+    slide = a.move((0, at[0]), (2.8, at[0]), (3, at[1]), (5.8, at[1]), (6, at[2]), (8.8, at[2]), (9, at[0]))
+    draw = lambda on, ring: f'<g fill="none" stroke-linejoin="round">{lines}{on}</g>{bars}<g fill="none" stroke-linecap="round" stroke-linejoin="round">{ring}</g>'
+    a.save("scrutable", "#1a1a1a", draw(chosen, f"<g {slide}>{ring}</g>"), still=draw(still, ring))
+
+
 if __name__ == "__main__":
-    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor(); lumi(); pisar()
+    morass(); wopr(); tyche(); gravel(); kindling(); thallo(); embeddings(); tekmor(); lumi(); pisar(); scrutable()
