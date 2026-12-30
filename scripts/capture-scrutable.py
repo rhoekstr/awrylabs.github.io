@@ -72,9 +72,13 @@ def take(browser, site, mode):
     page.get_by_text("Bus service", exact=True).click()
     chart("Riders against the plan").wait_for()
     save("Riders against the plan", "plan")
+    save("Buses on time now", "gauge")
+    save("All riders, against the plan", "level")
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     save("Riders against the plan", "plan-phone")
+    save("Buses on time now", "gauge-phone")
+    save("All riders, against the plan", "level-phone")
     page.close()
 
 
