@@ -28,52 +28,31 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def play(browser, site, mode):
-    """Two charts stopped on a date partway through."""
+def cards(browser, site, mode):
+    """The table of small charts, and a survey. On a phone, both stop after two rows."""
     page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
+    page.set_default_timeout(8000)
     page.goto(site)
-    chart = lambda title: page.get_by_role("region", name=title, exact=True)
-    page.set_default_timeout(5000)
-    chart("Employees over time").get_by_role("button", name="Go through the dates").click()  # with less movement, each press is one date
-    for _ in range(100):
-        if "Jun 2024" in chart("Jobs filled now").inner_text():
-            break
-        chart("Employees over time").get_by_role("button", name="Next date").click()
-        page.wait_for_timeout(60)
-    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
-    page.evaluate("document.activeElement.blur()")
-    page.mouse.move(0, 0)
-    for width, end in ((1180, ""), (400, "-phone")):
-        page.set_viewport_size({"width": width, "height": 900})
-        page.wait_for_timeout(1000)
-        a, b, y = chart("Jobs filled now").bounding_box(), chart("Employees over time").bounding_box(), page.evaluate("scrollY")
-        clip = {"x": a["x"] - 12, "y": a["y"] + y - 12, "width": b["x"] + b["width"] - a["x"] + 24, "height": b["y"] + b["height"] - a["y"] + 24}
-        picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-        if picture.width > 1600:
-            picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
-        picture.save(OUT / f"play{end}-{mode}.webp", quality=88, method=6)
-        print(f"  play{end}-{mode}.webp", picture.size)
-    page.close()
-
-
-def small(browser, site, mode):
-    """The table of small charts. A phone gets its first two departments."""
-    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
-    page.goto(site)
-    table = page.get_by_role("region", name="Every department at a glance", exact=True)
-    table.wait_for()
-    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
-    for width, end in ((1180, ""), (400, "-phone")):
-        page.set_viewport_size({"width": width, "height": 900})
-        page.wait_for_timeout(1000)
-        box, y = table.bounding_box(), page.evaluate("scrollY")
-        bottom = table.get_by_role("button", name="Libraries", exact=False).first.bounding_box()["y"] - 14 if end else box["y"] + box["height"]
-        clip = {"x": box["x"] + 1, "y": box["y"] + y + 1, "width": box["width"] - 2, "height": bottom - box["y"] - 2}
-        picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-        if picture.width > 1600:
-            picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
-        picture.save(OUT / f"small{end}-{mode}.webp", quality=88, method=6)
-        print(f"  small{end}-{mode}.webp", picture.size)
+    for name, sample, title, third in (("small", "City jobs", "Every department at a glance", "Libraries"),
+                                       ("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need")):
+        page.get_by_text(sample, exact=True).first.click()
+        card = page.get_by_role("region", name=title, exact=True)
+        card.wait_for()
+        page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
+        for width, end in ((1180, ""), (400, "-phone")):
+            page.set_viewport_size({"width": width, "height": 900})
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(1000)
+            box, y = card.bounding_box(), page.evaluate("scrollY")
+            bottom = card.get_by_role("button", name=third).or_(card.get_by_text(third, exact=True)).first.bounding_box()["y"] - 14 if end else box["y"] + box["height"]
+            clip = {"x": box["x"] + 1, "y": box["y"] + y + 1, "width": box["width"] - 2, "height": bottom - box["y"] - 2}
+            picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
+            if picture.width > 1600:
+                picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
+            picture.save(OUT / f"{name}{end}-{mode}.webp", quality=88, method=6)
+            print(f"  {name}{end}-{mode}.webp", picture.size)
+        page.set_viewport_size({"width": 1180, "height": 900})
+        page.emulate_media(reduced_motion="reduce")
     page.close()
 
 
@@ -153,8 +132,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for mode in sys.argv[2:] or ("light", "dark"):
-            play(browser, f"http://127.0.0.1:{server.server_port}/", mode)
-            small(browser, f"http://127.0.0.1:{server.server_port}/", mode)
+            cards(browser, f"http://127.0.0.1:{server.server_port}/", mode)
             take(browser, f"http://127.0.0.1:{server.server_port}/", mode)
         browser.close()
 
