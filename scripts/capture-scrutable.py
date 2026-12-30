@@ -40,16 +40,23 @@ def take(browser, site, mode):
         (OUT / f"{name}-{mode}.svg").write_text(svg)
         print(f"  {name}-{mode}.svg {len(svg) / 1024:.0f} KB")
 
+    for width, end in ((400, "-phone"), (1180, "")):  # before anything is chosen
+        page.set_viewport_size({"width": width, "height": 900})
+        page.wait_for_timeout(800)
+        save("How long people have worked here", f"spread{end}")
+        save("Pay and years worked, team by team", f"field{end}")
     chart("Largest departments").get_by_role("button", name="Health 13,345").click()
     page.wait_for_timeout(800)
     page.mouse.move(0, 0)
     page.evaluate("document.activeElement.blur()")
-    picture = Image.open(io.BytesIO(page.locator("#charts").screenshot())).convert("RGB")
+    everything, last = page.locator("#charts").bounding_box(), chart("Largest departments").bounding_box()  # the top four rows are enough
+    clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
+    picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
     picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS).save(OUT / f"together-{mode}.webp", quality=88, method=6)
     print(f"  together-{mode}.webp", picture.size)
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
-    top, end = chart("Employees now").bounding_box(), chart("Employees over time").bounding_box()
+    top, end = chart("Jobs filled now").bounding_box(), chart("Employees over time").bounding_box()
     y = page.evaluate("scrollY")
     clip = {"x": top["x"] - 12, "y": top["y"] + y - 12, "width": top["width"] + 24, "height": end["y"] + end["height"] - top["y"] + 24}
     phone = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
