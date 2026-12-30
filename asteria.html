@@ -74,6 +74,7 @@
     .as .as-note { margin-top: 1rem; font-size: 0.95rem; }
     .as-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; } .as-pair p + p { margin-top: 0.9rem; }
     .as-round { border-radius: 24px; border: 1px solid var(--line); }
+    .as-center p + p { margin-top: 1rem; }
     .as-center { text-align: center; } .as-center p { margin-inline: auto; text-wrap: balance; }
     .as-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.4rem; }
     .as-faces a, .as-far a { text-decoration: none; font-family: Marcellus, Georgia, serif; font-size: 1.25rem; }
@@ -152,8 +153,9 @@
           </p>
           <p>
             Some share what they see, like
-            <a href="https://asteria.awrylabs.com/#globe//sat:20580" target="_blank" rel="noopener">Hubble</a>. Their recent pictures come straight
-            from NASA and NOAA, and only if you ask.
+            <a href="https://asteria.awrylabs.com/#globe//sat:20580" target="_blank" rel="noopener">Hubble</a>. On
+            <a href="https://asteria.awrylabs.com/#globe//sat:54234" target="_blank" rel="noopener">NOAA-21</a>'s card you can see the whole Earth, clouds and all,
+            usually as it looked yesterday. The pictures come straight from NASA and NOAA, and only if you ask.
           </p>
         </div>
         <div class="as-faces as-near">
@@ -198,7 +200,11 @@
           <a href="https://asteria.awrylabs.com/#solar//body:Pluto" target="_blank" rel="noopener"><img src="assets/asteria/pluto.webp" width="480" height="480" loading="lazy" alt="">Pluto</a>
         </div>
         <p class="as-ask"><button type="button" class="info-open" popovertarget="real-planets" data-hover>What's real here, and what's drawn?</button></p>
-        <div class="info" id="real-planets" popover><button type="button" class="info__close" popovertarget="real-planets" popovertargetaction="hide" aria-label="Close">×</button><h3>The planets</h3><p><b>Where they are is real.</b> The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does. The distances are squeezed so that everything fits.</p><p><b>What they look like is drawn,</b> in code, with no photos. The famous marks are in their true places. The little craters are scattered by chance.</p></div>
+        <div class="info" id="real-planets" popover><button type="button" class="info__close" popovertarget="real-planets" popovertargetaction="hide" aria-label="Close">×</button><h3>The planets</h3><p><b>Where they are is real.</b> The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does. The distances are squeezed so that everything fits.</p><p><b>What they look like is drawn,</b> in code. The famous marks are in their true places. The little craters are scattered by chance. For the real thing, press "See images" on a planet's card, and NASA sends its photos.</p></div>
+        <p>
+          These are drawings. For real pictures, open a card and press See images. NASA has them for 40 places, from the Sun to
+          <a href="https://asteria.awrylabs.com/#galaxies//galaxy:Andromeda" target="_blank" rel="noopener">Andromeda</a>.
+        </p>
         <p>
           Other planets' moons have phases too. Seen from Saturn, <a href="https://asteria.awrylabs.com/#solar//body:Titan" target="_blank" rel="noopener">Titan</a>
           goes from new to full and back in about 16 days, and Asteria shows how full it is tonight.
