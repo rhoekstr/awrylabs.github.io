@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scrutable: accessible JavaScript chart library · awryLabs</title>
-  <meta name="description" content="An early JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table." />
+  <meta name="description" content="A JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table." />
   <meta name="author" content="Robert Hoekstra">
   <link rel="canonical" href="https://awrylabs.com/scrutable.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="assets/awry.css?v=27">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Scrutable: accessible JavaScript chart library · awryLabs">
-  <meta property="og:description" content="An early JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table.">
+  <meta property="og:description" content="A JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table.">
   <meta property="og:url" content="https://awrylabs.com/scrutable.html">
   <meta property="og:image" content="https://awrylabs.com/assets/og/scrutable.jpg">
   <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "creativeWorkStatus": "Draft",
-        "description": "An early draft of a JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
+        "version": "1.0.0",
+        "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
           "@type": "Organization",
@@ -110,13 +110,13 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge">Early Draft</p>
+        <p class="badge"><span data-stat="version">v1.0.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
         <p>Scrutable is a JavaScript library for accessible charts that filter each other. Every chart works from the keyboard and comes with a real data table.</p>
         <a class="go" href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
-        <p class="small">It's early, and some of it is still messy, but you can already play with it. The charts there and the pictures here are real, and the data is made up. <a href="#specs">Tech specs</a></p>
+        <p class="small">The charts there and the pictures here are real, and the data is made up. <a href="#specs">Tech specs</a></p>
       </header>
 
       <section class="line l1">
@@ -250,17 +250,18 @@
       </section>
 
       <section class="line l6">
-        <h2>What “early draft” means</h2>
+        <h2>What still needs testing</h2>
         <p>Scrutable is being built toward Section 508, but passing its own check doesn't prove that a page meets the law.</p>
-        <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome. Things will change before it's released.</p>
-        <p><a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">The playground</a> is where to watch it change. If something there breaks or makes no sense to you, <a href="mailto:coffee@awrylabs.com?subject=Scrutable">tell us</a>. If you use a screen reader, we'd especially like to hear from you.</p>
+        <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome.</p>
+        <p><a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">The playground</a> gets each new version first. If something there breaks or makes no sense to you, <a href="mailto:coffee@awrylabs.com?subject=Scrutable">tell us</a>. If you use a screen reader, we'd especially like to hear from you.</p>
       </section>
 
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Status</dt><dd>Early draft, not released</dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.0.0</span></dd></div>
+          <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
           <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, and density fields</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
