@@ -21,7 +21,7 @@ FAR = {"stars", "galaxies"}  # these sit side by side, so they are less tall
 WIDE = {"ride", "solar"}  # these get a wide picture, and another taken in a narrower window for phones
 SHOTS = {  # name: (when, what to click). The ride is taken as the Space Station passes over the Himalaya by day
     "globe": ("2026-12-26T18:40:00-05:00", ['[data-go="topic g"]']),
-    "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]"]),
+    "sky": ("2026-12-26T21:30:00-05:00", ["[data-view=sky]", "[data-go=paths]"]),
     "ride": ("2026-12-26T20:54:20-05:00", ["[data-view=ride]"]),
     "solar": ("2026-12-26T18:40:00-05:00", ["[data-view=solar]"]),
     "stars": ("2026-12-26T18:40:00-05:00", ["[data-view=stars]"]),
