@@ -5,6 +5,8 @@ The charts are the files its Menu saves. The dashboard is a picture of the page 
 Needs playwright and Pillow, and Scrutable built first (`npm run build` in its folder):
 
     python3 scripts/capture-scrutable.py ../Scrutable/dist/playground
+
+Its folder can be ahead of the live playground. If it is, download the live files into a folder and use that.
 """
 import io
 import re
@@ -26,7 +28,7 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def take(browser, site, mode):
-    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode)
+    page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")  # so no chart is caught halfway
     page.goto(site)
     chart = lambda title: page.get_by_role("region", name=title, exact=True)
 
@@ -54,14 +56,14 @@ def take(browser, site, mode):
     phone.save(OUT / f"together-phone-{mode}.webp", quality=86, method=6)
     print(f"  together-phone-{mode}.webp", phone.size)
     page.set_viewport_size({"width": 1180, "height": 900})
-    page.get_by_text("Library visits").click()
+    page.get_by_text("Library visits", exact=True).click()
     chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap, and choosing it makes the line thicker
     page.wait_for_timeout(800)
     save("Visits each month", "gap")
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     save("Visits each month", "gap-phone")
-    page.get_by_text("Trail repairs").first.click()
+    page.get_by_text("Trail repairs", exact=True).click()
     chart("Why repairs are open").wait_for()
     save("Why repairs are open", "overlap-phone")
     page.set_viewport_size({"width": 1180, "height": 900})
