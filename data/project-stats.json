@@ -1,8 +1,8 @@
 {
   "gravel": {
-    "version": "v5.1.0",
+    "version": "v5.2.0",
     "released": "April 2026",
-    "last-commit": "2026-12-29"
+    "last-commit": "2026-12-30"
   },
   "kindling": {
     "version": "v1.0.5",
@@ -25,7 +25,7 @@
     "price": "Free"
   },
   "tekmor": {
-    "last-commit": "2026-12-29"
+    "last-commit": "2026-12-30"
   },
   "thallo": {
     "last-commit": "2026-12-30"

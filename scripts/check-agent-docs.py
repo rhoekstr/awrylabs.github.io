@@ -77,7 +77,7 @@ def check(name):
         wrong.append("no CHANGELOG.md")
 
     # The package. The obvious name may belong to somebody else.
-    if (package or name) != name and (other := pypi(name)) and not re.search(rf"not `?(pip install )?{name}`?", readme):
+    if (package or name) != name and (other := pypi(name)) and not re.search(rf"not `?(pip install )?{name}`?|`{name}`\s+on\s+PyPI\s+is\s", readme):
         wrong.append(f"PyPI's {name} is somebody else's ({other['summary'] or 'no description'}), and the README doesn't say so")
     if package:
         info = pypi(package)
