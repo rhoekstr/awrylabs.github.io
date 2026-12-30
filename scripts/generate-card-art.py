@@ -483,7 +483,7 @@ def scrutable():
         value = int(re.search(rf">{name}<.*?>([\d,]+)<", chart, re.S)[1].replace(",", ""))
         line = f'<path d="{path}" stroke="{color}" stroke-width="{{}}"/>'
         lines += line.format(1.3)
-        start, on = n * 3, line.format(3.8) + (f'<path d="{path}" stroke="#161826" stroke-width="1.4" stroke-dasharray="{dash}"/>' if dash else "")  # its pattern is inside the line
+        start, on = n * 3, line.format(3.8) + (f'<path d="{path}" stroke="#232532" stroke-width="1.4" stroke-dasharray="{dash}"/>' if dash else "")  # its pattern is inside the line
         keys = [(0, "opacity:1"), (2.8, "opacity:1"), (3, "opacity:0"), (8.8, "opacity:0"), (9, "opacity:1")] if n == 0 else \
                [(0, "opacity:0"), (start - .2, "opacity:0"), (start, "opacity:1"), (start + 2.8, "opacity:1"), (start + 3, "opacity:0"), *([(9, "opacity:0")] if n < 2 else [])]
         chosen += f"<g {a.move(*keys)}>{on}</g>"
@@ -493,7 +493,7 @@ def scrutable():
     ring = f'<rect x="5" y="61.5" width="86" height="10" rx="2.5" stroke="{white}" stroke-width="1.6"/><path d="M8.8 66.6l2 2 3.6-4.2" stroke="{white}" stroke-width="1.8"/>'
     slide = a.move((0, at[0]), (2.8, at[0]), (3, at[1]), (5.8, at[1]), (6, at[2]), (8.8, at[2]), (9, at[0]))
     draw = lambda on, ring: f'<g fill="none" stroke-linejoin="round">{lines}{on}</g>{bars}<g fill="none" stroke-linecap="round" stroke-linejoin="round">{ring}</g>'
-    a.save("scrutable", "#161826", draw(chosen, f"<g {slide}>{ring}</g>"), still=draw(still, ring))
+    a.save("scrutable", "#232532", draw(chosen, f"<g {slide}>{ring}</g>"), still=draw(still, ring))
 
 
 if __name__ == "__main__":
