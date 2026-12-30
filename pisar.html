@@ -13,6 +13,8 @@
   <meta name="robots" content="max-image-preview:large">
   <link rel="preload" href="assets/pisar/Pisar-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/awry.css?v=25">
+  <link rel="stylesheet" href="/assets/details.css?v=4">
+  <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pisar: a font drawn for readability · awryLabs">
   <meta property="og:description" content="Pisar is a new font for apps and websites, drawn around access and readability: letters made to be told apart and bold that takes no extra room. A draft.">
@@ -95,7 +97,10 @@
     .bi { font-weight: 700; } .it { font-style: italic; }
     .ps .sizes p { line-height: 1.5; } .sizes p + p { margin-top: 0.7rem; }
     .ps-pairs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 10vw, 4.2rem); line-height: 1.15; }
-    @media print { .bleed { background: none; color: inherit; } .ps-go { background: none; color: inherit; border: 1px solid; } .ps-go::before { content: none; } }
+    /* footnotes, on an index card */
+    .ps .ps-notes { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 0.7rem; font-size: 1rem; } .ps-notes .info-open::before { content: "*" / ""; display: inline-block; margin-right: 0.35em; font: 700 1.1em/1 var(--typed); color: var(--ribbon); }
+    .info { --info-bg: #fffbf2; --info-text: #26211d; --info-edge: #26211d; border-radius: 3px; border-width: 1.5px; box-shadow: 0 12px 34px #26211d59; } .info h3 { font-family: var(--typed); }
+    @media print { .ps-notes { display: none !important; } .bleed { background: none; color: inherit; } .ps-go { background: none; color: inherit; border: 1px solid; } .ps-go::before { content: none; } }
     @media (max-width: 760px) { .ps { gap: 2.6rem; } .ps-two { grid-template-columns: minmax(0, 1fr); } .ps-two > .sheet { order: 1; } .stamp { top: 0.4rem; border-width: 3px; } }
     @media (max-width: 380px) { .stamp { font-size: 0.85rem; } }
     @media (min-width: 761px) and (max-width: 960px) { .ps .grid-type { font-size: min(5.6vw, 3.1rem); } }
@@ -158,6 +163,20 @@
             is less forgiving, so every character should look like itself.
           </p>
           <p>Here, I has bars, l has a tail and 1 has a base. The zero has a mark inside, to tell it from an O.</p>
+          <p class="ps-notes"><button type="button" class="info-open" popovertarget="note-dose" data-hover="beside">When an l becomes a 1</button> <button type="button" class="info-open" popovertarget="note-narrow" data-hover="beside">Why thin letters get extra</button></p>
+          <div class="info" id="note-dose" popover><button type="button" class="info__close" popovertarget="note-dose" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>When an l becomes a 1</h3>
+            <p>An order for lisinopril 2.5 mg was once copied as 12.5 mg. The l at the end of the name had been read as a 1, and the patient got several wrong doses.</p>
+            <p>It's a known trap. A list of error-prone abbreviations, kept for hospitals and pharmacies, says to leave space between a drug's name and its dose, and to write liter with a capital L. No font can fix handwriting. On a screen, the font gets a say.</p>
+            <p class="info__when">From the Institute for Safe Medication Practices: <a href="https://www.psqh.com/analysis/misidentification-of-alphanumeric-symbols/" target="_blank" rel="noopener">the lisinopril report</a> and <a href="https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ErrorProneAbbreviation_List.pdf" target="_blank" rel="noopener">the list</a>.</p>
+          </div>
+          <div class="info" id="note-narrow" popover><button type="button" class="info__close" popovertarget="note-narrow" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>Why thin letters get extra</h3>
+            <p>An i, a j or an l is mostly one line, so there isn't much to go on. In 2010 two researchers drew several versions of each letter, then flashed them on a screen or showed them from a distance.</p>
+            <p>Wider versions of j and l were often read right more often. From a distance, a flat top on the i helped in one of their fonts. Pisar's i has that flat top, and its l ends in a tail.</p>
+            <p>That's a good reason to draw them this way. It isn't proof that it works here.</p>
+            <p class="info__when">From <a href="https://doi.org/10.1075/idj.18.2.03bei" target="_blank" rel="noopener">Sofie Beier and Kevin Larson's study</a>.</p>
+          </div>
         </div>
         <div class="sheet"><ul class="ps-pairs"><li>I l 1</li><li>O 0</li><li>B 8</li><li>rn m</li></ul></div>
       </section>
@@ -178,6 +197,14 @@
             Most of what an app says, it says small: a label, a date, a warning. Pisar is drawn for those sizes, from 12 pixels up. The openings
             in a, c, e and s are kept wide, to help keep them from closing up when the letters shrink.
           </p>
+          <p class="ps-notes"><button type="button" class="info-open" popovertarget="note-phone" data-hover>The phone book problem</button></p>
+          <div class="info" id="note-phone" popover><button type="button" class="info__close" popovertarget="note-phone" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>The phone book problem</h3>
+            <p>In the 1970s the American phone book had a printing problem. New typesetting and faster presses made its tiny letters break up. Printers added ink to make up for it, and then letters ran together: an r beside an n could turn into an m.</p>
+            <p>So the phone company ordered new letters. Matthew Carter drew them dot by dot on graph paper, at the exact size they'd be printed.</p>
+            <p>Phone books are mostly gone. Tiny text isn't, and the lesson holds: draw for the size people will really read.</p>
+            <p class="info__when">From <a href="https://www.nicksherman.com/articles/bellCentennial.html" target="_blank" rel="noopener">Nick Sherman's history of Bell Centennial</a>.</p>
+          </div>
         </div>
       </section>
 
@@ -191,6 +218,19 @@
             buttons and menus pay for it.
           </p>
           <p>Every letter in Pisar keeps its width in bold and in italic. Change the style and nothing around it moves.</p>
+          <p class="ps-notes"><button type="button" class="info-open" popovertarget="note-mold" data-hover="beside">The machine that did this first</button> <button type="button" class="info-open" popovertarget="note-bold" data-hover="beside">Does bold help?</button></p>
+          <div class="info" id="note-mold" popover><button type="button" class="info__close" popovertarget="note-mold" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>The machine that did this first</h3>
+            <p>Linotype machines cast lines of type from small metal molds. Many molds held the same letter in two styles, such as regular and bold, so both had to be the same width.</p>
+            <p>Back then it was a limit, and the letters sometimes suffered for it. Pisar does it on purpose, because now the tight spot is a button.</p>
+            <p class="info__when">From Wikipedia on <a href="https://en.wikipedia.org/wiki/Matrix_(printing)" target="_blank" rel="noopener">type molds</a> and <a href="https://en.wikipedia.org/wiki/Uniwidth_typeface" target="_blank" rel="noopener">same-width fonts</a>.</p>
+          </div>
+          <div class="info" id="note-bold" popover><button type="button" class="info__close" popovertarget="note-bold" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>Does bold help?</h3>
+            <p>Some people find it easier to read, and a 2016 draft on low vision needs, from the web's standards group, says they should get to choose. Speed is another matter. When researchers timed ten people who had lost their central vision, bolder print didn't make them read faster, and very heavy print slowed them down.</p>
+            <p>Comfort counts too. So the aim is that you can turn bold on without breaking anything.</p>
+            <p class="info__when">From <a href="https://www.w3.org/TR/low-vision-needs/" target="_blank" rel="noopener">the W3C's draft on low vision needs</a> and <a href="https://doi.org/10.1016/j.visres.2018.10.012" target="_blank" rel="noopener">Susana Chung and Jean-Baptiste Bernard's study</a>.</p>
+          </div>
         </div>
         <div class="sheet">
           <p class="grid-type"><span>Save Changes</span><span class="bi">Save Changes</span><span class="it">Save Changes</span><span class="bi it">Save Changes</span></p>
@@ -207,9 +247,15 @@
           stays only if it helps you tell one letter from another.
         </p>
         <p>
-          Pisar is meant to stay readable for people with low vision. That's the aim, not a result. No readers have tested it yet, so it makes
-          no promises.
+          Pisar is meant to stay readable for people with low vision. That's the aim, not a result. No readers have tested it yet, so it makes no promises.
         </p>
+          <p class="ps-notes"><button type="button" class="info-open" popovertarget="note-best" data-hover>Is there a most readable font?</button></p>
+          <div class="info" id="note-best" popover><button type="button" class="info__close" popovertarget="note-best" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>Is there a most readable font?</h3>
+            <p>Probably not one for everybody. In a 2022 study, 352 people each read in five fonts. On average, their fastest was 35% quicker than their slowest, but it wasn't the same font for everyone. Liking a font didn't mean reading faster in it, either.</p>
+            <p>A 2025 review found no winner either, because it also depends on the reading situation. The kindest thing an app can do is let you choose.</p>
+            <p class="info__when">From <a href="https://doi.org/10.1145/3502222" target="_blank" rel="noopener">Shaun Wallace and colleagues</a> and <a href="https://doi.org/10.1080/00140139.2025.2541255" target="_blank" rel="noopener">Sofie Beier and Myra Thiessen</a>.</p>
+          </div>
       </section>
 
       <section>
