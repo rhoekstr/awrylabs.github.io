@@ -77,9 +77,9 @@
     .sc figure { margin: 1.6rem 0 0; }
     .sc figure img { display: block; width: 100%; height: auto; border: 1px solid var(--page-rule); border-radius: 8px; }
     .sc figcaption { font-size: 1rem; line-height: 1.5; color: var(--page-text-mute); margin-top: 0.7rem; max-width: 36em; }
-    .sc .gap img { max-width: 640px; }
+    .sc .chart img { max-width: 640px; }
     @media (max-width: 820px) { .sc .together img { max-width: 420px; } }
-    @media (max-width: 600px) { .sc .gap img { max-width: 420px; } }
+    @media (max-width: 600px) { .sc .chart img { max-width: 420px; } }
     .report { border: 1px solid var(--page-border); border-radius: 8px; padding: 1.2rem clamp(1rem, 3.5vw, 1.6rem) 1.4rem; margin-top: 1.6rem; max-width: 640px; }
     .report h3 { font-size: 1.1rem; margin: 1.3rem 0 0.5rem; } .report h3:first-child { margin-top: 0; }
     .report ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; line-height: 1.5; }
@@ -128,7 +128,7 @@
         <h2>Ask where a number came from</h2>
         <p>Every chart has an Info button. It says where the numbers come from, how they were made, which dates and filters are in use, and whether anything is missing.</p>
         <p>A missing number is never shown as zero. If a branch library has no count for a month, its line breaks there, and the sentence under the chart says that numbers are missing.</p>
-        <figure class="gap">
+        <figure class="chart">
           <picture>
             <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="367" height="672">
             <source media="(max-width: 600px)" srcset="assets/scrutable/gap-phone-light.svg" width="367" height="672">
@@ -140,6 +140,20 @@
       </section>
 
       <section class="line l3">
+        <h2>See what overlaps</h2>
+        <p>One trail repair can be about safety and drainage at the same time. The overlap donut counts it once, and gives each combination its own piece. You can choose any piece, like everything else.</p>
+        <figure class="chart">
+          <picture>
+            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-phone-dark.svg" width="367" height="738">
+            <source media="(max-width: 600px)" srcset="assets/scrutable/overlap-phone-light.svg" width="367" height="738">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/overlap-dark.svg">
+            <img src="assets/scrutable/overlap-light.svg" alt="A donut chart of why trail repairs are open. Safety only is 65, drainage only 50 and access only 28. Between them, gray pieces show repairs with two reasons, and the center shows the 12 with all three." width="574" height="451" loading="lazy">
+          </picture>
+          <figcaption>The gray pieces have two reasons. The 12 in the middle have all three.</figcaption>
+        </figure>
+      </section>
+
+      <section class="line l4">
         <h2>It checks itself, and says what it can't know</h2>
         <p>“Check 508” is in every chart's menu. It's named for Section 508, the US law that requires federal agencies' technology to be accessible to people with disabilities. It measures what the browser really drew against part of WCAG 2.2 AA, the international guidelines for accessible websites. If a color is too pale or a button is too small, Scrutable fixes it and says what it changed.</p>
         <p>Some things only a person can judge, so it lists those too. This is part of a real report, after someone picked a yellow that was too pale:</p>
@@ -157,7 +171,7 @@
         </div>
       </section>
 
-      <section class="line l4">
+      <section class="line l5">
         <h2>What “early draft” means</h2>
         <p>Scrutable is being built toward Section 508, but passing its own check doesn't prove that a page meets the law.</p>
         <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome. Things will change before it's released.</p>
@@ -168,7 +182,7 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
           <div><dt>Status</dt><dd>Early draft, not released</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, bars, single numbers</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, bars, single numbers, and overlap donuts for two or three groups</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
