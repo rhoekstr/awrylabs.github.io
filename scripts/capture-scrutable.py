@@ -39,6 +39,14 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def pick(page, sample):
+    """Open one of the playground's samples, on its tab if the playground has tabs."""
+    tab = {"Tree planting": "geographies", "Permits": "processes"}.get(sample, "general")
+    if page.locator(f'a[href="#{tab}"]').count():
+        page.evaluate("tab => { location.hash = tab }", tab)
+    page.get_by_role("radio", name=sample, exact=True).check()
+
+
 def cards(browser, site, mode):
     """The table of small charts, a survey and a map. On a phone, the first two stop after two rows."""
     page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
@@ -47,7 +55,7 @@ def cards(browser, site, mode):
     for name, sample, title, third in (("small", "City jobs", "Every department at a glance", "Libraries"),
                                        ("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need"),
                                        ("map", "Tree planting", "Trees planted in each state", None)):
-        page.get_by_text(sample, exact=True).first.click()
+        pick(page, sample)
         card = page.get_by_role("region", name=title, exact=True)
         card.wait_for()
         page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
@@ -109,7 +117,7 @@ def take(browser, site, mode):
     keep(phone, f"together-phone-{mode}")
     page.emulate_media(reduced_motion="reduce")
     page.set_viewport_size({"width": 1180, "height": 900})
-    page.get_by_text("Library visits", exact=True).click()
+    pick(page, "Library visits")
     if mode == "light":  # every line, for the home page card
         save("Visits each month", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")
     chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap
@@ -118,13 +126,13 @@ def take(browser, site, mode):
     page.set_viewport_size({"width": 400, "height": 900})
     page.wait_for_timeout(800)
     save("Visits each month", "gap-phone")
-    page.get_by_text("Trail repairs", exact=True).click()
+    pick(page, "Trail repairs")
     chart("Why repairs are open").wait_for()
     save("Why repairs are open", "overlap-phone")
     page.set_viewport_size({"width": 1180, "height": 900})
     page.wait_for_timeout(800)
     save("Why repairs are open", "overlap")
-    page.get_by_text("Permits", exact=True).click()
+    pick(page, "Permits")
     chart("Where applications are, and how long each phase takes").wait_for()
     save("Where applications are, and how long each phase takes", "process")
     page.set_viewport_size({"width": 400, "height": 900})
