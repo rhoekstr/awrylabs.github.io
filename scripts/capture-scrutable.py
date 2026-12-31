@@ -72,12 +72,12 @@ def take(browser, site, mode):
     page.goto(site)
     chart = lambda title: page.get_by_role("region", name=title, exact=True)
 
-    def save(title, name):
+    def save(title, name, to=None):
         chart(title).get_by_role("button", name=f"Menu: {title}").click()
         with page.expect_download() as file:
             chart(title).get_by_text("Download picture (SVG)").click()
         svg = re.sub(r"\d+\.\d{2,}", lambda n: f"{float(n[0]):.1f}", Path(file.value.path()).read_text())  # a tenth of a pixel is plenty
-        (OUT / f"{name}-{mode}.svg").write_text(svg)
+        (to or OUT / f"{name}-{mode}.svg").write_text(svg)
         print(f"  {name}-{mode}.svg {len(svg) / 1024:.0f} KB")
 
     for width, end in ((400, "-phone"), (1180, "")):  # before anything is chosen
@@ -86,7 +86,7 @@ def take(browser, site, mode):
         save("How long people have worked here", f"spread{end}")
         save("Pay and years worked, team by team", f"field{end}")
         flow = chart("Where people came from, and the hours they work").get_by_role("button", name="The military")
-        flow.click()  # its share of each band stands out
+        flow.click()  # only its bands stay
         page.wait_for_timeout(800)
         save("Where people came from, and the hours they work", f"flow{end}")
         flow.click()
@@ -110,7 +110,9 @@ def take(browser, site, mode):
     page.emulate_media(reduced_motion="reduce")
     page.set_viewport_size({"width": 1180, "height": 900})
     page.get_by_text("Library visits", exact=True).click()
-    chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap, and choosing it makes the line thicker
+    if mode == "light":  # every line, for the home page card
+        save("Visits each month", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")
+    chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap
     page.wait_for_timeout(800)
     save("Visits each month", "gap")
     page.set_viewport_size({"width": 400, "height": 900})

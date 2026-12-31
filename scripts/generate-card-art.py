@@ -472,28 +472,19 @@ def pisar():
 
 
 def scrutable():
-    """Choose a bar and its line answers. The lines and numbers are a chart Scrutable drew, saved by capture-scrutable.py."""
-    chart = (OUT.parent / "scrutable" / "gap-light.svg").read_text()
-    a, white, bars = Art(9), "#f2f2f2", ""
-    lines, chosen, still = "", "", ""
+    """Choose a name and only its line and bar stay. The lines and numbers are a chart Scrutable drew, saved by capture-scrutable.py."""
+    chart = (Path(__file__).parent / "data" / "scrutable-visits.svg").read_text()
+    a, white, rows = Art(9), "#f2f2f2", []
     for n, (name, rgb, color, dash) in enumerate((("Downtown", "75, 63, 166", "#9184d9", ""), ("Eastside", "174, 119, 16", "#c1861d", "5 3"),
                                                   ("Lakeview", "77, 123, 159", "#5f93bd", "2 2.4"))):  # rgb finds its line in the light chart; color is from the dark one
         points = re.search(rf' d="([^"]+)"[^>]*stroke="rgb\({rgb}\)"', chart)[1]
         path = re.sub(r"([ML])([\d.]+) ([\d.]+)", lambda m: f"{m[1]}{5 + (float(m[2]) - 61.8) * 86 / 262:.1f} {7 + (float(m[3]) - 12) * 48 / 202:.1f}", points)
         value = int(re.search(rf">{name}<.*?>([\d,]+)<", chart, re.S)[1].replace(",", ""))
-        line = f'<path d="{path}" stroke="{color}" stroke-width="{{}}"/>'
-        lines += line.format(1.3)
-        start, on = n * 3, line.format(3.8) + (f'<path d="{path}" stroke="#232532" stroke-width="1.4" stroke-dasharray="{dash}"/>' if dash else "")  # its pattern is inside the line
-        keys = [(0, "opacity:1"), (2.8, "opacity:1"), (3, "opacity:0"), (8.8, "opacity:0"), (9, "opacity:1")] if n == 0 else \
-               [(0, "opacity:0"), (start - .2, "opacity:0"), (start, "opacity:1"), (start + 2.8, "opacity:1"), (start + 3, "opacity:0"), *([(9, "opacity:0")] if n < 2 else [])]
-        chosen += f"<g {a.move(*keys)}>{on}</g>"
-        still += on if n == 0 else ""
-        bars += f'<path d="M19 {64 + n * 10.5}h{value * 66 / 11869:.1f}v5h-{value * 66 / 11869:.1f}z" fill="{color}"/>'
-    at = [f"transform:translateY({n * 10.5}px)" for n in range(3)]
-    ring = f'<rect x="5" y="61.5" width="86" height="10" rx="2.5" stroke="{white}" stroke-width="1.6"/><path d="M8.8 66.6l2 2 3.6-4.2" stroke="{white}" stroke-width="1.8"/>'
-    slide = a.move((0, at[0]), (2.8, at[0]), (3, at[1]), (5.8, at[1]), (6, at[2]), (8.8, at[2]), (9, at[0]))
-    draw = lambda on, ring: f'<g fill="none" stroke-linejoin="round">{lines}{on}</g>{bars}<g fill="none" stroke-linecap="round" stroke-linejoin="round">{ring}</g>'
-    a.save("scrutable", "#232532", draw(chosen, f"<g {slide}>{ring}</g>"), still=draw(still, ring))
+        line = f'<path d="{path}" stroke="{color}" stroke-width="3"/>' + (f'<path d="{path}" stroke="#232532" stroke-width="1.1" stroke-dasharray="{dash}"/>' if dash else "")  # its pattern is inside the line
+        rows.append(f'<g fill="none" stroke-linejoin="round">{line}</g><path d="M19 {64 + n * 10.5}h{value * 66 / 11869:.1f}v5h-{value * 66 / 11869:.1f}z" fill="{color}"/>')
+    ring = lambda n: f'<g transform="translate(0 {n * 10.5})" fill="none" stroke="{white}" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="61.5" width="86" height="10" rx="2.5" stroke-width="1.6"/><path d="M8.8 66.6l2 2 3.6-4.2" stroke-width="1.8"/></g>'
+    every = "".join(rows)
+    a.save("scrutable", "#232532", a.scene(0, 3, every, still=True) + a.scene(3, 6, rows[1] + ring(1)) + a.scene(6, 9, rows[2] + ring(2)), still=every)
 
 
 if __name__ == "__main__":
