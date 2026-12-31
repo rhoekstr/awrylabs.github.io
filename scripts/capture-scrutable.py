@@ -110,7 +110,7 @@ def take(browser, site, mode):
     page.set_viewport_size({"width": 1180, "height": 900})
     pick(page, "Library visits")
     if mode == "light":  # every line, for the home page card
-        save("Visits each month", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")
+        save("Visits over time", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")
     page.set_viewport_size({"width": 1180, "height": 900})
     pick(page, "Permits")
     chart("Where applications are, and how long each phase takes").wait_for()
