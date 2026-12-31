@@ -34,9 +34,9 @@
         "operatingSystem": "Linux, macOS, Windows",
         "programmingLanguage": ["Python", "JavaScript", "Rust"],
         "codeRepository": "https://github.com/rhoekstr/tekmor",
-        "downloadUrl": "https://github.com/rhoekstr/tekmor",
+        "downloadUrl": "https://www.npmjs.com/package/tekmor",
         "installUrl": "https://github.com/rhoekstr/tekmor#install",
-        "sameAs": ["https://github.com/rhoekstr/tekmor"],
+        "sameAs": ["https://github.com/rhoekstr/tekmor", "https://www.npmjs.com/package/tekmor"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "softwareVersion": "1.0.0",
         "keywords": "browsing, navigation, search, discovery, learning from use, categories, taxonomy, information architecture, recommender, embeddings",
@@ -371,12 +371,16 @@
         <div>
         <div class="tm-aisle"><b aria-hidden="true">5</b><h2>Take it home</h2></div>
           <p>
-            Install it from GitHub, with <a href="https://rustup.rs" target="_blank" rel="noopener">Rust</a>. Then look around 300 groceries in your terminal. You
+            For JavaScript, install it from npm and <a href="https://github.com/rhoekstr/tekmor/blob/main/js/README.md" target="_blank" rel="noopener">set up a small shop</a>. For Python, install it from GitHub, with <a href="https://rustup.rs" target="_blank" rel="noopener">Rust</a>, and look around 300 groceries in your terminal. You
             don't need a key or an account. For your own list, each thing needs an ID and some text.
           </p>
-          <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Tekmor guide</a> covers the rest, from permissions to changing the defaults. For JavaScript, <a href="https://github.com/rhoekstr/tekmor/blob/main/js/README.md" target="_blank" rel="noopener">start here</a>.</p>
+          <p class="small">The <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Tekmor guide</a> covers the rest, from permissions to changing the defaults.</p>
         </div>
-        <div class="tm-slip"><pre tabindex="0" role="region" aria-label="Example code"><code>pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"
+        <div class="tm-slip"><pre tabindex="0" role="region" aria-label="Example code"><code># JavaScript
+npm install tekmor
+
+# Python
+pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"
 python -m tekmor.lab groceries
 
 import tekmor
@@ -397,18 +401,20 @@ draft.accept()</code></pre></div>
       <section class="specs" id="specs">
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">Library for Python and JavaScript, with a Rust core</p>
+        <pre class="specs__install"><code>npm install tekmor</code></pre>
         <pre class="specs__install"><code>pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"</code></pre>
         <dl>
-          <div><dt>Version</dt><dd>v1.0.0</dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.0.0</span></dd></div>
           <div><dt>Python</dt><dd>3.11 or later, on any system</dd></div>
-          <div><dt>JavaScript</dt><dd>Node 20.16 or later, and browsers. Not on npm yet</dd></div>
-          <div><dt>Needs</dt><dd>Nothing else to run. Installing it from GitHub needs Rust</dd></div>
+          <div><dt>JavaScript</dt><dd>Node 20.16 or later, and browsers</dd></div>
+          <div><dt>Needs</dt><dd>Nothing else to run. Installing it for Python needs Rust</dd></div>
           <div><dt>Language model</dt><dd>Optional, and you choose it</dd></div>
           <div><dt>License</dt><dd>Apache 2.0</dd></div>
           <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-31</span></dd></div>
         </dl>
         <p class="specs__links">
           <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.npmjs.com/package/tekmor" target="_blank" rel="noopener">npm</a>
           <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Guide</a>
           <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/HOW_IT_WORKS.md" target="_blank" rel="noopener">How it works</a>
           <a href="https://github.com/rhoekstr/tekmor/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener">Benchmark</a>
