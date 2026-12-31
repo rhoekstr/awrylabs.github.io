@@ -68,6 +68,7 @@
     .gv { --green: #00694b; --yellow: #ffc83d; --orange: #ff7a1a; --dim: #bcd0e0; --road: "Overpass", "Interstate", "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; gap: 5.5rem; }
     .gv p { font-size: 1.1rem; line-height: 1.6; margin: 0; color: var(--dim); max-width: 38rem; }
     .gv p a { color: #fff; font-weight: 600; }
+    .gv p + p { margin-top: 1rem; }
     .gv img { display: block; width: 100%; height: auto; }
     .gv h1, .gv h2 { font-family: var(--road); font-weight: 700; letter-spacing: -0.01em; line-height: 1.08; margin: 0; }
     /* Highway signs: a coloured board, a thin line just inside its edge, and round corners. */
@@ -154,6 +155,7 @@
           <p>Your map app finds the way there. Gravel is a free Python and C++ library for road networks that finds who's stranded when that way is gone.</p>
           <div class="gv-get">
             <code>pip install gravel-fragility</code>
+            <a href="https://gravel.awrylabs.com/">Try it in your browser</a>
             <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
             <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
             <a href="/stories/the-question-routing-doesnt-ask/">The story: the question routing libraries don't ask</a>
@@ -185,6 +187,10 @@
         <p>
           That's the map above: 236,000 people in eight mountain counties, if every mapped flood zone filled at once and the bridges
           stayed open. It isn't a forecast. It shows who's counting on a road that floods.
+        </p>
+        <p>
+          <a href="https://gravel.awrylabs.com/">Try it yourself in the Gravel playground.</a> Turn the flood up or down, or close roads by hand. Then ask who can't
+          reach an emergency room, a fire station or a school, or how much longer a trip takes. It covers the same eight counties, and it runs in your browser.
         </p>
         <p>
           Hurricane Helene cut off whole communities in these mountains. Watching that is part of why Gravel exists.
@@ -360,6 +366,7 @@ print(result.summary())</code></pre>
           <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-30</span></dd></div>
         </dl>
         <p class="specs__links">
+          <a href="https://gravel.awrylabs.com/">Playground</a>
           <a href="https://github.com/rhoekstr/gravel" target="_blank" rel="noopener">GitHub</a>
           <a href="https://pypi.org/project/gravel-fragility/" target="_blank" rel="noopener">PyPI</a>
           <a href="https://rhoekstr.github.io/gravel/" target="_blank" rel="noopener">Documentation</a>
