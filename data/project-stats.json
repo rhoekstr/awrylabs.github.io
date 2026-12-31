@@ -2,7 +2,7 @@
   "gravel": {
     "version": "v5.3.1",
     "released": "April 2026",
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "kindling": {
     "version": "v1.0.5",
@@ -10,7 +10,7 @@
     "last-commit": "2026-12-30"
   },
   "wopr": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "tyche": {
     "last-commit": "2026-12-31"
@@ -34,6 +34,6 @@
     "last-commit": "2026-12-31"
   },
   "scrutable": {
-    "version": "v1.14.2"
+    "version": "v1.16.0"
   }
 }
