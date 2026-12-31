@@ -17,7 +17,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageOps
 from playwright.sync_api import sync_playwright
 
 OUT = Path(__file__).parent.parent / "assets" / "scrutable"
@@ -48,12 +48,11 @@ def pick(page, sample):
 
 
 def cards(browser, site, mode):
-    """The table of small charts, a survey and a map. On a phone, the first two stop after two rows."""
+    """A survey and a map. On a phone, the survey stops after two rows."""
     page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
     page.set_default_timeout(8000)
     page.goto(site)
-    for name, sample, title, third in (("small", "City jobs", "Every department at a glance", "Libraries"),
-                                       ("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need"),
+    for name, sample, title, third in (("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need"),
                                        ("map", "Tree planting", "Trees planted in each state", None)):
         pick(page, sample)
         card = page.get_by_role("region", name=title, exact=True)
@@ -69,6 +68,8 @@ def cards(browser, site, mode):
             picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
             if picture.width > 1600:
                 picture = picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS)
+            if end and third:  # room below the last row
+                picture = ImageOps.expand(picture, (0, 0, 0, 28), picture.getpixel((picture.width // 2, picture.height - 1)))
             keep(picture, f"{name}{end}-{mode}")
         page.set_viewport_size({"width": 1180, "height": 900})
         page.emulate_media(reduced_motion="reduce")
@@ -88,16 +89,6 @@ def take(browser, site, mode):
         (to or OUT / f"{name}-{mode}.svg").write_text(svg)
         print(f"  {name}-{mode}.svg {len(svg) / 1024:.0f} KB")
 
-    for width, end in ((400, "-phone"), (1180, "")):  # before anything is chosen
-        page.set_viewport_size({"width": width, "height": 900})
-        page.wait_for_timeout(800)
-        save("How long people have worked here", f"spread{end}")
-        save("Pay and years worked, team by team", f"field{end}")
-        flow = chart("Where people came from, and the hours they work").get_by_role("button", name="The military")
-        flow.click()  # only its bands stay
-        page.wait_for_timeout(800)
-        save("Where people came from, and the hours they work", f"flow{end}")
-        flow.click()
     chart("Largest departments").get_by_role("button", name="Health 13,345").click()
     page.wait_for_timeout(800)
     page.mouse.move(0, 0)
@@ -120,18 +111,7 @@ def take(browser, site, mode):
     pick(page, "Library visits")
     if mode == "light":  # every line, for the home page card
         save("Visits each month", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")
-    chart("Visits each month").get_by_role("button", name="Lakeview").click()  # its line has a gap
-    page.wait_for_timeout(800)
-    save("Visits each month", "gap")
-    page.set_viewport_size({"width": 400, "height": 900})
-    page.wait_for_timeout(800)
-    save("Visits each month", "gap-phone")
-    pick(page, "Trail repairs")
-    chart("Why repairs are open").wait_for()
-    save("Why repairs are open", "overlap-phone")
     page.set_viewport_size({"width": 1180, "height": 900})
-    page.wait_for_timeout(800)
-    save("Why repairs are open", "overlap")
     pick(page, "Permits")
     chart("Where applications are, and how long each phase takes").wait_for()
     save("Where applications are, and how long each phase takes", "process")
