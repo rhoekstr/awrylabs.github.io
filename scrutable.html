@@ -32,7 +32,7 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "1.6.0",
+        "version": "1.7.0",
         "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -113,7 +113,7 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v1.6.0</span></p>
+        <p class="badge"><span data-stat="version">v1.7.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -126,6 +126,7 @@
         <h2>Choose something, and the rest follows</h2>
         <p>Click a name in one chart, or reach it with Tab and press Enter. Charts that show that name mark it, and the other charts count only what you chose. Each name keeps its color from chart to chart.</p>
         <p>For the exact numbers, point at a chart, tap it, or use the arrow keys. A button on each chart makes it as large as the window.</p>
+        <p>Charts over time also have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. If your device is set to reduce motion, nothing plays by itself, and each press goes forward one date.</p>
         <figure class="together">
           <picture>
             <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1866">
@@ -135,12 +136,6 @@
           </picture>
           <figcaption>Someone chose Health. It's marked where its name appears, and the other charts now count only Health.</figcaption>
         </figure>
-      </section>
-
-      <section class="line l9">
-        <h2>Press play</h2>
-        <p>Charts over time have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. Pause it wherever something looks interesting.</p>
-        <p>If your device is set to reduce motion, nothing plays by itself. Each press goes forward one date.</p>
       </section>
 
       <section class="line l2">
@@ -239,19 +234,25 @@
         </figure>
       </section>
 
+      <section class="line l9">
+        <h2>Put it on a map</h2>
+        <p>A choropleth map shades each place by its number. A map of the US by state comes with Scrutable, and you can bring your own places as GeoJSON.</p>
+        <p>Choose a state, and the other charts follow. From the keyboard, the arrow keys move from place to place, or you can type a name.</p>
+        <figure class="together">
+          <picture>
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/map-phone-dark.webp" width="732" height="918">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/map-phone-light.webp" width="732" height="918">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/map-dark.webp">
+            <img src="assets/scrutable/map-light.webp" alt="A map of the United States with each state shaded by the number of trees planted there. Oklahoma has the most. Alaska, Hawaii and Puerto Rico are in small maps below, with a note that they aren't to scale." width="1600" height="887" loading="lazy">
+          </picture>
+          <figcaption>In this made-up data, Oklahoma planted the most trees: 80,802 in two years.</figcaption>
+        </figure>
+      </section>
+
       <section class="line l4">
         <h2>See if it's going to plan</h2>
-        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Info says so in words. It can compare with the year before, too: a dumbbell chart has two dots for each name, before and after, with a line between them. For just one number, there's a gauge, or a builder's level, whose bubble sits in the middle when you're right on plan. They're all in the playground.</p>
+        <p>Give a chart a target or a plan, and it shows when you're meeting it and when you're not. Stripes mark where you fall short, so nobody has to tell two colors apart, and Info says it in words. It can compare with the year before, too: a dumbbell chart has two dots for each name, before and after, with a line between them. For just one number, there's a gauge, or a builder's level, whose bubble sits in the middle when you're right on plan. They're all in the playground.</p>
         <p>If your data has projections, it can draw those, and how sure they are. It doesn't make any of its own.</p>
-        <figure class="chart">
-          <picture>
-            <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/plan-phone-dark.svg" width="370" height="576">
-            <source media="(max-width: 600px)" srcset="assets/scrutable/plan-phone-light.svg" width="370" height="576">
-            <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/plan-dark.svg">
-            <img src="assets/scrutable/plan-light.svg" alt="A line chart of bus riders over three years, against a line for the plan. Where riders are above the plan the space between is solid, and where they are below it is striped. Riders end at 235,508, and the plan at 254,808." width="556" height="389" loading="lazy">
-          </picture>
-          <figcaption>Stripes mean fewer riders than planned, so nobody has to tell two colors apart.</figcaption>
-        </figure>
       </section>
 
       <section class="line l5">
@@ -283,9 +284,9 @@
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v1.6.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.7.0</span></dd></div>
           <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
-          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, dumbbell charts for before and after, Likert charts for survey answers, tables of small charts, highlight tables, and small multiples</dd></div>
+          <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, dumbbell charts for before and after, Likert charts for survey answers, tables of small charts, highlight tables, small multiples, and maps</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
