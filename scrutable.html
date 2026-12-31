@@ -126,7 +126,7 @@
         <h2>Choose something, and the rest follows</h2>
         <p>Click a name in one chart, or reach it with Tab and press Enter. Every chart then shows only what you chose. To compare it with another name, use “Add another” beside the filter. Each name keeps its color from chart to chart.</p>
         <p>For the exact numbers, point at a chart, tap it, or use the arrow keys. A button on each chart makes it as large as the window.</p>
-        <p>Charts over time also have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. If your device is set to reduce motion, nothing plays by itself, and each press goes forward one date.</p>
+        <p>Charts over time also have a play button. A bar moves through the dates, and the rest of the dashboard shows each date's numbers. If your device is set to reduce motion, each press goes forward one date.</p>
         <figure class="together">
           <picture>
             <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/together-phone-dark.webp" width="784" height="1594">
@@ -142,7 +142,7 @@
         <h2>Ask where a number came from</h2>
         <p>Every chart has an Info button, the small i. It sums up the chart in words, and says where the numbers come from, how they were made, which dates and filters are in use, and whether anything is missing.</p>
         <p>If you're building something with it, you can write a chart's main points in your own words. The numbers in them change when someone filters.</p>
-        <p>A missing number is never shown as zero. If a branch library has no count for a month, its line breaks there, and a note under the chart says that numbers are missing. If the scale of a line chart or a before and after chart doesn't start at zero, the chart says that too.</p>
+        <p>If a branch library has no count for a month, its line breaks there, and a note under the chart says so. If the scale of a line chart or a before and after chart doesn't start at zero, the chart says that too.</p>
         <figure class="chart">
           <picture>
             <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/gap-phone-dark.svg" width="370" height="470">
@@ -238,7 +238,7 @@
         <h2>Put it on a map</h2>
         <p>A choropleth map shades each place by its number. A map of the US by state comes with Scrutable, and you can bring your own places as GeoJSON. Regions can sit a little apart, like the four Census regions here.</p>
         <p>A bubble map puts a dot at each latitude and longitude, sized by its number. A categorical map colors each place by its largest category, such as the tree planted most there, and gives each category its own pattern too.</p>
-        <p>A tile map draws every place the same size, so a small state is as easy to see as a large one. The places are only roughly where they belong.</p>
+        <p>A tile map draws every place the same size, roughly where it belongs, so a small state is as easy to see as a large one.</p>
         <p>Choose a state or a dot, and the other charts follow. From the keyboard, the arrow keys move from place to place, or you can type a name.</p>
         <figure class="together">
           <picture>
@@ -278,7 +278,7 @@
       <section class="line l6">
         <h2>What still needs testing</h2>
         <p>Scrutable is being built toward Section 508, but passing its own check doesn't prove that a page meets the law.</p>
-        <p>Nobody who uses a screen reader every day has tested these charts yet, and they've only been tried in Chromium, the browser behind Chrome.</p>
+        <p>The charts are tested in Chromium, the browser behind Chrome. Testing with people who use a screen reader every day is still to come.</p>
         <p><a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">The playground</a> gets each new version first. If something there breaks or makes no sense to you, <a href="mailto:coffee@awrylabs.com?subject=Scrutable">tell us</a>. If you use a screen reader, we'd especially like to hear from you.</p>
       </section>
 
@@ -287,7 +287,7 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
           <div><dt>Version</dt><dd><span data-stat="version">v1.14.0</span></dd></div>
-          <div><dt>Get it</dt><dd>Try it in the playground. The code isn't public yet.</dd></div>
+          <div><dt>Get it</dt><dd>Try it in the playground. The code is private for now.</dd></div>
           <div><dt>Charts</dt><dd>Lines over time, with a second scale if you need one, bars across or upright, single numbers, gauges, levels, overlap donuts for two or three groups, Sankey charts for two to four columns, distributions with or without a box plot, density fields, dumbbell charts for before and after, Likert charts for survey answers, tables of small charts, highlight tables, small multiples, and choropleth, bubble, categorical and tile maps</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
