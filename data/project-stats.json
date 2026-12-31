@@ -25,6 +25,7 @@
     "price": "Free"
   },
   "tekmor": {
+    "version": "v1.0.0",
     "last-commit": "2026-12-31"
   },
   "thallo": {
@@ -34,6 +35,6 @@
     "last-commit": "2026-12-31"
   },
   "scrutable": {
-    "version": "v2.0.0"
+    "version": "v2.1.0"
   }
 }

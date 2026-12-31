@@ -43,7 +43,7 @@ VERSION_FORMS: dict[str, re.Pattern[str]] = {
 PAGES: list[dict] = [
     {"file": "gravel.html", "project": "gravel", "cascade": True},
     {"file": "kindling.html", "project": "kindling", "cascade": True},
-    {"file": "tekmor.html", "project": "tekmor"},
+    {"file": "tekmor.html", "project": "tekmor", "cascade": True},
     {"file": "wopr.html", "project": "wopr"},
     {"file": "tyche.html", "project": "tyche"},
     {"file": "thallo.html", "project": "thallo"},
@@ -59,6 +59,7 @@ AGGREGATE_PAGES: dict[str, dict[str, tuple[str, str]]] = {
     "index.html": {
         "gravel-version": ("gravel", "version"),
         "kindling-version": ("kindling", "version"),
+        "tekmor-version": ("tekmor", "version"),
         "morass-version": ("morass", "version"),
         "scrutable-version": ("scrutable", "version"),
     },

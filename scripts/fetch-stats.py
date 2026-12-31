@@ -29,13 +29,13 @@ STORE = ROOT / "data" / "project-stats.json"
 
 # repo: the public GitHub repo, sourced for the last-commit date when present.
 # version: how to source a version + release date, if the project is
-#   versioned. "pypi:NAME" reads PyPI. "page:URL" reads "This is version 1.2.3" on a page. Omit for unversioned web apps (last-commit only).
+#   versioned. "pypi:NAME" reads PyPI, and "npm:NAME" npm. "page:URL" reads "This is version 1.2.3" on a page. Omit for unversioned web apps (last-commit only).
 # appstore: an App Store numeric app id, sourced for version / release date /
 #   price via Apple's public iTunes Lookup API. No repo or last-commit needed.
 PROJECTS: dict[str, dict[str, str]] = {
     "gravel": {"repo": "rhoekstr/gravel", "version": "pypi:gravel-fragility"},
     "kindling": {"repo": "rhoekstr/kindling", "version": "pypi:kindling-rec"},
-    "tekmor": {"repo": "rhoekstr/tekmor"},  # add "version": "pypi:tekmor" once it is on PyPI
+    "tekmor": {"repo": "rhoekstr/tekmor", "version": "npm:tekmor"},  # Python installs from GitHub until it is on PyPI
     "wopr": {"repo": "rhoekstr/wopr"},
     "tyche": {"repo": "rhoekstr/tyche"},
     "thallo": {"repo": "rhoekstr/thallo"},
@@ -67,6 +67,10 @@ def last_commit(repo: str) -> str:
     branch = meta["default_branch"]
     info = _get(f"https://api.github.com/repos/{repo}/branches/{branch}", github=True)
     return _iso(info["commit"]["commit"]["committer"]["date"]).strftime("%Y-%m-%d")
+
+
+def npm(pkg: str) -> dict[str, str]:
+    return {"version": f"v{_get(f'https://registry.npmjs.org/{pkg}/latest')['version']}"}
 
 
 def pypi(pkg: str) -> dict[str, str]:
@@ -111,7 +115,9 @@ def app_store(app_id: str, country: str = "us") -> dict[str, str]:
 def fetch(name: str, spec: dict[str, str]) -> dict[str, str]:
     stats: dict[str, str] = {}
     source = spec.get("version")
-    if source and source.startswith("pypi:"):
+    if source and source.startswith("npm:"):
+        stats.update(npm(source.split(":", 1)[1]))
+    elif source and source.startswith("pypi:"):
         stats.update(pypi(source.split(":", 1)[1]))
     elif source and source.startswith("page:"):
         stats.update(on_page(source.split(":", 1)[1]))
