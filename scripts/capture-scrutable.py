@@ -40,12 +40,13 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def cards(browser, site, mode):
-    """The table of small charts, and a survey. On a phone, both stop after two rows."""
+    """The table of small charts, a survey and a map. On a phone, the first two stop after two rows."""
     page = browser.new_page(viewport={"width": 1180, "height": 900}, device_scale_factor=2, color_scheme=mode, reduced_motion="reduce")
     page.set_default_timeout(8000)
     page.goto(site)
     for name, sample, title, third in (("small", "City jobs", "Every department at a glance", "Libraries"),
-                                       ("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need")):
+                                       ("survey", "Staff survey", "What people said, on both sides", "I have the tools that I need"),
+                                       ("map", "Tree planting", "Trees planted in each state", None)):
         page.get_by_text(sample, exact=True).first.click()
         card = page.get_by_role("region", name=title, exact=True)
         card.wait_for()
@@ -55,7 +56,7 @@ def cards(browser, site, mode):
             page.mouse.move(0, 0)
             page.wait_for_timeout(1000)
             box, y = card.bounding_box(), page.evaluate("scrollY")
-            bottom = card.get_by_role("button", name=third).or_(card.get_by_text(third, exact=True)).first.bounding_box()["y"] - 14 if end else box["y"] + box["height"]
+            bottom = card.get_by_role("button", name=third).or_(card.get_by_text(third, exact=True)).first.bounding_box()["y"] - 14 if end and third else box["y"] + box["height"]
             clip = {"x": box["x"] + 1, "y": box["y"] + y + 1, "width": box["width"] - 2, "height": bottom - box["y"] - 2}
             picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
             if picture.width > 1600:
@@ -121,12 +122,6 @@ def take(browser, site, mode):
     page.set_viewport_size({"width": 1180, "height": 900})
     page.wait_for_timeout(800)
     save("Why repairs are open", "overlap")
-    page.get_by_text("Bus service", exact=True).click()
-    chart("Riders against the plan").wait_for()
-    save("Riders against the plan", "plan")
-    page.set_viewport_size({"width": 400, "height": 900})
-    page.wait_for_timeout(800)
-    save("Riders against the plan", "plan-phone")
     page.close()
 
 
