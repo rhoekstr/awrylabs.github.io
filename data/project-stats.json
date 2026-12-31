@@ -13,10 +13,10 @@
     "last-commit": "2026-12-30"
   },
   "tyche": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "embeddings": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "morass": {
     "version": "v1.1",
@@ -25,15 +25,15 @@
     "price": "Free"
   },
   "tekmor": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "thallo": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "pisar": {
-    "last-commit": "2026-12-30"
+    "last-commit": "2026-12-31"
   },
   "scrutable": {
-    "version": "v1.14.0"
+    "version": "v1.14.2"
   }
 }
