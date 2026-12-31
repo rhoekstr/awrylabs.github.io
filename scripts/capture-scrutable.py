@@ -96,7 +96,7 @@ def take(browser, site, mode):
     page.evaluate("document.activeElement.blur()")
     page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
     page.wait_for_timeout(800)
-    everything, last = page.locator("#charts").bounding_box(), chart("Jobs funded and filled").bounding_box()  # the top three rows are enough
+    everything, last = page.locator("#charts").bounding_box(), chart("Employees over time").bounding_box()  # the top three rows are enough
     clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
     picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
     keep(picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS), f"together-{mode}")
