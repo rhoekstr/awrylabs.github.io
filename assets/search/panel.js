@@ -20,7 +20,7 @@ function tag(name, attributes = {}, ...inside) {
 }
 
 let loading, early = {};
-/** The menu, its pages, and every word in it. Loaded once. */
+/** The menu and its pages. Loaded once. */
 function opened() {
   loading ??= (async () => {
     const { menu: file = fetch(at("menu.json")), wasm = at("tekmor/tekmor-search.wasm") } = early;
@@ -30,45 +30,13 @@ function opened() {
       ready({ wasm }),
     ]);
     const menu = await load(saved);
-    const { items } = menu;
-    const pages = new Map(items.filter((item) => !item.id.includes("#")).map((item) => [item.id, item]));
-    const known = new Map();
-    for (const item of items) for (const word of wordsOf(`${item.name} ${item.text}`)) known.set(word, (known.get(word) ?? 0) + 1);
-    return { menu, pages, known };
+    const pages = new Map(menu.items.filter((item) => !item.id.includes("#")).map((item) => [item.id, item]));
+    return { menu, pages };
   })().catch((error) => {
     loading = undefined; // so that the next key tries again
     throw error;
   });
   return loading;
-}
-
-/** How many letters to change, add, drop or swap to turn `typed` into `word`. */
-function slips(typed, word) {
-  let before, row = Array.from({ length: word.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= typed.length; i++) {
-    const next = [i];
-    for (let j = 1; j <= word.length; j++) {
-      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (typed[i - 1] !== word[j - 1]));
-      if (i > 1 && j > 1 && typed[i - 1] === word[j - 2] && typed[i - 2] === word[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
-    }
-    [before, row] = [row, next];
-  }
-  return row[word.length];
-}
-
-/** What was typed, with each word that is nowhere on the site changed to one that is only a slip away. */
-export function spelled(text, known) {
-  return wordsOf(text).map((word) => {
-    if (word.length < 5 || known.has(word)) return word;
-    let best = word, fewest = word.length < 10 ? 1 : 2, often = 0;
-    for (const [other, times] of known) {
-      if (other.startsWith(word)) return word; // still typing it
-      if (other[0] !== word[0] || Math.abs(other.length - word.length) > fewest) continue;
-      const count = slips(word, other);
-      if (count < fewest || (count === fewest && times > often)) [best, fewest, often] = [other, count, times];
-    }
-    return best;
-  }).join(" ");
 }
 
 /** The part of `text` around the first word that was typed, with those words marked. */
@@ -87,9 +55,15 @@ function excerpt(text, typed) {
 
 /** What to show for what was typed: pages in order, each with its best sections. */
 export async function find(text) {
-  const { menu, pages, known } = await opened();
-  const asked = spelled(text, known);
-  const screen = await menu.screen(asked, { typing: true, layout: { results: 20, menus: 0 } });
+  const { menu, pages } = await opened();
+  const look = (words) => menu.screen(words, { typing: true, layout: { results: 20, menus: 0 } });
+  const typed = wordsOf(text).join(" ");
+  let asked = typed, screen = await look(asked);
+  const { corrected = {} } = screen; // missing while a browser still has the core of 1.1.0
+  if (Object.keys(corrected).length) { // the order is better when the whole search has the right words
+    asked = typed.replace(/\S+/g, (word) => corrected[word] ?? word);
+    screen = await look(asked);
+  }
   const guesses = new Set(screen.matched ? screen.guesses : screen.results.map((result) => result.id));
   let found = new Map();
   for (const result of screen.results) {
@@ -110,7 +84,7 @@ export async function find(text) {
     found.delete(page.id);
     found = new Map([[page.id, entry], ...found]);
   }
-  return { asked, changed: asked !== wordsOf(text).join(" "), found: [...found.values()].slice(0, PAGES), all: found.size };
+  return { asked, changed: asked !== typed, found: [...found.values()].slice(0, PAGES), all: found.size };
 }
 
 /** Puts the search box and its results in `root`. */
