@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Take the charts on scrutable.html from Scrutable's own playground, into assets/scrutable/, in light and dark. Run it again when the charts change.
 
-The charts are the files its Menu saves. The dashboard is a picture of the page after Health is chosen, and phones get a narrow one.
+The process map is the file its Menu saves. The survey and the map are pictures, and phones get narrow ones. scripts/capture-charts.py takes the live dashboard's.
 Needs playwright and Pillow, and Scrutable built first (`npm run build` in its folder):
 
     python3 scripts/capture-scrutable.py ../Scrutable/dist/playground
@@ -89,25 +89,7 @@ def take(browser, site, mode):
         (to or OUT / f"{name}-{mode}.svg").write_text(svg)
         print(f"  {name}-{mode}.svg {len(svg) / 1024:.0f} KB")
 
-    chart("Largest departments").get_by_role("button", name="Health 13,345").click()
-    page.wait_for_timeout(800)
-    page.mouse.move(0, 0)
-    page.evaluate("document.activeElement.blur()")
-    page.emulate_media(reduced_motion="no-preference")  # shows the usual play button
-    page.wait_for_timeout(800)
-    everything, last = page.locator("#charts").bounding_box(), chart("Employees over time").bounding_box()  # the top three rows are enough
-    clip = {"x": everything["x"], "y": everything["y"] + page.evaluate("scrollY"), "width": everything["width"], "height": last["y"] + last["height"] + 16 - everything["y"]}
-    picture = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-    keep(picture.resize((1600, round(picture.height * 1600 / picture.width)), Image.LANCZOS), f"together-{mode}")
-    page.set_viewport_size({"width": 400, "height": 900})
-    page.wait_for_timeout(800)
-    top, end = chart("Jobs filled now").bounding_box(), chart("Employees over time").bounding_box()
-    y = page.evaluate("scrollY")
-    clip = {"x": top["x"] - 12, "y": top["y"] + y - 12, "width": top["width"] + 24, "height": end["y"] + end["height"] - top["y"] + 24}
-    phone = Image.open(io.BytesIO(page.screenshot(full_page=True, clip=clip))).convert("RGB")
-    keep(phone, f"together-phone-{mode}")
-    page.emulate_media(reduced_motion="reduce")
-    page.set_viewport_size({"width": 1180, "height": 900})
+    chart("Largest departments").wait_for()
     pick(page, "Library visits")
     if mode == "light":  # every line, for the home page card
         save("Visits over time", "scrutable-visits", Path(__file__).parent / "data" / "scrutable-visits.svg")

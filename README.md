@@ -17,4 +17,6 @@ npm pack tekmor && tar xzf tekmor-*.tgz
 node scripts/build-search.mjs package
 ```
 
+Its charts are made with [Scrutable](https://github.com/rhoekstr/scrutable). Each one is a short file in `assets/charts/`.
+
 Found a mistake? [Open an issue](https://github.com/rhoekstr/awrylabs.github.io/issues). If it's in one of the projects and its page links to a GitHub repository, open the issue there instead.

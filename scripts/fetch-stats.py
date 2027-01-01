@@ -41,7 +41,7 @@ PROJECTS: dict[str, dict[str, str]] = {
     "thallo": {"repo": "rhoekstr/thallo"},
     "pisar": {"repo": "rhoekstr/pisar"},
     "embeddings": {"repo": "rhoekstr/embedding-playground"},
-    "scrutable": {"version": "page:https://scrutable.awrylabs.com/"},  # its repository is private
+    "scrutable": {"version": "page:https://scrutable.awrylabs.com/"},  # not on npm yet
     "morass": {"appstore": "6782670807"},
 }
 
