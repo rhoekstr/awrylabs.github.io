@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0a0014">
   <meta name="robots" content="max-image-preview:large">
   <link rel="preload" href="/assets/tyche/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tyche: a random picker for small decisions · awryLabs">
   <meta property="og:description" content="Can't decide what's for dinner? Tyche is a free random picker with 28 ready-made lists, or your own. Spin a slot machine, coin, dice, card or prism.">
@@ -97,7 +97,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Tyche</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
@@ -119,7 +119,7 @@
       </section>
 
       <section style="--c:#38e8ff">
-        <h2>Five ways to be told</h2>
+        <h2 id="five-ways-to-be-told">Five ways to be told</h2>
         <p>Every list picks the one that suits it. You can overrule it. It's your fate.</p>
         <ul class="ty-ways">
           <li style="--c:#ff5cf4"><svg viewBox="32 20 80 90" aria-hidden="true"><!-- slot -->
@@ -159,7 +159,7 @@
       </section>
 
       <section style="--c:#ff5cf4">
-        <h2>28 lists, ready to go</h2>
+        <h2 id="28-lists-ready-to-go">28 lists, ready to go</h2>
         <ul class="ty-lists">
           <li style="--c:#ff5cf4">World Cuisines</li>
           <li style="--c:#38e8ff">Dish Types</li>
@@ -194,11 +194,11 @@
 
       <section class="ty-two">
         <div style="--c:#5dff3c">
-          <h2>Bring your own</h2>
+          <h2 id="bring-your-own">Bring your own</h2>
           <p>Make a list of whatever you keep arguing about. Paste it in, add filters if you're fussy, and it sits right beside the others.</p>
         </div>
         <div style="--c:#ffe600">
-          <h2>Decide it all at once</h2>
+          <h2 id="decide-it-all-at-once">Decide it all at once</h2>
           <p>Custom Roll spins up to eight things together. What to cook, who's cooking, and what's on while you eat. Save it and use it again tomorrow.</p>
         </div>
       </section>
@@ -287,5 +287,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

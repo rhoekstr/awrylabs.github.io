@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#eceef4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161826" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Scrutable: accessible JavaScript chart library · awryLabs">
   <meta property="og:description" content="A JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table.">
@@ -32,7 +32,7 @@
         "name": "Scrutable",
         "url": "https://awrylabs.com/scrutable.html",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "2.7.0",
+        "version": "2.8.0",
         "description": "A JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -111,14 +111,14 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Scrutable</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v2.7.0</span></p>
+        <p class="badge"><span data-stat="version">v2.8.0</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -128,13 +128,13 @@
       </header>
 
       <section class="line l1">
-        <h2>You don't have to be a designer</h2>
+        <h2 id="you-dont-have-to-be-a-designer">You don't have to be a designer</h2>
         <p>Chart tools love to let you change everything. That sounds generous, but it means everyone who makes a chart has to know good design, and when they don't, the people reading it get left out.</p>
         <p>With Scrutable, you hand over a table and say which charts you want, and they're ready to use. There are options, and each one brings the rest with it. Pick a main color, and every chart uses it, changed if it's too pale to see. Pick a different size, and the labels fit themselves to it. You make one choice, and it doesn't leave you with ten more.</p>
       </section>
 
       <section class="line l2">
-        <h2>Learn one chart, and you know them all</h2>
+        <h2 id="learn-one-chart-and-you-know-them">Learn one chart, and you know them all</h2>
         <p>Click a name, or reach it with Tab and press Enter, and every chart follows. Most show only what was chosen, and bar charts fade the rest, so it's easy to compare. You can also pick several names from a menu, search for one, or drag the dates. Each group keeps its color from chart to chart, and the same buttons are in the same corner: a table of the numbers, full size, Info and a menu. While a filter is on, there's a funnel too. Point at it or tap it to see the filters, then press it to clear them.</p>
         <figure class="together">
           <picture>
@@ -148,7 +148,7 @@
       </section>
 
       <section class="line l8">
-        <h2>The story comes first</h2>
+        <h2 id="the-story-comes-first">The story comes first</h2>
         <p>A chart that needs explaining isn't finished. This one is a permit office, and the biggest box is the problem.</p>
         <figure class="together">
           <picture>
@@ -163,7 +163,7 @@
       </section>
 
       <section class="line l5">
-        <h2>Accessible from the start</h2>
+        <h2 id="accessible-from-the-start">Accessible from the start</h2>
         <p>Every chart works without a mouse and comes with a real data table. Charts follow each reader's device settings for contrast, dark mode and less movement, and lines have patterns as well as colors.</p>
         <p>“Check 508” is in every chart's menu. It's named for Section 508, the US law that requires federal agencies' technology to be accessible to people with disabilities. It measures what the browser really drew against part of WCAG 2.2 AA, the international guidelines for accessible websites, and “Not known” marks what to check yourself. Here, someone picked a yellow that was too pale, so Scrutable changed #ffe680 to #9d8509:</p>
         <div class="report">
@@ -181,13 +181,13 @@
       </section>
 
       <section class="line l4">
-        <h2>Fast with 5 million rows</h2>
+        <h2 id="fast-with-5-million-rows">Fast with 5 million rows</h2>
         <p>Customizing can cost speed, too. Put a few more charts in every tooltip, and the person reading it is often the one who waits.</p>
         <p>Based on testing on our own system, with 5 million rows and eight linked charts, 95 of 100 filter changes take about a tenth of a second or less. An app loads only the charts it uses.</p>
       </section>
 
       <section class="line l9">
-        <h2>Start with your question</h2>
+        <h2 id="start-with-your-question">Start with your question</h2>
         <dl class="asks">
           <div><dt>How is it changing?</dt><dd><b>Trend</b> and <b>Multi-Line</b> are line charts with a play button. <b>Dual Axis</b> adds a second scale, <b>Chart Table</b> puts sparklines in a table, and <b>Small Multiples</b> gives each group its own chart. Dates can be days, weeks, months, quarters or years.</dd></div>
           <div><dt>Which is biggest?</dt><dd><b>Horizontal Bar</b> and <b>Vertical Bar</b> (column) charts, and a <b>Heat Table</b>, or highlight table, with the number in every cell.</dd></div>
@@ -219,7 +219,7 @@
       </section>
 
       <section class="line l6">
-        <h2>What still needs testing</h2>
+        <h2 id="what-still-needs-testing">What still needs testing</h2>
         <p>Scrutable is being built toward Section 508. Its check covers the charts. For the rest of your page, try it with a screen reader, and read each chart's summary to see that it makes sense.</p>
         <p>The charts are tested in the engines behind Chrome, Firefox and Safari, and checked in Safari on a simulated iPhone. Testing with people who use a screen reader every day is still to come.</p>
         <p><a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">The playground</a> gets each new version first. If something there breaks or makes no sense to you, <a href="mailto:coffee@awrylabs.com?subject=Scrutable">email us</a>. If you use a screen reader, we'd especially like to hear from you.</p>
@@ -229,7 +229,7 @@
         <h2 class="specs__title">Tech specs</h2>
         <p class="specs__what">JavaScript library for accessible charts</p>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v2.7.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v2.8.0</span></dd></div>
           <div><dt>Get it</dt><dd>Try it in the playground. The code is private for now.</dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
@@ -281,5 +281,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

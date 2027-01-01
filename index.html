@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <style>
     .card__row .pills { flex-direction: column; align-items: flex-start; }  /* what it is, what it runs on, what sets it apart */
     .pill--on { display: inline-flex; align-items: center; gap: 0.4em; box-sizing: border-box; min-height: 2em; }
@@ -100,7 +100,7 @@
 
   <nav class="nav">
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <!-- "Runs on" icons for the cards -->
@@ -127,7 +127,7 @@
       </div>
     </section>
 
-    <h2 class="section-label">Works</h2>
+    <h2 class="section-label" id="works">Works</h2>
     <div class="filter" role="group" aria-label="Show only">
       <button type="button" data-show="" aria-pressed="true">All</button>
       <button type="button" data-show="library" aria-pressed="false">Libraries</button>
@@ -204,7 +204,7 @@
       </a>
 
       <a class="card card--large card--link palette-teal" data-kind="library" href="tekmor.html">
-        <div class="status status--corner">Published · <span data-stat="tekmor-version">v1.0.0</span></div>
+        <div class="status status--corner">Published · <span data-stat="tekmor-version">v1.1.0</span></div>
         <h2 class="card__title">Tekmor</h2>
         <p class="card__desc">
           People rarely look for things the way a catalog is organized. Tekmor
@@ -380,7 +380,7 @@
       </a>
 
       <a class="card card--large card--link palette-chart" data-kind="library" href="scrutable.html">
-        <div class="status status--corner">Live · <span data-stat="scrutable-version">v2.7.0</span></div>
+        <div class="status status--corner">Live · <span data-stat="scrutable-version">v2.8.0</span></div>
         <h2 class="card__title">Scrutable</h2>
         <p class="card__desc">
           Accessible charts that filter each other. Every one works from the
@@ -400,7 +400,7 @@
       </a>
 
       <section class="latest">
-        <h2>The stories behind them</h2>
+        <h2 id="the-stories-behind-them">The stories behind them</h2>
         <p>Why each one exists, what it taught me, and what I got wrong building it.</p>
         <ul>
           <li><a href="/stories/the-snow-i-didnt-get/">The snow I didn't get</a><span>Lumi · Dec 2026</span></li>
@@ -440,5 +440,6 @@
       });
     })();
   </script>
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

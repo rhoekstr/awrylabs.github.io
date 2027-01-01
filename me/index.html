@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="profile">
   <meta property="profile:first_name" content="Robert">
   <meta property="profile:last_name" content="Hoekstra">
@@ -93,7 +93,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Robert Hoekstra</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -139,7 +139,7 @@
          THE ACTUAL ENGINE
          ==================================================== -->
     <article class="card card--section palette-teal me-prose">
-      <h2 class="card__title">The actual engine</h2>
+      <h2 class="card__title" id="the-actual-engine">The actual engine</h2>
       <p class="card__desc">
         Strip out the degrees and the job titles and you do not get a smaller version of me — you
         get the actual engine. I treat understanding as the basic unit of a good life, and I have
@@ -172,7 +172,7 @@
          OFF THE CLOCK
          ==================================================== -->
     <article class="card card--section palette-amber">
-      <h2 class="card__title">Off the clock</h2>
+      <h2 class="card__title" id="off-the-clock">Off the clock</h2>
       <p class="card__desc">
         None of this would be sustainable if it were joyless, and it is not. There is a steady
         diet of Wodehouse as the necessary counterweight, a lot of late-1990s UK electronic music,
@@ -186,7 +186,7 @@
          WHAT I MAKE, AND WHY
          ==================================================== -->
     <article class="card card--section" data-theme="published">
-      <h2 class="card__title">What I make, and why</h2>
+      <h2 class="card__title" id="what-i-make-and-why">What I make, and why</h2>
       <p class="card__desc">
         awryLabs is what happens when that whole apparatus gets pointed at making things. The work
         I value most makes a tangible difference for real people with a low risk of doing harm.
@@ -276,7 +276,7 @@
          GET IN TOUCH
          ==================================================== -->
     <article class="card card--section palette-violet">
-      <h2 class="card__title">Get in touch</h2>
+      <h2 class="card__title" id="get-in-touch">Get in touch</h2>
       <p class="card__desc">
         For professional inquiries and work history, <a href="https://www.linkedin.com/in/rhoekstr" target="_blank" rel="noopener">LinkedIn</a>
         is the place. For code, <a href="https://github.com/rhoekstr" target="_blank" rel="noopener">GitHub</a>.
@@ -299,5 +299,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

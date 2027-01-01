@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#f3ede0">
   <meta name="robots" content="max-image-preview:large">
   <link rel="preload" href="assets/pisar/Pisar-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <link rel="stylesheet" href="/assets/details.css?v=4">
   <script src="/assets/details.js?v=3" defer></script>
   <meta property="og:type" content="website">
@@ -69,7 +69,7 @@
     @font-face { font-family: "Pisar"; src: url("assets/pisar/Pisar-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
     @font-face { font-family: "Pisar Fixed"; src: url("assets/pisar/PisarFixed-Regular.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "Pisar Fixed"; src: url("assets/pisar/PisarFixed-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-    :root { color-scheme: light; --page-bg: #f3ede0; --page-text: #26211d; --page-text-mute: #5c534a; --page-border: #26211d4d; --page-rule: #26211d2e; --ink-mix: #000; --ribbon: #9c3328; --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace; }
+    :root { color-scheme: light; --ring: #1f5f96; --page-bg: #f3ede0; --page-text: #26211d; --page-text-mute: #5c534a; --page-border: #26211d4d; --page-rule: #26211d2e; --ink-mix: #000; --ribbon: #9c3328; --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace; }
     body { background: var(--page-bg) url("assets/pisar/paper.webp"); }
     .ps { display: flex; flex-direction: column; gap: 3.4rem; font-family: "Pisar", sans-serif; font-synthesis: none; }
     .ps p { font-size: 1.15rem; line-height: 1.6; max-width: 34em; } .ps p + p { margin-top: 0.9rem; }
@@ -116,7 +116,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Pisar</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -160,7 +160,7 @@
 
       <section class="ps-two">
         <div>
-          <h2><span class="bleed">The missing 1</span></h2>
+          <h2 id="the-missing-1"><span class="bleed">The missing 1</span></h2>
           <p>
             Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password or a prescription number
             is less forgiving, so every character should look like itself.
@@ -195,7 +195,7 @@
           <p class="cap">22, 17, 14 and 12 pixels.</p>
         </div>
         <div>
-          <h2>Small print is still print</h2>
+          <h2 id="small-print-is-still-print">Small print is still print</h2>
           <p>
             Most of what an app says, it says small: a label, a date, a warning. Pisar is drawn for those sizes, from 12 pixels up. The openings
             in a, c, e and s are kept wide, to help keep them from closing up when the letters shrink.
@@ -215,7 +215,7 @@
 
       <section class="ps-two">
         <div>
-          <h2>Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
+          <h2 id="bold-takes-no-extra-room">Bold takes <i class="oops" data-word="more" data-x="xxxx"></i> no extra room</h2>
           <p>
             Some people turn on bold text for their whole phone because they find it easier to read. In most fonts that makes the words wider, and
             buttons and menus pay for it.
@@ -252,7 +252,7 @@
           <p class="cap">Every character is as wide as the next, in bold too.</p>
         </div>
         <div>
-          <h2>An i gets as much room as an m</h2>
+          <h2 id="an-i-gets-as-much-room-as">An i gets as much room as an m</h2>
           <p>
             That's how a typewriter works, and it's why its columns line up. Pisar Fixed does the same. It's a second set of the same
             letters, for code, tables and receipts.
@@ -263,7 +263,7 @@
       <div class="rule"></div>
 
       <section>
-        <h2>Still being typed</h2>
+        <h2 id="still-being-typed">Still being typed</h2>
         <p>
           The letters are still moving. Early drafts had Old English capitals. They're gone, because a detail
           stays only if it helps you tell one letter from another.
@@ -281,7 +281,7 @@
       </section>
 
       <section>
-        <h2>Try it on a typewriter</h2>
+        <h2 id="try-it-on-a-typewriter">Try it on a typewriter</h2>
         <p>
           The playground is a typewriter you can load with Pisar or a font of your own. Type something, blur it, and see which letters hold up.
           There are short lessons about type, too.
@@ -351,5 +351,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="awryLabs: Robert Hoekstra's one-person software studio">
   <meta property="og:description" content="awryLabs is Robert Hoekstra's one-person software studio: no funding, no ads, and nothing built to hook you and hold you. What that means, and what things cost.">
@@ -53,7 +53,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">About</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html" aria-current="page">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html" aria-current="page">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -85,7 +85,7 @@
          WHAT EXTRACTIVE MEANS, AND WHAT THINGS COST
          ==================================================== -->
     <article class="card card--section" id="extractive" data-theme="published">
-      <h2 class="card__title">What I mean by extractive</h2>
+      <h2 class="card__title" id="what-i-mean-by-extractive">What I mean by extractive</h2>
       <p class="card__desc">
         I mean the kind of software that hooks you and then holds you. It starts out useful, and then it starts working for
         somebody else. Your attention gets sold, your data gets sold, and you keep paying because leaving would cost you
@@ -107,7 +107,7 @@
          WHAT I WORK ON
          ==================================================== -->
     <article class="card card--section palette-teal">
-      <h2 class="card__title">What I work on</h2>
+      <h2 class="card__title" id="what-i-work-on">What I work on</h2>
       <p class="card__desc">
         Eleven current projects, all linked from the
         <a href="/">homepage</a>. Different domains, same posture.
@@ -199,7 +199,7 @@
          WHO'S BEHIND IT  (hands off to the personal profile)
          ==================================================== -->
     <article class="card card--section palette-violet">
-      <h2 class="card__title">Who's behind it</h2>
+      <h2 class="card__title" id="whos-behind-it">Who's behind it</h2>
       <p class="card__desc">
         awryLabs is one person. For a proper introduction (how I work, what
         I've built, and where to reach me) see <a href="/me/">my profile</a>.
@@ -244,7 +244,7 @@
          GET IN TOUCH
          ==================================================== -->
     <article class="card card--section palette-amber">
-      <h2 class="card__title">Get in touch</h2>
+      <h2 class="card__title" id="get-in-touch">Get in touch</h2>
       <p class="card__desc">
         Email is the best channel. The button below opens your email app
         with the address pre-filled: no form, no third-party service in
@@ -269,5 +269,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

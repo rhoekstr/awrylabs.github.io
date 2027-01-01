@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Scrutable · awryLabs">
   <meta property="og:description" content="Scrutable, a JavaScript chart library, collects nothing and sends nothing. The data in a chart stays in the page it's on, and it keeps nothing in your browser.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/scrutable.html">Scrutable</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -82,28 +82,28 @@
     <div class="policy">
 
       <section>
-        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-we-collect">What we collect <span class="chip chip--green">Nothing</span></h2>
         <p>
           Scrutable is a code library that people put in their own websites and apps. It never contacts us, so we don't know who uses it, where, or with what data.
         </p>
       </section>
 
       <section>
-        <h2>What it contacts <span class="chip chip--info">The page's own site</span></h2>
+        <h2 id="what-it-contacts">What it contacts <span class="chip chip--info">The page's own site</span></h2>
         <p>
           The charts, the filters and the accessibility check all run in your browser. The library can load one file of its own, which does the counting in the background. That file has to come from the same site as the page.
         </p>
       </section>
 
       <section>
-        <h2>What stays on your device <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-stays-on-your-device">What stays on your device <span class="chip chip--green">Nothing</span></h2>
         <p>
           It sets no cookies and keeps nothing in your browser's storage. If you download a picture or a file of numbers from a chart's menu, or copy its table, that goes to your own device and nowhere else. The playground works the same way, and forgets your choices when you close it.
         </p>
       </section>
 
       <section>
-        <h2>If you put Scrutable on your site</h2>
+        <h2 id="if-you-put-scrutable-on-your-site">If you put Scrutable on your site</h2>
         <p>
           The charts filter in the reader's browser, so every row you give them is sent to that reader. Anyone who opens the page can read all of it, including what a chart isn't showing. Add up or remove private data before it reaches the page.
         </p>
@@ -113,35 +113,35 @@
       </section>
 
       <section>
-        <h2>The playground <span class="chip chip--green">Made-up data</span></h2>
+        <h2 id="the-playground">The playground <span class="chip chip--green">Made-up data</span></h2>
         <p>
           You can try Scrutable at <a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">scrutable.awrylabs.com</a>. All the data there is made up.
         </p>
       </section>
 
       <section>
-        <h2>Other sites <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="other-sites">Other sites <span class="chip chip--amber">Third-party</span></h2>
         <p>
           awryLabs promises not to track you. We host our pages and code on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.
         </p>
       </section>
 
       <section>
-        <h2>Children's privacy</h2>
+        <h2 id="childrens-privacy">Children's privacy</h2>
         <p>
           Scrutable collects no personal information from anyone, children included.
         </p>
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Scrutable ever changes what it does with data, we'll update this page and the date at the top.
         </p>
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -161,5 +161,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

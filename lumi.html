@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#0f1b38">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lumi: a cozy snow game in your browser · awryLabs">
   <meta property="og:description" content="Lumi is a free, cozy snow game for your browser. Build a snowman by lantern light, in real places around the world. No ads, no account, no way to lose.">
@@ -141,7 +141,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Lumi</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
@@ -163,7 +163,7 @@
       </section>
 
       <section class="lu-text">
-        <h2>Start with a snowball</h2>
+        <h2 id="start-with-a-snowball">Start with a snowball</h2>
         <p>
           Press the snow and drag. The ball grows as it rolls. Set it on another one and you've got a snowman, with a scarf and a hat. Tap its
           head if you'd like a different hat. Or flick a snowball as you let go, and it flies. A good shot puts out a lantern.
@@ -181,7 +181,7 @@
 
       <section>
         <div class="lu-text">
-          <h2>Then touch everything</h2>
+          <h2 id="then-touch-everything">Then touch everything</h2>
           <p>
             Tap the lantern and it goes out, and its light goes with it. Give it twenty seconds. Try the windows. Tap a roof and its snow comes down. Knock on a door, and somebody may come out. In Québec City, tap the slide and a toboggan comes down it.
             In Rothenburg, tap the clock in the tower and its hands run round to your own time. In Semonkong, lift the lid of
@@ -201,7 +201,7 @@
 
       <section>
         <div class="lu-text">
-          <h2>Or don't touch anything</h2>
+          <h2 id="or-dont-touch-anything">Or don't touch anything</h2>
           <p>
             A neighbor heads next door with a lantern. A fox trots through, or a sleigh goes by behind a reindeer. In York a lamplighter comes to relight the lamp. In Reine someone rows home with a lantern in the bow. In Ushuaia the neighbors haul a whole house past on sledges, with the cat in the window.
           </p>
@@ -211,7 +211,7 @@
 
       <section>
         <div class="lu-text">
-          <h2>Then go somewhere else</h2>
+          <h2 id="then-go-somewhere-else">Then go somewhere else</h2>
           <p>
             This is the map from the game. Pick a spot and you're there. <span class="lu-slide">It slides sideways, so there's more of it.</span> Or <a href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">open Lumi</a> without choosing, and it picks for you, never the place you just left.
           </p>
@@ -284,7 +284,7 @@
 
       <section>
         <div class="lu-text">
-          <h2>Collect the stickers</h2>
+          <h2 id="collect-the-stickers">Collect the stickers</h2>
           <p>
             Every place has a travel sticker, stuck at the top of its notice board. York's is shaped like a church window, Xuexiang's like a red lantern. Open the board and save the picture. It's yours to keep, and one sticker on a suitcase looks a little lonely.
           </p>
@@ -340,7 +340,7 @@
       <section class="lu-snow lu-wide">
         <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C160 14 330 10 520 44S870 88 1010 50 1150 20 1200 26V90H0Z" fill="#c9d8f0"/><path d="M0 76C190 40 380 34 590 64S960 92 1200 48V90H0Z" fill="#f1f5fb"/></svg>
         <div class="lu-text">
-          <h2>Lumi means snow</h2>
+          <h2 id="lumi-means-snow">Lumi means snow</h2>
           <p>In Finnish and in Estonian. No cookies and no analytics, either. <a href="/lumi/privacy/">Read the privacy page</a>.</p>
           <a class="lu-go" href="https://lumi.awrylabs.com/" target="_blank" rel="noopener">Go on, get out there</a>
         </div>
@@ -393,5 +393,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

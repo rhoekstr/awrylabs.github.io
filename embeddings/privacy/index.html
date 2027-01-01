@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Embedding Playground · awryLabs">
   <meta property="og:description" content="The Embedding Playground collects nothing. The words you type are worked out in your own browser and are never sent anywhere.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/embeddings.html">Embedding Playground</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -82,56 +82,56 @@
     <div class="policy">
 
       <section>
-        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-we-collect">What we collect <span class="chip chip--green">Nothing</span></h2>
         <p>
           The whole vocabulary comes down with the page, so every comparison happens on your device. Once it has loaded, the app makes no network requests.
         </p>
       </section>
 
       <section>
-        <h2>What stays on your device <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-stays-on-your-device">What stays on your device <span class="chip chip--green">Nothing</span></h2>
         <p>
           Nothing is saved to your browser. A refresh clears whatever you typed.
         </p>
       </section>
 
       <section>
-        <h2>The offline version <span class="chip chip--green">No connection</span></h2>
+        <h2 id="the-offline-version">The offline version <span class="chip chip--green">No connection</span></h2>
         <p>
           The single-file version works with no internet connection, so opening it contacts no one.
         </p>
       </section>
 
       <section>
-        <h2>When it's embedded elsewhere <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="when-its-embedded-elsewhere">When it's embedded elsewhere <span class="chip chip--amber">Third-party</span></h2>
         <p>
           Anyone can place the playground inside their own page. It behaves the same way there, but the page around it belongs to someone else and follows their privacy policy.
         </p>
       </section>
 
       <section>
-        <h2>Other sites <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="other-sites">Other sites <span class="chip chip--amber">Third-party</span></h2>
         <p>
           awryLabs promises not to track you. We host our pages and code on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.
         </p>
       </section>
 
       <section>
-        <h2>Children's privacy</h2>
+        <h2 id="childrens-privacy">Children's privacy</h2>
         <p>
           The app collects no personal information from anyone, children included. There is no chat, no profile, and nothing to buy.
         </p>
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Embedding Playground ever changes what it does with data, we'll update this page and the date at the top.
         </p>
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -151,5 +151,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

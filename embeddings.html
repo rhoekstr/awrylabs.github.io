@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f1e7">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Embedding Playground: explore word embeddings · awryLabs">
   <meta property="og:description" content="Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.">
@@ -90,7 +90,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Embeddings</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
@@ -140,7 +140,7 @@
         <text class="wl" x="476" y="101" text-anchor="start">queen</text>
       </svg>
         </div>
-        <h2>You can do math on words</h2>
+        <h2 id="you-can-do-math-on-words">You can do math on words</h2>
         <p>
           The step from <em>man</em> to <em>king</em> is nearly the step from <em>woman</em> to <em>queen</em>. Nobody taught it that. It comes from
           how people use the words.
@@ -149,7 +149,7 @@
 
       <section class="em-two">
         <div>
-          <h2>How close are these?</h2>
+          <h2 id="how-close-are-these">How close are these?</h2>
           <p>Pick some words and see. The darker the square, the closer the pair. That's called cosine similarity. Paris is close to France, and Tokyo is even closer to Japan.</p>
         </div>
         <img src="/assets/embeddings/grid.webp" width="1364" height="1270" loading="lazy" alt="A grid comparing France, Paris, Japan, Tokyo, Germany, Berlin, Italy and Rome. Each country's darkest square is its own capital: Paris and France score 0.66, Tokyo and Japan 0.68, Berlin and Germany 0.65, Rome and Italy 0.59.">
@@ -157,14 +157,14 @@
 
       <section class="em-two em-flip">
         <div>
-          <h2>What's near this word?</h2>
+          <h2 id="whats-near-this-word">What's near this word?</h2>
           <p>Factories on one side, gardens on the other. The word <em>plant</em> gets one spot on this map, so it has to live in between. Click any neighbor and keep walking.</p>
         </div>
         <img src="/assets/embeddings/near.webp" width="1448" height="1330" loading="lazy" alt="The word plant in the middle, with factory, production, manufacturing and construction around one side, and fruit, tree and garden on the other.">
       </section>
 
       <section>
-        <h2>Which meaning wins?</h2>
+        <h2 id="which-meaning-wins">Which meaning wins?</h2>
         <p>On its own, <em>court</em> leans toward judges. Add <em>wedding</em> and romance takes over. That's why saying it another way can get you another answer from an AI.</p>
         <div class="em-senses">
           <div class="em-sheet"><h3>court</h3>
@@ -186,7 +186,7 @@
       </section>
 
       <section>
-        <h2>It tells you when it's fudging</h2>
+        <h2 id="it-tells-you-when-its-fudging">It tells you when it's fudging</h2>
         <p>
           The real space has 300 dimensions and your screen has two, so every map here is a little wrong. The tool says so, and shows the real
           numbers next to the picture. It also shows how people's bias ends up in the words. <a href="/stories/meaning-is-geometry/">The story behind it: meaning is geometry</a>.
@@ -256,5 +256,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

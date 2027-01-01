@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Timbrel · awryLabs">
   <meta property="og:description" content="Timbrel makes sound on your own device. It collects nothing and sends nothing. A sound you write stays in your browser until you close the tab.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/timbrel.html">Timbrel</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -82,42 +82,42 @@
     <div class="policy">
 
       <section>
-        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-we-collect">What we collect <span class="chip chip--green">Nothing</span></h2>
         <p>
           We don't run a server for Timbrel. We never learn what you played, how you set it, or how long you listened.
         </p>
       </section>
 
       <section>
-        <h2>On the web page <span class="chip chip--green">Stays with you</span></h2>
+        <h2 id="on-the-web-page">On the web page <span class="chip chip--green">Stays with you</span></h2>
         <p>
           The page never asks for your microphone. It makes sound, and doesn't listen. Your settings, and any song you typed, last until you close or reload the page, and the text in the Your own box until you close the tab. To keep a mix, press Save scene. That puts a small file on your device with the seed and your settings, and nothing about you. Opening one reads it on your device and sends it nowhere. The buttons to save and open a sound, a song or sheet music work the same way.
         </p>
       </section>
 
       <section>
-        <h2>If you opened the bedtime mixer</h2>
+        <h2 id="if-you-opened-the-bedtime-mixer">If you opened the bedtime mixer</h2>
         <p>
           For one night in December 2026 there was also a bedtime mixer, at timbrel.awrylabs.com/mixer/. If you opened it, your browser may still hold your last mix, the sleep timer you chose and a copy of the mixer's files, so the mixer may still open there. None of that was ever sent anywhere. To delete it, clear the data for timbrel.awrylabs.com in your browser's settings.
         </p>
       </section>
 
       <section>
-        <h2>Links you share</h2>
+        <h2 id="links-you-share">Links you share</h2>
         <p>
           "Copy link" puts the seed and your settings in a web address, and nothing about you. They come after the # sign, a part of the address that browsers don't send to the website. Whoever you give the link to can see them, and so can the app you send it with.
         </p>
       </section>
 
       <section>
-        <h2>In your own code <span class="chip chip--green">Local only</span></h2>
+        <h2 id="in-your-own-code">In your own code <span class="chip chip--green">Local only</span></h2>
         <p>
           The Rust and Python versions run on your computer and don't use the network. Sound files are written where you tell them to go.
         </p>
       </section>
 
       <section>
-        <h2>Other sites <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="other-sites">Other sites <span class="chip chip--amber">Third-party</span></h2>
         <p>
           awryLabs promises not to track you. We host our pages and code on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.
         </p>
@@ -127,14 +127,14 @@
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Timbrel ever changes what it does with data, we'll update this page and the date at the top.
         </p>
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -153,5 +153,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

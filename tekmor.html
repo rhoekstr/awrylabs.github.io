@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#fbf7ec">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="assets/awry.css?v=28">
+  <link rel="stylesheet" href="assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tekmor: search and menus that learn from use · awryLabs">
   <meta property="og:description" content="Search and menus that work on day one and get better with use. Tekmor sorts a catalog into menus people can browse, then learns from what they open and where they look.">
@@ -38,7 +38,7 @@
         "installUrl": "https://github.com/rhoekstr/tekmor#install",
         "sameAs": ["https://github.com/rhoekstr/tekmor", "https://www.npmjs.com/package/tekmor"],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "softwareVersion": "1.0.0",
+        "softwareVersion": "1.1.0",
         "keywords": "browsing, navigation, search, discovery, learning from use, categories, taxonomy, information architecture, recommender, embeddings",
         "description": "An open-source library for Python and JavaScript that organizes any catalog of described items into menus people can browse. Search results come with the menus around them, and each item with similar ones beside it. Both the search and the menus learn from what people open and where they look. Searching runs on your own machine without a language model.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
@@ -218,7 +218,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Tekmor</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
@@ -237,7 +237,7 @@
               <a class="tm-go" href="#try">Come on in</a>
               <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="tm-note">Ready for production. Free and open source. v1.0.0. <a href="#specs">Tech specs</a></p>
+            <p class="tm-note">Ready for production. Free and open source. <span data-stat="version">v1.1.0</span>. <a href="#specs">Tech specs</a></p>
           </div>
           <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/cards/tekmor-still.svg"><img src="/assets/cards/tekmor.svg" alt="Scattered dots sort themselves into a menu, and a path lights up from the top to one of them." width="320" height="320" style="view-transition-name: art-tekmor"></picture>
         </div>
@@ -245,7 +245,7 @@
 
       <!-- Filled in by scripts/generate-tekmor-examples.py -->
       <section>
-        <div class="tm-aisle" id="try"><b aria-hidden="true">1</b><h2>They type one thing and need another</h2></div>
+        <div class="tm-aisle" id="try"><b aria-hidden="true">1</b><h2 id="they-type-one-thing-and-need-another">They type one thing and need another</h2></div>
         <p>
           The closest matches, the shelf they sit on, and what's next to them. A store, a library and a pile of
           government tables all work the same way underneath.
@@ -291,10 +291,18 @@
         <!-- /examples -->
         </div>
         <p class="small">The apps are made up. The results, shelves, counts and order are what Tekmor really returned.</p>
+        <ul class="tm-tags">
+          <li><b>Half a word will do</b>"oh" finds Ohio while they're still typing.</li>
+          <li><b>Which Ohio?</b>Each result can say what it is, like the state you live in or the one you work in.</li>
+          <li><b>A small one for websites</b>A page that only searches downloads about 350 KB.</li>
+        </ul>
+        <p style="margin-top: 1.6rem;">
+          You can try it right here. The search on this site is Tekmor too. <a href="/search/" data-search>Look something up</a>.
+        </p>
       </section>
 
       <section>
-        <div class="tm-aisle" id="learns"><b aria-hidden="true">2</b><h2>It learns the way people walk</h2></div>
+        <div class="tm-aisle" id="learns"><b aria-hidden="true">2</b><h2 id="it-learns-the-way-people-walk">It learns the way people walk</h2></div>
         <p>
           When enough people walk to the wrong aisle for the honey, a good shopkeeper puts some honey there. Tekmor
           does the same. What people open improves the search. Where they look improves the menus. In our tests, with made-up visits, just three earlier ones
@@ -314,7 +322,7 @@
       </section>
 
       <section>
-        <div class="tm-aisle"><b aria-hidden="true">3</b><h2>Good on day one</h2></div>
+        <div class="tm-aisle"><b aria-hidden="true">3</b><h2 id="good-on-day-one">Good on day one</h2></div>
         <p>
           Hand it a list and get a working store back. It doesn't need clicks or a crowd to start, and the
           defaults were tested on real catalogs, so most decisions are already made well.
@@ -349,9 +357,9 @@
       </section>
 
       <section id="production">
-        <div class="tm-aisle"><b aria-hidden="true">4</b><h2>Open for business</h2></div>
+        <div class="tm-aisle"><b aria-hidden="true">4</b><h2 id="open-for-business">Open for business</h2></div>
         <p>
-          It's version 1.0 and ready for production. Several threads can use it at once, and a crash can't leave you with half a menu. The core is
+          It's ready for production. Several threads can use it at once, and a crash can't leave you with half a menu. The core is
           written in Rust, needs nothing else, and runs inside your app, next to the search, models and
           permissions you already have. Build a menu in Python and open it in a web page, and it's the same menu.
           Sorting 4,687 of Google's product categories takes about 0.15 seconds, without a language model.
@@ -369,7 +377,7 @@
 
       <section class="tm-two" id="yours">
         <div>
-        <div class="tm-aisle"><b aria-hidden="true">5</b><h2>Take it home</h2></div>
+        <div class="tm-aisle"><b aria-hidden="true">5</b><h2 id="take-it-home">Take it home</h2></div>
           <p>
             For JavaScript, install it from npm and <a href="https://github.com/rhoekstr/tekmor/blob/main/js/README.md" target="_blank" rel="noopener">set up a small shop</a>. For Python, install it from GitHub, with <a href="https://rustup.rs" target="_blank" rel="noopener">Rust</a>, and look around 300 groceries in your terminal. You
             don't need a key or an account. For your own list, each thing needs an ID and some text.
@@ -404,13 +412,13 @@ draft.accept()</code></pre></div>
         <pre class="specs__install"><code>npm install tekmor</code></pre>
         <pre class="specs__install"><code>pip install "tekmor @ git+https://github.com/rhoekstr/tekmor"</code></pre>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v1.0.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v1.1.0</span></dd></div>
           <div><dt>Python</dt><dd>3.11 or later, on any system</dd></div>
           <div><dt>JavaScript</dt><dd>Node 20.16 or later, and browsers</dd></div>
           <div><dt>Needs</dt><dd>Nothing else to run. Installing it for Python needs Rust</dd></div>
           <div><dt>Language model</dt><dd>Optional, and you choose it</dd></div>
           <div><dt>License</dt><dd>Apache 2.0</dd></div>
-          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2026-12-31</span></dd></div>
+          <div><dt>Last changed</dt><dd><span data-stat="last-commit">2027-01-01</span></dd></div>
         </dl>
         <p class="specs__links">
           <a href="https://github.com/rhoekstr/tekmor" target="_blank" rel="noopener">GitHub</a>
@@ -518,5 +526,6 @@ draft.accept()</code></pre></div>
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

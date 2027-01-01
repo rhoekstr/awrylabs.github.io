@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Morass · awryLabs">
   <meta property="og:description" content="Morass collects no data. No tracking, no analytics, no accounts. Here's exactly what that means.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/morass/">Morass</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -84,7 +84,7 @@
     <div class="policy">
 
       <section>
-        <h2>What stays on your device <span class="chip chip--green">Local only</span></h2>
+        <h2 id="what-stays-on-your-device">What stays on your device <span class="chip chip--green">Local only</span></h2>
         <p>
           Your games, settings, statistics, and skill rating are stored <strong>on your device</strong>
           (and in your own iCloud, if you've enabled it, see below). They are never transmitted to us.
@@ -92,7 +92,7 @@
       </section>
 
       <section>
-        <h2>Apple services Morass uses <span class="chip chip--info">Apple managed</span></h2>
+        <h2 id="apple-services-morass-uses">Apple services Morass uses <span class="chip chip--info">Apple managed</span></h2>
         <p>
           Some optional features rely on Apple's own services. When you use them, <strong>Apple</strong>,
           not awryLabs, handles the associated data, under
@@ -112,7 +112,7 @@
       </section>
 
       <section>
-        <h2>No tracking, ever <span class="chip chip--green">Data Not Collected</span></h2>
+        <h2 id="no-tracking-ever">No tracking, ever <span class="chip chip--green">Data Not Collected</span></h2>
         <p>
           Morass does not track you across apps or websites, contains no third-party advertising or
           analytics SDKs, and uses no advertising identifier. Our App Store privacy label is
@@ -121,7 +121,7 @@
       </section>
 
       <section>
-        <h2>Children's privacy <span class="chip chip--green">Safe</span></h2>
+        <h2 id="childrens-privacy">Children's privacy <span class="chip chip--green">Safe</span></h2>
         <p>
           Morass is rated 4+ and is safe for all ages. It collects no personal information from anyone,
           including children. Two age-based limits apply, using Apple's Declared Age Range and Game Center
@@ -134,12 +134,12 @@
       </section>
 
       <section>
-        <h2>Cookies / the website</h2>
+        <h2 id="cookies-the-website">Cookies / the website</h2>
         <p>This website sets no cookies and runs no analytics or trackers.</p>
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Morass ever changes what it does with data, we'll update this page and the App Store privacy
           label before that change ships. Today, the answer is simple: nothing leaves your device to us.
@@ -147,7 +147,7 @@
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -169,5 +169,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

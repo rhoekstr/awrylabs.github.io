@@ -1,0 +1,1876 @@
+{
+ "format": 2,
+ "embedder": "words",
+ "language": "English",
+ "effort": {"open_cost": 18.0, "read_cost": 1.0, "back_in_opens": 2.0},
+ "tuning": {},
+ "generation": 1,
+ "multiple_homes": true,
+ "learned": {},
+ "type_field": "kind",
+ "ways": [
+  {
+   "title": "Kind",
+   "source": "field:kind",
+   "share": 0.25,
+   "headings": ["About", "Privacy", "Project", "Story"],
+   "by_name": true,
+   "judged": 0.25,
+   "menus": [
+    "menu:by-field:kind",
+    "menu:by-field:kind/About",
+    "menu:by-field:kind/Privacy",
+    "menu:by-field:kind/Privacy/menu:1",
+    "menu:by-field:kind/Privacy/menu:3",
+    "menu:by-field:kind/Privacy/menu:4",
+    "menu:by-field:kind/Privacy/menu:6",
+    "menu:by-field:kind/Privacy/menu:9",
+    "menu:by-field:kind/Privacy/menu:10",
+    "menu:by-field:kind/Privacy/menu:11",
+    "menu:by-field:kind/Project",
+    "menu:by-field:kind/Project/menu:1",
+    "menu:by-field:kind/Project/menu:2",
+    "menu:by-field:kind/Project/menu:3",
+    "menu:by-field:kind/Project/menu:4",
+    "menu:by-field:kind/Project/menu:5",
+    "menu:by-field:kind/Project/menu:6",
+    "menu:by-field:kind/Project/menu:7",
+    "menu:by-field:kind/Project/menu:8",
+    "menu:by-field:kind/Project/menu:11",
+    "menu:by-field:kind/Story",
+    "menu:by-field:kind/Story/menu:2",
+    "menu:by-field:kind/Story/menu:4",
+    "menu:by-field:kind/Story/menu:5",
+    "menu:by-field:kind/Story/menu:7",
+    "menu:by-field:kind/Story/menu:8"
+   ]
+  },
+  {
+   "title": "Page",
+   "source": "field:page",
+   "share": 0.25,
+   "headings": [
+    "About awryLabs",
+    "Asteria",
+    "Asteria privacy policy",
+    "Embedding Playground",
+    "Embedding Playground privacy policy",
+    "Gravel",
+    "Gravel privacy policy",
+    "Is Morass OK for kids?",
+    "Kindling",
+    "Kindling privacy policy",
+    "Lumi",
+    "Lumi privacy policy",
+    "Meaning is geometry",
+    "Morass",
+    "Morass privacy policy",
+    "Outsourcing the small decisions",
+    "Pisar",
+    "Pisar privacy policy",
+    "Privacy policy for awrylabs.com",
+    "Robert Hoekstra",
+    "Scrutable",
+    "Scrutable privacy policy",
+    "Tekmor",
+    "Tekmor privacy policy",
+    "Thallo",
+    "Thallo privacy policy",
+    "The art I couldn't draw",
+    "The line you can't quite draw",
+    "The only winning move",
+    "The problem that wouldn't let go",
+    "The question routing libraries don't ask",
+    "The snow I didn't get",
+    "Timbrel",
+    "Timbrel privacy policy",
+    "Tyche",
+    "Tyche privacy policy",
+    "WOPR",
+    "WOPR privacy policy"
+   ],
+   "by_name": true,
+   "judged": 0.25,
+   "menus": [
+    "menu:by-field:page",
+    "menu:by-field:page/from:about awrylabs",
+    "menu:by-field:page/About awryLabs",
+    "menu:by-field:page/Asteria",
+    "menu:by-field:page/Asteria privacy policy",
+    "menu:by-field:page/Embedding Playground",
+    "menu:by-field:page/Embedding Playground privacy policy",
+    "menu:by-field:page/Gravel",
+    "menu:by-field:page/Gravel privacy policy",
+    "menu:by-field:page/Is Morass OK for kids?",
+    "menu:by-field:page/Kindling",
+    "menu:by-field:page/Kindling privacy policy",
+    "menu:by-field:page/Lumi",
+    "menu:by-field:page/Lumi privacy policy",
+    "menu:by-field:page/from:meaning is geometry",
+    "menu:by-field:page/Meaning is geometry",
+    "menu:by-field:page/Morass",
+    "menu:by-field:page/Morass privacy policy",
+    "menu:by-field:page/Outsourcing the small decisions",
+    "menu:by-field:page/Pisar",
+    "menu:by-field:page/Pisar privacy policy",
+    "menu:by-field:page/Privacy policy for awrylabs.com",
+    "menu:by-field:page/Robert Hoekstra",
+    "menu:by-field:page/Scrutable",
+    "menu:by-field:page/Scrutable privacy policy",
+    "menu:by-field:page/Tekmor",
+    "menu:by-field:page/Tekmor privacy policy",
+    "menu:by-field:page/from:thallo",
+    "menu:by-field:page/Thallo",
+    "menu:by-field:page/Thallo privacy policy",
+    "menu:by-field:page/The art I couldn't draw",
+    "menu:by-field:page/The line you can't quite draw",
+    "menu:by-field:page/The only winning move",
+    "menu:by-field:page/The problem that wouldn't let go",
+    "menu:by-field:page/The question routing libraries don't ask",
+    "menu:by-field:page/The snow I didn't get",
+    "menu:by-field:page/Timbrel",
+    "menu:by-field:page/Timbrel privacy policy",
+    "menu:by-field:page/Tyche",
+    "menu:by-field:page/Tyche privacy policy",
+    "menu:by-field:page/WOPR",
+    "menu:by-field:page/WOPR privacy policy"
+   ]
+  },
+  {
+   "title": "Topic",
+   "source": "field:topic",
+   "share": 0.25,
+   "headings": [
+    "About awryLabs",
+    "Code libraries",
+    "Draw and write",
+    "Everyday help",
+    "Games",
+    "Learn something",
+    "Privacy",
+    "Sky and sound"
+   ],
+   "by_name": true,
+   "judged": 0.25,
+   "menus": [
+    "menu:by-field:topic",
+    "menu:by-field:topic/About awryLabs",
+    "menu:by-field:topic/Code libraries",
+    "menu:by-field:topic/Code libraries/menu:2",
+    "menu:by-field:topic/Code libraries/menu:4",
+    "menu:by-field:topic/Code libraries/menu:5",
+    "menu:by-field:topic/Code libraries/menu:6",
+    "menu:by-field:topic/Code libraries/menu:7",
+    "menu:by-field:topic/Code libraries/menu:8",
+    "menu:by-field:topic/Code libraries/menu:11",
+    "menu:by-field:topic/Draw and write",
+    "menu:by-field:topic/Everyday help",
+    "menu:by-field:topic/Games",
+    "menu:by-field:topic/Games/menu:1",
+    "menu:by-field:topic/Games/menu:2",
+    "menu:by-field:topic/Games/menu:4",
+    "menu:by-field:topic/Games/menu:5",
+    "menu:by-field:topic/Games/menu:6",
+    "menu:by-field:topic/Games/menu:8",
+    "menu:by-field:topic/Learn something",
+    "menu:by-field:topic/Privacy",
+    "menu:by-field:topic/Privacy/menu:1",
+    "menu:by-field:topic/Privacy/menu:3",
+    "menu:by-field:topic/Privacy/menu:4",
+    "menu:by-field:topic/Privacy/menu:6",
+    "menu:by-field:topic/Privacy/menu:9",
+    "menu:by-field:topic/Privacy/menu:10",
+    "menu:by-field:topic/Privacy/menu:11",
+    "menu:by-field:topic/Sky and sound"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "/lumi.html",
+   "text": "Lumi is a free, cozy snow game for your browser. Build a snowman by lantern light, in real places around the world. No ads, no account, no way to lose.\nsnowman, winter, snow village, Christmas, cozy, relaxing, calm, kids, children, family, toy, travel, real places, stickers, snowball",
+   "name": "Lumi",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#start-with-a-snowball",
+   "text": "Press the snow and drag. The ball grows as it rolls. Set it on another one and you've got a snowman, with a scarf and a hat. Tap its head if you'd like a different hat. Or flick a snowball as you let go, and it flies. A good shot puts out a lantern. In Inari, in Finnish Lapland, you can also take a candle from the box and build a snow lantern: a ring of snowballs with gaps for the light to get out. When you stop, the snow takes it back. After a couple of minutes it starts to cover what you made, and after about ten it's gone, even if you've closed the page. Try not to get attached. On a keyboard, press Tab, then use the arrow keys and the space bar. That works in Chrome, at least.",
+   "name": "Start with a snowball",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#then-touch-everything",
+   "text": "Tap the lantern and it goes out, and its light goes with it. Give it twenty seconds. Try the windows. Tap a roof and its snow comes down. Knock on a door, and somebody may come out. In Québec City, tap the slide and a toboggan comes down it. In Rothenburg, tap the clock in the tower and its hands run round to your own time. In Semonkong, lift the lid of the pot. There's bread inside. There's a notice board, too, and it notices what you've been up to: do something local, and the note about it moves to the top. As the board says, round pins hold true things and tape holds the rest. Somebody in Inari has lost a left mitten. A village in China has found one, but it's a right.",
+   "name": "Then touch everything",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#or-dont-touch-anything",
+   "text": "A neighbor heads next door with a lantern. A fox trots through, or a sleigh goes by behind a reindeer. In York a lamplighter comes to relight the lamp. In Reine someone rows home with a lantern in the bow. In Ushuaia the neighbors haul a whole house past on sledges, with the cat in the window.",
+   "name": "Or don't touch anything",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#then-go-somewhere-else",
+   "text": "This is the map from the game. Pick a spot and you're there. It slides sideways, so there's more of it. Or open Lumi without choosing, and it picks for you, never the place you just left. Lumi keeps a copy of itself in your browser, so after your first visit you can go anywhere on the map with no connection. In Ushuaia it's July, because that's when Argentina gets its winter. In Semonkong, Lesotho, putting out one bulb takes every electric light in town with it, and then you can see the Milky Way. Where to? Every place is a real one, with its own kind of light. Or pick from a list. Inari, Finnish Lapland. Reine, Lofoten, Norway. York, England. Rothenburg, Germany. Wengen, Switzerland.…",
+   "name": "Then go somewhere else",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#collect-the-stickers",
+   "text": "Every place has a travel sticker, stuck at the top of its notice board. York's is shaped like a church window, Xuexiang's like a red lantern. Open the board and save the picture. It's yours to keep, and one sticker on a suitcase looks a little lonely. You can copy a link, too, that brings a friend to the same spot. They'll have to build their own snowman.",
+   "name": "Collect the stickers",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#specs",
+   "text": "Web app in plain JavaScript. Runs in. A current browser with WebGL 2. Built with. No framework and no build step. Saves. On your device: what you build, until the snow covers it, the last place you visited, and a copy of the game. License. MIT for the code. The art is all rights reserved. Open Lumi GitHub.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/lumi.html#lumi-means-snow",
+   "text": "In Finnish and in Estonian. No cookies and no analytics, either. Read the privacy page. Go on, get out there.",
+   "name": "Lumi means snow",
+   "fields": {"kind": "Project", "page": "Lumi", "topic": "Games"}
+  },
+  {
+   "id": "/morass/",
+   "text": "Morass is a calm, turn-based strategy game about territory for iPhone, iPad, Mac and Apple Watch. Free, with no ads and no tracking.\niPhone game, iPad game, Mac game, Apple Watch, App Store, phone game without ads, strategy, territory, map, turn-based, board game, play with a friend, multiplayer",
+   "name": "Morass",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#the-land-gets-a-say",
+   "text": "Three taps to understand it, and a long time to run out of it. When the borders stop moving, whoever holds more ground wins. Open ground Every pin stakes a claim. Pins close together make a stronghold. A cliff The border has to bend around it. High ground reaches further. A lake Nobody can claim open water. A river It cuts the map in two.",
+   "name": "The land gets a say",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#on-your-own",
+   "text": "The computer It adjusts to how you play, and you can still beat it at the very top. Practice Take moves back. Nothing counts.",
+   "name": "On your own",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#against-somebody",
+   "text": "One device Hand the phone across the table. Online Quick matches and friends, through Game Center. Take your turn when it suits you.",
+   "name": "Against somebody",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#more-room-to-think",
+   "text": "On the Mac, your games sit beside the board. A morass is where solid ground and open water stop being different things. You can't point to the line, because the line is a gradient. That's the whole game.",
+   "name": "More room to think",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#nothing-is-trying-to-hook-you",
+   "text": "No ads, no timers and no streaks. The only thing for sale is a coffee for the one person who makes it. It unlocks nothing, and younger players never see it. Small $1. Nice $3. A whole pot $5.",
+   "name": "Nothing is trying to hook you",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#easy-to-read-for-most-people",
+   "text": "Your pins and theirs are different shapes, so color never decides anything. It follows your text size, dark mode and reduced motion. We couldn't make it work well with VoiceOver or Voice Control, so it doesn't pretend to. If something would help you, email us.",
+   "name": "Easy to read, for most people",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/#specs",
+   "text": "Native Apple app in Swift. Version. Needs. iOS, iPadOS, macOS or watchOS 26. Built with. SwiftUI and SpriteKit. Price. Free. Rated. 4+. Collects. Nothing. App Store Privacy. The story behind Morass is about drawing that line. Get Morass on the App Store. There's no account, and it collects nothing. Read the privacy page, or the one for parents.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Morass", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/",
+   "text": "Morass is rated 4+, with no violence, chat, ads, or tracking. Online play is for ages 13 and up, and purchases are hidden from minors. A guide for parents.\nparents, children, age rating, safe for kids, family, in-app purchase, child data",
+   "name": "Is Morass OK for kids?",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/#whats-not-in-it",
+   "text": "No violence of any kind: it's abstract territory on a map. No chat or messaging. Players can't send each other text, images, or anything else. There's no user-generated content to moderate. No ads. None. No third-party advertising at all. No tracking or analytics. The app collects no data about your child, or anyone. (See our privacy page.) No accounts to create, no email or sign-up required to play. No scary stuff, no loot boxes, no gambling, no mature themes.",
+   "name": "What's not in it",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/#how-it-handles-age",
+   "text": "Morass uses Apple's Declared Age Range (with parental consent, no birthdate collected) to set two age-based limits automatically: • Online play uses Apple's Game Center, which is for players 13 and older. For a player under 13 it's turned off. They play only solo, against the computer, or pass-and-play with someone in the room. • The tip jar is hidden for players under 18, so there's no purchase to make. It also respects Screen Time. If you've limited multiplayer or in-app purchases in your child's Screen Time settings, Morass honors that.",
+   "name": "How it handles age",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/#about-the-one-purchase",
+   "text": "Morass is free. The only thing you can buy is a small optional tip jar, a way to thank the one person who makes it. It unlocks nothing and is hidden from players under 18. And because it goes through Apple, Ask to Buy still applies: if your child is in your Family Sharing group, any purchase needs your approval first.",
+   "name": "About the one purchase",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/#what-a-younger-child-will-get-from",
+   "text": "Morass teaches itself in a single round (place a piece, watch the map respond) so even young players can pick it up. It rewards patience and planning over speed or reflexes, and there's no time pressure, no failure states to frustrate, and nothing to lose. It's a calm, thinking game.",
+   "name": "What a younger child will get from it",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/morass/children/#questions",
+   "text": "We're a one-person studio and happy to answer anything: coffee@awrylabs.com. Apple's parental controls (Settings → Screen Time → Content & Privacy Restrictions) let you manage multiplayer, purchases, and time limits for any app, including this one.",
+   "name": "Questions?",
+   "fields": {"kind": "Project", "page": "Is Morass OK for kids?", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html",
+   "text": "Play Global Thermonuclear War on a 1983 globe, plus Tic-Tac-Toe, Connect Four, Dots & Boxes and Go. Free in your browser, inspired by the film WarGames.\nWarGames movie, Joshua, shall we play a game, 1983, nuclear war, missiles, tic-tac-toe, noughts and crosses, Connect Four, Dots and Boxes, Go, board games, play against the computer, simulation, retro terminal",
+   "name": "WOPR",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html#the-world-of-1983",
+   "text": "It's the year of the film WarGames, and the USA against the USSR. The cities, missile fields and bomber bases are where they really were, and Leningrad is still Leningrad. Turn the globe and you'll see why both sides watched the North Pole. It's the short way. Round one. The submarine patrols are a guess. The real ones were secret. The same game, on a phone.",
+   "name": "The world of 1983",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html#it-plays-to-win",
+   "text": "Play the computer, play a friend, or let the computer play itself. In Tic-Tac-Toe, Impossible never loses. In the war it has six personalities. One launches 95% of the time. Another goes for your silos before anything else. A third hardly launches at all. The log will tell you which one you drew.",
+   "name": "It plays to win",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html#we-let-it-play-100-000-wars",
+   "text": "Against itself, on Hard. ended in peace, with both sides standing down. 49%. ended with a winner, or with nobody left. 26%. ran out of weapons. 25%.",
+   "name": "We let it play 100,000 wars",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html#a-strange-game",
+   "text": "DEFCON is the alarm level: 5 is calm, and 1 is as bad as it gets. A round with a launch pulls it down. A quiet round lets it climb. Get back to 5 and the war is over. If nobody ever fired, all 20 cities are still there. The story behind it: the only winning move.",
+   "name": "A strange game",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/wopr.html#specs",
+   "text": "Web app in React. Runs in. Any current browser. Built with. React 18 and Vite. Opponents. Ordinary code in your browser, no AI service. Saves. Nothing. License. MIT. Last changed. Play GitHub Reference. Everything on the screen is drawn from scratch, globe included. The coastlines come from Natural Earth, which is public domain. The four board games also work from a keyboard and with a screen reader. Nothing you do is saved or sent. Read the privacy page.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "WOPR", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/",
+   "text": "The backstory behind Morass: power theory, national-security competition, and clustering algorithms turned out to be one problem, and became a calm game.\nMorass story, territory, power, borders, strategy",
+   "name": "The line you can't quite draw",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/#two-ways-to-own-a-board",
+   "text": "Games have two traditions for territory, and each has half of the answer. The capture tradition (Go, Reversi) draws hard edges: a stone is yours or theirs, a group is alive or dead, the line is exact. The influence tradition (area control, most wargames) draws soft ones: you project strength outward and the map is shaded by who reaches where. The capture games are right that territory has to resolve, that at some point the count is unambiguous. The influence games are right that until then, a border is a balance of pressure, not a fence. Morass holds both. After every move it reads the terrain and redraws the border as the place where your reach and your opponent's are equal, the waterline…",
+   "name": "Two ways to own a board",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/#the-terrain-is-not-neutral",
+   "text": "High ground reaches further. Clustered pins harden into a stronghold. A cliff bends the border around it, and open water carves out ground that nobody can hold. The map is not a stage the game happens on. It is a distribution of power, and most of the skill is reading where the land already favors you before you have spent a single pin. That is the part that feels like Go without being Go: you are not memorizing openings, you are learning to see an advantage that was sitting in the terrain the whole time. A lake 33 to 31, you lead. A river 34 to 32, you lead. A cliff 32 to 33, you trail. The same fourteen pins, on three pieces of land. Nobody moved, and the cliff changed who is winning.…",
+   "name": "The terrain is not neutral",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/#the-name",
+   "text": "It was Mire for a while, then Myre, until app-store reality settled it: the names I wanted were taken. Morass turned out to be the better word anyway. It is literally boundary ground, a bog where land and water stop being distinct, which is the exact gradient the game runs on. It carries the other meaning too, the morass you are stuck in, the struggle that grows more tangled the longer you are inside it. Both are the game. You are holding a line in ground that will not hold still.",
+   "name": "The name",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/#what-i-left-out-and-said-so",
+   "text": "Here is the uncomfortable part. Morass is a game about reading terrain at a glance, and I could not make that work honestly through VoiceOver or Voice Control. A board you understand spatially does not survive being read aloud one cell at a time. What comes through the screen reader is technically the state and none of the game. So I had two options: ship an accessibility feature that half-works and check the box, or leave it out and say plainly that I left it out. I would rather lose the box than lie about it. I left it out, and the product page says so. The things Morass can do, it does: your pins and the opponent's are different shapes, not just different colors, and the interface…",
+   "name": "What I left out, and said so",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-line-you-cant-draw/#why-calm",
+   "text": "There are no timers, no streak guilt, no energy that refills while you sleep. Put it down for a week and it will be exactly where you left it, which is the only kind of patience I can reliably build into software. Play a few rounds and you start to see your own line, the edge of what you can actually hold against what you only think you have. So where is yours? Morass is out now on iPhone, iPad, Mac, and Apple Watch... Robert Hoekstra builds independent software as awryLabs: games, libraries, and small tools, one project at a time. More about me, or see Morass itself. Next story · Embedding Playground Meaning is geometry → All stories.",
+   "name": "Why calm",
+   "fields": {"kind": "Story", "page": "The line you can't quite draw", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-only-winning-move/",
+   "text": "The backstory behind WOPR: an AI that can build tic-tac-toe but can't play it, a WarGames homage, and a nuclear war sim whose best ending is not playing.\nWOPR story, WarGames, Joshua, nuclear war, tic-tac-toe",
+   "name": "The only winning move",
+   "fields": {"kind": "Story", "page": "The only winning move", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-only-winning-move/#the-hard-part-was-the-fun",
+   "text": "Nuclear war is not a fun subject, and that was the actual design problem. If the game is not fun nobody plays it, and a lesson nobody plays is a pamphlet with extra steps. Push the other way, make it pure spectacle, and the fun curdles into flippancy: apocalypse as an arcade shooter, all the weight gone. So the job was never to choose between serious and fun. It was to find real fun inside the most serious thing I could name, and then trust the gravity to arrive on its own, through the playing, the way it does in the film. You cannot force the seriousness. You can only earn it by making someone want to take the next turn. So the war plays by rules. Each side has a nuclear triad: silos,…",
+   "name": "The hard part was the fun",
+   "fields": {"kind": "Story", "page": "The only winning move", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-only-winning-move/#what-the-simulation-believes",
+   "text": "I let the CPU play itself to see what the system actually believes, as opposed to what I hoped it would. A hundred thousand games on Hard, averaging between five and six rounds each: How 100,000 wars ended. Peace. 49%. War, decided. 26%. Stalemate. 25%. CPU against CPU. \"Decided\" means one side won or both were destroyed. Figures are rounded. Read that top number again. Peace comes up almost twice as often as a war that somebody wins or everybody loses, and I did not script it to. I tuned the incentives until the math arrived there on its own, which is the only version of the lesson I actually trust. A message you can measure in the system is worth more than one you printed on the loading…",
+   "name": "What the simulation believes",
+   "fields": {"kind": "Story", "page": "The only winning move", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-only-winning-move/#what-i-got-wrong-or-chose-wrong",
+   "text": "Three things worth owning. First, I put all five games in a single file: src/games.jsx, around 3,300 lines, every game's logic and interface in one module. For a large app that would be heresy. But the point was portability, not tidiness. It leans on React and nothing else, so you can carry the whole arcade around as one file and read it top to bottom, the way you could a 1980s type-in program. That held until the war moved onto a globe, which needed files of its own. Then the Dots & Boxes opponent moved out too, because it thought so hard that the screen froze. Everything else about the five games still shares one. Second, and this one I got plainly wrong: I built the DEFCON ladder upside…",
+   "name": "What I got wrong, or chose wrong",
+   "fields": {"kind": "Story", "page": "The only winning move", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-snow-i-didnt-get/",
+   "text": "The backstory behind Lumi: no real snow this season, a favorite kind of walk, and a small game that tries to hold both the quiet and the snowman.\nLumi story, winter, snowman, walking",
+   "name": "The snow I didn't get",
+   "fields": {"kind": "Story", "page": "The snow I didn't get", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-snow-i-didnt-get/#two-good-uses-for-snow",
+   "text": "There are two good things to do with fresh snow, and they don't get along. The first is to leave it alone. The walk is lovely because nothing is asked of you, and you can just look. The second is to wreck it: roll it up, stack it, put a hat on it. The walk is right that the quiet matters. The snowman is right that snow is for touching. But the walk never gets its hands cold, and the snowman leaves you with a trampled field. I started with cozy, and I wanted the snowman too. So you can do nothing at all in Lumi, and things still happen. A neighbor crosses to the house next door with a lantern. A fox trots through. You didn't do anything to earn it. That's the serendipity I wanted. Or you can…",
+   "name": "Two good uses for snow",
+   "fields": {"kind": "Story", "page": "The snow I didn't get", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-snow-i-didnt-get/#one-isnt-enough",
+   "text": "Lumi began in Finnish Lapland, with a few cabins under the northern lights. But there are snowy places all around the world, each with its own traditions, and it seemed a shame to stop at one. So each place in Lumi is a real one, lit by its own kind of light: red lanterns in Xuexiang, gas lamps beside York's Minster, orange paper stars in the windows of Ilulissat. In Ushuaia it's July, because that's when Argentina gets its winter. Each has a notice board, and that's where the small stuff lives. York had 1,201 gas street lamps in 1928. The hansom cab is named for an architect from York. A round pin means a notice is true and tape means I made it up, so you can learn something and still read…",
+   "name": "One isn't enough",
+   "fields": {"kind": "Story", "page": "The snow I didn't get", "topic": "Games"}
+  },
+  {
+   "id": "/stories/the-snow-i-didnt-get/#the-honest-part",
+   "text": "Two admissions. First, the crunch. It's the first thing I reach for when I describe that walk, and Lumi doesn't have it. There is no sound in the game yet. For now you'll have to supply your own. Second, the places are real, but the evenings are partly mine. When a place offered me its present or its past, I usually took the older, warmer one. York's lamplighter belongs to another century, and I can't show that a cab ever ran down that street. The neighbors in Ushuaia hauling a whole house past on sledges started with a real photo, and then I gave them a rope and put a cat in the window. Think of it as a postcard, not a map. It isn't the walk. No screen is going to give you the crisp air.…",
+   "name": "The honest part",
+   "fields": {"kind": "Story", "page": "The snow I didn't get", "topic": "Games"}
+  },
+  {
+   "id": "/pisar.html",
+   "text": "Pisar is a new font for apps and websites, drawn around access and readability: letters made to be told apart and bold that takes no extra room. A draft.\nfont, typeface, letters, typography, typewriter, readable, legible, easy to read, accessibility, low vision, dyslexia, monospace",
+   "name": "Pisar",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#the-missing-1",
+   "text": "Some old typewriters had no key for the number 1. You typed a small l and everyone understood. A password or a prescription number is less forgiving, so every character should look like itself. Here, I has bars, l has a tail and 1 has a base. The zero has a mark inside, to tell it from an O. When an l becomes a 1 Why thin letters get extra. When an l becomes a 1. An order for lisinopril 2.5 mg was once copied as 12.5 mg. The l at the end of the name had been read as a 1, and the patient got several wrong doses. It's a known trap. A list of error-prone abbreviations, kept for hospitals and pharmacies, says to leave space between a drug's name and its dose, and to write liter with a capital…",
+   "name": "The missing 1",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#small-print-is-still-print",
+   "text": "Most of what an app says, it says small: a label, a date, a warning. Pisar is drawn for those sizes, from 12 pixels up. The openings in a, c, e and s are kept wide, to help keep them from closing up when the letters shrink. The phone book problem. The phone book problem. In the 1970s the American phone book had a printing problem. New typesetting and faster presses made its tiny letters break up. Printers added ink to make up for it, and then letters ran together: an r beside an n could turn into an m. So the phone company ordered new letters. Matthew Carter drew them dot by dot on graph paper, at the exact size they'd be printed. Phone books are mostly gone. Tiny text isn't, and the lesson…",
+   "name": "Small print is still print",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#bold-takes-no-extra-room",
+   "text": "Some people turn on bold text for their whole phone because they find it easier to read. In most fonts that makes the words wider, and buttons and menus pay for it. Every letter in Pisar keeps its width in bold and in italic. Change the style and nothing around it moves. The machine that did this first Does bold help? The machine that did this first. Linotype machines cast lines of type from small metal molds. Many molds held the same letter in two styles, such as regular and bold, so both had to be the same width. Back then it was a limit, and the letters sometimes suffered for it. Pisar does it on purpose, because now the tight spot is a button. From Wikipedia on type molds and same-width…",
+   "name": "Bold takes no extra room",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#an-i-gets-as-much-room-as",
+   "text": "That's how a typewriter works, and it's why its columns line up. Pisar Fixed does the same. It's a second set of the same letters, for code, tables and receipts.",
+   "name": "An i gets as much room as an m",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#still-being-typed",
+   "text": "The letters are still moving. Early drafts had Old English capitals. They're gone, because a detail stays only if it helps you tell one letter from another. Pisar is meant to stay readable for people with low vision. Testing it with readers is still to come. Is there a most readable font? Is there a most readable font? Probably not one for everybody. In a 2022 study, 352 people each read in five fonts. On average, their fastest was 35% quicker than their slowest, but it wasn't the same font for everyone. Liking a font didn't mean reading faster in it, either. A 2025 review found no winner either, because it also depends on the reading situation. The kindest thing an app can do is let you…",
+   "name": "Still being typed",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#try-it-on-a-typewriter",
+   "text": "The playground is a typewriter you can load with Pisar or a font of your own. Type something, blur it, and see which letters hold up. There are short lessons about type, too. In Catch the Letter, a letter flashes by and you say what you saw. At the end, you see which ones you mixed up. For something slower, page through a small book of real old type, from the Gutenberg Bible to a reading machine patented in the 1930s. Start typing.",
+   "name": "Try it on a typewriter",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/pisar.html#specs",
+   "text": "Typeface for interfaces. Status. Draft 0.2. Families. Pisar, and Pisar Fixed for code and tables. Styles. Regular, bold, italic and bold italic in each. Characters. Western and Central European letters, common symbols. Widths. 2 to 7 units, the same in every style. All the same in Pisar Fixed. Drawn in. Python code. Playground. Runs in your browser. License. SIL Open Font License 1.1. Last changed. Playground GitHub Design notes. The playground keeps your settings and game scores in your own browser, and sends nothing. Read the privacy page.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Pisar", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html",
+   "text": "Thallo is a free drawing app that turns one line into fractal art. A squiggle becomes a flower, then it starts to move. No drawing skill required.\ndrawing app, doodle, sketch, art, fractals, flowers, patterns, animation, relaxing, creative, kids, wallpaper",
+   "name": "Thallo",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html#you-dont-have-to-be-good-at",
+   "text": "I'm certainly not. Here are three lines nobody would hang on a wall, and what was waiting inside them.",
+   "name": "You don't have to be good at this",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html#one-small-drawing-so-many-lives",
+   "text": "Turn it, mirror it, let it branch, pour a different color through it. Or hit shuffle, and let it surprise you.",
+   "name": "One small drawing, so many lives",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html#youve-seen-this-before",
+   "text": "In the face of a sunflower. In a fern, or frost on a window. Nature is forever taking one small idea and repeating it until it's beautiful, and it almost never makes the same thing twice. Neither will you. Thallo is named for the Greek goddess of spring buds. Her name, Θαλλώ, comes from the word for blooming.",
+   "name": "You've seen this before",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html#keep-the-ones-you-love",
+   "text": "Save a picture for your wall, a little moving one to send to somebody, or clean lines for a plotter to draw in ink. Nobody else will ever make quite the same one. Draw something.",
+   "name": "Keep the ones you love",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/thallo.html#specs",
+   "text": "Web app in plain JavaScript. Runs in. Any current browser. Built with. No framework and no build step. Offline. Works with no connection after the first visit. Drawings. Stay on your device. Price. Free. License. MIT. Last changed. Open Thallo GitHub Privacy. No ads, no account, no cookies, no tracking. To keep Thallo on an iPhone, use Share, then Add to Home Screen, and open it once while you're online. Read the privacy page.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Thallo", "topic": "Draw and write"}
+  },
+  {
+   "id": "/stories/the-art-i-couldnt-draw/",
+   "text": "The backstory behind Thallo: meeting fractals in high school, loving art without much talent for making it, and a drawing toy that settles the difference.\nThallo story, fractals, high school, drawing",
+   "name": "The art I couldn't draw",
+   "fields": {"kind": "Story", "page": "The art I couldn't draw", "topic": "Draw and write"}
+  },
+  {
+   "id": "/stories/the-art-i-couldnt-draw/#found-or-made",
+   "text": "There is an old argument about where the beauty in mathematics comes from. One side says it is found. Sunflowers were packing their seeds at something very close to the golden angle, about 137.5 degrees, long before anyone owned a protractor. The other side says beauty is made, that art needs a person with a hand and something to say, and that a formula left running is just very good wallpaper. I think the first side is right about the pattern and the second is right about what's missing from it. A pure fractal is perfect, and it is also the same for everybody. Run the same rule on the same numbers and you will get exactly the picture I got. There's no you in it. What puts you in it is the…",
+   "name": "Found, or made",
+   "fields": {"kind": "Story", "page": "The art I couldn't draw", "topic": "Draw and write"}
+  },
+  {
+   "id": "/stories/the-art-i-couldnt-draw/#the-honest-part",
+   "text": "Two admissions. First, a mathematician would like a word about \"fractal.\" Thallo has nine ways to repeat a drawing, and some of them earn the name properly, like the one that replaces every piece of a line with the whole line, over and over. Others don't. The kaleidoscope is a tiling. Every copy is the same size, and you can zoom in all day without finding a smaller one. I kept it because it's lovely, and I kept the word because it's the one that got me here. Second, the golden ratio. It has the best public relations of any number, and I fell for it like everyone else: by default, each ring is 1.618 times the size of the last. Then the same idea went into the style where copies shrink, at…",
+   "name": "The honest part",
+   "fields": {"kind": "Story", "page": "The art I couldn't draw", "topic": "Draw and write"}
+  },
+  {
+   "id": "/stories/the-art-i-couldnt-draw/#low-stakes-on-purpose",
+   "text": "Thallo is low-key, and it is supposed to be fun. It doesn't teach you anything, keep score, or know who you are. There are no words on the screen, because there is nothing you need to be told. Underneath that is something I do care about: adding a little creativity to the beauty that was already sitting in the mathematics, and getting back an image that did not exist until you made it. If it sparks some joy, it worked. I still can't draw. It turns out that a crooked line and a good rule will get you surprisingly far. So go make a bad one, and see what it turns into... thallo.awrylabs.com. Robert Hoekstra builds independent software as awryLabs: games, libraries, and small tools, one project…",
+   "name": "Low stakes, on purpose",
+   "fields": {"kind": "Story", "page": "The art I couldn't draw", "topic": "Draw and write"}
+  },
+  {
+   "id": "/asteria.html",
+   "text": "Asteria is a free, live satellite tracker and star map. See the ISS, planets and stars above you tonight, when to look and which way to face.\nsatellites overhead, space station, ISS, Starlink, planets, moon, constellations, astronomy, stargazing, night sky, telescope, rocket, what is that light in the sky",
+   "name": "Asteria",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#start-with-your-own-sky",
+   "text": "The Moon, the planets, the satellites and the bright stars, where they are this minute. That bright thing by the Moon has a name. Turn on Paths to see where the planets and satellites are headed. On a phone, tap Point my phone and the sky turns with you. Draw in the constellations and tap one for its story. Here's Orion. The stars are up there at noon, too. Press \"Show the stars anyway\" and Asteria takes the daylight away.",
+   "name": "Start with your own sky",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#zoom-out",
+   "text": "More than sixteen thousand satellites are up there, but Asteria opens with about ten that have something to do. Which ones is your phone using to find itself right now? Which would carry your message with no signal? The famous ones look like themselves. Some share what they see, like Hubble. On NOAA-21 's card you can see the whole Earth, clouds and all, usually as it looked yesterday. The pictures come straight from NASA and NOAA, and only if you ask. Space Station Hubble Tiangong GOES-19. What's real here, and what's drawn? The satellites. Where they are is real. It comes from tracked orbits that CelesTrak publishes, and Asteria picks up new ones every day. What they look like is drawn.…",
+   "name": "Zoom out",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#or-take-a-seat",
+   "text": "Ride along on a satellite and look around, as it's happening. Start with the International Space Station (ISS), at 17,100 miles an hour. Skip ahead to the next mountains or desert it crosses by day, and watch them roll by below. The land is a stylized drawing.",
+   "name": "Or take a seat",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#keep-going",
+   "text": "The whole solar system sits in a bubble blown by the Sun. Only the two Voyagers have crossed its edge. Say hello to Voyager 1 today, at the speed of light, and it gets there tomorrow. Mars Jupiter Saturn Pluto. What's real here, and what's drawn? The planets. Where they are is real. The planets' places come from published formulas, and Pluto's from NASA's own figures. Each one's north pole points the way it really does. The distances are squeezed so that everything fits. What they look like is drawn, in code. The famous marks are in their true places. The little craters are scattered by chance. For the real thing, press \"See images\" on a planet's card, and NASA sends its photos.",
+   "name": "Keep going",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#pick-a-spot",
+   "text": "Some worlds have places to see. Jezero Crater on Mars held a lake more than 3.5 billion years ago, and a rover landed there in 2021. The first people on the Moon landed in the Sea of Tranquility. Titan, a moon of Saturn, has a sea of liquid methane. These are drawings. For real pictures, open a card and press See images. NASA has them for the planets, many of their moons, and galaxies like Andromeda.",
+   "name": "Pick a spot",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#then-look-up",
+   "text": "You can see the sky from other worlds, too. From Io, one of Jupiter's moons, Jupiter looks 38 times as wide as our Moon does from here. From Saturn, the rings are an arch across the sky. From the Moon, the thing to look at is us. The planets and moons look as wide as they really would. The hills and craters are made up.",
+   "name": "Then look up",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#then-keep-going-some-more",
+   "text": "Zoom out again and the whole solar system is one dot among the stars. The light from Sirius tonight left around 2018. Voyager 1, at the speed it's going, would need more than 150,000 years to cover the same ground. The stars The galaxies. What's real here, and what's drawn? The stars and galaxies. The stars are in the directions astronomers have measured. The distances are measured too, but squeezed, so that near and far fit in one picture. The Milky Way's arms follow a 2019 survey on our side of it. On the far side the same curves are carried on, because nobody has measured them there. The neighbors are in their true directions, with the distances squeezed again. The smallest are drawn…",
+   "name": "Then keep going some more",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/asteria.html#specs",
+   "text": "Web app in plain JavaScript. Runs in. Any current browser. Built with. No framework and no build step. Orbits. Worked out on your device, from CelesTrak and NASA/JPL data. License. MIT. Open Asteria GitHub. Asteria is made for looking up. Satellite orbits come from CelesTrak, probes, moons and asteroids from NASA/JPL, and the map from Natural Earth. The stars come from Wikidata and the NASA Exoplanet Archive. Asteria is the Greek Titaness of the stars. No ads, no account, no cookies, no analytics, and your exact location stays in your browser. Read the privacy page.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Asteria", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html",
+   "text": "Timbrel is an open-source procedural audio library for Rust, Python and the web. Rain, birds, a piano and whole songs, made from code, not recordings.\nsounds, noise, rain sounds, thunder, ocean, birds, crickets, fire, background sound, white noise, brown noise, music, piano, synthesizer, sound effects, audio, listen",
+   "name": "Timbrel",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#you-can-see-the-drops",
+   "text": "About 25 a second in a drizzle, hundreds in a downpour. Each one gets its own pitch, its own loudness and its own place between your ears. Nothing here is a recording, so the rain never repeats unless you ask it to. Drizzle Hear it Steady rain Hear it Downpour Hear it. Three seconds of each, drawn from Timbrel's own sound to the same scale. How the rain is made. How the rain is made. It has three layers: a wash far away, single drops close by, and a patter in between once it's coming down hard. Every close drop gets its own pitch, its own splash and its own place around you. A drizzle has about 25 of them a second. A downpour has about 650. Then the whole thing swells and eases by itself…",
+   "name": "You can see the drops",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#crickets-run-on-heat",
+   "text": "The warmer the night, the faster they chirp, closely enough that people have used crickets as thermometers. Timbrel's follow the same rule. One cricket, 10 °C Hear it Same cricket, 30 °C Hear it. Six seconds of each. That's 50 °F and 86 °F. How the crickets work. How the crickets work. At 10 °C a cricket aims for 40 chirps a minute. Every degree warmer adds seven, so at 30 °C it's 180. Aims for. Each one has its own pitch and runs a little fast or slow. They skip chirps and stop to rest, too, so count for a whole minute and you'll get fewer. One in five doesn't chirp at all. It trills.",
+   "name": "Crickets run on heat",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#now-put-them-somewhere",
+   "text": "Every sound can sit left or right, near or far, with as much echo as you like. Put the rain on your left and the crickets off to the right, and wear headphones. Or have a campfire on a windy beach without any sand in your shoes, or loons and frogs with thunder a long way off without any mosquitoes.",
+   "name": "Now put them somewhere",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#the-strings-know-four-tunes",
+   "text": "They can play one exactly as written. Or give them some slack, and the notes wander, the timing slips, and it sounds more like somebody on a porch. As written Hear it With some slack Hear it. Ten seconds of each, so the tune comes round twice. What the slack does. What the slack does. The notes. Some are swapped for others from the same chord. Every fourth time round, the tune comes back as written. The touch. Some notes are plucked harder and brighter than others. The timing. Notes land up to 30 thousandths of a second off the beat, and they drift together, like a player who's leaning into it.",
+   "name": "The strings know four tunes",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#or-play-it-yourself",
+   "text": "Twenty-two instruments, from piano to marching drums, with an octave of keys each. Start with the piano: press Play, scroll down to it and hit the keys. Or try the tuba. Or write it down. A song is a file of notes, and the desk has three to start from, including Frère Jacques in a round. How to write a song. Got sheet music? Save it from MuseScore as uncompressed MusicXML, and the desk opens it as a song. It can save your song as sheet music too. What carries over, and what doesn't.",
+   "name": "Or play it yourself",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#keep-the-code",
+   "text": "Whatever you set, the desk writes the Python for it. Here's a damp night with crickets and surf: from timbrel import Engine engine = Engine(seed=7) engine.start(0, \"rain\", intensity=0.2, distance=0.1, level=0.6) engine.start(3, \"crickets\", count=12, temperature=20, level=0.4) engine.start(6, \"surf\", size=0.3, level=0.4) sound = engine.render(seconds=10) sound.save(\"timbrel.wav\") The same seed gives the same night, number for number, on Linux, Mac, Windows or the web. Every sound here is a short file of settings and formulas, and yours can do anything ours can. Switch on the box called Your own, start from the rain, and change it until it breaks. Press Use it, and the desk tells you which…",
+   "name": "Keep the code",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#specs",
+   "text": "Rust library for procedural audio and sound synthesis, with Python and web versions. Version. v0.1.0-alpha.1, still early. Until 1.0, any release can break things. Install. Build it from GitHub. Python. 3.11 or later. On the web. WebAssembly, about 155 KB, plus 100 for songs and 195 for sheet music. Leave parts out to make it smaller. Browsers. Made for Chrome or Edge 91, Firefox 89, Safari 16.4, or later. Tested in Chrome. File formats. JSON for sounds, songs and scenes. Still version 0.1. MusicXML for sheet music. License. Apache 2.0, free to use. Open the desk GitHub Examples Every sound.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/timbrel.html#why-i-made-it",
+   "text": "Reading music, finding people with real instruments, recording them: wonderful skills, and also a barrier. Timbrel will never be the work of an artist. It's here so an idea can turn into something halfway decent in an afternoon. It isn't all the way there yet, and I'm still pushing it. A timbrel, by the way, is an old name for a tambourine. Make some noise No ads, no account, no cookies, no analytics. The sound is made on your device. Read the privacy page.",
+   "name": "Why I made it",
+   "fields": {"kind": "Project", "page": "Timbrel", "topic": "Sky and sound"}
+  },
+  {
+   "id": "/tyche.html",
+   "text": "Can't decide what's for dinner? Tyche is a free random picker with 28 ready-made lists, or your own. Spin a slot machine, coin, dice, card or prism.\nrandom picker, decide, decision maker, choose for me, what to eat, dinner ideas, restaurant, spin the wheel, roll dice, flip a coin, draw a card, date night, movie night, can't decide, randomizer",
+   "name": "Tyche",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/tyche.html#five-ways-to-be-told",
+   "text": "Every list picks the one that suits it. You can overrule it. It's your fate. Slot for a long list. Coin for this or that. Dice for something rolled. Card for a short list. Prism rock, paper, scissors.",
+   "name": "Five ways to be told",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/tyche.html#28-lists-ready-to-go",
+   "text": "World Cuisines. Dish Types. Dining Mode. Breakfast Options. Cocktails & Mocktails. Walt Disney World Dining. Walt Disney World Rides. Walt Disney World Activities. Disney Ride Adjectives. Disneyland Rides. Disneyland Dining. Disneyland Paris Rides. Board Games. Card Games. Party Games. Workouts. Yoga Poses. Stretches. Adjectives. Nouns. Action Verbs. Random Themes & Scenarios. US National Parks. World Cities. Weekend Trip Types. Summer Activities. Rainy Day Activities. Snack Ideas.",
+   "name": "28 lists, ready to go",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/tyche.html#bring-your-own",
+   "text": "Make a list of whatever you keep arguing about. Paste it in, add filters if you're fussy, and it sits right beside the others.",
+   "name": "Bring your own",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/tyche.html#decide-it-all-at-once",
+   "text": "Custom Roll spins up to eight things together. What to cook, who's cooking, and what's on while you eat. Save it and use it again tomorrow. Open Tyche.",
+   "name": "Decide it all at once",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/tyche.html#specs",
+   "text": "Web app in TypeScript. Runs in. Any current browser. Built with. Preact, Tailwind CSS and Vite. Saves. Your own lists, on your device. License. MIT. Last changed. Open Tyche GitHub. Tyche (Τύχη) was the Greek goddess of fortune. She carried a rudder for steering fates and a wheel that turned without warning. The story behind it: outsourcing the small decisions. No accounts and no tracking. Read the privacy page. It used to be called So Random!",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Tyche", "topic": "Everyday help"}
+  },
+  {
+   "id": "/stories/outsourcing-the-small-decisions/",
+   "text": "The backstory behind Tyche: a family Disney habit (Mammoth Club's randomizer challenges) turned into an app, and the sharper trick hiding inside a coin flip.\nTyche story, coin flip, Disney, family, deciding",
+   "name": "Outsourcing the small decisions",
+   "fields": {"kind": "Story", "page": "Outsourcing the small decisions", "topic": "Everyday help"}
+  },
+  {
+   "id": "/stories/outsourcing-the-small-decisions/#decide-versus-relieve",
+   "text": "There is a long argument about letting chance make your choices, and it never ends because each side is right about a different kind of decision. The rationalist position is that you should decide by reasons: weigh the options, optimize, own the call. The relief position is that for trivial choices, deliberation is pure cost, a tax you pay in attention for an outcome that barely matters. The rationalist is right about the decisions that deserve reasons. The relief camp is right that most of what we agonize over does not, and that the agonizing, not the choice, is the actual problem. Tyche lives only in the second category, and it is unapologetic about it. It will not help you choose a…",
+   "name": "Decide, versus relieve",
+   "fields": {"kind": "Story", "page": "Outsourcing the small decisions", "topic": "Everyday help"}
+  },
+  {
+   "id": "/stories/outsourcing-the-small-decisions/#what-the-flip-actually-measures",
+   "text": "Here is the part I find most interesting. A coin flip is supposed to remove your preference, and instead it reveals it. The moment the coin is in the air you notice which side you are rooting for, and the flash of disappointment or relief when it lands is data you did not have a second earlier. You are not asking fortune to choose. You are using fortune to surprise your gut into admitting what it already wanted. Used that way, the randomizer is not a decision-maker at all. It is a preference probe. I did not design that in. It is just what randomness does to a mind that thought it was indifferent, and once you notice it, the coin earns its keep even when you overrule it.",
+   "name": "What the flip actually measures",
+   "fields": {"kind": "Story", "page": "Outsourcing the small decisions", "topic": "Everyday help"}
+  },
+  {
+   "id": "/stories/outsourcing-the-small-decisions/#the-magicians-hands",
+   "text": "Two admissions. First, this is the least serious thing I have built, and I will not dress it up. It is a toy, the world did not need it, and I made it anyway because it was fun and it scratched a real itch. Second, the five animations are pure theater. Underneath the slot machine and the prism and the tumbling die is exactly one random number generator, the same call every time. The slot does not roll differently than the coin. The wrapper exists so the feel of the spin matches the feel of the choice, not because it changes the odds. I think that is fine. But you should be able to see the magician's hands, even when the trick is harmless. The goddess got temples for deciding the fates of…",
+   "name": "The magician's hands",
+   "fields": {"kind": "Story", "page": "Outsourcing the small decisions", "topic": "Everyday help"}
+  },
+  {
+   "id": "/embeddings.html",
+   "text": "Explore word embeddings in your browser. Do math on words, see how close two of them are, and find what's near them. Free, on real GloVe vectors.\nword vectors, word2vec, GloVe, king minus man plus woman is queen, how AI understands words, language models, similar words, synonyms, natural language processing, NLP, machine learning, bias in AI, teaching, classroom, lesson",
+   "name": "Embedding Playground",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#you-can-do-math-on-words",
+   "text": "The step from man to king is nearly the step from woman to queen. Nobody taught it that. It comes from how people use the words.",
+   "name": "You can do math on words",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#how-close-are-these",
+   "text": "Pick some words and see. The darker the square, the closer the pair. That's called cosine similarity. Paris is close to France, and Tokyo is even closer to Japan.",
+   "name": "How close are these?",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#whats-near-this-word",
+   "text": "Factories on one side, gardens on the other. The word plant gets one spot on this map, so it has to live in between. Click any neighbor and keep walking.",
+   "name": "What's near this word?",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#which-meaning-wins",
+   "text": "On its own, court leans toward judges. Add wedding and romance takes over. That's why saying it another way can get you another answer from an AI. court. the legal one. 47%. the royal one. 21%. the sports one. 17%. the dating one. 15%. court + wedding. the legal one. 29%. the royal one. 24%. the sports one. 13%. the dating one. 33%. How much each sense pulls on the word, straight from the tool.",
+   "name": "Which meaning wins?",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#it-tells-you-when-its-fudging",
+   "text": "The real space has 300 dimensions and your screen has two, so every map here is a little wrong. The tool says so, and shows the real numbers next to the picture. It also shows how people's bias ends up in the words. The story behind it: meaning is geometry.",
+   "name": "It tells you when it's fudging",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/embeddings.html#specs",
+   "text": "Web app in plain JavaScript. Runs in. Any current browser, best on a big screen. Built with. No framework and no math library. Data. 755 words from GloVe 6B, 300 dimensions each. Offline. One file you can download, handy for teaching. License. MIT. Last changed. Open the playground GitHub. The 755 words are picked from GloVe's 400,000. Everything runs in your browser and nothing is sent anywhere. Read the privacy page. Put it in your own page. <iframe src=\"https://embeddings.awrylabs.com\" width=\"1100\" height=\"700\" loading=\"lazy\" title=\"Embedding Playground\"></iframe> Word vectors from GloVe, by Pennington, Socher and Manning (2014), shared under the Open Data Commons PDDL.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Embedding Playground", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/",
+   "text": "The backstory behind the Embedding Playground: a lesson on why words matter, the king − man + woman ≈ queen trick, and the bias hiding behind 'physician.'.\nEmbedding Playground story, word embeddings, bias in AI, gender, king and queen, teaching",
+   "name": "Meaning is geometry",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/#two-wrong-ways-to-describe-it",
+   "text": "Ask what a thing like this knows and you will meet two camps. One says it is a lookup table with delusions of grandeur, a stochastic parrot matching patterns with no grasp of anything. The other says the representations are rich and structured, that the model in some real sense understands. The lookup camp is right that there is no referent in here: the word king does not point at a king, and there is no crown anywhere in the numbers. The representation camp is right that the structure is real and not an accident, because you can do arithmetic on it and get sensible answers back. The frame that holds both is older than the model. \"You shall know a word by the company it keeps,\" the linguist…",
+   "name": "Two wrong ways to describe it",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/#the-famous-trick-and-the-thumb-on",
+   "text": "The canonical demo is king − man + woman ≈ queen. It is remarkable that it works at all, and I put it front and center in the tool. I also left in something the demos usually hide. The arithmetic does not land on queen. It lands near it, and the tool then reports the nearest word after excluding the three input words from the running. Take that exclusion away and the honest answer is king again, because you only nudged it a little. The clean examples are real. They are also curated, and most analogies you try yourself will be messier than the one on the poster... Some of that mess is pure delight. Ask the playground for king − man + dog and the nearest word it hands back is cat. Strip the…",
+   "name": "The famous trick, and the thumb on the scale",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/#the-answer-tied-for-first",
+   "text": "The bias is sneakier than royalty ever shows you, and the cleanest place to catch it is doctor − man + woman. The top answer is physician, and for a second that is a relief: a neutral, respectable word for doctor, no stereotype in sight. Then you read one line down. nurse sits at 0.606 against physician's 0.610, close enough to call a dead heat. Asked for a woman's version of a doctor, the geometry says \"physician\" out loud and \"nurse\" just as loudly, because it learned its sense of doctor from the same writing we did, and that writing has a gender in it. The ugly answer is tied for first, hiding behind a respectable one. A single analogy can bury that under its top result, which is why the…",
+   "name": "The answer tied for first",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/#what-i-got-wrong-on-purpose",
+   "text": "Two things in the playground are lies of compression, and I would rather name them than have you catch them. First, every picture you see is two-dimensional, and the space is three hundred. Flattening 300 down to 2 throws away almost everything, so the tidy little maps are a projection, not the territory. The tool tries to make good on this by printing the true 300-dimensional cosine next to each word, so when the picture lies about a distance, the number beside it does not. Second, only a slice of the vocabulary ships. GloVe has four hundred thousand words, and I send 755 of them. Partly that is bandwidth, because this had to open from a link in a meeting. Mostly it is on purpose: I was…",
+   "name": "What I got wrong on purpose",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/stories/meaning-is-geometry/#why-bother",
+   "text": "Because the most useful intuition about these systems is also the most undersold. When you reword a prompt and suddenly get a better answer, you did not say the magic words. You moved your request to a slightly different place in a space like this one, closer to the region the model associates with what you actually wanted. Nothing understood you better. The geometry just put you in a better neighborhood. Once that clicks, a lot of prompt folklore starts looking like navigation. One scope note, because this is where people overreach. Embeddings are the floor, not the whole building. A modern language model stacks a great deal on top of this geometry, and the playground only ever shows you…",
+   "name": "Why bother",
+   "fields": {"kind": "Story", "page": "Meaning is geometry", "topic": "Learn something"}
+  },
+  {
+   "id": "/gravel.html",
+   "text": "Gravel is a free Python and C++ library that finds the weak points in a road network: which roads a flood closes, and who can no longer reach a hospital.\nflood, hurricane, storm, wildfire, landslide, road closures, bridges, ambulance, emergency room, hospital access, evacuation, detour, disaster planning, maps, GIS, OpenStreetMap, network analysis, graph, resilience, rural towns cut off",
+   "name": "Gravel",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#within-30-minutes-of-a-hospital",
+   "text": "Normal day 95% of people. This flood 36% of people. Cut off 48% of people. That's the map above: 236,000 people in eight mountain counties, if every mapped flood zone filled at once and the bridges stayed open. It shows who's counting on a road that floods. Try your own town in the Gravel playground. Search for any US town or ZIP code, close some roads, and see whether people there can still reach an emergency room, a fire station or a school. Do the same for a whole county, or watch a flood rise across the eight counties above. It runs in your browser. Hurricane Helene cut off whole communities in these mountains. Watching that is part of why Gravel exists.",
+   "name": "Within 30 minutes of a hospital",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#three-percent-of-the-roads",
+   "text": "Asheville in a simulated severe flood. The water closes about 3% of the roads, and that alone ends 70% of all trips. Storm debris takes it to 93%. Red roads are blocked. Yellow ones are fine, and you still can't get out on them. See the flood, step by step.",
+   "name": "Three percent of the roads",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#bridge-may-flood",
+   "text": "Or it may not, and that changes everything. In five simulated floods, milder than the one above, about 80% of trips in central Asheville were cut off when the bridges closed, and under half when they stayed open. Gravel lets you say which it is. The rest is realistic without being asked: a flood closes every road it crosses, in both directions.",
+   "name": "Bridge may flood",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#every-county-in-america",
+   "text": "Open the interactive map. How easily the roads in all 3,221 counties get cut off. Green has plenty of other ways around. Red doesn't. Kansas is flat and full of right angles, and does best. New Hampshire has mountains, and does worst. Roads ↑. Power grids →. The internet →. Airlines ↗. Transit ↗.",
+   "name": "Every county in America",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#any-network-really",
+   "text": "Somewhere in most networks there's one link holding up everything past it. A bridge, a substation, a fiber line. Gravel finds it the same way in all of them, and ranks what you'd lose. Fire stations, police and schools are built in too.",
+   "name": "Any network, really",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#how-gravel-got-here",
+   "text": "Pick a stop, on the map or in the list, to see what changed. 5.2 The roads people depend on December 2026. 5.1 Emergency rooms only December 2026. 5.0 Who can still reach help December 2026. 4.1 Bridges that stay open December 2026. 4.0 Realistic by default December 2026. 3.2 Realistic hazards, scored by people December 2026. 3.0 What a closure costs everyone else July 2026. 2.8 Rank every edge in a network July 2026. 2.7 Beyond roads July 2026. 2.6 Hazard data built in July 2026. 2.5 See it fail July 2026. 2.4 Uncertainty and cascades July 2026. 2.3 At home in Python, on every core June 2026. 2.2 Connections between regions April 2026, first public. 2.1 Minutes to seconds April 2026,…",
+   "name": "How Gravel got here",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#close-a-road-yourself",
+   "text": "Close a street and see who ends up farther from a hospital. The access guide walks you through your own area, and helps you choose which road to plow or repair first. Which one would hurt most to lose? That depends on what you count. Gravel can rank every road by the people who'd lose a hospital, or by how much of the map it would cut off, and this example does both. It's Python on top and C++ underneath, so ranking 330,000 roads by people takes about ten seconds. # needs: pip install \"gravel-fragility[datasets]\" # and an OpenStreetMap extract of your area import numpy as np from gravel import services from gravel.datasets import osm from gravel.services import us graph, tags =…",
+   "name": "Close a road yourself",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel.html#specs",
+   "text": "Python package for road network resilience and fragility, with a C++20 core. pip install \"gravel-fragility[datasets]\" Version. Python. 3.10 or later. Needs. NumPy. [datasets] adds pandas and GeoPandas for hospitals and census data. Builds for. Linux, Windows and Apple silicon Macs. License. Apache 2.0. Last changed. Playground GitHub PyPI Documentation Changelog. First released. Coming from an older version? Read the changelog first, because 4.0 changed some answers. The documentation covers every function. Drive times use the average speed for each type of road. Match the hospital list to Medicare's records to keep those with an emergency department, and Gravel lists any it's unsure of for…",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Gravel", "topic": "Code libraries"}
+  },
+  {
+   "id": "/gravel/asheville/",
+   "text": "A severe FEMA flood over Asheville's roads, rendered with Gravel: flooded roads close, the ones they strand turn yellow, and flooding alone severs 70% of all trips.\nwestern North Carolina, flooding, simulated flood, dashboard, FEMA",
+   "name": "Asheville flood simulation",
+   "fields": {"kind": "Project", "page": "Asheville flood simulation", "topic": "Code libraries"}
+  },
+  {
+   "id": "/kindling.html",
+   "text": "Kindling is an open-source recommender system for Python with a Rust core. No training loop, no GPU and nothing to tune. It's useful from a handful of clicks.\nrecommendation engine, recommender, recommendations, suggestions, suggest products, people also bought, what to watch next, what to buy next, movies, music, collaborative filtering, personalization, cold start, machine learning",
+   "name": "Kindling",
+   "fields": {"kind": "Project", "page": "Kindling", "topic": "Code libraries"}
+  },
+  {
+   "id": "/kindling.html#watch-it-grow",
+   "text": "From 1% of the history to all of it, on 11 real datasets. Kindling is the orange line with the dots. Early on, just showing everyone what's popular beats it. With all the data, Kindling finishes first on nine of the 11. Point at the chart, or tap it, for the numbers. Dataset NDCG@10 Recall@10. What the names mean. What the names mean. kindling is the whole thing, with whatever it decided to switch on. cooc (base) is Kindling with only its simplest start: what turns up together. EASE works out in one go how much each thing says about every other. It's what Kindling starts from when there are 20,000 things or fewer. item-kNN finds things that the same people chose. implicit ALS boils every…",
+   "name": "Watch it grow",
+   "fields": {"kind": "Project", "page": "Kindling", "topic": "Code libraries"}
+  },
+  {
+   "id": "/kindling.html#it-only-strikes-the-matches-it-needs",
+   "text": "Kindling starts from one solid idea, that things which go together keep going together. Then it looks at your data and lights whatever else will help. You don't pick a model. Your data does. Pick a match to see when it lights. People like you when there's little history. What's next when you know the order. What's hot when you have dates. Buy it again when people really do. Star ratings when they're real ratings. People like you. It looks for others whose history resembles yours, and borrows from them. It joins in when the typical person has 20 items or fewer. That helped by about 4.5% on Amazon Beauty. On MovieLens, where people have rated a lot of films, it made things 1.6% worse, so…",
+   "name": "It only strikes the matches it needs",
+   "fields": {"kind": "Project", "page": "Kindling", "topic": "Code libraries"}
+  },
+  {
+   "id": "/kindling.html#light-it",
+   "text": "One table of who chose what is enough. Cold starts are fine, too: somebody brand new still gets an answer, and one or two things they like will do to start. from kindling import Engine from kindling.loaders import movielens # columns: entity_id, item_id, timestamp[, rating] interactions = movielens.load_1m().train engine = Engine() engine.fit(interactions) # looks at your data for rec in engine.recommend(entity_id=42, n=10): print(rec.item_id, rec.score, rec.base_kind).",
+   "name": "Light it",
+   "fields": {"kind": "Project", "page": "Kindling", "topic": "Code libraries"}
+  },
+  {
+   "id": "/kindling.html#specs",
+   "text": "Python package with a Rust core. pip install kindling-rec Version. Python. 3.11 or later. Needs. NumPy, pandas and SciPy. Builds for. Linux, Windows and Apple silicon Macs. License. Apache 2.0. Last changed. GitHub PyPI Reference Results. The results cover every dataset, and the experiment log has the ideas that didn't work beside the ones that did. The reference says exactly what switches on, and when. First released. It runs on your machine and collects nothing. Read the privacy page. Cite it. @software{kindling2026, author = {Hoekstra, Robert}, title = {Kindling: A Hybrid Recommender that Grows with Your Data}, year = {2026}, url = {https://github.com/rhoekstr/kindling}, version =…",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Kindling", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html",
+   "text": "A JavaScript library for accessible charts that filter each other, with a playground to try. Each one works from the keyboard and has a real data table.\ngraphs, charts, plots, dashboard, data visualization, maps of states and counties, bar chart, line chart, Sankey, process map, screen reader, blind people, color blind, keyboard, accessibility, 508, WCAG, filters, tables",
+   "name": "Scrutable",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#you-dont-have-to-be-a-designer",
+   "text": "Chart tools love to let you change everything. That sounds generous, but it means everyone who makes a chart has to know good design, and when they don't, the people reading it get left out. With Scrutable, you hand over a table and say which charts you want, and they're ready to use. There are options, and each one brings the rest with it. Pick a main color, and every chart uses it, changed if it's too pale to see. Pick a different size, and the labels fit themselves to it. You make one choice, and it doesn't leave you with ten more.",
+   "name": "You don't have to be a designer",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#learn-one-chart-and-you-know-them",
+   "text": "Click a name, or reach it with Tab and press Enter, and every chart follows. Most show only what was chosen, and bar charts fade the rest, so it's easy to compare. You can also pick several names from a menu, search for one, or drag the dates. Each group keeps its color from chart to chart, and the same buttons are in the same corner: a table of the numbers, full size, Info and a menu. While a filter is on, there's a funnel too. Point at it or tap it to see the filters, then press it to clear them. Someone chose Health, so every chart now shows only Health.",
+   "name": "Learn one chart, and you know them all",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#the-story-comes-first",
+   "text": "A chart that needs explaining isn't finished. This one is a permit office, and the biggest box is the problem. In this made-up permit office, 82 applications are waiting in plan review, which takes 21.6 days on average each time. In the playground, you can press Play and watch the work move from phase to phase. Titles can follow the filters, so once someone chooses Ohio, the title says Ohio. For anyone who wants more, Info sums the chart up in words and says where its numbers came from. If some are missing, the chart says so.",
+   "name": "The story comes first",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#accessible-from-the-start",
+   "text": "Every chart works without a mouse and comes with a real data table. Charts follow each reader's device settings for contrast, dark mode and less movement, and lines have patterns as well as colors. “Check 508” is in every chart's menu. It's named for Section 508, the US law that requires federal agencies' technology to be accessible to people with disabilities. It measures what the browser really drew against part of WCAG 2.2 AA, the international guidelines for accessible websites, and “Not known” marks what to check yourself. Here, someone picked a yellow that was too pale, so Scrutable changed #ffe680 to #9d8509: Standard. Result. Score. Accent color. Fixed. More than color. Not known.…",
+   "name": "Accessible from the start",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#fast-with-5-million-rows",
+   "text": "Customizing can cost speed, too. Put a few more charts in every tooltip, and the person reading it is often the one who waits. Based on testing on our own system, with 5 million rows and eight linked charts, 95 of 100 filter changes take about a tenth of a second or less. An app loads only the charts it uses.",
+   "name": "Fast with 5 million rows",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#start-with-your-question",
+   "text": "How is it changing? Trend and Multi-Line are line charts with a play button. Dual Axis adds a second scale, Chart Table puts sparklines in a table, and Small Multiples gives each group its own chart. Dates can be days, weeks, months, quarters or years. Which is biggest? Horizontal Bar and Vertical Bar (column) charts, and a Heat Table, or highlight table, with the number in every cell. Are we on plan? Card (a single number), Gauge and Level can show a target. Pill is a status badge, and Before/After is a dumbbell chart. Where does it go? Sankey charts, or flow diagrams, and a Process Map to find the bottleneck. A Flow Map is an origin-destination map, with arrows for the largest moves, such…",
+   "name": "Start with your question",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#what-still-needs-testing",
+   "text": "Scrutable is being built toward Section 508. Its check covers the charts. For the rest of your page, try it with a screen reader, and read each chart's summary to see that it makes sense. The charts are tested in the engines behind Chrome, Firefox and Safari, and checked in Safari on a simulated iPhone. Testing with people who use a screen reader every day is still to come. The playground gets each new version first. If something there breaks or makes no sense to you, email us. If you use a screen reader, we'd especially like to hear from you.",
+   "name": "What still needs testing",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/scrutable.html#specs",
+   "text": "JavaScript library for accessible charts. Version. Get it. Try it in the playground. The code is private for now. You give it. One table, and a list of charts. Runs in. The browser. Size. 101 KB zipped for the main charts. Each other kind loads only if you use it. Needs. No other libraries. Written in. TypeScript. Checks. Part of WCAG 2.2 AA. Colors. Seven palettes, or your own. Movement. Less than a second, unless you press play. You can turn it off. Saves as. PNG, SVG, GIF or CSV. Try the playground. Scrutable collects nothing and sends nothing. Read the privacy page.",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html",
+   "text": "Tekmor is an open-source library for search and menus, for Python and JavaScript. It sorts any catalog into menus people can browse, works from day one, and gets better as people use it.\nsearch box, site search, shop search, store, product catalog, categories, menus, navigation, taxonomy, organize a list, sort things, find things, semantic search, autocomplete, ecommerce",
+   "name": "Tekmor",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#they-type-one-thing-and-need-another",
+   "text": "The closest matches, the shelf they sit on, and what's next to them. A store, a library and a pile of government tables all work the same way underneath. Grocery store Library Data finder Pause. Grocery store sugar Cart. Shop by aisle. Alcohol 12. Bakery 28. Beverages 22. Cleaning & Paper 36. Dairy & Eggs 19. Produce 85. Storage 23. Laundry 24. Pantry 44. Deli & Seafood 19. Condiments & Toppings 29. Shoe Care 9. Snacks 28. Waste Disposal 14. Pest Control 8. Floor Protection 19. Results. Sugar Apples. Floss Sugar. Sugar & Sweeteners. Marshmallows. Candied & Chocolate Covered Fruit. On these shelves. Beverages 22 Coffee, Fruit Flavored Drinks, Hot Chocolate, Juice… Snacks 28 Cookies, Ice…",
+   "name": "They type one thing and need another",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#it-learns-the-way-people-walk",
+   "text": "When enough people walk to the wrong aisle for the honey, a good shopkeeper puts some honey there. Tekmor does the same. What people open improves the search. Where they look improves the menus. In our tests, with made-up visits, just three earlier ones put the right thing first up to 10 points more often. Day one. They type “sugar”. Sugar Apples. Floss Sugar. Sugar & Sweeteners. Shelves beside “sugar”. Beverages · Snacks · Produce › Tropical Fruit. They type “bag of sugar”. Sugar Apples. Floss Sugar. Candied & Chocolate Covered Fruit. Five people later. They type “sugar”. Sugar & Sweeteners. Sugar Apples. Floss Sugar. Shelves beside “sugar”. Pantry · Uses › Baking · Snacks. They type “bag…",
+   "name": "It learns the way people walk",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#good-on-day-one",
+   "text": "Hand it a list and get a working store back. It doesn't need clicks or a crowd to start, and the defaults were tested on real catalogs, so most decisions are already made well. Menus sized for people It splits a shelf only when that makes things easier to find. More than one way in Some want a book about whales. Some want Jane Austen. In both places If something belongs on two shelves, it goes on both. Just enough results Three to five, and the menus that hold the rest. A head start It can fill the first screen before anyone types. New stock finds its shelf Add a product and it's filed where it fits. Walk through a whole menu it built, from 300 groceries. Nobody has tidied this. \"Uses\"…",
+   "name": "Good on day one",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#open-for-business",
+   "text": "It's ready for production. Several threads can use it at once, and a crash can't leave you with half a menu. The core is written in Rust, needs nothing else, and runs inside your app, next to the search, models and permissions you already have. Build a menu in Python and open it in a web page, and it's the same menu. Sorting 4,687 of Google's product categories takes about 0.15 seconds, without a language model. Bring your search Keep Elasticsearch, a database or a web API. Tekmor adds the shelves. Bring a recommender It decides the order, so what you like comes first. Staff only People see only what they're allowed to, in results, menus and counts. No model in the aisle A language model…",
+   "name": "Open for business",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#take-it-home",
+   "text": "For JavaScript, install it from npm and set up a small shop. For Python, install it from GitHub, with Rust, and look around 300 groceries in your terminal. You don't need a key or an account. For your own list, each thing needs an ID and some text. The Tekmor guide covers the rest, from permissions to changing the defaults. # JavaScript npm install tekmor # Python pip install \"tekmor @ git+https://github.com/rhoekstr/tekmor\" python -m tekmor.lab groceries import tekmor menu = tekmor.fit(items) screen = menu.screen(\"asparagus\") screen.results # the closest things screen.menus # the shelves to look on menu.beside(\"42\") # what's next to one of them # tell it what people do, and it learns…",
+   "name": "Take it home",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/tekmor.html#specs",
+   "text": "Library for Python and JavaScript, with a Rust core. npm install tekmor pip install \"tekmor @ git+https://github.com/rhoekstr/tekmor\" Version. Python. 3.11 or later, on any system. JavaScript. Node 20.16 or later, and browsers. Needs. Nothing else to run. Installing it for Python needs Rust. Language model. Optional, and you choose it. License. Apache 2.0. Last changed. GitHub npm Guide How it works Benchmark. A tekmor, in Greek, is a fixed sign, something you steer by. It gets along well with Kindling, which learns what people like, and the Embedding Playground shows how a computer can tell that two words are close. It runs on your machine and collects nothing. Read the privacy page. The…",
+   "name": "Tech specs",
+   "fields": {"kind": "Project", "page": "Tekmor", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-problem-that-wouldnt-let-go/",
+   "text": "The backstory behind Kindling: the recommender problem I nearly did a PhD on, and the unfashionable result that shallow, closed-form models still hold up.\nKindling story, recommender systems, recommendations, PhD",
+   "name": "The problem that wouldn't let go",
+   "fields": {"kind": "Story", "page": "The problem that wouldn't let go", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-problem-that-wouldnt-let-go/#the-chewing",
+   "text": "Two months, mostly at the edges of the day. The loop was always the same: have an idea, test it, watch the numbers reject it, sit with why, come back the next day with another. Most nights it was where my mind wandered whether I planned it or not. The shower, the walk, 11pm when I should have been asleep. commits. 219. experiment branches. 26. benchmark runs. 168. datasets. 13. Twenty of those experiments got written up in full, the failures filed right beside the wins. That is the real story of Kindling, more than any feature in it. No clever insight arrived whole. There was a problem I could not put down, and sixty-odd days of chewing on it until it gave something up.",
+   "name": "The chewing",
+   "fields": {"kind": "Story", "page": "The problem that wouldn't let go", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-problem-that-wouldnt-let-go/#two-camps-both-half-right",
+   "text": "Modern recommendation has two camps. One says capacity wins: give a deep model enough data and it will learn structure no hand-built feature can match. The other says most of the real value still lives in a handful of classical, closed-form methods that have been strong for a decade without making a fuss about it. The deep camp is right when the data is rich. The classical camp is right that most real catalogs are not rich. They are sparse, cold, and full of users you have barely seen. The frame that holds both sits one level up: stop picking a model, and start matching the model to the regime the data is actually in. That is the whole design of Kindling. It reads the shape of your…",
+   "name": "Two camps, both half right",
+   "fields": {"kind": "Story", "page": "The problem that wouldn't let go", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-problem-that-wouldnt-let-go/#what-the-chewing-gave-up",
+   "text": "The result surprised me, and I will own the assumption it corrected. I had filed the shallow, closed-form methods under obsolete, the kind of thing you learn for context before moving on to the real models. Assembled with care and measured honestly, they go toe to toe with the approaches I had assumed buried them. Kindling scores a full-ranking NDCG@10 of 0.293 on MovieLens-1M. It scores higher than popularity, item-kNN and implicit ALS on three of the four headline datasets, is about level with item-kNN on the fourth, and beats implicit ALS on all four. On grocery data, where people actually rebuy, the gap stops being polite: 0.48 on Dunnhumby, against about 0.05 for the best baseline. And…",
+   "name": "What the chewing gave up",
+   "fields": {"kind": "Story", "page": "The problem that wouldn't let go", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-problem-that-wouldnt-let-go/#a-solid-unglamorous-choice",
+   "text": "So the end result is a solid engineering choice. Not novel. Not state of the art. A careful assembly of known pieces, gated well and graded without flinching. I would take that over clever any day. I ship most things because I want them to exist in the world. This one I built because it would not let me go, and because a path I had once talked myself out of turned out to still want walking. It is open source, Apache 2.0, at github.com/rhoekstr/kindling. If you have a cold catalog, I would like to know what has held up on it... Robert Hoekstra builds independent software as awryLabs: games, libraries, and small tools, one project at a time. More about me, or see Kindling itself. Next story ·…",
+   "name": "A solid, unglamorous choice",
+   "fields": {"kind": "Story", "page": "The problem that wouldn't let go", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-question-routing-doesnt-ask/",
+   "text": "The backstory behind Gravel: a closed mountain road, a disaster dissertation, and a question routing skips. How cut off can a place become?\nGravel story, roads, Asheville, Hurricane Helene, disaster research, dissertation",
+   "name": "The question routing libraries don't ask",
+   "fields": {"kind": "Story", "page": "The question routing libraries don't ask", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-question-routing-doesnt-ask/#old-versus-alone",
+   "text": "Infrastructure risk gets graded two ways. The asset-condition camp grades the parts: this bridge is rated poor, that transformer is past its service life, here is the maintenance backlog in dollars. The network-topology camp grades the shape: this corridor has no alternative, that town hangs off a single line. The condition people are right that physical state is real and fails in real weather. The topology people are right that a brand-new bridge with no detour is still a single point of failure, while a crumbling one with five parallels nearby is a nuisance, not a catastrophe. Gravel sits on the topology side and tries to turn it into a number. Fragility is dependence, scored: given a…",
+   "name": "Old, versus alone",
+   "fields": {"kind": "Story", "page": "The question routing libraries don't ask", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-question-routing-doesnt-ask/#make-it-comparable",
+   "text": "The whole point is comparison. A fragility score is only useful if New Hampshire's number and Kansas's number mean the same thing, so you can rank them and act on the ranking instead of a hunch. So I ran isolation fragility for all 3,221 US counties. Every US county, scored. Green is resilient; red is a closure away from cut off. Hover any county for its number. The Great Plains came out most resilient, with Kansas lowest at 0.145: flat terrain, rectangular road grids, redundancy everywhere. The mountain and coastal states came out most fragile, with New Hampshire highest at 0.642, because constrained geography forces traffic through single corridors. And the mountain county this whole…",
+   "name": "Make it comparable",
+   "fields": {"kind": "Story", "page": "The question routing libraries don't ask", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-question-routing-doesnt-ask/#what-i-got-wrong-and-shipped-anyway",
+   "text": "The first version of the location-fragility analysis was about four hundred times slower than the one that replaced it. Not a typo: 400×. The speedup did not come from more cores or a smaller memory footprint. It came from running the whole thing backwards. Fragility, mechanically, is a demolition. I take the road network and pull edges out one at a time, recomputing connectivity after each removal to see who just got stranded. The first version did exactly that, in order, and it was honest and unusable at national scale. What I had not noticed is an asymmetry. Pulling an edge out can invalidate shortest paths anywhere, so it forces a full re-evaluation. Adding an edge back only triggers a…",
+   "name": "What I got wrong, and shipped anyway",
+   "fields": {"kind": "Story", "page": "The question routing libraries don't ask", "topic": "Code libraries"}
+  },
+  {
+   "id": "/stories/the-question-routing-doesnt-ask/#try-it-on-your-own-street",
+   "text": "So here is the question I would actually want you to sit with. Pick a system you depend on (your commute, your power, the one road off your street) and ask not whether it is in good repair, but whether it has an alternative. If the answer is no, that is fragility, and now there is a way to put a number on it. There is a line I use about my own work: I find where systems fail people, and then rebuild them. Gravel is the first half made literal, the finding, turned into a score you can rank and act on. The rebuilding is still the hard part, and still ours. It is open source, Apache 2.0, at github.com/rhoekstr/gravel... Robert Hoekstra builds independent software as awryLabs: games, libraries,…",
+   "name": "Try it on your own street",
+   "fields": {"kind": "Story", "page": "The question routing libraries don't ask", "topic": "Code libraries"}
+  },
+  {
+   "id": "/",
+   "text": "awryLabs is the independent software of Robert Hoekstra: a strategy game, open-source Python libraries, and privacy-first web apps, a little off on purpose.\nawry labs, home, front page, all projects, list of apps, games, libraries and tools, what awryLabs makes, independent software",
+   "name": "awryLabs",
+   "fields": {"kind": "About", "page": "awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/about.html",
+   "text": "awryLabs is Robert Hoekstra's one-person software studio: no funding, no ads, and nothing built to hook you and hold you. What that means, and what things cost.\nwho made this, what does it cost, price, pricing, free, no ads, no tracking, business model, studio, contact, email",
+   "name": "About awryLabs",
+   "fields": {"kind": "About", "page": "About awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/about.html#what-i-mean-by-extractive",
+   "text": "I mean the kind of software that hooks you and then holds you. It starts out useful, and then it starts working for somebody else. Your attention gets sold, your data gets sold, and you keep paying because leaving would cost you everything you made there. I'd rather make things that are worth more to the person using them than to the person selling them. Some of what's here is free, because it does the most good when it belongs to everyone. Some of it will cost money, because work deserves to be paid for, mine included. When it does, the price follows what it takes to build it and keep it running, not how hard it would be for you to leave. For the tools, that comes with a promise: I'll keep…",
+   "name": "What I mean by extractive",
+   "fields": {"kind": "About", "page": "About awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/about.html#what-i-work-on",
+   "text": "Eleven current projects, all linked from the homepage. Different domains, same posture. App Store. Morass. Calm, turn-based territory game for iPhone, iPad, Mac, and Apple Watch. A living border that settles like water. Published. Gravel. C++ / Python library for network graph fragility analysis. Roads, electrical grids, telecom, anything with edges. Published. Kindling. Show it who chose what, and it works out what each person will want next. It looks at your data and picks its own methods. For Python, with no GPU. On GitHub. Tekmor. Search and menus for any catalog. Works on day one, then learns from what people open and where they look. Early. Timbrel. Sound made from code instead of…",
+   "name": "What I work on",
+   "fields": {"kind": "About", "page": "About awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/about.html#whos-behind-it",
+   "text": "awryLabs is one person. For a proper introduction (how I work, what I've built, and where to reach me) see my profile. Profile Robert Hoekstra → the person behind the projects, and the full set of links. GitHub github.com/rhoekstr, public repositories. Issues and pull requests welcome. LinkedIn linkedin.com/in/rhoekstr, professional inquiries and work history.",
+   "name": "Who's behind it",
+   "fields": {"kind": "About", "page": "About awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/about.html#get-in-touch",
+   "text": "Email is the best channel. The button below opens your email app with the address pre-filled: no form, no third-party service in the middle, your message goes straight from your mail app to my inbox. ✉ Email coffee@awrylabs.com.",
+   "name": "Get in touch",
+   "fields": {"kind": "About", "page": "About awryLabs", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/me/",
+   "text": "Robert Hoekstra finds where systems fail people, then builds small things that work better. Lawyer, ML builder, disaster sociologist, maker of awryLabs.\nwho made this, author, bio, biography, resume, background, hire, contact, email, lawyer, sociologist, disaster research",
+   "name": "Robert Hoekstra",
+   "fields": {"kind": "About", "page": "Robert Hoekstra", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/me/#the-actual-engine",
+   "text": "Strip out the degrees and the job titles and you do not get a smaller version of me — you get the actual engine. I treat understanding as the basic unit of a good life, and I have spent a couple of decades turning that into a habit that will not switch off. The pattern is not that I am curious about a lot of things. Plenty of people are. It is that I go to the floor of whatever I pick up: I do not read across a field so much as read its serious critics until I have finished them, and I do not take up a hobby so much as get licensed in it. That produces an odd-looking résumé (economics, law, national security, computer science, sociology) that reads like indecision until you notice it is one…",
+   "name": "The actual engine",
+   "fields": {"kind": "About", "page": "Robert Hoekstra", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/me/#off-the-clock",
+   "text": "None of this would be sustainable if it were joyless, and it is not. There is a steady diet of Wodehouse as the necessary counterweight, a lot of late-1990s UK electronic music, an ongoing and slightly nerdy education in tea, board games, hiking in the western North Carolina mountains where I live, and a family I am raising on the principle that you should be allowed to read whatever you want, the more the better.",
+   "name": "Off the clock",
+   "fields": {"kind": "About", "page": "Robert Hoekstra", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/me/#what-i-make-and-why",
+   "text": "awryLabs is what happens when that whole apparatus gets pointed at making things. The work I value most makes a tangible difference for real people with a low risk of doing harm. Extractive systems offend me more aesthetically than morally; I would simply rather build the other kind. So the apps do not track you, do not trap you, and try to be a little strange on purpose rather than by accident. Eleven current projects, across native apps, systems code, and the web, each with its own backstory. Swift · iOS / macOS / watchOS. Morass. A calm, turn-based territory game on living terrain. A small game about the complexity of power, with an honest accessibility story. C++20 · Python. Gravel. A…",
+   "name": "What I make, and why",
+   "fields": {"kind": "About", "page": "Robert Hoekstra", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/me/#get-in-touch",
+   "text": "For professional inquiries and work history, LinkedIn is the place. For code, GitHub. For anything else, email goes straight to my inbox, no form, no middleman. ✉ Email coffee@awrylabs.com.",
+   "name": "Get in touch",
+   "fields": {"kind": "About", "page": "Robert Hoekstra", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/stories/",
+   "text": "The background story behind each awryLabs project: why it exists, what it taught me, and what I got wrong building it. Written by Robert Hoekstra.\nblog, articles, posts, writing, essays, RSS feed, subscribe, news",
+   "name": "Stories",
+   "fields": {"kind": "About", "page": "Stories", "topic": "About awryLabs"}
+  },
+  {
+   "id": "/privacy.html",
+   "text": "awrylabs.com sets no cookies and ships no tracking scripts. It runs no analytics, and nothing is stored in your browser.\ndo you track me, tracking, data collection, personal information, cookies, analytics, GDPR",
+   "name": "Privacy policy for awrylabs.com",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#personal-data",
+   "text": "This website collects no personal data. No accounts, no profiles, no advertising pixels, no fingerprinting, and no third-party SDKs embedded in the page. It loads, you read it.",
+   "name": "Personal data",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#cookies",
+   "text": "No cookies are set. There is no cookie banner because there is nothing to consent to.",
+   "name": "Cookies",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#analytics",
+   "text": "None. There is no analytics service, no visit counter, and no script that reports back. An earlier version of this page described aggregate visit counts through Cloudflare. The site no longer runs through Cloudflare's network, so those counts no longer happen.",
+   "name": "Analytics",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#third-party-scripts",
+   "text": "None. No external JavaScript, no CDN-hosted libraries, no social embeds, no comment systems. Every asset on this site is served directly. No third party can track your visit through a resource load.",
+   "name": "Third-party scripts",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#search",
+   "text": "The search box works on your own device. What you type isn't saved, and it isn't sent to us or anyone else.",
+   "name": "Search",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#other-sites",
+   "text": "awryLabs promises not to track you. We host our pages and code on GitHub, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.",
+   "name": "Other sites",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#each-projects-own-policy",
+   "text": "This page covers the website. Every awryLabs project has a policy of its own: Morass: nothing collected; optional Apple services such as Game Center and iCloud. Gravel: runs on your computer, and contacts public data sources only when you ask; the playground runs in your browser and saves nothing. Kindling: runs on your computer; your data stays with you. Tekmor: runs on your computer; item text goes to a language model only if you choose one. Timbrel: nothing collected; sound is made on your device. Asteria: nothing collected; your exact location stays in your browser. Lumi: nothing collected; what you build is kept in your browser until the snow covers it, and the last place you visited…",
+   "name": "Each project's own policy",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#changes-to-this-policy",
+   "text": "If we ever change our practices in a way that warrants updating this page, we will. The effective date at the top will reflect it.",
+   "name": "Changes to this policy",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/privacy.html#contact",
+   "text": "Questions? Reach us at coffee@awrylabs.com.",
+   "name": "Contact",
+   "fields": {"kind": "Privacy", "page": "Privacy policy for awrylabs.com", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/",
+   "text": "Asteria collects nothing about you. Your exact location stays in your browser, and no outside service is contacted unless you ask to see pictures.\nwhat data it collects, location, GPS",
+   "name": "Asteria privacy policy",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#what-we-collect",
+   "text": "What's above you is worked out in your own browser. We don't run a server for Asteria, and nothing you look at, tap or search for is sent to us.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#where-you-are",
+   "text": "Asteria starts with a city that matches your browser's time zone, and you can pick another from the list. It asks your device for your location only if you tap \"Use my location\", and your browser asks you before it shares anything. If you say yes, Asteria rounds your position to a tenth of a degree, about 7 miles, and remembers that in your browser. If you leave the permission on, Asteria checks your location again when you come back. To stop, pick a city, which replaces your position. You can also take the permission back in your browser's settings. We never receive your location. Nobody else does either, unless you press \"Show my area\", which is explained below.",
+   "name": "Where you are",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#which-way-your-phone-points",
+   "text": "On a phone, the Sky view has a \"Point my phone\" button. If you tap it, Asteria reads your phone's compass and motion sensors to turn the picture the way you're facing. An iPhone asks you first. The readings are used on the page and nowhere else: they aren't saved or sent.",
+   "name": "Which way your phone points",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#links-you-share",
+   "text": "The page's address changes to match what you're looking at, so you can send someone a view or a satellite. It never includes where you are.",
+   "name": "Links you share",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#pictures-from-space",
+   "text": "Many cards have a button for pictures: recent satellite images, maps of the whole Earth for one day, and pictures of planets, moons, galaxies and famous places on other worlds. Nothing loads by itself. The first time you press one, Asteria tells you where the pictures come from, and waits until you choose \"Show images\". After that, your browser gets them straight from NASA (assets.science.nasa.gov, sdo.gsfc.nasa.gov, images-assets.nasa.gov and wvs.earthdata.nasa.gov) and NOAA (cdn.star.nesdis.noaa.gov). As with any website you visit, those sites see your internet address, and they may collect data under their own policies. NOAA and two of the NASA sites, assets.science.nasa.gov and…",
+   "name": "Pictures from space",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#a-picture-of-your-area",
+   "text": "One satellite, NOAA-21, can show the area around the place you chose. It has its own button, \"Show my area\", because to get that picture your browser has to tell NASA which area it wants. That tells NASA roughly where you are, to about 70 miles, or which city you picked. While that picture is open, choosing another day asks NASA for the same area again. If you choose another place, the picture goes away until you press the button again. Asteria doesn't remember that you pressed it, and we never receive any of it.",
+   "name": "A picture of your area",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/asteria/privacy/#what-stays-in-your-browser",
+   "text": "Your browser may remember four things: the city or rounded position you chose, whether you paused the motion, the size of the panel, and whether you said yes to pictures. Asteria used to have a weather balloon view that saved its last readings too. We switched it off in December 2026, and your next visit clears them. To erase all of it, clear the site data for asteria.awrylabs.com in your browser's settings.",
+   "name": "What stays in your browser",
+   "fields": {"kind": "Privacy", "page": "Asteria privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/embeddings/privacy/",
+   "text": "The Embedding Playground collects nothing. The words you type are worked out in your own browser and are never sent anywhere.\nwhat data it collects",
+   "name": "Embedding Playground privacy policy",
+   "fields": {"kind": "Privacy", "page": "Embedding Playground privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/embeddings/privacy/#what-we-collect",
+   "text": "The whole vocabulary comes down with the page, so every comparison happens on your device. Once it has loaded, the app makes no network requests.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Embedding Playground privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/embeddings/privacy/#what-stays-on-your-device",
+   "text": "Nothing is saved to your browser. A refresh clears whatever you typed.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Embedding Playground privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/embeddings/privacy/#the-offline-version",
+   "text": "The single-file version works with no internet connection, so opening it contacts no one.",
+   "name": "The offline version",
+   "fields": {"kind": "Privacy", "page": "Embedding Playground privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/embeddings/privacy/#when-its-embedded-elsewhere",
+   "text": "Anyone can place the playground inside their own page. It behaves the same way there, but the page around it belongs to someone else and follows their privacy policy.",
+   "name": "When it's embedded elsewhere",
+   "fields": {"kind": "Privacy", "page": "Embedding Playground privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/gravel/privacy/",
+   "text": "Gravel runs on your own computer and collects nothing, and its playground runs in your browser. The library goes online only when you ask it to download public data or draw a web map.\nwhat data it collects",
+   "name": "Gravel privacy policy",
+   "fields": {"kind": "Privacy", "page": "Gravel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/gravel/privacy/#what-we-collect",
+   "text": "Your graphs, road networks, and results stay on the machine where you run them. The analysis itself makes no network calls. We don't run a server for Gravel, so there is nowhere for your data to go.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Gravel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/gravel/privacy/#the-playground",
+   "text": "The Gravel playground works out its answers on your own device. The exact spots you pick, the roads you close and what you type in its search box stay there, and the page forgets them when you close it. It has no accounts, cookies or trackers, and it never asks for your location. The map and everything else on the page come from gravel.awrylabs.com. When you choose an area, the page downloads the roads for it. Its web address holds a few of your choices, such as the service you asked about, how bad the flood is, and which county, so that you can share a view. It leaves out the exact spots you picked and the roads you closed.",
+   "name": "The playground",
+   "fields": {"kind": "Privacy", "page": "Gravel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/gravel/privacy/#data-downloads-you-ask-for",
+   "text": "Gravel includes optional functions that fetch public datasets. When you call one, your computer contacts that source directly. The source sees your IP address and what you asked for, which can include the area on the map you're studying. Many of these requests also name the software as \"gravel-fragility\". They don't include your name or your graph. The sources are FEMA and ArcGIS Online (flood zones, risk index, drought), USGS (earthquakes, and where hospitals, fire stations, police and schools are), the US Census Bureau (population), Transitland or a transit agency's own feed (schedules), the City of Chicago (traffic), and Hugging Face, Google Cloud Storage, and GitHub (power-grid and…",
+   "name": "Data downloads you ask for",
+   "fields": {"kind": "Privacy", "page": "Gravel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/gravel/privacy/#maps-and-dashboards",
+   "text": "A dashboard Gravel writes is a single HTML file with your results inside it. When someone opens it, their browser downloads the drawing library from unpkg.com, a public code host, which sees their IP address but not your results. Interactive notebook maps may also load background map tiles from a map provider, which can see which area is on screen. Anyone you send a dashboard to can read the data in it, so check it before you share it. The Asheville dashboard on this site has the drawing library built in and contacts no one else.",
+   "name": "Maps and dashboards",
+   "fields": {"kind": "Privacy", "page": "Gravel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/kindling/privacy/",
+   "text": "Kindling runs on your own computer or server and collects nothing. Your interaction data is never sent to us or anyone else.\nwhat data it collects",
+   "name": "Kindling privacy policy",
+   "fields": {"kind": "Privacy", "page": "Kindling privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/kindling/privacy/#what-we-collect",
+   "text": "Fitting and recommending both happen on your machine and make no network calls. We don't run a server for Kindling, and we never see your data, your models, or your results.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Kindling privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/kindling/privacy/#the-one-download",
+   "text": "The MovieLens example, movielens.load_1m(), downloads a public dataset from GroupLens at the University of Minnesota the first time you run it, then keeps a copy in ~/.cache/kindling. GroupLens sees that request the way any website would. The other dataset loaders read files you've already downloaded.",
+   "name": "The one download",
+   "fields": {"kind": "Privacy", "page": "Kindling privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/kindling/privacy/#if-your-data-is-about-people",
+   "text": "A recommender usually learns from what real people bought, watched, or clicked. That data stays with you, and so does the duty to look after it. A saved Kindling model is not anonymous. It contains your user and item IDs and which items each user has had, so protect it as carefully as the original data. The example web server has no login of its own; add one before you put it on the open internet.",
+   "name": "If your data is about people",
+   "fields": {"kind": "Privacy", "page": "Kindling privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/lumi/privacy/",
+   "text": "Lumi is a web game that collects nothing. What you build is kept in your browser until the snow covers it, and nothing is sent anywhere.\nwhat data it collects, children",
+   "name": "Lumi privacy policy",
+   "fields": {"kind": "Privacy", "page": "Lumi privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/lumi/privacy/#what-we-collect",
+   "text": "We don't run a server for Lumi. We never learn that you played, what you built, or how long you stayed.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Lumi privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/lumi/privacy/#whats-saved-in-your-browser",
+   "text": "For each place you visit, Lumi saves where you left each snowball, snowman and candle, how big each ball is and which hat it wears, and how deep each one has sunk into the snow. It also saves when you were last there and how long it had been since you touched anything, because that decides how much snow has fallen since. A place where you only looked around is saved too, with nothing built in it. This is all in your browser's local storage. About ten minutes after your last touch, the snow has covered everything. What was saved for that place is then deleted when you leave the page, or the next time you open Lumi. If you never open Lumi again, it stays until you clear this site's data in…",
+   "name": "What's saved in your browser",
+   "fields": {"kind": "Privacy", "page": "Lumi privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/lumi/privacy/#stickers-and-links",
+   "text": "When you save a sticker, your own browser draws the picture and puts it wherever your downloads go. When you copy a link to a place, it goes on your own clipboard. The link holds the name of the place and nothing about you.",
+   "name": "Stickers and links",
+   "fields": {"kind": "Privacy", "page": "Lumi privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/lumi/privacy/#what-it-asks-for",
+   "text": "Lumi doesn't ask for your location, camera or microphone. The places in the game have nothing to do with where you are. Each place links to another site or two, such as a museum or a park. Nothing goes to them until you tap, and then their own policies apply.",
+   "name": "What it asks for",
+   "fields": {"kind": "Privacy", "page": "Lumi privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/morass/privacy/",
+   "text": "Morass collects no data: no tracking, no analytics, no accounts. Here is exactly what that means on iPhone, iPad, Mac, and Apple Watch.\nwhat data it collects, children",
+   "name": "Morass privacy policy",
+   "fields": {"kind": "Privacy", "page": "Morass privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/morass/privacy/#what-stays-on-your-device",
+   "text": "Your games, settings, statistics, and skill rating are stored on your device (and in your own iCloud, if you've enabled it, see below). They are never transmitted to us.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Morass privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/morass/privacy/#apple-services-morass-uses",
+   "text": "Some optional features rely on Apple's own services. When you use them, Apple, not awryLabs, handles the associated data, under Apple's privacy policy. We don't receive or store it. Game Center (optional multiplayer, leaderboards, achievements): if you sign in, Apple manages your Game Center identity, the players you match with, and your scores. We only see what's needed to show a match on your screen, in the moment. iCloud (optional sync): if enabled, your game data syncs through your iCloud account. It stays within Apple's iCloud; we have no access to it. In-app purchases (the optional tip jar): payments are processed by Apple through the App Store. We never see your payment details, only…",
+   "name": "Apple services Morass uses",
+   "fields": {"kind": "Privacy", "page": "Morass privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/morass/privacy/#no-tracking-ever",
+   "text": "Morass does not track you across apps or websites, contains no third-party advertising or analytics SDKs, and uses no advertising identifier. Our App Store privacy label is \"Data Not Collected.\".",
+   "name": "No tracking, ever",
+   "fields": {"kind": "Privacy", "page": "Morass privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/morass/privacy/#cookies-the-website",
+   "text": "This website sets no cookies and runs no analytics or trackers.",
+   "name": "Cookies / the website",
+   "fields": {"kind": "Privacy", "page": "Morass privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/",
+   "text": "The Pisar font playground collects nothing. Your settings, text, game scores, fonts and pictures stay in your own browser, and none of it is sent to us or anyone else.\nwhat data it collects",
+   "name": "Pisar privacy policy",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/#what-we-collect",
+   "text": "Pisar is a typeface, and the playground is one page for trying it beside other fonts. Everything happens in your own browser. The page contacts only the site it's served from.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/#what-stays-on-your-device",
+   "text": "So the page looks the way you left it next time, it keeps your settings in your browser's storage. They include the text you typed on the page. If you play the letter game, it also keeps your scores: how many letters you got right with each font, at each speed. A button in the game clears them. We can't see any of it. To erase everything, clear the site data for pisar.awrylabs.com in your browser's settings.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/#fonts-you-open",
+   "text": "You can open a font of your own to compare. It's never uploaded, and never saved for your next visit.",
+   "name": "Fonts you open",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/#the-reading-test",
+   "text": "One test shows what a computer can read. It loads a reading program, about 5 MB, from the same site, and only after you press the button. The test runs in your browser, so its text and pictures never leave it.",
+   "name": "The reading test",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/pisar/privacy/#the-font-itself",
+   "text": "If you download Pisar and use it, the font files contact nobody. You get them from GitHub.",
+   "name": "The font itself",
+   "fields": {"kind": "Privacy", "page": "Pisar privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/",
+   "text": "Scrutable, a JavaScript chart library, collects nothing and sends nothing. The data in a chart stays in the page it's on, and it keeps nothing in your browser.\nwhat data it collects",
+   "name": "Scrutable privacy policy",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/#what-we-collect",
+   "text": "Scrutable is a code library that people put in their own websites and apps. It never contacts us, so we don't know who uses it, where, or with what data.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/#what-it-contacts",
+   "text": "The charts, the filters and the accessibility check all run in your browser. The library can load one file of its own, which does the counting in the background. That file has to come from the same site as the page.",
+   "name": "What it contacts",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/#what-stays-on-your-device",
+   "text": "It sets no cookies and keeps nothing in your browser's storage. If you download a picture or a file of numbers from a chart's menu, or copy its table, that goes to your own device and nowhere else. The playground works the same way, and forgets your choices when you close it.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/#if-you-put-scrutable-on-your-site",
+   "text": "The charts filter in the reader's browser, so every row you give them is sent to that reader. Anyone who opens the page can read all of it, including what a chart isn't showing. Add up or remove private data before it reaches the page. The rest of your page, and what it collects, is up to you and covered by your own policy.",
+   "name": "If you put Scrutable on your site",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/scrutable/privacy/#the-playground",
+   "text": "You can try Scrutable at scrutable.awrylabs.com. All the data there is made up.",
+   "name": "The playground",
+   "fields": {"kind": "Privacy", "page": "Scrutable privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tekmor/privacy/",
+   "text": "Tekmor runs on your own computer or server and collects nothing. Item text goes to a language model only if you choose one.\nwhat data it collects, search history",
+   "name": "Tekmor privacy policy",
+   "fields": {"kind": "Privacy", "page": "Tekmor privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tekmor/privacy/#what-we-collect",
+   "text": "We don't run a server for Tekmor. Building a menu, searching it, and learning from visits all happen wherever you run it, and none of it reaches us.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Tekmor privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tekmor/privacy/#language-models",
+   "text": "Tekmor works without a language model. If you pass it one, it sends the text and fields of your items, and the menu headings, to that model when you build a menu, add or change items, or retrain. With Claude, that means Anthropic, under the terms of your own account. With a model on your own computer, nothing leaves it. If you score a menu with simulated people, by passing a model to lab.score, that model also gets the searches and needs in your test cases, and the headings and items those people look at. Searches aren't sent to the model unless you ask for that. In your app, there are two ways to ask: calling place with seconds set sends the description you wrote of the person and the…",
+   "name": "Language models",
+   "fields": {"kind": "Privacy", "page": "Tekmor privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tekmor/privacy/#what-it-downloads",
+   "text": "The built-in embedding models turn text into numbers on your machine. The first time you use one, it downloads: about 30 MB for the small one, 90 MB for the larger. They come from a public model host such as Hugging Face. Your items and searches stay with you. In a web page, this model is off unless you turn it on. Then each visitor's browser downloads it once and keeps it, from that same host or from your own site. You can pass your own embedder instead, and then your app downloads nothing. If yours is an online service, it receives your items' text, what people search for, and anything your app passes in about them. Sample catalogs are downloaded only if you ask for one with tekmor.lab.…",
+   "name": "What it downloads",
+   "fields": {"kind": "Privacy", "page": "Tekmor privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tekmor/privacy/#if-you-record-what-people-search-for",
+   "text": "Tekmor learns from visits only when your app calls record. The words you pass as context are saved in the menu file, along with what was opened. Searches can be personal, so leave out anything about the person, and protect that file. If you use CachedModel, the model's replies are kept in a file on your disk, and they can describe your items. Vectors are kept on disk only if you name a file for them.",
+   "name": "If you record what people search for",
+   "fields": {"kind": "Privacy", "page": "Tekmor privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/thallo/privacy/",
+   "text": "Thallo collects nothing. Your drawings stay in your own browser, and nothing you draw is sent to us or anyone else.\nwhat data it collects, drawings",
+   "name": "Thallo privacy policy",
+   "fields": {"kind": "Privacy", "page": "Thallo privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/thallo/privacy/#what-we-collect",
+   "text": "Every picture is drawn on your own device. Thallo contacts only the site it's served from, to load itself.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Thallo privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/thallo/privacy/#what-stays-on-your-device",
+   "text": "So your work is there when you come back, Thallo keeps three things in your browser's storage: your drawings with the looks and steps you've tried, the picture size you last picked, and a copy of the app so it can open without a connection. We can't see any of it. To erase it, clear the site data for thallo.awrylabs.com in your browser's settings. That deletes your drawings, so save the ones you want first.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Thallo privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/thallo/privacy/#saving-and-sharing",
+   "text": "Pictures and videos are made on your device. On a computer they're saved as downloads. On a phone, Thallo opens your device's own share sheet, and where the file goes from there is up to you and the app you pick.",
+   "name": "Saving and sharing",
+   "fields": {"kind": "Privacy", "page": "Thallo privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/",
+   "text": "Timbrel makes sound on your own device. It collects nothing and sends nothing. A sound you write stays in your browser until you close the tab.\nwhat data it collects",
+   "name": "Timbrel privacy policy",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/#what-we-collect",
+   "text": "We don't run a server for Timbrel. We never learn what you played, how you set it, or how long you listened.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/#on-the-web-page",
+   "text": "The page never asks for your microphone. It makes sound, and doesn't listen. Your settings, and any song you typed, last until you close or reload the page, and the text in the Your own box until you close the tab. To keep a mix, press Save scene. That puts a small file on your device with the seed and your settings, and nothing about you. Opening one reads it on your device and sends it nowhere. The buttons to save and open a sound, a song or sheet music work the same way.",
+   "name": "On the web page",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/#if-you-opened-the-bedtime-mixer",
+   "text": "For one night in December 2026 there was also a bedtime mixer, at timbrel.awrylabs.com/mixer/. If you opened it, your browser may still hold your last mix, the sleep timer you chose and a copy of the mixer's files, so the mixer may still open there. None of that was ever sent anywhere. To delete it, clear the data for timbrel.awrylabs.com in your browser's settings.",
+   "name": "If you opened the bedtime mixer",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/#links-you-share",
+   "text": "\"Copy link\" puts the seed and your settings in a web address, and nothing about you. They come after the # sign, a part of the address that browsers don't send to the website. Whoever you give the link to can see them, and so can the app you send it with.",
+   "name": "Links you share",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/timbrel/privacy/#in-your-own-code",
+   "text": "The Rust and Python versions run on your computer and don't use the network. Sound files are written where you tell them to go.",
+   "name": "In your own code",
+   "fields": {"kind": "Privacy", "page": "Timbrel privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tyche/privacy/",
+   "text": "Tyche collects nothing. Your lists and settings stay in your browser. Everything the app loads, fonts included, comes from its own site.\nwhat data it collects, lists",
+   "name": "Tyche privacy policy",
+   "fields": {"kind": "Privacy", "page": "Tyche privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tyche/privacy/#what-we-collect",
+   "text": "No account, no cookies, no analytics. We never see your lists, your spins, or what you decided.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "Tyche privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/tyche/privacy/#what-stays-on-your-device",
+   "text": "Tyche keeps three things in your browser's storage: your preferences (such as sound and animation speed), the lists you've made, and your saved Custom Rolls. You can export all of it to a file from Settings, and that file goes only where you put it. To erase everything, clear the site data for tyche.awrylabs.com in your browser's settings.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "Tyche privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/wopr/privacy/",
+   "text": "WOPR collects nothing and remembers nothing. The games and their computer opponents run in your browser, and every visit starts fresh.\nwhat data it collects",
+   "name": "WOPR privacy policy",
+   "fields": {"kind": "Privacy", "page": "WOPR privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/wopr/privacy/#what-we-collect",
+   "text": "No moves, no scores, no names. Once the page has loaded, the only thing a game ever asks for is the code for the Dots & Boxes computer opponent, which comes from wopr.awrylabs.com like the rest of the app. That request carries none of your moves or scores.",
+   "name": "What we collect",
+   "fields": {"kind": "Privacy", "page": "WOPR privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/wopr/privacy/#what-stays-on-your-device",
+   "text": "WOPR saves nothing to your browser. Reload the page and you start over.",
+   "name": "What stays on your device",
+   "fields": {"kind": "Privacy", "page": "WOPR privacy policy", "topic": "Privacy"}
+  },
+  {
+   "id": "/wopr/privacy/#the-computer-opponents",
+   "text": "The opponents are ordinary game code running in your browser, not an online AI service. Your moves are never sent anywhere to be thought about.",
+   "name": "The computer opponents",
+   "fields": {"kind": "Privacy", "page": "WOPR privacy policy", "topic": "Privacy"}
+  }
+ ],
+ "described": null,
+ "menu": {
+  "id": "menu:",
+  "title": "Top",
+  "options": [
+   {
+    "id": "menu:1",
+    "title": "Cookies & Awrylabs",
+    "options": [
+     "/lumi.html",
+     "/lumi.html#lumi-means-snow",
+     "/morass/children/#whats-not-in-it",
+     "/thallo.html#specs",
+     "/about.html",
+     "/me/",
+     "/me/#get-in-touch",
+     "/privacy.html",
+     "/privacy.html#personal-data",
+     "/privacy.html#cookies",
+     "/privacy.html#analytics",
+     "/privacy.html#third-party-scripts",
+     "/privacy.html#contact",
+     "/embeddings/privacy/#the-offline-version",
+     "/morass/privacy/",
+     "/morass/privacy/#no-tracking-ever",
+     "/morass/privacy/#cookies-the-website"
+    ]
+   },
+   {
+    "id": "menu:2",
+    "title": "One & Accessible",
+    "options": [
+     "/lumi.html#then-touch-everything",
+     "/lumi.html#collect-the-stickers",
+     "/morass/children/",
+     "/morass/children/#how-it-handles-age",
+     "/morass/children/#what-a-younger-child-will-get-from",
+     "/morass/children/#questions",
+     "/stories/the-snow-i-didnt-get/#one-isnt-enough",
+     "/pisar.html#an-i-gets-as-much-room-as",
+     "/asteria.html#or-take-a-seat",
+     "/timbrel.html#you-can-see-the-drops",
+     "/timbrel.html#crickets-run-on-heat",
+     "/tyche.html#five-ways-to-be-told",
+     "/tyche.html#decide-it-all-at-once",
+     "/stories/meaning-is-geometry/#the-answer-tied-for-first",
+     "/gravel.html#within-30-minutes-of-a-hospital",
+     "/gravel.html#any-network-really",
+     "/gravel.html#close-a-road-yourself",
+     "/scrutable.html#learn-one-chart-and-you-know-them",
+     "/scrutable.html#accessible-from-the-start",
+     "/tekmor.html",
+     "/tekmor.html#open-for-business",
+     "/stories/the-question-routing-doesnt-ask/#make-it-comparable",
+     "/about.html#whos-behind-it"
+    ]
+   },
+   {
+    "id": "menu:3",
+    "title": "Keep & Going",
+    "options": [
+     "/morass/#against-somebody",
+     "/stories/the-only-winning-move/#what-the-simulation-believes",
+     "/asteria.html#keep-going",
+     "/asteria.html#then-look-up",
+     "/asteria.html#then-keep-going-some-more",
+     "/timbrel.html#the-strings-know-four-tunes",
+     "/timbrel.html#keep-the-code",
+     "/embeddings.html#you-can-do-math-on-words",
+     "/embeddings.html#whats-near-this-word",
+     "/embeddings.html#which-meaning-wins",
+     "/kindling.html#watch-it-grow",
+     "/stories/the-problem-that-wouldnt-let-go/#what-the-chewing-gave-up",
+     "/embeddings/privacy/#what-we-collect",
+     "/embeddings/privacy/#when-its-embedded-elsewhere",
+     "/pisar/privacy/#what-we-collect",
+     "/pisar/privacy/#the-reading-test",
+     "/scrutable/privacy/#what-it-contacts",
+     "/scrutable/privacy/#if-you-put-scrutable-on-your-site",
+     "/wopr/privacy/#what-we-collect"
+    ]
+   },
+   {
+    "id": "menu:4",
+    "title": "You & Links",
+    "options": [
+     "/lumi.html#start-with-a-snowball",
+     "/lumi.html#then-go-somewhere-else",
+     "/morass/#on-your-own",
+     "/stories/the-line-you-cant-draw/#the-terrain-is-not-neutral",
+     "/stories/the-line-you-cant-draw/#why-calm",
+     "/pisar.html#try-it-on-a-typewriter",
+     "/thallo.html#one-small-drawing-so-many-lives",
+     "/thallo.html#youve-seen-this-before",
+     "/stories/the-art-i-couldnt-draw/#low-stakes-on-purpose",
+     "/tyche.html#bring-your-own",
+     "/stories/outsourcing-the-small-decisions/#what-the-flip-actually-measures",
+     "/stories/meaning-is-geometry/#why-bother",
+     "/kindling.html#it-only-strikes-the-matches-it-needs",
+     "/scrutable.html#you-dont-have-to-be-a-designer",
+     "/scrutable.html#what-still-needs-testing",
+     "/scrutable.html#specs",
+     "/about.html#what-i-mean-by-extractive",
+     "/asteria/privacy/#where-you-are",
+     "/asteria/privacy/#which-way-your-phone-points",
+     "/asteria/privacy/#links-you-share",
+     "/asteria/privacy/#a-picture-of-your-area",
+     "/gravel/privacy/#the-playground",
+     "/gravel/privacy/#data-downloads-you-ask-for",
+     "/kindling/privacy/#if-your-data-is-about-people",
+     "/lumi/privacy/#whats-saved-in-your-browser",
+     "/lumi/privacy/#stickers-and-links",
+     "/lumi/privacy/#what-it-asks-for",
+     "/pisar/privacy/#fonts-you-open",
+     "/pisar/privacy/#the-font-itself",
+     "/tekmor/privacy/#language-models",
+     "/tekmor/privacy/#what-it-downloads",
+     "/tekmor/privacy/#if-you-record-what-people-search-for",
+     "/timbrel/privacy/#if-you-opened-the-bedtime-mixer",
+     "/timbrel/privacy/#links-you-share"
+    ]
+   },
+   {
+    "id": "menu:5",
+    "title": "Two & Wrong",
+    "options": [
+     "/morass/#the-land-gets-a-say",
+     "/morass/#more-room-to-think",
+     "/morass/#nothing-is-trying-to-hook-you",
+     "/wopr.html#a-strange-game",
+     "/stories/the-line-you-cant-draw/#two-ways-to-own-a-board",
+     "/stories/the-line-you-cant-draw/#the-name",
+     "/stories/the-line-you-cant-draw/#what-i-left-out-and-said-so",
+     "/stories/the-only-winning-move/#the-hard-part-was-the-fun",
+     "/stories/the-only-winning-move/#what-i-got-wrong-or-chose-wrong",
+     "/stories/the-snow-i-didnt-get/#two-good-uses-for-snow",
+     "/stories/the-snow-i-didnt-get/#the-honest-part",
+     "/pisar.html#bold-takes-no-extra-room",
+     "/stories/the-art-i-couldnt-draw/#found-or-made",
+     "/stories/the-art-i-couldnt-draw/#the-honest-part",
+     "/timbrel.html#why-i-made-it",
+     "/stories/outsourcing-the-small-decisions/#decide-versus-relieve",
+     "/stories/outsourcing-the-small-decisions/#the-magicians-hands",
+     "/embeddings.html#it-tells-you-when-its-fudging",
+     "/stories/meaning-is-geometry/#two-wrong-ways-to-describe-it",
+     "/stories/meaning-is-geometry/#what-i-got-wrong-on-purpose",
+     "/gravel.html#bridge-may-flood",
+     "/scrutable.html#the-story-comes-first",
+     "/tekmor.html#it-learns-the-way-people-walk",
+     "/stories/the-problem-that-wouldnt-let-go/#the-chewing",
+     "/stories/the-problem-that-wouldnt-let-go/#two-camps-both-half-right",
+     "/stories/the-question-routing-doesnt-ask/#old-versus-alone",
+     "/stories/the-question-routing-doesnt-ask/#what-i-got-wrong-and-shipped-anyway",
+     "/stories/the-question-routing-doesnt-ask/#try-it-on-your-own-street",
+     "/me/#the-actual-engine",
+     "/me/#off-the-clock",
+     "/privacy.html#changes-to-this-policy",
+     "/gravel/privacy/#maps-and-dashboards"
+    ]
+   },
+   {
+    "id": "menu:6",
+    "title": "Specs & Tech",
+    "options": [
+     "/lumi.html#specs",
+     "/morass/#specs",
+     "/wopr.html#specs",
+     "/pisar.html",
+     "/pisar.html#specs",
+     "/asteria.html#specs",
+     "/timbrel.html",
+     "/timbrel.html#now-put-them-somewhere",
+     "/timbrel.html#specs",
+     "/tyche.html#specs",
+     "/embeddings.html#specs",
+     "/gravel.html#specs",
+     "/kindling.html#specs",
+     "/tekmor.html#specs",
+     "/privacy.html#other-sites",
+     "/asteria/privacy/#pictures-from-space",
+     "/timbrel/privacy/#on-the-web-page",
+     "/timbrel/privacy/#in-your-own-code"
+    ]
+   },
+   {
+    "id": "menu:7",
+    "title": "Small & America",
+    "options": [
+     "/wopr.html#the-world-of-1983",
+     "/stories/the-snow-i-didnt-get/",
+     "/pisar.html#small-print-is-still-print",
+     "/stories/the-art-i-couldnt-draw/",
+     "/asteria.html#start-with-your-own-sky",
+     "/tyche.html#28-lists-ready-to-go",
+     "/stories/outsourcing-the-small-decisions/",
+     "/embeddings.html#how-close-are-these",
+     "/stories/meaning-is-geometry/",
+     "/stories/meaning-is-geometry/#the-famous-trick-and-the-thumb-on",
+     "/gravel.html#three-percent-of-the-roads",
+     "/gravel.html#every-county-in-america",
+     "/gravel/asheville/",
+     "/stories/the-problem-that-wouldnt-let-go/",
+     "/kindling/privacy/#the-one-download",
+     "/scrutable/privacy/#the-playground"
+    ]
+   },
+   {
+    "id": "menu:8",
+    "title": "Play & Question",
+    "options": [
+     "/lumi.html#or-dont-touch-anything",
+     "/morass/",
+     "/wopr.html",
+     "/wopr.html#it-plays-to-win",
+     "/wopr.html#we-let-it-play-100-000-wars",
+     "/stories/the-line-you-cant-draw/",
+     "/stories/the-only-winning-move/",
+     "/pisar.html#the-missing-1",
+     "/pisar.html#still-being-typed",
+     "/thallo.html",
+     "/thallo.html#keep-the-ones-you-love",
+     "/asteria.html#pick-a-spot",
+     "/timbrel.html#or-play-it-yourself",
+     "/gravel.html",
+     "/gravel.html#how-gravel-got-here",
+     "/scrutable.html",
+     "/scrutable.html#fast-with-5-million-rows",
+     "/scrutable.html#start-with-your-question",
+     "/tekmor.html#they-type-one-thing-and-need-another",
+     "/tekmor.html#good-on-day-one",
+     "/stories/the-problem-that-wouldnt-let-go/#a-solid-unglamorous-choice",
+     "/stories/the-question-routing-doesnt-ask/",
+     "/",
+     "/me/#what-i-make-and-why"
+    ]
+   },
+   {
+    "id": "menu:9",
+    "title": "Stays & Device",
+    "options": [
+     "/morass/children/#about-the-one-purchase",
+     "/about.html#get-in-touch",
+     "/privacy.html#each-projects-own-policy",
+     "/asteria/privacy/#what-stays-in-your-browser",
+     "/embeddings/privacy/#what-stays-on-your-device",
+     "/morass/privacy/#what-stays-on-your-device",
+     "/morass/privacy/#apple-services-morass-uses",
+     "/pisar/privacy/#what-stays-on-your-device",
+     "/scrutable/privacy/#what-stays-on-your-device",
+     "/thallo/privacy/#what-stays-on-your-device",
+     "/thallo/privacy/#saving-and-sharing",
+     "/timbrel/privacy/",
+     "/tyche/privacy/#what-stays-on-your-device",
+     "/wopr/privacy/#what-stays-on-your-device",
+     "/wopr/privacy/#the-computer-opponents"
+    ]
+   },
+   {
+    "id": "menu:10",
+    "title": "Privacy & Policy",
+    "options": [
+     "/asteria/privacy/",
+     "/embeddings/privacy/",
+     "/gravel/privacy/",
+     "/kindling/privacy/",
+     "/pisar/privacy/",
+     "/scrutable/privacy/",
+     "/tekmor/privacy/",
+     "/thallo/privacy/",
+     "/tyche/privacy/",
+     "/wopr/privacy/"
+    ]
+   },
+   {
+    "id": "menu:11",
+    "title": "Collect & What",
+    "options": [
+     "/morass/#easy-to-read-for-most-people",
+     "/thallo.html#you-dont-have-to-be-good-at",
+     "/asteria.html",
+     "/asteria.html#zoom-out",
+     "/tyche.html",
+     "/embeddings.html",
+     "/kindling.html",
+     "/kindling.html#light-it",
+     "/tekmor.html#take-it-home",
+     "/about.html#what-i-work-on",
+     "/stories/",
+     "/privacy.html#search",
+     "/asteria/privacy/#what-we-collect",
+     "/gravel/privacy/#what-we-collect",
+     "/kindling/privacy/#what-we-collect",
+     "/lumi/privacy/",
+     "/lumi/privacy/#what-we-collect",
+     "/scrutable/privacy/#what-we-collect",
+     "/tekmor/privacy/#what-we-collect",
+     "/thallo/privacy/#what-we-collect",
+     "/timbrel/privacy/#what-we-collect",
+     "/tyche/privacy/#what-we-collect"
+    ]
+   }
+  ]
+ },
+ "added": [],
+ "weak": [],
+ "visits": []
+}

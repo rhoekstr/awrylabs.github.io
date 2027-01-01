@@ -1,0 +1,31 @@
+/* Search, in the page's own colors. */
+.find { width: min(40rem, calc(100vw - 1.5rem)); max-height: min(44rem, calc(100dvh - 3rem)); margin: 1.5rem auto auto; padding: 1.1rem 1.25rem 0.9rem; overflow: auto; border: 1px solid var(--page-border); border-radius: 16px; background: var(--page-bg); color: var(--page-text); box-shadow: 0 20px 60px #0009; }
+html:has(.find[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.find::backdrop { background: #0008; }
+.find, .find-page { font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; letter-spacing: normal; text-transform: none; }
+.find__bar label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.find__bar input { width: 100%; height: 3rem; padding: 0 0.9rem; border: 2px solid var(--page-text-mute); border-radius: 10px; background: color-mix(in srgb, var(--page-text) 5%, var(--page-bg)); color: inherit; font: inherit; font-size: 1.1rem; }
+.find__bar input::placeholder { color: var(--page-text-mute); opacity: 1; }
+.find__close { float: right; height: 2.75rem; margin: -0.65rem -0.75rem 0 0; padding: 0 0.75rem; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.find__close:hover { background: color-mix(in srgb, var(--page-text) 12%, var(--page-bg)); }
+.find-page label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the page's own heading says it */
+.find__note { overflow-wrap: anywhere; min-height: 1.5rem; margin: 0.6rem 0 0.4rem; color: var(--page-text-mute); font-size: 0.92rem; }
+.find__out ul { margin: 0; padding: 0; list-style: none; }
+.find__out > ul > li { padding: 0.75rem 0; border-top: 1px solid var(--page-border); }
+.find__out a { display: inline-block; padding: 0.15rem 0; color: inherit; text-underline-offset: 3px; }
+.find__page { text-decoration: none; }
+.find__page strong { font-size: 1.08rem; font-weight: 700; text-decoration: underline; }
+.find__page span { margin-left: 0.3rem; color: var(--page-text-mute); font-size: 0.85rem; }
+.find__out li p { margin: 0; color: var(--page-text-mute); font-size: 0.92rem; overflow-wrap: anywhere; }
+.find__out li li { margin: 0.35rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--page-border); }
+.find__out mark { background: none; color: var(--page-text); font-weight: 700; }
+@media (forced-colors: active) { .find__out mark { forced-color-adjust: none; color: CanvasText; } }
+.find__topics { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 0; border-top: 1px solid var(--page-border); }
+.find__topics h2 { width: 100%; margin: 0; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--page-text-mute); }
+.find__topics button { min-height: 2.5rem; padding: 0.3rem 0.9rem; border: 1px solid var(--page-text-mute); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.find__topics button:hover { background: color-mix(in srgb, var(--page-text) 12%, var(--page-bg)); }
+.find__foot { margin: 0.4rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--page-border); color: var(--page-text-mute); font-size: 0.85rem; }
+.find-page + section h2 { margin: 1.5rem 0 0.3rem; font-size: 1.05rem; }
+.find-page + section { margin-top: 2.5rem; }
+.find-page + section ul { margin: 0; padding: 0; list-style: none; columns: 16rem; }
+.find-page + section li { padding: 0.3rem 0; break-inside: avoid; }

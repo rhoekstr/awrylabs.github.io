@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Asteria · awryLabs">
   <meta property="og:description" content="Asteria collects nothing about you. Your exact location stays in your browser, and no outside service is contacted unless you ask to see pictures.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/asteria.html">Asteria</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -82,14 +82,14 @@
     <div class="policy">
 
       <section>
-        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-we-collect">What we collect <span class="chip chip--green">Nothing</span></h2>
         <p>
           What's above you is worked out in your own browser. We don't run a server for Asteria, and nothing you look at, tap or search for is sent to us.
         </p>
       </section>
 
       <section>
-        <h2>Where you are <span class="chip chip--amber">Only if you tap</span></h2>
+        <h2 id="where-you-are">Where you are <span class="chip chip--amber">Only if you tap</span></h2>
         <p>
           Asteria starts with a city that matches your browser's time zone, and you can pick another from the list. It asks your device for your location only if you tap "Use my location", and your browser asks you before it shares anything.
         </p>
@@ -102,21 +102,21 @@
       </section>
 
       <section>
-        <h2>Which way your phone points <span class="chip chip--amber">Only if you tap</span></h2>
+        <h2 id="which-way-your-phone-points">Which way your phone points <span class="chip chip--amber">Only if you tap</span></h2>
         <p>
           On a phone, the Sky view has a "Point my phone" button. If you tap it, Asteria reads your phone's compass and motion sensors to turn the picture the way you're facing. An iPhone asks you first. The readings are used on the page and nowhere else: they aren't saved or sent.
         </p>
       </section>
 
       <section>
-        <h2>Links you share <span class="chip chip--green">No location</span></h2>
+        <h2 id="links-you-share">Links you share <span class="chip chip--green">No location</span></h2>
         <p>
           The page's address changes to match what you're looking at, so you can send someone a view or a satellite. It never includes where you are.
         </p>
       </section>
 
       <section>
-        <h2>Pictures from space <span class="chip chip--green">Only if you say yes</span></h2>
+        <h2 id="pictures-from-space">Pictures from space <span class="chip chip--green">Only if you say yes</span></h2>
         <p>
           Many cards have a button for pictures: recent satellite images, maps of the whole Earth for one day, and pictures of planets, moons, galaxies and famous places on other worlds. Nothing loads by itself. The first time you press one, Asteria tells you where the pictures come from, and waits until you choose "Show images".
         </p>
@@ -132,7 +132,7 @@
       </section>
 
       <section>
-        <h2>A picture of your area <span class="chip chip--amber">Only if you tap</span></h2>
+        <h2 id="a-picture-of-your-area">A picture of your area <span class="chip chip--amber">Only if you tap</span></h2>
         <p>
           One satellite, NOAA-21, can show the area around the place you chose. It has its own button, "Show my area", because to get that picture your browser has to tell NASA which area it wants. That tells NASA roughly where you are, to about 70 miles, or which city you picked.
         </p>
@@ -142,14 +142,14 @@
       </section>
 
       <section>
-        <h2>What stays in your browser <span class="chip chip--green">Local only</span></h2>
+        <h2 id="what-stays-in-your-browser">What stays in your browser <span class="chip chip--green">Local only</span></h2>
         <p>
           Your browser may remember four things: the city or rounded position you chose, whether you paused the motion, the size of the panel, and whether you said yes to pictures. Asteria used to have a weather balloon view that saved its last readings too. We switched it off in December 2026, and your next visit clears them. To erase all of it, clear the site data for asteria.awrylabs.com in your browser's settings.
         </p>
       </section>
 
       <section>
-        <h2>Other sites <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="other-sites">Other sites <span class="chip chip--amber">Third-party</span></h2>
         <p>
           awryLabs promises not to track you. We host our pages and code on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.
         </p>
@@ -159,21 +159,21 @@
       </section>
 
       <section>
-        <h2>Children's privacy</h2>
+        <h2 id="childrens-privacy">Children's privacy</h2>
         <p>
           Asteria collects no personal information from anyone, children included. There is no chat, no profile, and nothing to buy.
         </p>
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Asteria ever changes what it does with data, we'll update this page and the date at the top.
         </p>
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -193,5 +193,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

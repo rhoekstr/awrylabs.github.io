@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#ece3d0">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Morass: a calm strategy game for iPhone and Mac · awryLabs">
   <meta property="og:description" content="Morass is a calm, turn-based strategy game about territory for iPhone, iPad, Mac and Apple Watch. Free, with no ads and no tracking.">
@@ -65,8 +65,8 @@
   }
   </script>
   <style>
-    :root { --page-bg: #ece3d0; --page-text: #33291d; --page-text-mute: #6a5a46; --page-border: #b8a582; --page-rule: #cdbd9e; --rust: #9a4220; --button: #9a4524; --sand: #dccba3; --slate: #8c9fa9; --line: #2a2218; }
-    @media (prefers-color-scheme: dark) { :root { --page-bg: #1d1812; --page-text: #efe4cf; --page-text-mute: #b8a88d; --page-border: #5a4b38; --page-rule: #40352a; --rust: #eaa67f; --sand: #51452f; --slate: #35434b; --line: #0f0c08; } }
+    :root { --ring: #1f5f96; --page-bg: #ece3d0; --page-text: #33291d; --page-text-mute: #6a5a46; --page-border: #b8a582; --page-rule: #cdbd9e; --rust: #9a4220; --button: #9a4524; --sand: #dccba3; --slate: #8c9fa9; --line: #2a2218; }
+    @media (prefers-color-scheme: dark) { :root { --ring: #378ADD; --page-bg: #1d1812; --page-text: #efe4cf; --page-text-mute: #b8a88d; --page-border: #5a4b38; --page-rule: #40352a; --rust: #eaa67f; --sand: #51452f; --slate: #35434b; --line: #0f0c08; } }
     body { background: url(/morass/contours.svg) center top / 1900px auto, var(--page-bg); }
     .mo { display: flex; flex-direction: column; gap: 6rem; }
     .mo p { font-size: 1.14rem; line-height: 1.6; margin: 0; max-width: 36rem; } .mo a { color: var(--rust); font-weight: 600; }
@@ -105,7 +105,7 @@
     <a class="wordmark" href="/"><span class="awry">awry</span><span class="labs">Labs</span></a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Morass</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main">
@@ -122,7 +122,7 @@
       </section>
 
       <section>
-        <h2>The land gets a say</h2>
+        <h2 id="the-land-gets-a-say">The land gets a say</h2>
         <p>Three taps to understand it, and a long time to run out of it. When the borders stop moving, whoever holds more ground wins.</p>
         <ul class="mo-land">
           <li><span><img src="/morass/screenshots/02-game.webp" width="760" height="1648" loading="lazy" alt="A board of sand and slate territory around round and diamond pins."></span><b>Open ground</b>Every pin stakes a claim. Pins close together make a stronghold.</li>
@@ -134,14 +134,14 @@
 
       <section class="mo-claims">
         <div>
-          <h2>On your own</h2>
+          <h2 id="on-your-own">On your own</h2>
           <ul>
             <li><b>The computer</b>It adjusts to how you play, and you can still beat it at the very top.</li>
             <li><b>Practice</b>Take moves back. Nothing counts.</li>
           </ul>
         </div>
         <div>
-          <h2>Against somebody</h2>
+          <h2 id="against-somebody">Against somebody</h2>
           <ul>
             <li><b>One device</b>Hand the phone across the table.</li>
             <li><b>Online</b>Quick matches and friends, through Game Center. Take your turn when it suits you.</li>
@@ -150,7 +150,7 @@
       </section>
 
       <section class="mo-mac">
-        <h2>More room to think</h2>
+        <h2 id="more-room-to-think">More room to think</h2>
         <p>On the Mac, your games sit beside the board.</p>
         <img src="/morass/screenshots/mac-01-hero.webp" width="1274" height="794" loading="lazy" alt="Morass on the Mac in dark mode, with the list of games beside a live board.">
       </section>
@@ -164,7 +164,7 @@
 
       <section class="mo-two">
         <div>
-          <h2>Nothing is trying to hook you</h2>
+          <h2 id="nothing-is-trying-to-hook-you">Nothing is trying to hook you</h2>
           <p>
             No ads, no timers and no streaks. The only thing for sale is a coffee for the one person who makes it. It unlocks nothing, and younger players never
             see it.
@@ -172,7 +172,7 @@
           <ul class="mo-cups"><li>Small <b>$1</b></li><li>Nice <b>$3</b></li><li>A whole pot <b>$5</b></li></ul>
         </div>
         <div>
-          <h2>Easy to read, for most people</h2>
+          <h2 id="easy-to-read-for-most-people">Easy to read, for most people</h2>
           <p>
             Your pins and theirs are different shapes, so color never decides anything. It follows your text size, dark mode and reduced motion. We couldn't make
             it work well with VoiceOver or Voice Control, so it doesn't pretend to. If something would help you, <a href="mailto:coffee@awrylabs.com">email us</a>.
@@ -236,5 +236,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/assets/awry.css?v=28">
+  <link rel="stylesheet" href="/assets/awry.css?v=29">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacy, Gravel · awryLabs">
   <meta property="og:description" content="Gravel runs on your own computer and collects nothing, and its playground runs in your browser. The library goes online only when you ask it to download public data or draw a web map.">
@@ -62,7 +62,7 @@
     <a class="nav-crumb" href="/gravel.html">Gravel</a>
     <span class="nav-sep">/</span>
     <span class="nav-current">Privacy</span>
-    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a></span>
+    <span class="nav-links"><a href="/stories/">Stories</a><a href="/about.html">About</a><a class="nav-search" href="/search/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10.2 10.2 4.3 4.3"/></svg><span>Search</span></a></span>
   </nav>
 
   <main id="main" class="main main--narrow">
@@ -82,14 +82,14 @@
     <div class="policy">
 
       <section>
-        <h2>What we collect <span class="chip chip--green">Nothing</span></h2>
+        <h2 id="what-we-collect">What we collect <span class="chip chip--green">Nothing</span></h2>
         <p>
           Your graphs, road networks, and results stay on the machine where you run them. The analysis itself makes no network calls. We don't run a server for Gravel, so there is nowhere for your data to go.
         </p>
       </section>
 
       <section>
-        <h2>The playground <span class="chip chip--green">Works in your browser</span></h2>
+        <h2 id="the-playground">The playground <span class="chip chip--green">Works in your browser</span></h2>
         <p>
           The <a href="https://gravel.awrylabs.com/">Gravel playground</a> works out its answers on your own device. The exact spots you pick, the roads you close and what you type in its search box stay there, and the page forgets them when you close it. It has no accounts, cookies or trackers, and it never asks for your location.
         </p>
@@ -102,7 +102,7 @@
       </section>
 
       <section>
-        <h2>Data downloads you ask for <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="data-downloads-you-ask-for">Data downloads you ask for <span class="chip chip--amber">Third-party</span></h2>
         <p>
           Gravel includes optional functions that fetch public datasets. When you call one, your computer contacts that source directly. The source sees your IP address and what you asked for, which can include <strong>the area on the map you're studying</strong>. Many of these requests also name the software as "gravel-fragility". They don't include your name or your graph.
         </p>
@@ -115,7 +115,7 @@
       </section>
 
       <section>
-        <h2>Maps and dashboards <span class="chip chip--amber">Loads from the web</span></h2>
+        <h2 id="maps-and-dashboards">Maps and dashboards <span class="chip chip--amber">Loads from the web</span></h2>
         <p>
           A dashboard Gravel writes is a single HTML file with your results inside it. When someone opens it, their browser downloads the drawing library from unpkg.com, a public code host, which sees their IP address but not your results. Interactive notebook maps may also load background map tiles from a map provider, which can see which area is on screen.
         </p>
@@ -128,7 +128,7 @@
       </section>
 
       <section>
-        <h2>Other sites <span class="chip chip--amber">Third-party</span></h2>
+        <h2 id="other-sites">Other sites <span class="chip chip--amber">Third-party</span></h2>
         <p>
           awryLabs promises not to track you. We host our pages and code on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, and we link to helpful tools and resources on other sites. Most other sites do tracking of some sort, so get familiar with them before you go there.
         </p>
@@ -138,14 +138,14 @@
       </section>
 
       <section>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy">Changes to this policy</h2>
         <p>
           If Gravel ever changes what it does with data, we'll update this page and the date at the top.
         </p>
       </section>
 
       <section>
-        <h2>Contact</h2>
+        <h2 id="contact">Contact</h2>
         <p>
           Questions? Reach us at <a href="mailto:coffee@awrylabs.com">coffee@awrylabs.com</a>.
         </p>
@@ -165,5 +165,6 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/search.js"></script>
 </body>
 </html>
