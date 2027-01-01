@@ -933,7 +933,7 @@
   },
   {
    "id": "/scrutable.html#specs",
-   "text": "JavaScript library for accessible charts. Version. Get it. Try it in the playground, or get the code from GitHub. You give it. One table, and a list of charts. Runs in. The browser. Size. 107 KB zipped for the main charts. Each other kind loads only if you use it. Needs. No other libraries. Written in. TypeScript. License. MIT. Checks. Part of WCAG 2.2 AA. Colors. Seven palettes, or your own. Movement. Less than a second, unless you press play. You can turn it off. Saves as. PNG, SVG, GIF or CSV. Try the playground GitHub Examples How it works. Scrutable collects nothing and sends nothing. Read the privacy page.",
+   "text": "JavaScript library for accessible charts. npm install @awrylabs/scrutable Version. You give it. One table, and a list of charts. Runs in. The browser. Size. 107 KB zipped for the main charts. Each other kind loads only if you use it. Needs. No other libraries. Written in. TypeScript. License. MIT. Checks. Part of WCAG 2.2 AA. Colors. Seven palettes, or your own. Movement. Less than a second, unless you press play. You can turn it off. Saves as. PNG, SVG, GIF or CSV. Try the playground GitHub npm Examples How it works. Scrutable collects nothing and sends nothing. Read the privacy page.",
    "name": "Tech specs",
    "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
   },
@@ -1601,6 +1601,7 @@
      "/embeddings.html#specs",
      "/gravel.html#close-a-road-yourself",
      "/gravel.html#specs",
+     "/gravel/asheville/",
      "/kindling.html#specs",
      "/tekmor.html#specs",
      "/asteria/privacy/#pictures-from-space"
@@ -1678,7 +1679,6 @@
      "/lumi.html#or-dont-touch-anything",
      "/morass/#the-land-gets-a-say",
      "/stories/the-line-you-cant-draw/#two-ways-to-own-a-board",
-     "/stories/the-line-you-cant-draw/#what-i-left-out-and-said-so",
      "/stories/the-snow-i-didnt-get/#one-isnt-enough",
      "/stories/the-snow-i-didnt-get/#the-honest-part",
      "/pisar.html#small-print-is-still-print",
@@ -1689,6 +1689,7 @@
      "/stories/the-art-i-couldnt-draw/#low-stakes-on-purpose",
      "/stories/outsourcing-the-small-decisions/#decide-versus-relieve",
      "/embeddings.html",
+     "/embeddings.html#it-tells-you-when-its-fudging",
      "/stories/meaning-is-geometry/#two-wrong-ways-to-describe-it",
      "/stories/meaning-is-geometry/#the-answer-tied-for-first",
      "/stories/meaning-is-geometry/#what-i-got-wrong-on-purpose",
@@ -1731,18 +1732,18 @@
      "/timbrel/privacy/#in-your-own-code",
      "/tyche/privacy/",
      "/tyche/privacy/#what-stays-on-your-device",
-     "/wopr/privacy/",
      "/wopr/privacy/#what-stays-on-your-device",
      "/wopr/privacy/#the-computer-opponents"
     ]
    },
    {
     "id": "menu:7",
-    "title": "Chewing & When",
+    "title": "Chewing & Got",
     "options": [
      "/morass/#nothing-is-trying-to-hook-you",
      "/wopr.html#the-world-of-1983",
      "/stories/the-line-you-cant-draw/#the-terrain-is-not-neutral",
+     "/stories/the-line-you-cant-draw/#what-i-left-out-and-said-so",
      "/stories/the-only-winning-move/#the-hard-part-was-the-fun",
      "/stories/the-only-winning-move/#what-i-got-wrong-or-chose-wrong",
      "/thallo.html#youve-seen-this-before",
@@ -1751,7 +1752,6 @@
      "/asteria.html#keep-going",
      "/timbrel.html#why-i-made-it",
      "/stories/outsourcing-the-small-decisions/#the-magicians-hands",
-     "/embeddings.html#it-tells-you-when-its-fudging",
      "/tekmor.html#they-type-one-thing-and-need-another",
      "/tekmor.html#it-learns-the-way-people-walk",
      "/stories/the-problem-that-wouldnt-let-go/",
@@ -1765,14 +1765,14 @@
    },
    {
     "id": "menu:8",
-    "title": "Asheville & Drawing",
+    "title": "Drawing & Easy",
     "options": [
      "/morass/#easy-to-read-for-most-people",
      "/thallo.html#one-small-drawing-so-many-lives",
-     "/gravel/asheville/",
      "/tekmor.html",
      "/me/",
-     "/privacy.html#other-sites"
+     "/privacy.html#other-sites",
+     "/lumi/privacy/#what-we-collect"
     ]
    },
    {
@@ -1833,12 +1833,12 @@
      "/embeddings/privacy/",
      "/embeddings/privacy/#what-we-collect",
      "/lumi/privacy/",
-     "/lumi/privacy/#what-we-collect",
      "/pisar/privacy/#what-we-collect",
      "/scrutable/privacy/#what-we-collect",
      "/tekmor/privacy/#what-we-collect",
      "/thallo/privacy/#what-we-collect",
-     "/timbrel/privacy/#what-we-collect"
+     "/timbrel/privacy/#what-we-collect",
+     "/wopr/privacy/"
     ]
    },
    {
