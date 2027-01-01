@@ -1,0 +1,2 @@
+/*! Scrutable 2.10.1. MIT license, copyright (c) 2026 Robert Hoekstra (Awry Labs). */
+import{a,b}from"./shared/66XH4IN3.js";import"./shared/MP5LRKDL.js";import"./shared/O3UW5FQL.js";import"./shared/QN5MNBAO.js";import"./shared/QXBBN3YB.js";import"./shared/UKRPLP4X.js";import"./shared/WQ6ZLFUR.js";import"./shared/OCOCNHR6.js";import"./shared/PXTR25AB.js";import"./shared/OAIUJND4.js";import"./shared/PE7YE5YY.js";import"./shared/QTKINDAF.js";export{a as placesFrom,b as readShapefile};

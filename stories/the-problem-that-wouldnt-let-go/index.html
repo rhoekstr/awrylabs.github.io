@@ -190,8 +190,9 @@
           on refuses the false version of it on Steam, where a re-log is a replay, not a repurchase.
         </p>
 
-        <figure class="article__figure article__figure--panel">
-          <p class="fig-title">Accuracy as the history fills in <span>Dunnhumby grocery data. NDCG@10 against the share of purchase history each model gets to see.</span></p>
+        <figure class="article__figure article__figure--wide">
+          <div data-chart="kindling">
+          <p class="fig-title">Accuracy as the history fills in <span>Dunnhumby grocery data. NDCG@10 against the share of purchase history each model gets to see. The gray lines without names are cooccurrence, implicit ALS, and item-kNN.</span></p>
           <style>
             .kd-fig .g { stroke: var(--page-text); opacity: 0.14; }
             .kd-fig .t { fill: var(--page-text); opacity: 0.8; font: 14px var(--sans); }
@@ -238,14 +239,15 @@
             <text class="n" x="562" y="267.7">Baselines</text><text class="t" x="562" y="289.7">0.03–0.05</text>
             <text class="n" x="50.0" y="150.0">Popularity</text>
           </svg>
-          <figcaption>Popularity wins until about 4% of the history is in. Then the reorder signal arrives. The unlabeled gray lines are cooccurrence, implicit ALS, and item-kNN.</figcaption>
+          </div>
+          <figcaption>Popularity wins until about 4% of the history is in. Then the reorder signal arrives.</figcaption>
         </figure>
 
         <p>
           None of that is a single headline number, which is the point. Look at the left edge of
           that chart, where plain popularity is winning. On a cold catalog it is a stubborn baseline
           that takes real history to beat, and I left that in plain view. The
-          <a href="/kindling.html">live chart on the Kindling page</a> shows the same thing dataset
+          <a href="/kindling.html">chart on the Kindling page</a> shows the same thing dataset
           by dataset, including a couple where Kindling does not
           come out on top.
         </p>
@@ -310,6 +312,7 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/charts.js"></script>
   <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

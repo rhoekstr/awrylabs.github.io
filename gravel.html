@@ -105,9 +105,7 @@
     .gv-exits { list-style: none; margin: 0; padding: 0; font-family: var(--road); font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
     .gv-exits li { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.3rem 0; }
     .gv-exits i { font-style: normal; }
-    .gv iframe { display: block; width: 100%; aspect-ratio: 975 / 672; border: 0; border-radius: 18px; background: #0c2238; }
-    .gv-county { display: none; border-radius: 18px; overflow: hidden; } .gv-county span { display: block; padding: 0.7rem; background: #111; color: #fff; font-weight: 700; text-align: center; }
-    @media (max-width: 620px) { .gv-county { display: block; } .gv .gv-county + div { display: none; } } /* a picture on phones, because the live map is heavy */
+    .gv-county img { display: block; width: 100%; height: auto; border-radius: 18px; } .gv-county button { display: block; margin: 1rem auto 0; background: #111; color: #fff; font: inherit; font-weight: 700; padding: 0.8rem 1.5rem; border: 2px solid #ffffff66; border-radius: 999px; cursor: pointer; } .gv-county button[hidden] { display: none; } .gv-county button:hover { background: #a33f00; }
     .gv-stops { position: relative; } .gv-stops picture, .gv-stops img { display: block; }
     .gv-stops button { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; translate: -50% -50%; padding: 0; border: 4px solid #0000; border-radius: 50%; background: none; cursor: pointer; }
     .gv-stops button:hover, .gv-stops button:focus-visible { border-color: var(--yellow); }
@@ -225,11 +223,16 @@
 
       <section>
         <h2 class="gv-sign" id="every-county-in-america">Every county in America</h2>
-        <a class="gv-county" href="/assets/gravel-fragility-map.html"><img src="/assets/gravel-counties.webp" width="1000" height="690" loading="lazy" alt="A map of US counties from green, hard to cut off, to red, easy to cut off. The Plains are green. The Appalachians and New England are red."><span>Open the interactive map</span></a>
-        <div><iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, a map by county" loading="lazy"></iframe></div>
+        <div class="gv-county" data-chart="gravel">
+          <picture>
+            <source media="(max-width: 620px)" srcset="/assets/charts/gravel-phone-dark.webp" width="636" height="649">
+            <img src="/assets/charts/gravel-dark.webp" width="1600" height="1217" loading="lazy" alt="A map of every US county, shaded by how easily its roads get cut off. The shades are faint across the Plains, and strong in the Appalachians and New England.">
+          </picture>
+          <button type="button" hidden>Open the live map</button>
+        </div>
         <p style="margin-top: 1rem;">
-          How easily the roads in all 3,221 counties get cut off. Green has plenty of other ways around. Red doesn't.
-          Kansas is flat and full of right angles, and does best. New Hampshire has mountains, and does worst.
+          How easily the roads in all 3,221 counties get cut off. The stronger the red, the fewer other ways around. Open the live map to find your own county.
+          Kansas is flat and full of right angles, and does best. New Hampshire has mountains, and does worst. The roads come from OpenStreetMap.
         </p>
       </section>
 
@@ -425,6 +428,7 @@ print(result.summary())</code></pre>
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/charts.js"></script>
   <script type="module" src="/assets/search.js"></script>
 </body>
 </html>

@@ -276,8 +276,21 @@
         </p>
 
         <figure class="article__figure article__figure--wide">
-          <iframe src="/assets/gravel-fragility-map.html" title="US county road-network isolation risk, a map by county" loading="lazy" style="width:100%; aspect-ratio: 975 / 672; border:0; border-radius:16px; display:block;"></iframe>
-          <figcaption>Every US county, scored. Green is resilient; red is a closure away from cut off. Hover any county for its number.</figcaption>
+          <style>
+            .gv-map button { display: block; margin: 1rem auto 0; padding: 0.75rem 1.4rem; border: 2px solid transparent; border-radius: 999px; background: var(--page-text); color: var(--page-bg); font: 700 1rem var(--sans); cursor: pointer; }
+            .gv-map button[hidden] { display: none; }
+            .gv-map button:hover { text-decoration: underline; }
+          </style>
+          <div class="gv-map" data-chart="gravel">
+          <picture>
+              <source media="(max-width: 620px) and (prefers-color-scheme: dark)" srcset="/assets/charts/gravel-phone-dark.webp" width="636" height="649">
+              <source media="(max-width: 620px)" srcset="/assets/charts/gravel-phone-light.webp" width="636" height="649">
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/charts/gravel-dark.webp">
+              <img src="/assets/charts/gravel-light.webp" width="1600" height="1217" loading="lazy" alt="A map of every US county, shaded by how easily its roads get cut off. The shades are faint across the Plains, and strong in the Appalachians and New England.">
+            </picture>
+            <button type="button" hidden>Open the live map</button>
+          </div>
+          <figcaption>Every US county, scored. The stronger the red, the closer it is to being cut off. In the live map, you can find your own county. Roads from OpenStreetMap.</figcaption>
         </figure>
 
         <p>
@@ -384,6 +397,7 @@
     <span>© 2026 awryLabs</span>
   </footer>
 
+  <script type="module" src="/assets/charts.js"></script>
   <script type="module" src="/assets/search.js"></script>
 </body>
 </html>
