@@ -1,2 +1,2 @@
-/*! Scrutable 2.11.0. MIT license, copyright (c) 2026 Robert Hoekstra (Awry Labs). */
-import"./shared/TE2RPC5K.js";import"./shared/2MVXRZBK.js";import"./shared/QUGJM2KA.js";import"./shared/EXHVC5IT.js";import"./shared/GZF53QA2.js";
+/*! Scrutable 2.12.0. MIT license, copyright (c) 2026 Robert Hoekstra (Awry Labs). */
+import"./shared/7JDCHDE5.js";import"./shared/BPPNEQGC.js";import"./shared/I4TFGNTL.js";import"./shared/YV2ZKTBY.js";import"./shared/COLA2F63.js";

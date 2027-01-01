@@ -1,2 +1,2 @@
-/*! Scrutable 2.11.0. MIT license, copyright (c) 2026 Robert Hoekstra (Awry Labs). */
-import{a,b}from"./shared/E263DLG7.js";import"./shared/EVBMTKFA.js";import"./shared/EIMZ5IOG.js";import"./shared/D6DJNDMX.js";import"./shared/SLE7UGG5.js";import"./shared/USPAVDUX.js";import"./shared/XA2Q77G5.js";import"./shared/I67CYGMB.js";import"./shared/7ZD2DVXK.js";import"./shared/QUGJM2KA.js";import"./shared/EXHVC5IT.js";import"./shared/GZF53QA2.js";export{a as placesFrom,b as readShapefile};
+/*! Scrutable 2.12.0. MIT license, copyright (c) 2026 Robert Hoekstra (Awry Labs). */
+import{a,b}from"./shared/LHRA3A3J.js";import"./shared/N23XDWUA.js";import"./shared/72RFOXTH.js";import"./shared/E2M537JL.js";import"./shared/TEQKHMJA.js";import"./shared/7WZ6SOGW.js";import"./shared/ENUFFKLW.js";import"./shared/YPTU64NB.js";import"./shared/X3LUACYY.js";import"./shared/I4TFGNTL.js";import"./shared/YV2ZKTBY.js";import"./shared/COLA2F63.js";export{a as placesFrom,b as readShapefile};
