@@ -56,14 +56,9 @@ function excerpt(text, typed) {
 /** What to show for what was typed: pages in order, each with its best sections. */
 export async function find(text) {
   const { menu, pages } = await opened();
-  const look = (words) => menu.screen(words, { typing: true, layout: { results: 20, menus: 0 } });
   const typed = wordsOf(text).join(" ");
-  let asked = typed, screen = await look(asked);
-  const { corrected = {} } = screen; // missing while a browser still has the core of 1.1.0
-  if (Object.keys(corrected).length) { // the order is better when the whole search has the right words
-    asked = typed.replace(/\S+/g, (word) => corrected[word] ?? word);
-    screen = await look(asked);
-  }
+  const screen = await menu.screen(typed, { typing: true, layout: { results: 20, menus: 0 } });
+  const asked = typed.replace(/\S+/g, (word) => screen.corrected[word] ?? word); // with misspelled words corrected
   const guesses = new Set(screen.matched ? screen.guesses : screen.results.map((result) => result.id));
   let found = new Map();
   for (const result of screen.results) {

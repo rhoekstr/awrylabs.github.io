@@ -133,9 +133,9 @@ export function checkedCount(count, name, least = 0) {
 }
 
 /** The name of a field, or nothing. */
-export function checkedField(name) {
+export function checkedField(name, setting = "typeField") {
   if (name === undefined || name === null) return null;
-  if (typeof name !== "string") throw new TypeError(`typeField must be the name of a field, not ${shown(name)}.`);
+  if (typeof name !== "string") throw new TypeError(`${setting} must be the name of a field, not ${shown(name)}.`);
   return name;
 }
 
