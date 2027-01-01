@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check whether an AI agent, or a person in a hurry, could find our libraries and start using them. Reads GitHub and PyPI only, changes nothing.
+"""Check whether an AI agent, or a person in a hurry, could find our libraries and start using them. Reads GitHub, PyPI and npm only, changes nothing.
 Run it after a library's release and once a month:
 
     python3 scripts/check-agent-docs.py            # all of them, about a minute
@@ -16,12 +16,13 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-# The name on PyPI (None before it's there), and what someone who has never heard of the library would search for.
+# The name on PyPI, or "npm:" and the name on npm (None before it's on either), and what someone who has never heard of the library would search for.
 LIBRARIES = {
     "gravel": ("gravel-fragility", ["road network fragility", "road network resilience python", "flood hospital access", "network analysis openstreetmap python"]),
     "kindling": ("kindling-rec", ["recommendation engine rust", "recommender system python rust", "recommender no gpu", "collaborative filtering implicit feedback python"]),
     "tekmor": (None, ["semantic search navigation menu python", "category menus catalog", "product catalog search python", "taxonomy generation python"]),
     "timbrel": (None, ["procedural audio rust", "rain sound python", "nature sounds webassembly", "sound synthesis python rust"]),
+    "scrutable": ("npm:@awrylabs/scrutable", ["accessible charts javascript", "accessible chart library", "section 508 charts", "likert chart javascript"]),
 }
 
 
@@ -42,9 +43,23 @@ def pypi(name):
         raise
 
 
+def npm(name):
+    try:
+        with urlopen(f"https://registry.npmjs.org/{name}", timeout=20) as answer:
+            every = json.load(answer)
+            return every["versions"][every["dist-tags"]["latest"]] | {"readme": every.get("readme", "")}
+    except HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
 def check(name):
     """What's wrong with one library, as a list of sentences."""
     package, searches = LIBRARIES[name]
+    js = (package or "").startswith("npm:")
+    package = package and package.removeprefix("npm:")
+    registry, look = ("npm", npm) if js else ("PyPI", pypi)
     repo = json.loads(github(f"repos/rhoekstr/{name}"))
     readme = github(f"repos/rhoekstr/{name}/readme", "-H", "Accept: application/vnd.github.raw")
     files = json.loads(github(f"repos/rhoekstr/{name}/git/trees/HEAD?recursive=1"))["tree"]
@@ -64,27 +79,28 @@ def check(name):
 
     # Starting. An agent often reads only the top of the README.
     top = "\n".join(readme.splitlines()[:60])
-    if "pip install" not in top:
+    if ("npm install" if js else "pip install") not in top:
         wrong.append("no install command in the first 60 lines of the README")
-    if not re.search(r"```python\n", "\n".join(readme.splitlines()[:90])):
-        wrong.append("no Python example in the first 90 lines of the README")
-    links = [link for link in re.findall(r"\]\(([^)\s]+)\)", readme) if not re.match(r"https?:|#|mailto:", link)]
+    if not re.search(r"```(js|javascript|ts|typescript)\n" if js else r"```python\n", "\n".join(readme.splitlines()[:90])):
+        wrong.append(f"no {'JavaScript' if js else 'Python'} example in the first 90 lines of the README")
+    shown = npm(package)["readme"] if js else readme  # npm packages have a README of their own
+    links = [link for link in re.findall(r"\]\(([^)\s]+)\)", shown) if not re.match(r"https?:|#|mailto:", link)]
     if links:
-        wrong.append(f"{len(links)} README links are relative, so they break on PyPI: {', '.join(links[:3])}")
-    if not any(re.match(r"examples/.*\.py$", path) for path in paths):
+        wrong.append(f"{len(links)} README links are relative, so they break on {registry}: {', '.join(links[:3])}")
+    if not any(re.match(r"examples/.*\.(js|mjs|ts)$" if js else r"examples/.*\.py$", path) for path in paths):
         wrong.append("no runnable example in examples/")
     if "CHANGELOG.md" not in paths:
         wrong.append("no CHANGELOG.md")
 
     # The package. The obvious name may belong to somebody else.
-    if (package or name) != name and (other := pypi(name)) and not re.search(rf"not `?(pip install )?{name}`?|`{name}`\s+on\s+PyPI\s+is\s", readme):
-        wrong.append(f"PyPI's {name} is somebody else's ({other['summary'] or 'no description'}), and the README doesn't say so")
+    if (package or name) != name and (other := look(name)) and not re.search(rf"not `?((pip|npm) install )?{name}`?|`{name}`\s+on\s+{registry}\s+is\s", readme):
+        wrong.append(f"{registry}'s {name} is somebody else's ({other.get('summary') or other.get('description') or 'no description'}), and the README doesn't say so")
     if package:
-        info = pypi(package)
-        for field in ("summary", "keywords", "project_urls", "requires_python"):
-            if not info[field]:
-                wrong.append(f"no {field.replace('_', ' ')} on PyPI")
-        if not any("doc" in label.lower() for label in info["project_urls"] or {}):
+        info = look(package)
+        for field in ("description", "keywords", "homepage", "repository", "types") if js else ("summary", "keywords", "project_urls", "requires_python"):
+            if not info.get(field):
+                wrong.append(f"no {field.replace('_', ' ')} on {registry}")
+        if not js and not any("doc" in label.lower() for label in info["project_urls"] or {}):
             wrong.append("no documentation link on PyPI")
     return wrong
 

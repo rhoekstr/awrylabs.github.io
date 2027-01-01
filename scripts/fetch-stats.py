@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 import urllib.request
 from datetime import datetime
@@ -29,7 +28,7 @@ STORE = ROOT / "data" / "project-stats.json"
 
 # repo: the public GitHub repo, sourced for the last-commit date when present.
 # version: how to source a version + release date, if the project is
-#   versioned. "pypi:NAME" reads PyPI, and "npm:NAME" npm. "page:URL" reads "This is version 1.2.3" on a page. Omit for unversioned web apps (last-commit only).
+#   versioned. "pypi:NAME" reads PyPI, and "npm:NAME" npm. Omit for unversioned web apps (last-commit only).
 # appstore: an App Store numeric app id, sourced for version / release date /
 #   price via Apple's public iTunes Lookup API. No repo or last-commit needed.
 PROJECTS: dict[str, dict[str, str]] = {
@@ -41,7 +40,7 @@ PROJECTS: dict[str, dict[str, str]] = {
     "thallo": {"repo": "rhoekstr/thallo"},
     "pisar": {"repo": "rhoekstr/pisar"},
     "embeddings": {"repo": "rhoekstr/embedding-playground"},
-    "scrutable": {"version": "page:https://scrutable.awrylabs.com/"},  # not on npm yet
+    "scrutable": {"version": "npm:@awrylabs/scrutable"},
     "morass": {"appstore": "6782670807"},
 }
 
@@ -87,15 +86,6 @@ def pypi(pkg: str) -> dict[str, str]:
     return out
 
 
-def on_page(url: str) -> dict[str, str]:
-    req = urllib.request.Request(url, headers={"User-Agent": "awrylabs-stats"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        found = re.search(r"This is version (\d+\.\d+\.\d+)", resp.read().decode("utf-8"))
-    if not found:
-        raise LookupError(f"no version on {url}")
-    return {"version": f"v{found[1]}"}
-
-
 def app_store(app_id: str, country: str = "us") -> dict[str, str]:
     data = _get(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
     results = data.get("results") or []
@@ -119,8 +109,6 @@ def fetch(name: str, spec: dict[str, str]) -> dict[str, str]:
         stats.update(npm(source.split(":", 1)[1]))
     elif source and source.startswith("pypi:"):
         stats.update(pypi(source.split(":", 1)[1]))
-    elif source and source.startswith("page:"):
-        stats.update(on_page(source.split(":", 1)[1]))
     if "appstore" in spec:
         stats.update(app_store(spec["appstore"]))
     if "repo" in spec:
