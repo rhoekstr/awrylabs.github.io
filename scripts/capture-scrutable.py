@@ -40,11 +40,11 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def pick(page, sample):
-    """Open one of the playground's samples, on its tab if the playground has tabs."""
-    tab = {"Tree planting": "geographies", "Permits": "processes"}.get(sample, "general")
-    if page.locator(f'a[href="#{tab}"]').count():
-        page.evaluate("tab => { location.hash = tab }", tab)
-    page.get_by_role("radio", name=sample, exact=True).check()
+    """Open one of the playground's samples, in its part of the guide."""
+    part = {"Tree planting": "maps", "Permits": "processes", "Staff survey": "surveys"}.get(sample, "start")
+    page.evaluate("part => { location.hash = part }", part)
+    if part != "surveys":  # the only data there
+        page.get_by_role("radio", name=sample, exact=True).check()
 
 
 def cards(browser, site, mode):
