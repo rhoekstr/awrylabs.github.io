@@ -928,7 +928,7 @@
   },
   {
    "id": "/scrutable.html#specs",
-   "text": "JavaScript library for accessible charts. npm install @awrylabs/scrutable Version. You give it. One table, and a list of charts. Runs in. The browser. Size. 110 KB zipped for the main charts. Each other kind loads only if you use it. Needs. No other libraries. Written in. TypeScript. License. MIT. Checks. Part of WCAG 2.2 AA. Colors. Seven palettes, or your own. Movement. Less than a second, unless you press play. You can turn it off. Saves as. PNG, SVG, GIF or CSV. Try the playground GitHub npm Examples Guide. Scrutable collects nothing and sends nothing. Read the privacy page.",
+   "text": "JavaScript library for accessible charts. npm install @awrylabs/scrutable Version. You give it. One table, and a list of charts. Runs in. The browser. Size. 112 KB zipped for the main charts. Each other kind loads only if you use it. Needs. No other libraries. Written in. TypeScript. License. MIT. Checks. Part of WCAG 2.2 AA. Colors. Seven palettes, or your own. Movement. Less than a second, unless you press play. You can turn it off. Saves as. PNG, SVG, GIF or CSV. Try the playground GitHub npm Examples Guide Guide for AI agents. Scrutable collects nothing and sends nothing. Read the privacy page.",
    "name": "Tech specs",
    "fields": {"kind": "Project", "page": "Scrutable", "topic": "Code libraries"}
   },
