@@ -34,7 +34,7 @@
   "/lumi/privacy/": { "name": "Lumi privacy policy", "words": "what data it collects, children" },
   "/morass/privacy/": { "name": "Morass privacy policy", "words": "what data it collects, children" },
   "/pisar/privacy/": { "name": "Pisar privacy policy", "words": "what data it collects" },
-  "/scrutable/privacy/": { "name": "Scrutable privacy policy", "words": "what data it collects" },
+  "/scrutable/privacy/": { "name": "Scrutable privacy policy", "words": "what data it collects, upload a file, dashboard builder" },
   "/tekmor/privacy/": { "name": "Tekmor privacy policy", "words": "what data it collects, search history" },
   "/thallo/privacy/": { "name": "Thallo privacy policy", "words": "what data it collects, drawings" },
   "/timbrel/privacy/": { "name": "Timbrel privacy policy", "words": "what data it collects" },
