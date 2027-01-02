@@ -35,7 +35,7 @@
         "sameAs": ["https://github.com/rhoekstr/scrutable", "https://www.npmjs.com/package/@awrylabs/scrutable"],
         "license": "https://opensource.org/license/mit",
         "programmingLanguage": ["JavaScript", "TypeScript"],
-        "version": "2.12.0",
+        "version": "2.18.1",
         "description": "An open-source JavaScript library for accessible charts that filter each other. Each one works from the keyboard and comes with a real data table.",
         "author": { "@type": "Person", "@id": "https://awrylabs.com/#robert", "name": "Robert Hoekstra", "url": "https://awrylabs.com/me/" },
         "publisher": {
@@ -46,7 +46,10 @@
           "logo": "https://awrylabs.com/assets/logo.png"
         },
         "image": "https://awrylabs.com/assets/og/scrutable.jpg",
-        "workExample": { "@type": "WebApplication", "name": "Scrutable playground", "url": "https://scrutable.awrylabs.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)" }
+        "workExample": [
+          { "@type": "WebApplication", "name": "Scrutable playground", "url": "https://scrutable.awrylabs.com/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)" },
+          { "@type": "WebApplication", "name": "Scrutable dashboard builder", "url": "https://scrutable.awrylabs.com/builder/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)" }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -121,7 +124,7 @@
     <div class="sc">
 
       <header class="sc-top">
-        <p class="badge"><span data-stat="version">v2.12.0</span></p>
+        <p class="badge"><span data-stat="version">v2.18.1</span></p>
         <h1>Scrutable</h1>
         <div class="lines" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l8"></i><i class="l7"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i></div>
         <p class="says">Charts that show their work.</p>
@@ -134,6 +137,7 @@
         <h2 id="you-dont-have-to-be-a-designer">You don't have to be a designer</h2>
         <p>Chart tools love to let you change everything. That sounds generous, but it means everyone who makes a chart has to know good design, and when they don't, the people reading it get left out.</p>
         <p>With Scrutable, you hand over a table and say which charts you want, and they're ready to use. There are options, and each one brings the rest with it. Pick a main color, and every chart uses it, changed if it's too pale to see. Pick a different size, and the labels fit themselves to it. You make one choice, and it doesn't leave you with ten more.</p>
+        <p>You don't have to start with code, either. In the <a href="https://scrutable.awrylabs.com/builder/" target="_blank" rel="noopener">dashboard builder</a>, you open a CSV or JSON file of your own, add the charts that can show it, and copy the code for your page. Your file stays in your browser.</p>
       </section>
 
       <section class="line l2">
@@ -156,17 +160,17 @@
 
       <section class="line l8">
         <h2 id="the-story-comes-first">The story comes first</h2>
-        <p>A chart that needs explaining isn't finished. This one is a permit office, and the biggest box is the problem.</p>
+        <p>A chart that needs explaining isn't finished. This one is a permit office, and the fullest box is the problem.</p>
         <figure class="together">
           <picture>
-            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/process-phone-dark.svg" width="370" height="915">
-            <source media="(max-width: 820px)" srcset="assets/scrutable/process-phone-light.svg" width="370" height="915">
+            <source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="assets/scrutable/process-phone-dark.svg" width="370" height="1076">
+            <source media="(max-width: 820px)" srcset="assets/scrutable/process-phone-light.svg" width="370" height="1076">
             <source media="(prefers-color-scheme: dark)" srcset="assets/scrutable/process-dark.svg">
-            <img src="assets/scrutable/process-light.svg" alt="A process map of building permits, with a box for each of six stages, joined by arrows. Plan review is by far the biggest, with 82 applications there now and 28.6 days on average. Revisions is long and thin, with 21 applications and 25.3 days." width="1143" height="517" loading="lazy">
+            <img src="assets/scrutable/process-light.svg" alt="A process map of building permits, with a box for each of six stages, joined by arrows. A box fills up with the applications there now. Plan review is full, with 82 and an average of 28.6 days. Revisions is next, about a quarter full, with 21 and 25.3 days." width="1143" height="517" loading="lazy">
           </picture>
           <figcaption>In this made-up permit office, 82 applications are waiting in plan review, which takes 28.6 days on average.</figcaption>
         </figure>
-        <p>In the playground, you can press Play and watch the work move from phase to phase. Titles can follow the filters, so once someone chooses Ohio, the title says Ohio. For anyone who wants more, Info sums the chart up in words and says where its numbers came from. If some are missing, the chart says so.</p>
+        <p>In the playground, you can press Play and watch the work move from phase to phase. Setup code, in each chart's menu, shows how to make one like it. Titles can follow the filters, so once someone chooses Ohio, the title says Ohio. For anyone who wants more, Info sums the chart up in words and says where its numbers came from. If some are missing, the chart says so.</p>
       </section>
 
       <section class="line l5">
@@ -180,8 +184,8 @@
             <tbody>
               <tr><th scope="row">Accent color</th><td><b>Fixed</b></td><td></td></tr>
               <tr><th scope="row">More than color</th><td><b>Not known</b></td><td></td></tr>
-              <tr><th scope="row">In words and as a table</th><td><b>Included</b></td><td>20 of 20, needs all</td></tr>
-              <tr><th scope="row">Text contrast</th><td><b>Pass</b></td><td>4.64 to 1, needs 4.5</td></tr>
+              <tr><th scope="row">In words and as a table</th><td><b>Included</b></td><td>4 of 4, needs all</td></tr>
+              <tr><th scope="row">Text contrast</th><td><b>Pass</b></td><td>5.38 to 1, needs 4.5</td></tr>
             </tbody>
           </table>
         </div>
@@ -201,10 +205,11 @@
           <div><dt>What is it made of?</dt><dd><b>Stacked Bar</b> is one bar split by category, with a percent beside every name. Also called a 100% stacked bar chart or a part-to-whole chart, it does the job of a pie chart in less room.</dd></div>
           <div><dt>Are we on plan?</dt><dd><b>Card</b> (a single number), <b>Gauge</b> and <b>Level</b> can show a target. <b>Pill</b> is a status badge, and <b>Before/After</b> is a dumbbell chart.</dd></div>
           <div><dt>Where does it go?</dt><dd><b>Sankey</b> charts, or flow diagrams, and a <b>Process Map</b> to find the bottleneck. A <b>Flow Map</b> is an origin-destination map, with arrows for the largest moves, such as migration between states.</dd></div>
-          <div><dt>Where is it?</dt><dd><b>Filled Map</b> (choropleth), <b>Point Map</b> (bubbles), and hexagon, circle or square tiles, for US states, counties, metro areas, congressional districts, or your own shapefile or GeoJSON. A <b>Map Stack</b> is a drill-down map: choose a state, for example, to see its counties.</dd></div>
+          <div><dt>Where is it?</dt><dd><b>Filled Map</b> (choropleth), <b>Point Map</b> (bubbles), and hexagon, circle or square tiles, for US states, counties, metro areas, congressional districts, or your own shapefile or GeoJSON. A <b>Map Stack</b> is a drill-down map: choose a state, for example, to see its counties. Bars beside it follow along.</dd></div>
           <div><dt>What did people say?</dt><dd><b>Survey</b> is a Likert chart (diverging stacked bars), with neutral counted apart.</dd></div>
           <div><dt>How is it spread out?</dt><dd><b>Distribution</b> charts, box plots and <b>Density</b> fields.</dd></div>
           <div><dt>What overlaps?</dt><dd><b>Overlap</b> donuts that count each thing once.</dd></div>
+          <div><dt>How can a page start short?</dt><dd><b>Expanding Card</b> is a row with words or small charts that opens to full ones.</dd></div>
         </dl>
         <figure class="together">
           <picture>
@@ -238,10 +243,10 @@
         <p class="specs__what">JavaScript library for accessible charts</p>
         <pre class="specs__install"><code>npm install @awrylabs/scrutable</code></pre>
         <dl>
-          <div><dt>Version</dt><dd><span data-stat="version">v2.12.0</span></dd></div>
+          <div><dt>Version</dt><dd><span data-stat="version">v2.18.1</span></dd></div>
           <div><dt>You give it</dt><dd>One table, and a list of charts</dd></div>
           <div><dt>Runs in</dt><dd>The browser</dd></div>
-          <div><dt>Size</dt><dd>107 KB zipped for the main charts. Each other kind loads only if you use it.</dd></div>
+          <div><dt>Size</dt><dd>110 KB zipped for the main charts. Each other kind loads only if you use it.</dd></div>
           <div><dt>Needs</dt><dd>No other libraries</dd></div>
           <div><dt>Written in</dt><dd>TypeScript</dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
@@ -252,10 +257,11 @@
         </dl>
         <p class="specs__links">
           <a href="https://scrutable.awrylabs.com/" target="_blank" rel="noopener">Try the playground</a>
+          <a href="https://scrutable.awrylabs.com/builder/" target="_blank" rel="noopener">Dashboard builder</a>
           <a href="https://github.com/rhoekstr/scrutable" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.npmjs.com/package/@awrylabs/scrutable" target="_blank" rel="noopener">npm</a>
           <a href="https://github.com/rhoekstr/scrutable/tree/main/examples" target="_blank" rel="noopener">Examples</a>
-          <a href="https://github.com/rhoekstr/scrutable/blob/main/docs/HOW_IT_WORKS.md" target="_blank" rel="noopener">How it works</a>
+          <a href="https://github.com/rhoekstr/scrutable/tree/main/docs" target="_blank" rel="noopener">Guide</a>
         </p>
       </section>
 
